@@ -668,6 +668,8 @@ function sectionStats(sectionId) {
 }
 
 function renderSectionTabs() {
+  const advancedPanel = document.querySelector(".advanced-panel");
+  if (advancedPanel) advancedPanel.hidden = state.activeSection === "research_ai";
   if (!sectionTabsEl) return;
   sectionTabsEl.innerHTML = "";
   SECTION_DEFS.forEach((section) => {
