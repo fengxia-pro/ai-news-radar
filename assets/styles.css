@@ -3455,3 +3455,14 @@ summary:focus-visible {
     box-shadow: none;
   }
 }
+
+/* Reviewed weekly research-AI reading cards. */
+.research-ai-note { grid-column: 1 / -1; margin: 0 0 12px; color: var(--muted); line-height: 1.7; }
+.research-ai-card { grid-column: 1 / -1; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 22px; overflow-wrap: anywhere; }
+.research-ai-card h3 { margin: 8px 0; font-size: 22px; line-height: 1.45; }
+.research-ai-card a { color: var(--accent); }
+.research-ai-card p { margin: 9px 0; line-height: 1.75; }
+.research-ai-meta, .research-ai-en { color: var(--muted); font-size: 14px; }
+@media (max-width: 600px) { .research-ai-card { padding: 16px; } .research-ai-card h3 { font-size: 19px; } }
+
+.advanced-panel[hidden] { display: none !important; }

@@ -304,3 +304,8 @@ The public deployment should remain GitHub Pages + GitHub Actions:
 
 This keeps the public version easy to fork while still letting each maintainer
 bring their own private source list.
+
+
+## 科研人员如何用AI（2026-12-06）
+
+原自媒体导航已替换为独立的近七日科研AI精选，数据位于data/research-ai-weekly.json。检索、原文核验和中文摘要由既有每日Codex维护任务完成；前端按纽约自然日筛除过期文章。仅限Nature、Science及旗下研究期刊中与科研人员使用AI相关的合格文章，不混入原TikHub来源。详见[维护规则](RESEARCH_AI_WEEKLY.md)。

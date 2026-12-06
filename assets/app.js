@@ -18,6 +18,8 @@ const state = {
   githubProjectData: null,
   githubProjectItems: [],
   githubProjectSources: [],
+  researchAiData: null,
+  researchAiError: false,
   modelScoreData: null,
   modelScoreItems: [],
   statsAi: [],
@@ -193,7 +195,7 @@ const SECTION_DEFS = [
   { id: "hn", label: "HN热议", short: "HN", description: "Hacker News 过去 24 小时的 AI 关键词讨论与高互动 story" },
   { id: "industry", label: "行业", short: "行业", description: "公司战略、融资收购、监管、芯片与产业变化" },
   { id: "research", label: "研究", short: "研究", description: "论文、基准、方法、数据集与研究团队动态" },
-  { id: "creator", label: "自媒体", short: "自媒体", description: "一周内互动热度优先，24 小时新内容额外加分" },
+  { id: "research_ai", label: "科研人员如何用AI", short: "科研用AI", description: "Nature、Science及子刊近七天科研AI实践精选" },
   { id: "community", label: "社区", short: "社区", description: "WaytoAGI、中文社区、AIbase、公众号和 Builders/X 信号" },
   { id: "grant_books", label: "高校教师书架", short: "教师书架", description: "按慢老师读书方法论组织的高校教师科研成长书架" },
 ];
@@ -580,6 +582,7 @@ function computeSiteStats(items) {
 }
 
 function currentSiteStats() {
+  if (state.activeSection === "research_ai") return computeSiteStats(researchAiItems());
   if (state.activeSection === "grant_policy") {
     return computeSiteStats(state.grantPolicyItems || []);
   }
@@ -706,6 +709,11 @@ function renderSectionFilterSelect() {
 }
 
 function renderSectionSummary(filteredItems = null) {
+  if (state.activeSection === "research_ai") {
+    if (sectionSummaryEl) sectionSummaryEl.textContent = `近七天精选 · ${researchAiItems().length} 篇 · Nature / Science及子刊 · 最近检索 ${state.researchAiData?.reviewed_at || "未获取"} · 仅收录已核实内容`;
+    renderStickySummary();
+    return;
+  }
   if (!sectionSummaryEl) return;
   const section = SECTION_BY_ID[state.activeSection] || SECTION_BY_ID.hot;
   const items = filteredItems || getFilteredItems();
@@ -839,6 +847,8 @@ function renderModeSwitch() {
     modeHintEl.textContent = `GitHub项目 · ${fmtNumber(state.githubProjectItems.length)} 个`;
   } else if (state.activeSection === "model_scores") {
     modeHintEl.textContent = `模型评分 · ${fmtNumber(state.modelScoreItems.length)} 条`;
+  } else if (state.activeSection === "research_ai") {
+    modeHintEl.textContent = `近七天 · ${researchAiItems().length} 篇精选`;
   } else if (state.mode === "ai") {
     modeHintEl.textContent = `AI强相关 · ${fmtNumber(state.totalAi)} 条`;
   } else {
@@ -855,6 +865,7 @@ function renderModeSwitch() {
 }
 
 function listTitleText() {
+  if (state.activeSection === "research_ai") return "科研人员如何用AI · 一周精选";
   const section = SECTION_BY_ID[state.activeSection] || SECTION_BY_ID.hot;
   if (state.activeSection === "grant_books") return "高校教师书架 · 阅读门槛";
   if (state.activeSection === "slow_professor") return "慢教授的科研江湖文章";
@@ -940,6 +951,7 @@ function modeItems() {
 }
 
 function sectionItems(items = modeItems(), sectionId = state.activeSection) {
+  if (sectionId === "research_ai") return researchAiItems();
   if (sectionId === "grant_policy") {
     return [...(state.grantPolicyItems || [])].sort((a, b) => timelineMs(b) - timelineMs(a));
   }
@@ -2532,6 +2544,7 @@ function buildBoleFollowupPanel(rows, topCount, usesStories) {
 }
 
 function renderBolePicks() {
+  if (state.activeSection === "research_ai") { if (bolePicksWrapEl) bolePicksWrapEl.hidden = true; return; }
   if (!bolePicksListEl || !bolePicksMetaEl) return;
   if (state.activeSection === "grant_books") {
     if (bolePicksWrapEl) bolePicksWrapEl.hidden = true;
@@ -3591,6 +3604,7 @@ function renderGrantBookList() {
 }
 
 function renderList() {
+  if (state.activeSection === "research_ai") { ++_renderListToken; renderResearchAiList(); return; }
   const token = ++_renderListToken; // Invalidate pending news renders even for special sections.
   if (state.activeSection === "grant_books") {
     renderGrantBookList();
@@ -3631,6 +3645,8 @@ function renderList() {
 }
 
 function rerenderCurrentView() {
+  const advanced = document.querySelector(".advanced-panel");
+  if (advanced) advanced.hidden = state.activeSection === "research_ai";
   state.boleExpanded = false;
   state.siteGroupsExpanded = false;
   renderSectionTabs();
@@ -4121,6 +4137,63 @@ async function loadGithubProjectData() {
   return res.json();
 }
 
+function researchAiItems(data = state.researchAiData, now = new Date()) {
+  const parts = new Intl.DateTimeFormat("en-US", {timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit"}).formatToParts(now);
+  const part = (key) => parts.find((p) => p.type === key).value;
+  const today = `${part("year")}-${part("month")}-${part("day")}`;
+  const cutoff = new Date(`${today}T12:00:00Z`);
+  cutoff.setUTCDate(cutoff.getUTCDate() - 6);
+  const start = cutoff.toISOString().slice(0, 10);
+  const seen = new Set();
+  return (data?.items || []).filter((item) => {
+    if (!item.reviewed || !/^\d{4}-\d{2}-\d{2}$/.test(item.published_date || "")) return false;
+    if (item.published_date < start || item.published_date > today) return false;
+    try {
+      const u = new URL(item.url);
+      if (u.protocol !== "https:" || !["www.nature.com", "nature.com", "www.science.org", "science.org"].includes(u.hostname)) return false;
+      if (seen.has(u.pathname)) return false;
+      seen.add(u.pathname);
+    } catch { return false; }
+    return true;
+  }).sort((a, b) => (a.priority || 99) - (b.priority || 99) || b.published_date.localeCompare(a.published_date));
+}
+
+function renderResearchAiList() {
+  const query = state.query.trim().toLowerCase();
+  const items = researchAiItems().filter((item) => !query || [item.title, item.title_zh, item.task, item.journal, item.summary].join(" ").toLowerCase().includes(query));
+  listTitleEl.textContent = "科研人员如何用AI · 一周精选";
+  resultCountEl.textContent = `${items.length} 篇`;
+  if (listSortToolsEl) listSortToolsEl.hidden = true;
+  renderSectionSummary();
+  newsListEl.replaceChildren();
+  const note = document.createElement("p");
+  note.className = "research-ai-note";
+  note.textContent = "只看近七天与科研工作有关的AI实践和方法文章。每篇区分原文信息、使用建议与证据限制；日期按纽约时间计算，过期文章自动退出本栏。";
+  newsListEl.append(note);
+  if (!items.length) {
+    const empty = document.createElement("p");
+    empty.className = "empty";
+    empty.textContent = state.researchAiError ? "本栏加载失败，请稍后刷新；这不代表本周没有文章。" : query ? "没有符合搜索条件的本周精选。" : "最近七天暂无已核实且符合主题的文章，不用旧文或泛AI新闻补足数量。";
+    newsListEl.append(empty);
+  }
+  items.forEach((item) => {
+    const card = document.createElement("article"); card.className = "research-ai-card";
+    const meta = document.createElement("p"); meta.className = "research-ai-meta";
+    meta.textContent = `${item.journal} · ${item.article_type} · ${item.published_date}`;
+    const h = document.createElement("h3"); const a = document.createElement("a");
+    a.textContent = item.title_zh; a.href = item.url; a.target = "_blank"; a.rel = "noopener noreferrer"; h.append(a);
+    const en = document.createElement("p"); en.className = "research-ai-en"; en.textContent = item.title;
+    card.append(meta, h, en);
+    [["科研环节", item.task], ["文章讲什么", item.summary], ["可以怎样用（研究转译）", item.application], ["证据与限制", item.boundary], ["本卡依据", item.evidence_level]].forEach(([label, value]) => {
+      const para = document.createElement("p"); const strong = document.createElement("strong"); strong.textContent = `${label}：`; para.append(strong, document.createTextNode(value || "待核实")); card.append(para);
+    });
+    if (item.related_url && /^https:\/\/openai\.com\//.test(item.related_url)) {
+      const related = document.createElement("a"); related.href = item.related_url; related.textContent = item.related_label; related.target = "_blank"; related.rel = "noopener noreferrer"; card.append(related);
+    }
+    newsListEl.append(card);
+  });
+}
+
 async function loadModelScoreData() {
   const res = await fetch(`./data/model-scores.json?t=${Date.now()}`);
   if (!res.ok) throw new Error(`加载 model-scores.json 失败: ${res.status}`);
@@ -4128,6 +4201,13 @@ async function loadModelScoreData() {
 }
 
 async function init() {
+  try {
+    const response = await fetch(`./data/research-ai-weekly.json?t=${Date.now()}`, {signal: AbortSignal.timeout(10000)});
+    if (!response.ok) throw new Error("research AI feed unavailable");
+    const payload = await response.json();
+    if (!Array.isArray(payload.items)) throw new Error("invalid research AI feed");
+    state.researchAiData = payload;
+  } catch { state.researchAiError = true; }
   const [newsResult, waytoagiResult, statusResult, briefResult, storiesResult, grantsResult, grantBooksResult, slowProfessorResult, githubProjectsResult, modelScoresResult] = await Promise.allSettled([
     loadNewsData(),
     loadWaytoagiData(),
