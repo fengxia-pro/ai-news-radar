@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "reviewed_at": "2026-12-08",
+  "reviewed_at": "2026-12-09",
   "window_days": 7,
   "timezone": "America/New_York",
   "selection_policy": "Nature、Science及旗下研究期刊；聚焦科研人员使用AI工具和可迁移的工作方法；日期与内容均核实后收录；宁缺毋滥。",
-  "coverage_note": "2026-12-08检索Nature、Science及相关期刊；时间窗12月2日至8日。新增1篇Nature Career News，12月1日分子设计观点过期退出，保留4篇，总5篇。Science本轮未核实到合格新文；不代表没有发表。",
+  "coverage_note": "2026-12-09检索Nature、Science及相关期刊；窗口12月3日至9日。新增1篇Nature Machine Intelligence观点，12月2日ChatGPT使用报道过期退出，保留4篇，总5篇。Science本轮未核实到合格新文；不代表没有发表。",
   "items": [
     {
       "id": "s41592-026-03418-x",
@@ -47,28 +47,6 @@
       "source_tier": "research_ai"
     },
     {
-      "id": "nature-chatgpt-scientists-20261202",
-      "title": "What 580,000 ChatGPT messages reveal about how scientists use AI",
-      "title_zh": "58万条对话揭示：科研人员怎样使用ChatGPT",
-      "journal": "Nature",
-      "article_type": "News · 科研实践报道",
-      "published_date": "2026-12-02",
-      "url": "https://www.nature.com/articles/d41586-026-03898-z",
-      "task": "文献阅读、论文写作、数据分析与编程",
-      "summary": "Nature报道了OpenAI对科研用户的分析：阅读和写作占据大量使用场景，科研人员也会用AI辅助分析结果和开发软件。",
-      "application": "先从可核验的小任务开始，例如解释一个方法、检查一段分析代码；把原始文献、数据和人工复核留在流程中。",
-      "boundary": "这是使用行为分析和自报调查，不是证明AI提高科研产出的随机实验。效率感受不能当作因果效果；模型输出仍需检查。",
-      "evidence_level": "Nature原文公开内容；OpenAI原始报告",
-      "priority": 1,
-      "related_url": "https://openai.com/index/science-at-the-frontier/",
-      "related_label": "原始研究：Science at the Frontier（较早报告，不计入本周新文）",
-      "reviewed": true,
-      "site_id": "research_ai",
-      "site_name": "Nature",
-      "source": "Nature",
-      "source_tier": "research_ai"
-    },
-    {
       "id": "nmeth-virtual-cell-20261204",
       "title": "Simulating the cell: from prediction to planning",
       "title_zh": "从预测到规划：怎样让AI虚拟细胞帮助设计下一步实验",
@@ -106,6 +84,26 @@
       "site_id": "research_ai",
       "site_name": "Nature",
       "source": "Nature",
+      "source_tier": "research_ai"
+    },
+    {
+      "id": "nmi-research-oriented-llm-20261207",
+      "title": "What makes a good research-oriented large language model?",
+      "title_zh": "怎样判断一个大语言模型适不适合科研？",
+      "journal": "Nature Machine Intelligence",
+      "article_type": "Correspondence · 方法观点",
+      "published_date": "2026-12-07",
+      "url": "https://www.nature.com/articles/s42256-026-01354-1",
+      "task": "科研AI工具选择与输出验证",
+      "summary": "作者提出，科研模型不能只看能否完成综述、规划或写作，还要关注回答的科学严谨性、知识判断的平衡性和回答稳定性。",
+      "application": "用同一组真实科研问题比较工具，核对证据出处、是否交代不确定性，并重复提问检查结论是否稳定。",
+      "boundary": "这是观点文章，不是模型排行榜或实测基准；上述使用建议属于研究转译。本卡依据公开预览，未读取付费全文或实施模型对比实验。",
+      "evidence_level": "期刊公开预览；全文未读取",
+      "priority": 100,
+      "reviewed": true,
+      "site_id": "research_ai",
+      "site_name": "Nature Machine Intelligence",
+      "source": "Nature Machine Intelligence",
       "source_tier": "research_ai"
     }
   ]
