@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "reviewed_at": "2026-12-09",
+  "reviewed_at": "2026-12-10",
   "window_days": 7,
   "timezone": "America/New_York",
   "selection_policy": "Nature、Science及旗下研究期刊；聚焦科研人员使用AI工具和可迁移的工作方法；日期与内容均核实后收录；宁缺毋滥。",
-  "coverage_note": "2026-12-09检索Nature、Science及相关期刊；窗口12月3日至9日。新增1篇Nature Machine Intelligence观点，12月2日ChatGPT使用报道过期退出，保留4篇，总5篇。Science本轮未核实到合格新文；不代表没有发表。",
+  "coverage_note": "2026-12-10检索Nature、Science及相关期刊；窗口12月4日至10日。新增1篇Nature Methods显微镜智能体研究，保留5篇，无过期退出，总6篇。Science本轮未核实到合格新文，不代表没有发表。仅基于可访问的公开证据收录。",
   "items": [
     {
       "id": "s41592-026-03418-x",
@@ -104,6 +104,26 @@
       "site_id": "research_ai",
       "site_name": "Nature Machine Intelligence",
       "source": "Nature Machine Intelligence",
+      "source_tier": "research_ai"
+    },
+    {
+      "id": "nmeth-agentic-microscopy-20261209",
+      "title": "Embodied intelligence enables agentic automation in microscopy",
+      "title_zh": "让AI智能体控制显微镜、寻找目标并调整成像参数",
+      "journal": "Nature Methods",
+      "article_type": "Article · 研究论文",
+      "published_date": "2026-12-09",
+      "url": "https://www.nature.com/articles/s41592-026-03312-6",
+      "task": "实验仪器控制、数据采集与成像优化",
+      "summary": "研究提出具身智能显微镜系统，把通用AI模型的推理与显微镜硬件控制、数据采集连接起来，生成多步操作序列、寻找目标区域并优化成像参数。",
+      "application": "评估类似工具时，先检查仪器接口与操作范围，再用已知样品验证定位和成像结果，保留人工复核与原始数据。",
+      "boundary": "依据期刊公开摘要及图注，未阅读全文、补充材料或实测代码；使用建议属于研究转译，不能据此认定其他仪器或环境电化学实验已能自主完成。",
+      "evidence_level": "公开摘要及图注；工具未实测",
+      "priority": 100,
+      "reviewed": true,
+      "site_id": "research_ai",
+      "site_name": "Nature Methods",
+      "source": "Nature Methods",
       "source_tier": "research_ai"
     }
   ]
