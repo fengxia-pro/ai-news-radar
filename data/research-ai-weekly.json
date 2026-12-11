@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "reviewed_at": "2026-12-10",
+  "reviewed_at": "2026-12-11",
   "window_days": 7,
   "timezone": "America/New_York",
   "selection_policy": "Nature、Science及旗下研究期刊；聚焦科研人员使用AI工具和可迁移的工作方法；日期与内容均核实后收录；宁缺毋滥。",
-  "coverage_note": "2026-12-10检索Nature、Science及相关期刊；窗口12月4日至10日。新增1篇Nature Methods显微镜智能体研究，保留5篇，无过期退出，总6篇。Science本轮未核实到合格新文，不代表没有发表。仅基于可访问的公开证据收录。",
+  "coverage_note": "2026-12-11检索Nature、Science及相关期刊；窗口12月5日至11日。新增1篇Nature Communications电催化AI筛选与合成规划研究；12月4日虚拟细胞观点过期退出；保留5篇，共6篇。Science本轮未核实到合格新文，不代表没有发表。仅依据可访问公开证据收录。",
   "items": [
     {
       "id": "s41592-026-03418-x",
@@ -40,26 +40,6 @@
       "boundary": "开源平台不等于所有连接服务免费，也不等于结果自动可靠；本次未安装或运行平台，未读取付费全文及全部补充材料。",
       "evidence_level": "期刊公开预览及图注；全文未读取，工具未实测",
       "priority": 105,
-      "reviewed": true,
-      "site_id": "research_ai",
-      "site_name": "Nature Methods",
-      "source": "Nature Methods",
-      "source_tier": "research_ai"
-    },
-    {
-      "id": "nmeth-virtual-cell-20261204",
-      "title": "Simulating the cell: from prediction to planning",
-      "title_zh": "从预测到规划：怎样让AI虚拟细胞帮助设计下一步实验",
-      "journal": "Nature Methods",
-      "article_type": "Comment · 方法观点",
-      "published_date": "2026-12-04",
-      "url": "https://www.nature.com/articles/s41592-026-03359-5",
-      "task": "实验设计与模型验证",
-      "summary": "文章讨论把细胞状态、干预变化与多模态证据结合起来，利用模拟比较候选干预，再用实验补足模型缺少的信息。",
-      "application": "把“预测准不准”与“下一步做哪个实验”分开评估，并提前规划独立实验检验。",
-      "boundary": "这是研究框架和发展方向，不是已经普遍可用的实验规划工具，也不能直接证明在环境电化学中的效果。",
-      "evidence_level": "期刊公开摘要及图注；未作全文解读",
-      "priority": 2,
       "reviewed": true,
       "site_id": "research_ai",
       "site_name": "Nature Methods",
@@ -124,6 +104,26 @@
       "site_id": "research_ai",
       "site_name": "Nature Methods",
       "source": "Nature Methods",
+      "source_tier": "research_ai"
+    },
+    {
+      "id": "ncomms-ai-electrocatalyst-20261207",
+      "title": "AI-enabled reasoning bridges the realization gap for computationally designed electrocatalysts",
+      "title_zh": "用AI连接电催化材料筛选与可实施的合成路线",
+      "journal": "Nature Communications",
+      "article_type": "Article · 研究论文",
+      "published_date": "2026-12-07",
+      "url": "https://www.nature.com/articles/s41467-026-79906-7",
+      "task": "催化剂筛选、合成规划与实验验证",
+      "summary": "研究把预测吸附能的图神经网络与遵循物理化学合成规则的大语言模型结合，先筛选双金属表面，再为候选CuHf推导合成路线，并通过酸性二氧化碳电还原实验验证。",
+      "application": "把候选性能预测与能否制备分开检查；让AI提出路线时列出化学约束和原始文献，再由研究人员核对可行性并设计验证实验。",
+      "boundary": "本卡依据期刊公开摘要；未系统核查全文、补充数据或复现模型与实验。使用建议属于研究转译，不说明该方法可直接推广到其他催化体系。",
+      "evidence_level": "期刊公开摘要；模型与实验未复现",
+      "priority": 100,
+      "reviewed": true,
+      "site_id": "research_ai",
+      "site_name": "Nature Communications",
+      "source": "Nature Communications",
       "source_tier": "research_ai"
     }
   ]
