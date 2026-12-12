@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "reviewed_at": "2026-12-11",
+  "reviewed_at": "2026-12-12",
   "window_days": 7,
   "timezone": "America/New_York",
   "selection_policy": "Nature、Science及旗下研究期刊；聚焦科研人员使用AI工具和可迁移的工作方法；日期与内容均核实后收录；宁缺毋滥。",
-  "coverage_note": "2026-12-11检索Nature、Science及相关期刊；窗口12月5日至11日。新增1篇Nature Communications电催化AI筛选与合成规划研究；12月4日虚拟细胞观点过期退出；保留5篇，共6篇。Science本轮未核实到合格新文，不代表没有发表。仅依据可访问公开证据收录。",
+  "coverage_note": "2026-12-12检索Nature、Science及相关期刊；窗口12月6日至12日。新增1篇Nature Chemical Engineering人–AI–自动化框架观点，保留6篇，无过期退出，总7篇。Science本轮未核实到合格新文，不代表没有发表；旧文、重复报道与主题不符内容未收录。",
   "items": [
     {
       "id": "s41592-026-03418-x",
@@ -124,6 +124,26 @@
       "site_id": "research_ai",
       "site_name": "Nature Communications",
       "source": "Nature Communications",
+      "source_tier": "research_ai"
+    },
+    {
+      "id": "nchemeng-human-ai-co2-20261211",
+      "title": "Accelerating CO2 electrocatalysis research through a human–AI–automation framework",
+      "title_zh": "二氧化碳电催化研究：怎样结合人工监督、AI推理与自动化",
+      "journal": "Nature Chemical Engineering",
+      "article_type": "Perspective · 框架观点",
+      "published_date": "2026-12-11",
+      "url": "https://www.nature.com/articles/s44286-026-00484-y",
+      "task": "实验规划、自动化流程与结果验证",
+      "summary": "文章讨论二氧化碳电还原自驱动实验室所需条件，提出将人工监督、AI推理和自动化连成闭环；指出计算模块较接近闭环运行，合成正在发展，原位表征和系统运行仍落后。",
+      "application": "先把自己的流程分成计算、合成、表征与运行，逐环节检查数据反馈是否可靠、哪些判断必须由人复核，再选择可验证的小任务试用AI。",
+      "boundary": "这是Perspective提出的架构与发展判断，不是已完成全流程自主运行的实验证明；本卡依据公开摘要，未系统阅读全文或实测平台。使用建议属于研究转译。",
+      "evidence_level": "期刊公开摘要；未实测平台",
+      "priority": 100,
+      "reviewed": true,
+      "site_id": "research_ai",
+      "site_name": "Nature Chemical Engineering",
+      "source": "Nature Chemical Engineering",
       "source_tier": "research_ai"
     }
   ]
