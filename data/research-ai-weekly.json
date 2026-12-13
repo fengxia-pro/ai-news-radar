@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "reviewed_at": "2026-12-12",
+  "reviewed_at": "2026-12-13",
   "window_days": 7,
   "timezone": "America/New_York",
   "selection_policy": "Nature、Science及旗下研究期刊；聚焦科研人员使用AI工具和可迁移的工作方法；日期与内容均核实后收录；宁缺毋滥。",
-  "coverage_note": "2026-12-12检索Nature、Science及相关期刊；窗口12月6日至12日。新增1篇Nature Chemical Engineering人–AI–自动化框架观点，保留6篇，无过期退出，总7篇。Science本轮未核实到合格新文，不代表没有发表；旧文、重复报道与主题不符内容未收录。",
+  "coverage_note": "按纽约时间检索12月7日至13日的 Nature、Science 及相关子刊，关注科研写作、编程、数据分析、实验规划与验证。新增1篇光谱分析研究，保留7篇，无过期退出。Science 本轮未核实到符合要求的新文。",
   "items": [
     {
       "id": "s41592-026-03418-x",
@@ -144,6 +144,26 @@
       "site_id": "research_ai",
       "site_name": "Nature Chemical Engineering",
       "source": "Nature Chemical Engineering",
+      "source_tier": "research_ai"
+    },
+    {
+      "id": "s43588-026-01087-6",
+      "title": "Multimodal spectroscopy-driven reconstruction of three-dimensional molecular structures using a conditional diffusion model",
+      "title_zh": "怎样用AI把多种光谱拼成分子的三维结构？",
+      "journal": "Nature Computational Science",
+      "article_type": "Article · 研究论文",
+      "published_date": "2026-12-11",
+      "url": "https://www.nature.com/articles/s43588-026-01087-6",
+      "task": "多谱图分析、结构指认与验证",
+      "summary": "作者开发了 SpecDiffMol，结合分子式、红外、拉曼、紫外可见和核磁共振谱，推断原子连接关系和三维构象。团队还用自动采集的实验光谱追踪异构化过程中构象的变化。",
+      "application": "可先用已知结构的标准样品做盲测，对照模型给出的原子连接关系和关键二面角。若多种构象都能解释谱图，保留备选结构，再用独立实验区分。",
+      "boundary": "建议是对研究方法的转译。公开摘要不足以判断复杂混合物或电极界面能否得到唯一结构，未核对全部实验数据或复现模型。",
+      "evidence_level": "期刊公开摘要及出版信息",
+      "priority": 100,
+      "reviewed": true,
+      "site_id": "research_ai",
+      "site_name": "Nature Computational Science",
+      "source": "Nature Computational Science",
       "source_tier": "research_ai"
     }
   ]
