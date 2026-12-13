@@ -21,7 +21,7 @@ function draw(){
  if(!tab&&!category&&!q&&!i&&items.length>1)return '';
  const on=saved.some(y=>key(y)===key(x));
  return '<article><div class="row"><span>'+esc(source(x))+'</span><button class="save '+(on?'on':'')+'" aria-label="'+(on?'取消收藏':'收藏')+'" aria-pressed="'+on+'" data-i="'+i+'">'+icon('save')+'</button></div>'+link(x)+'<h3>'+esc(title(x))+'</h3></a><small>'+esc([x.article_type,x.published_date||date(x.published_at)].filter(Boolean).join(' · '))+'</small>'+
- (x.summary?'<p>'+esc(x.summary)+'</p>':'')+(x.application?'<details><summary>科研用法与证据限制</summary><p>'+esc(x.application)+'</p><p>'+esc(x.boundary)+'</p></details>':'')+
+ (x.summary&&x.summary.trim()!==title(x)?.trim()?'<p>'+esc(x.summary)+'</p>':'')+(x.application?'<details><summary>科研用法与证据限制</summary><p>'+esc(x.application)+'</p><p>'+esc(x.boundary)+'</p></details>':'')+
  (/^https?:\/\//i.test(x.url)?link(x)+'<small>阅读原文 ↗</small></a>':'')+'</article>'}).join('');
  $('#more').hidden=filtered.length<=limit;$('#empty').hidden=!!filtered.length;
  $('#empty').textContent=q?'没有匹配内容，试试其他关键词':tab===6?'点文章右上角的书签，就能在这里找到它。':'暂无可显示的内容';
@@ -34,7 +34,7 @@ async function load(t,reset=true){
  $('#heading').textContent=titles[t];$('#notice').textContent='';$('#feature').innerHTML='';items=[];draw();$('#empty').textContent='正在加载…';
  if(t===6){items=saved;draw();return}
  try{
- const r=await fetch('../data/'+files[t]+'.json',{cache:'no-store',signal:AbortSignal.timeout(20000)});
+ const r=await fetch('../data/'+files[t]+'.json',{cache:'no-store',signal:AbortSignal.timeout?.(20000)});
  if(!r.ok)throw Error();const d=await r.json();if(v!==version)return;
  items=d.items;if(!Array.isArray(items))throw Error();
  let stamp='更新于 '+date(d.generated_at)+' · 本地时间';
