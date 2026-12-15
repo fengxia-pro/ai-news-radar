@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "reviewed_at": "2026-12-14",
+  "reviewed_at": "2026-12-15",
   "window_days": 7,
   "timezone": "America/New_York",
   "selection_policy": "Nature、Science及旗下研究期刊；聚焦科研人员使用AI工具和可迁移的工作方法；日期与内容均核实后收录；宁缺毋滥。",
-  "coverage_note": "纽约12月8日至14日检索 Nature、Science 及相关子刊的科研工具、写作、分析、实验规划与验证。新增2篇，保留3篇，12月7日的5篇退出。Science 本轮未核实到符合要求的新文。新卡依据期刊公开摘要。",
+  "coverage_note": "纽约12月9日至15日检索 Nature、Science 及相关子刊的 AI 文献阅读、写作、编程、数据分析、实验规划与验证。新增有限元仿真解读研究1篇，保留5篇，退出0篇。Science 系列本轮未核实到合格新文。新增卡片依据期刊公开摘要。",
   "items": [
     {
       "id": "nmeth-agentic-microscopy-20261209",
@@ -104,6 +104,26 @@
       "site_id": "research_ai",
       "site_name": "Communications Biology",
       "source": "Communications Biology",
+      "source_tier": "research_ai"
+    },
+    {
+      "id": "s41524-026-02387-1",
+      "title": "FRAME: finite element reasoning and AI-agent model engine for generative physics understanding benchmark and fine-tuning",
+      "title_zh": "让 AI 读有限元云图，怎样核查它给出的优化建议？",
+      "journal": "npj Computational Materials",
+      "article_type": "Article",
+      "published_date": "2026-12-15",
+      "url": "https://www.nature.com/articles/s41524-026-02387-1",
+      "task": "仿真分析与结果验证",
+      "summary": "研究团队用 4,363 条包含仿真背景和图像的数据，分别考查模型解释物理现象和提出优化策略的能力。作者还请三位领域专家随机抽查。模型对问题的描述较好，但依据原始条件提出改进方案更难。",
+      "application": "把云图、色标单位、材料参数和边界条件一起交给 AI。先让它指出异常区域，再要求每条改进建议都列出图上依据和待验证假设。最后只改一个参数重新计算，检查变化方向是否符合预测。",
+      "boundary": "论文评估的是模型解读和建议的质量。评分高不能证明改过的设计性能更好，也不能直接推断模型在电化学仿真中的可靠性。",
+      "evidence_level": "期刊公开摘要及出版信息，未复现实验或模型",
+      "priority": 100,
+      "reviewed": true,
+      "site_id": "research_ai",
+      "site_name": "npj Computational Materials",
+      "source": "npj Computational Materials",
       "source_tier": "research_ai"
     }
   ]
