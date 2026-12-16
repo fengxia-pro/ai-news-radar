@@ -119,7 +119,7 @@ baseline, then let the aggregator layer add breadth.
   does not change `latest-24h.json`. Built-in public sources cover 求是网政策文章（首页、科教、网评、经济频道）、
   国家
   自然科学基金委员会首页、国家自然科学基金委员会项目指南列表、中国科学基金、Fundamental
-  Research、香山科学会议、国家科技管理信息系统、科学通报、中国科学院科技战略咨询研究院. Fundamental Research uses
+  Research、香山科学会议、国家自然科学基金委员会双清论坛、国家科技管理信息系统、科学通报、中国科学院科技战略咨询研究院. Fundamental Research uses
   ScienceDirect's public RSS feed; other sources use focused public-page parsing
   and report zero-result or failed sources as candidates rather than stopping the
   update job. NSF Award Search, NIH RePORTER, CORDIS Projects, and UKRI Gateway
@@ -309,3 +309,10 @@ bring their own private source list.
 ## 科研人员如何用AI（2026-12-06）
 
 原自媒体导航已替换为独立的近七日科研AI精选，数据位于data/research-ai-weekly.json。检索、原文核验和中文摘要由既有每日Codex维护任务完成；前端按纽约自然日筛除过期文章。仅限Nature、Science及旗下研究期刊中与科研人员使用AI相关的合格文章，不混入原TikHub来源。详见[维护规则](RESEARCH_AI_WEEKLY.md)。
+
+
+## 香山会议和双清论坛
+
+网站及手机版共用 #grant_policy/conference。沿用国自然栏目每日采集时间。香山科学会议的会议公告、会议动态（历次会议）各取至多 8 条，另按官网首页的[更多新闻](https://xssc.ac.cn/waiwangNew/index.html#/xsscNew/relatedDataListNew/ad6bcf267cbb49dc8623702f7ad20662/gdxw)读取至多 9 条会后报道。会议动态采用开会日期，公告和会后报道采用发布日期。同一场会议的预告和报道是两条不同的材料。双清论坛读取[基金委公开报道目录](https://www.nsfc.gov.cn/p1/4086/sqlt.html)，按报道发布日期从近到远展示至多 16 条。条数随官网实际收录情况变化，不代表会议场次或当天新增数。
+
+只纳入有独立报道链接、期次、标题和发布日期的双清论坛消息。按期次与链接去重，不用标题中的开会日期充当发布日期。采集失败或无法识别有效报道时，保留该来源上次成功取得的记录和日期，标出未更新。基金委首页重复发布的链接只显示一次。香山公告和历次会议、香山会后报道、双清论坛分别记录状态。两站的日期、状态与核验时间记录在 data/latest-grants-24h.json 的 sources 内。

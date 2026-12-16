@@ -1038,6 +1038,8 @@ GRANT_POLICY_SOURCE_IDS = frozenset(
         "grant_bnsfc",
         "grant_fundamental_research",
         "grant_xssc",
+        "grant_xssc_news",
+        "grant_shuangqing",
         "grant_most_service",
         "grant_csb",
         "grant_casisd",
@@ -1094,6 +1096,24 @@ GRANT_POLICY_SOURCES: tuple[dict[str, Any], ...] = (
         "source_type": "journal",
         "max_items": 50,
         "kind": "sciengine_current_issue",
+    },
+    {
+        "site_id": "grant_shuangqing",
+        "site_name": "国家自然科学基金委员会 · 双清论坛",
+        "source": "双清论坛",
+        "url": "https://www.nsfc.gov.cn/p1/4086/sqlt.html",
+        "source_type": "conference",
+        "max_items": 16,
+        "kind": "nsfc_shuangqing",
+    },
+    {
+        "site_id": "grant_xssc_news",
+        "site_name": "香山科学会议 · 会后报道",
+        "source": "香山科学会议 · 会后报道",
+        "url": "https://xssc.ac.cn/waiwangNew/index.html#/xsscNew/relatedDataListNew/ad6bcf267cbb49dc8623702f7ad20662/gdxw",
+        "source_type": "conference",
+        "max_items": 9,
+        "kind": "xssc_news",
     },
     {
         "site_id": "grant_xssc",
@@ -2273,6 +2293,54 @@ def parse_xssc_dynamic_items(payload: Any, source: dict[str, Any], now: datetime
     return out
 
 
+XSSC_NEWS_CHANNEL_ID = "ad6bcf267cbb49dc8623702f7ad20662"
+
+
+def parse_xssc_news_items(rows: Any, source: dict[str, Any], now: datetime) -> list[RawItem]:
+    # The public news feed gives publication dates, unlike the events archive.
+    items: list[RawItem] = []
+    seen: set[str] = set()
+    for entry in rows if isinstance(rows, list) else []:
+        if not isinstance(entry, dict):
+            continue
+        doc_id = str(entry.get("id") or entry.get("docId") or "").strip()
+        title = clean_grant_policy_title(str(entry.get("docName") or entry.get("title") or ""))
+        when = parse_unix_timestamp(entry.get("docDate"))
+        if not re.fullmatch(r"[a-fA-F0-9]{32}", doc_id) or doc_id in seen:
+            continue
+        if not when or when > now or when.year < 1993:
+            continue
+        if not re.search(r"香山(?:科学)?会议", title) or title.endswith(("...", "…")):
+            continue
+        if re.search(r"将于|拟于|预告|报名通知|会议计划", title):
+            continue
+        seen.add(doc_id)
+        items.append(RawItem(
+            site_id=source["site_id"], site_name=source["site_name"], source=source["source"],
+            title=title, url=xssc_spa_detail_url("detailsNew", doc_id), published_at=when,
+            meta=grant_policy_meta(source, "会后报道"),
+        ))
+    items.sort(key=lambda row: row.published_at, reverse=True)
+    return items[:int(source["max_items"])]
+
+
+def fetch_xssc_news_items(session: requests.Session, source: dict[str, Any], now: datetime) -> list[RawItem]:
+    resp = session.post(
+        f"{XSSC_DOC_API}/{XSSC_NEWS_CHANNEL_ID}/yes",
+        params={"page": 1, "pageSize": source["max_items"], "queryKey": "", "orderKey": ""},
+        data="null",
+        headers={
+            "Accept": "application/json, text/plain, */*",
+            "Content-Type": "application/json;charset=UTF-8",
+            "Referer": XSSC_HOME_URL,
+            "User-Agent": BROWSER_UA,
+        },
+        timeout=25,
+    )
+    resp.raise_for_status()
+    return parse_xssc_news_items(resp.json(), source, now)
+
+
 def fetch_xssc_section_items(
     session: requests.Session,
     source: dict[str, Any],
@@ -2410,6 +2478,85 @@ def fetch_sciencedirect_latest_issue_items(
     return parse_sciencedirect_issue_items(issue_resp.text, source, now)
 
 
+MEETING_IDS = frozenset({"grant_xssc", "grant_xssc_news", "grant_shuangqing"})
+
+
+def parse_shuangqing_items(html: str, source: dict[str, Any], now: datetime) -> list[RawItem]:
+    """Read only numbered forum reports with their own publishing date."""
+    items: list[RawItem] = []
+    seen_urls: set[str] = set()
+    issues: set[int] = set()
+    for anchor in BeautifulSoup(html, "html.parser").select("li a[href]"):
+        title = clean_grant_policy_title(anchor.get("title") or anchor.get_text(" ", strip=True))
+        issue = re.match(r"^第\s*(\d{1,6})\s*期\s*双清论坛", title)
+        if not issue or title.endswith(("...", "…")):
+            continue
+        href = urlparse(urljoin(source["url"], str(anchor["href"]).strip()))
+        if href.scheme != "https" or href.netloc not in {"nsfc.gov.cn", "www.nsfc.gov.cn"}:
+            continue
+        if not re.fullmatch(r"/p1/(?:\d+/)+\d+\.html", href.path):
+            continue
+        link = "https://www.nsfc.gov.cn" + href.path
+        if link in seen_urls or int(issue[1]) in issues:
+            continue
+        # A meeting can take place weeks before NSFC reports it. Use the date
+        # next to that row, never a day mentioned in a title or adjacent entry.
+        row = anchor.find_parent("li")
+        dates = [s.strip() for s in row.stripped_strings if re.fullmatch(r"20\d\d-\d\d-\d\d", s.strip())]
+        if len(dates) != 1:
+            continue
+        try:
+            when = datetime.strptime(dates[0], "%Y-%m-%d").replace(tzinfo=SH_TZ)
+        except ValueError:
+            continue
+        if when > now:
+            continue
+        seen_urls.add(link)
+        issues.add(int(issue[1]))
+        items.append(RawItem(site_id=source["site_id"], site_name=source["site_name"], source=source["source"],
+                             title=title, url=link, published_at=when.astimezone(UTC),
+                             meta=grant_policy_meta(source, "双清论坛")))
+    items.sort(key=lambda row: row.published_at, reverse=True)
+    return items[:int(source["max_items"])]
+
+
+def fetch_shuangqing_items(session: requests.Session, source: dict[str, Any], now: datetime) -> list[RawItem]:
+    response = session.get(source["url"], timeout=25)
+    response.raise_for_status()
+    # The published page is UTF-8 even when the HTTP header defaults to Latin-1.
+    return parse_shuangqing_items(response.content.decode("utf-8-sig"), source, now)
+
+
+def retain_meeting_history(payload: dict[str, Any], previous: dict[str, Any], checked_at: str) -> None:
+    """A failed source keeps its own last complete snapshot, never a fresh timestamp."""
+    current = payload["items"]
+    previous_sources = {s["site_id"]: s for s in previous.get("sources", []) if isinstance(s, dict) and s.get("site_id")}
+    for source in payload["sources"]:
+        site = source["site_id"]
+        if site not in MEETING_IDS:
+            continue
+        source["attempted_at"] = checked_at
+        if source["ok"] and source["item_count"]:
+            source["last_success_at"] = checked_at
+            continue
+        old = previous_sources.get(site, {})
+        stamp = old.get("last_success_at") or (previous.get("generated_at") if old.get("ok") else None)
+        if not stamp:
+            continue
+        cached = [row for row in previous.get("items", []) if isinstance(row, dict) and row.get("site_id") == site]
+        if cached:
+            source.update(last_success_at=stamp, cached=True, retained=len(cached))
+            current.extend(dict(row, meeting_cached_at=stamp) for row in cached)
+    # The NSFC home page can carry the same report. Keep a single link and
+    # prefer the numbered listing. Fragment routes on XSSC are distinct URLs.
+    forum_links = {r["url"] for r in current if r.get("site_id") == "grant_shuangqing"}
+    if forum_links:
+        current[:] = [r for r in current if r.get("site_id") != "grant_nsfc" or r.get("url") not in forum_links]
+    current.sort(key=lambda r: (r.get("grant_date_status") == "known",
+                                parse_iso(r.get("published_at")) or datetime.min.replace(tzinfo=UTC)), reverse=True)
+    payload["total_items"] = len(current)
+
+
 def fetch_grant_policy_source(
     session: requests.Session,
     source: dict[str, Any],
@@ -2445,16 +2592,22 @@ def fetch_grant_policy_source(
             items = parse_sciengine_current_issue_items(resp.json(), source, now)
         elif source.get("kind") == "sciencedirect_latest_issue":
             items = fetch_sciencedirect_latest_issue_items(session, source, now)
+        elif source.get("kind") == "xssc_news":
+            items = fetch_xssc_news_items(session, source, now)
         elif source.get("kind") == "xssc_sections":
             items = fetch_xssc_section_items(session, source, now)
+        elif source.get("kind") == "nsfc_shuangqing":
+            items = fetch_shuangqing_items(session, source, now)
         else:
             resp = session.get(str(source["url"]), timeout=25)
             resp.raise_for_status()
         if source.get("kind") == "rss":
             items = parse_grant_policy_feed_items(resp.content, source, now)
-        elif source.get("kind") not in {"qstheory_policy", "sciengine_current_issue", "sciencedirect_latest_issue", "xssc_sections"}:
+        elif source.get("kind") not in {"qstheory_policy", "sciengine_current_issue", "sciencedirect_latest_issue", "xssc_sections", "xssc_news", "nsfc_shuangqing"}:
             resp.encoding = resp.encoding or resp.apparent_encoding
             items = parse_grant_policy_html_items(resp.text, source, now)
+        if source["site_id"] in MEETING_IDS and not items:
+            raise ValueError("No verified meeting reports returned")
         enrich_grant_policy_journal_items(session, items)
     except Exception as exc:
         error = str(exc)
@@ -2489,7 +2642,7 @@ def grant_policy_record_from_raw(raw: RawItem, now: datetime) -> dict[str, Any]:
     grant_source_type = str(meta.get("grant_source_type") or "public")
     tier_rank = 0 if grant_source_type in {"official", "policy"} else 1 if grant_source_type in {"research_policy", "conference"} else 3
     date_known = published is not None
-    record_url = raw.url if raw.site_id == "grant_xssc" and "#/" in raw.url else normalize_url(raw.url)
+    record_url = raw.url if raw.site_id in {"grant_xssc", "grant_xssc_news"} and "#/" in raw.url else normalize_url(raw.url)
     record = {
         "id": make_item_id(raw.site_id, raw.source, raw.title, raw.url),
         "site_id": raw.site_id,
@@ -8664,6 +8817,7 @@ def main() -> int:
         title_cache=title_cache,
         max_new_translations=max(0, args.translate_max_new),
     )
+    retain_meeting_history(grant_policy_payload, load_json_payload(grant_policy_path), generated_at)
     github_projects_payload = build_github_projects_payload(
         github_project_candidates,
         github_project_statuses,

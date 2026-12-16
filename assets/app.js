@@ -139,6 +139,8 @@ const SOURCE_KINDS = {
   grant_bnsfc: { label: "科学基金", tone: "research" },
   grant_fundamental_research: { label: "基础研究", tone: "research" },
   grant_xssc: { label: "香山会议", tone: "research" },
+  grant_xssc_news: { label: "香山会议", tone: "research" },
+  grant_shuangqing: { label: "双清论坛", tone: "research" },
   grant_most_service: { label: "科技管理", tone: "official" },
   grant_csb: { label: "科学通报", tone: "research" },
   grant_casisd: { label: "中科院", tone: "research" },
@@ -156,6 +158,8 @@ const GRANT_POLICY_SITE_IDS = new Set([
   "grant_bnsfc",
   "grant_fundamental_research",
   "grant_xssc",
+  "grant_xssc_news",
+  "grant_shuangqing",
   "grant_most_service",
   "grant_csb",
   "grant_casisd",
@@ -520,10 +524,10 @@ function renderCoverageStrip(errorMessage = "") {
   const xSourceLabel = socialdataLabel || xApiLabel || "X待配置";
   const mailLabel = agentmail.enabled ? `Mail ${fmtNumber(mailCount)}` : "Mail待配置";
   const grantValue = grantPolicy.enabled
-    ? `${fmtNumber(grantPolicy.item_count || state.grantPolicyItems.length)} 条`
+    ? `${fmtNumber(state.grantPolicyItems.length ? uniqueGrantLinks(state.grantPolicyItems).length : grantPolicy.item_count || 0)} 条`
     : "专题待生成";
   const grantMeta = grantPolicy.enabled
-    ? `公开源 ${fmtNumber(grantPolicy.ok_sources || 0)}/${fmtNumber(grantPolicy.source_total || 0)} · 国际入口 ${fmtNumber(grantPolicy.reference_source_count || 0)}`
+    ? `公开源 ${fmtNumber(state.grantPolicySources?.length ? state.grantPolicySources.filter(x=>x.ok).length : grantPolicy.ok_sources || 0)}/${fmtNumber(state.grantPolicySources?.length || grantPolicy.source_total || 0)} · 国际入口 ${fmtNumber(grantPolicy.reference_source_count || 0)}`
     : "国自然 / 科研政策专题源";
   const grantBookCount = Number(grantBooks.total_items || state.grantBookItems.length || 0);
   const rated = globalThis.TeacherShelf?.counts(state.shelfData);
@@ -774,11 +778,14 @@ function syncStudyRoute() {
   if (!reader) return;
   const key = state.activeSection === "craft" ? state.craftFacet :
     state.activeSection === "grant_books" ? globalThis.TeacherShelf?.facet?.(state.shelfView,state.shelfTopic) : "";
-  const route = ["craft","grant_books"].includes(state.activeSection) ? "#"+state.activeSection+(key?"/"+key:"") : "";
+  const route = state.activeSection === "grant_policy" && state.grantGroup === "conference" ? "#grant_policy/conference" :
+    ["craft","grant_books"].includes(state.activeSection) ? "#"+state.activeSection+(key?"/"+key:"") : "";
   reader.setAttribute("href","./app/"+route);
 }
 
 function renderSectionTabs() {
+  const meetingsBar=document.getElementById("meetingSources");
+  if(meetingsBar) meetingsBar.hidden=true;
   const desk = deskFor(state.activeSection);
   const news = desk.id === "news";
   syncStudyRoute();
@@ -826,6 +833,7 @@ function renderSectionTabs() {
     }
     sectionTabsEl.setAttribute("aria-label","国自然与政策来源");
     const records = uniqueGrantLinks(state.grantPolicyItems);
+    RadarMeetings.render(meetingsBar,state.activeSection === "grant_policy" && state.grantGroup === "conference",records,state.grantPolicySources);
     for (const [key, label] of sectionTabsEl.hidden ? [] : grantGroups) {
       const count = key ? records.filter(item => grantGroup(item) === key).length : records.length;
       if (!count && key === "other") continue;
@@ -904,7 +912,10 @@ function renderSectionSummary(filteredItems = null) {
   if (state.activeSection === "grant_policy") {
     const datedCount = items.filter((item) => item.published_at && item.grant_date_status !== "unknown").length;
     const unknownDateCount = Math.max(0, items.length - datedCount);
-    sectionSummaryEl.textContent = `共 ${fmtNumber(items.length)} 条 · ${fmtNumber(sources.size)} 个信息入口${unknownDateCount ? " · " + fmtNumber(unknownDateCount) + " 条日期待核" : ""}`;
+    const entryCount = state.grantGroup === "conference"
+      ? fmtNumber(new Set(items.map(RadarMeetings.kind).filter(Boolean)).size) + " 个会议系列"
+      : fmtNumber(sources.size) + " 个信息入口";
+    sectionSummaryEl.textContent = `共 ${fmtNumber(items.length)} 条 · ${entryCount}${unknownDateCount ? " · " + fmtNumber(unknownDateCount) + " 条日期待核" : ""}`;
     renderStickySummary();
     return;
   }
@@ -1221,19 +1232,21 @@ function uniqueGrantLinks(items) {
 
 const grantGroups = [
   ["", "全部"], ["official", "国自然"], ["policy", "政策研究"],
-  ["journal", "学术期刊"], ["conference", "学术会议"], ["other", "其他"],
+  ["journal", "学术期刊"], ["conference", RadarMeetings.name], ["other", "其他"],
 ];
 
 function grantGroup(item) {
+  if (RadarMeetings.isMeeting(item)) return "conference";
   if (item.site_id === "grant_nsfc" || item.site_id === "grant_nsfc_guides") return "official";
   if (["policy", "research_policy"].includes(item.grant_source_type)) return "policy";
-  if (["journal", "conference"].includes(item.grant_source_type)) return item.grant_source_type;
+  if (item.grant_source_type === "journal") return "journal";
   return "other";
 }
 
 function grantTopic(item) {
   const note = state.grantNotes.get(item.url);
   if (note?.type) return note.type;
+  if (RadarMeetings.kind(item)==="grant_shuangqing") return "双清论坛";
   if (grantGroup(item) === "official") {
     if (/征集.*指南建议/.test(item.title)) return "指南建议征集";
     if (/评审会议|启动会|召开/.test(item.title)) return "基金委动态";
@@ -1244,6 +1257,7 @@ function grantTopic(item) {
 
 // Chinese notice dates are calendar dates, even for readers outside China.
 function grantDate(item) {
+  if (RadarMeetings.isMeeting(item)) return RadarMeetings.localDate(item).replaceAll("-", ".");
   if (!item.published_at || item.grant_date_status === "unknown") return item.grant_date_label || "日期待核";
   const date = new Date(item.published_at);
   if (!Number.isFinite(date.getTime())) return "日期待核";
@@ -1270,7 +1284,7 @@ function getFilteredItems() {
     if (!q) return true;
     const hay = state.activeSection === "grant_books"
       ? grantBookSearchText(item).toLowerCase()
-      : `${item.title || ""} ${item.title_zh || ""} ${item.title_en || ""} ${item.site_name || ""} ${item.source || ""}`.toLowerCase();
+      : `${item.title || ""} ${item.title_zh || ""} ${item.title_en || ""} ${item.site_name || ""} ${item.source || ""} ${RadarMeetings.kind(item)==="grant_xssc"?"香山会议":""}`.toLowerCase();
     return hay.includes(q);
   });
   const items = state.activeSection === "grant_policy" ? uniqueGrantLinks(preliminary) : preliminary;
@@ -2726,7 +2740,7 @@ function renderBolePicks() {
   const defaultLimit = state.boleView === "hot" ? BOLE_HOT_LIMIT : BOLE_TIMELINE_LIMIT;
   const rows = usesStories
     ? storyRowsForPool(availableStoryPool)
-    : rankedFallbackRows(filtered).slice(0, defaultLimit);
+    : rankedFallbackRows(filtered).slice(0, state.activeSection === "grant_policy" && state.grantGroup === "conference" ? filtered.length : defaultLimit);
   const top = rows.slice(0, 3);
   bolePicksListEl.classList.toggle("two-stories", top.length === 2);
   if (topStoriesTitleEl) {

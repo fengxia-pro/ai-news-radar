@@ -306,3 +306,57 @@
   .practice-foot:has(.practice-application) summary { margin-right: 0; }
   .practice-foot:has(.practice-application) .practice-read { display: block; width: fit-content; }
 }
+
+.meeting-sources:not([hidden]) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  padding: 8px var(--inset);
+  border-block-end: 1px solid var(--line);
+  font: 400 var(--small)/1.65 var(--sans);
+  background: var(--surface);
+  color: var(--muted);
+}
+.meeting-sources a { display: inline-block; color: var(--accent); font-weight: 650; padding: 7px 0; text-decoration: none; }
+.meeting-sources .meeting-warning { color: var(--warn); }
+.meeting-sources a:hover, .funding-original:hover { text-decoration: underline; text-underline-offset: 3px; }
+.meeting-sources span:last-child { margin-inline-start: auto; font-size: var(--micro); }
+#chips:has([data-meetings]) { grid-template-columns: minmax(68px, 1fr) minmax(170px, 2.3fr); }
+#chips [data-meetings] { min-height: 42px; font-size: var(--small); white-space: normal; }
+#meetingMobile:not([hidden]) { margin-block-start: 8px; gap: 0 1em; padding: 5px 10px 9px; border: 1px solid var(--line); border-radius: var(--radius); }
+#meetingMobile span:last-child { margin: 0; }
+.grant-policy-visual .funding-original, .funding-original {
+  display: inline-flex;
+  align-items: center;
+  color: var(--muted);
+  cursor: pointer;
+  text-decoration: none;
+  font-size: var(--micro);
+  line-height: 1.5;
+  font-weight: 500;
+  padding: 8px 0;
+}
+.grant-policy-visual .funding-zoom, .mobile-funding-visual .funding-zoom { display: block; cursor: zoom-in; }
+.funding-caption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  margin: 0;
+}
+.grant-policy-visual .funding-caption .funding-enlarge, .funding-caption .funding-enlarge {
+  display: inline-flex; color: var(--accent); text-decoration: none; cursor: zoom-in;
+  font-weight: 600; font-size: var(--small); padding: 8px 0; line-height: 1.5;
+}
+.funding-caption .funding-enlarge:hover { text-decoration: underline; text-underline-offset: 3px; }
+@media(max-width:850px){
+  .meeting-sources span:last-child { margin-inline-start: 0; flex-basis: 100%; }
+}
+@media(max-width:480px){
+  .meeting-sources:not([hidden]) { padding: 6px 10px 9px; gap: 0 14px; }
+  .meeting-sources a { font-size: var(--micro); }
+  #chips [data-meetings] { font-size: var(--micro); }
+}

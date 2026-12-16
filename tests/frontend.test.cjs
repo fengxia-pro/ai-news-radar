@@ -107,3 +107,19 @@ test('invalid scores and duplicate discovery entries never inflate the edition c
   assert.equal(api.counts(data).douban,1);
   assert.equal(api.featured(data)[0].id,b.id);
 });
+
+test('meeting tab includes the two official series and excludes unrelated events', () => {
+  const js=fs.readFileSync(path.join(__dirname,'../assets/funding-meetings.js'),'utf8');
+  const meetings=vm.runInNewContext(js+'; window.RadarMeetings',{window:{}});
+  assert.equal(meetings.name,'香山会议和双清论坛');
+  assert.equal(meetings.kind({site_id:'grant_xssc_news'}),'grant_xssc');
+  assert.equal(meetings.localDate({site_id:'grant_xssc_news',grant_topic:'会后报道',published_at:'2026-10-19T16:20:00Z'}),'2026-10-20 发布');
+  assert.equal(meetings.kind({site_id:'grant_xssc'}),'grant_xssc');
+  assert.equal(meetings.kind({site_id:'grant_shuangqing'}),'grant_shuangqing');
+  assert.equal(meetings.kind({site_id:'grant_nsfc',title:'第483期双清论坛召开'}),'grant_shuangqing');
+  assert.equal(meetings.kind({grant_source_type:'conference',title:'学术年会'}),'');
+  assert.equal(meetings.kind({site_id:'grant_nsfc',title:'国家基金项目指南'}),'');
+  assert.equal(meetings.localDate({published_at:'2026-12-14T16:00:00Z'}),'2026-12-15 发布');
+  assert.equal(meetings.localDate({site_id:'grant_xssc',grant_topic:'会议动态',published_at:'2026-12-14T16:00:00Z'}),'2026-12-15 开会');
+  assert.equal(meetings.localDate({grant_date_status:'unknown'}),'日期待核');
+});

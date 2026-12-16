@@ -13,21 +13,23 @@ const key=x=>x.id||x.url;
 let category='';
 const cats={'':'全部',research_paper:'研究',model_release:'模型',agent_workflow:'智能体',developer_tool:'开发'};
 const routes=['hot','research_ai','grant_policy','model_scores','slow_professor','github_projects','saved','grant_books','craft'];
+let meetingsOnly=false,meetingSources=[];
 let practiceId='weekly',shelfId='douban',shelfTopic='featured',craftFacet='',craftData,week,archive,ratings,notes,scores,pending=false;
 function currentRoute(push=false) {
- const facet=tab===1&&practiceId!=='weekly'?practiceId:tab===7?TeacherShelf.facet(shelfId,shelfTopic):tab===8?craftFacet:'';
+ const facet=tab===2&&meetingsOnly?'conference':tab===1&&practiceId!=='weekly'?practiceId:tab===7?TeacherShelf.facet(shelfId,shelfTopic):tab===8?craftFacet:'';
  const hash='#'+routes[tab]+(facet?'/'+facet:'');
  if(hash!==location.hash)history[push?'pushState':'replaceState'](null,'',hash);
  desktopLink();
 }
 function desktopLink(){
  const link=$('dialog a');
- const section=[7,8].includes(tab)?location.hash:'';
+ const section=[7,8].includes(tab)||tab===2&&meetingsOnly?location.hash:'';
  if(link)link.setAttribute('href','../?desktop=1'+section);
 }
 function openRoute(){
  const [section,facet]=location.hash.slice(1).split('/');
  const t=Math.max(0,routes.indexOf(section));
+ meetingsOnly=t===2&&facet==='conference';
  practiceId=['notes','reports'].includes(facet)?facet:'weekly';
  const shelf=globalThis.TeacherShelf?.route?.(t===7?facet:'');
  shelfId=shelf?.view||'douban';shelfTopic=shelf?.topic||'';
@@ -45,6 +47,33 @@ function visual(path,alt) {
  a.href=path;a.target='_blank';a.rel='noopener noreferrer';
  const img=document.createElement('img');img.src=path;img.alt=alt;img.decoding='auto';img.fetchPriority='high';
  const label=document.createElement('span');label.textContent='查看完整原图 ↗';a.append(img,label);return a;
+}
+function fundingVisual(){
+ const original='../assets/images/grant-policy-research-path-light-20260701.png',pine='../assets/images/grant-policy-research-path-pine-20261216.png';
+ const box=document.createElement('figure');box.className='mobile-funding-visual';box.style.marginInline='0';
+ const zoom=visual(pine,'如何找寻科学问题？要明白国家研究方向从哪儿来。从顶层设计、酝酿阶段、指南公开发布到成果发布。');
+ zoom.className='funding-zoom';zoom.querySelector('span').remove();
+ const img=zoom.querySelector('img');img.width=1678;img.height=937;
+ const caption=document.createElement('figcaption');caption.className='funding-caption';
+ for(const [file,cls,label] of [[pine,'funding-enlarge','放大看图 ↗'],[original,'funding-original','查看完整原图 ↗']]){
+  const a=document.createElement('a');a.className=cls;a.href=file;a.rel='noopener noreferrer';a.target='_blank';a.textContent=label;caption.append(a);
+ }
+ box.append(zoom,caption);return box;
+}
+function meetingFilters(){
+ const bar=$('#chips');bar.replaceChildren();
+ for(const [id,label,n] of [['all','全部',items.length],['conference',RadarMeetings.name,items.filter(RadarMeetings.isMeeting).length]]){
+  const b=document.createElement('button');b.type='button';b.dataset.meetings=id;b.textContent=label+' '+n;bar.append(b);
+ }
+ selectMeetings(meetingsOnly);
+}
+function selectMeetings(enabled){
+ meetingsOnly=enabled;
+ document.querySelectorAll('[data-meetings]').forEach(b=>{
+  const active=(b.dataset.meetings==='conference')===enabled;
+  b.classList.toggle('on',active);b.setAttribute('aria-pressed',String(active));
+ });
+ RadarMeetings.render($('#meetingMobile'),enabled,items,meetingSources);
 }
 function mobileNote(x){
  const card=document.createElement('article');card.className='grant-book-card';
@@ -121,12 +150,12 @@ function draw(){
  if(pending)return;
  if([1,3,7,8].includes(tab)){drawReader(q);return}
  const hero=$('.hero');if(hero){hero.hidden=!!(q||category);const on=saved.some(y=>key(y)===key(items[0]));hero.querySelector('.save').classList.toggle('on',on);hero.querySelector('.save').setAttribute('aria-pressed',String(on));hero.querySelector('.save').setAttribute('aria-label',on?'取消收藏':'收藏')}
- filtered=items.filter(x=>(!category||category===x.ai_label)&&[x.title,title(x),source(x),x.summary,x.task,...(x.reader?[x.reader,x.scene,x.application]:[])].join(' ').toLowerCase().includes(q));
+ filtered=items.filter(x=>(tab!==2||!meetingsOnly||RadarMeetings.isMeeting(x))&&(!category||category===x.ai_label)&&[x.title,title(x),source(x),x.summary,x.task,RadarMeetings.kind(x)==='grant_xssc'?'香山会议':'',...(x.reader?[x.reader,x.scene,x.application]:[])].join(' ').toLowerCase().includes(q));
  $('#count').textContent=filtered.length+(tab===1?' 篇':' 条');
  $('#list').innerHTML=filtered.slice(0,limit).map((x,i)=>{
  if(!tab&&!category&&!q&&!i&&items.length>1)return '';
  const on=saved.some(y=>key(y)===key(x));
- return '<article><div class="row"><span>'+esc(source(x))+'</span><button class="save '+(on?'on':'')+'" aria-label="'+(on?'取消收藏':'收藏')+'" aria-pressed="'+on+'" data-i="'+i+'">'+icon('save')+'</button></div>'+link(x)+'<h3>'+esc(title(x))+'</h3></a><small>'+esc([x.article_type,x.published_date||date(x.published_at)].filter(Boolean).join(' · '))+'</small>'+
+ return '<article><div class="row"><span>'+esc(source(x))+'</span><button class="save '+(on?'on':'')+'" aria-label="'+(on?'取消收藏':'收藏')+'" aria-pressed="'+on+'" data-i="'+i+'">'+icon('save')+'</button></div>'+link(x)+'<h3>'+esc(title(x))+'</h3></a><small>'+esc([x.article_type,tab===2&&RadarMeetings.isMeeting(x)?RadarMeetings.localDate(x):x.published_date||date(x.published_at)].filter(Boolean).join(' · '))+'</small>'+
  (x.summary&&x.summary.trim()!==title(x)?.trim()?'<p>'+esc(x.summary)+'</p>':'')+
  (x.reader&&/^[a-z]+$/.test(x.id)?'<p><strong>适合谁读</strong>　'+esc(x.reader)+'</p><a class="saved-craft" href="#craft/'+encodeURIComponent(x.id)+'">查看完整导读</a>':
   (x.application?'<details><summary>科研用法与证据限制</summary><p>'+esc(x.application)+'</p><p>'+esc(x.boundary)+'</p></details>':''))+
@@ -161,7 +190,8 @@ async function load(t,reset=true){
  if(focusGroup)focusGroup.querySelector('.on')?.focus({preventScroll:true});
  $('#heading').textContent=titles[t];$('#notice').textContent='';$('#feature').innerHTML='';$('#readingVisual').replaceChildren();$('#readingVisual').hidden=false;items=[];filtered=[];pending=true;$('#list').replaceChildren();$('#count').textContent='';$('#more').hidden=true;$('#empty').hidden=false;$('#empty').textContent='正在加载…';
  $('#query').placeholder=t===8?'搜索科研问题、文章或期刊':t===7?'搜索书名、作者、导读':t===1?'搜索作者、任务、出处':t===3?'搜索模型或测试指标':'搜索当前栏目';
- if(t===2)$('#readingVisual').append(visual('../assets/images/grant-policy-research-path-light-20260701.png','如何找寻科学问题？要明白国家研究方向从哪儿来'));
+ $('#meetingMobile').hidden=true;
+ if(t===2)$('#readingVisual').append(fundingVisual());else meetingsOnly=false;
  if(t===3)$('#readingVisual').append(visual('../assets/screenshots/research-first-principles-20260701.png','研究生14大学科科研的第一性原理'));
  if(t===6){
   items=savedItems();pending=false;draw();$('#list').setAttribute('aria-busy','false');
@@ -192,8 +222,8 @@ async function load(t,reset=true){
  const r=await fetch('../data/'+files[t]+'.json',{cache:'no-store',signal:AbortSignal.timeout?.(20000)});
  if(!r.ok)throw Error();const d=await r.json();if(v!==version)return;
  items=d.items;if(!Array.isArray(items))throw Error();
- if(t===2){const known=new Set();items=items.filter(x=>{if(!x.url)return true;if(known.has(x.url))return false;known.add(x.url);return true})}
- let stamp='更新于 '+date(d.generated_at)+' · 本地时间';
+ if(t===2){$('#query').placeholder='搜索香山会议、双清论坛或政策';const known=new Set();items=items.filter(x=>{if(!x.url)return true;if(known.has(x.url))return false;known.add(x.url);return true});meetingSources=d.sources||[];meetingFilters()}
+ let stamp=(t===2?'国自然栏目更新于 ':'更新于 ')+date(d.generated_at)+' · 本地时间';
  if(t===3){scores=d;stamp='原榜标注 '+(d.updated_label||'暂无日期')+' · 同版比较 · 历史成绩单独标明'}
  if(t===4)stamp='慢老师文章存档';
  if(r.headers.has('X-Radar-Cache'))$('#notice').textContent='暂时无法联网，当前显示上次保存的内容。';
@@ -205,6 +235,7 @@ async function load(t,reset=true){
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
+ if(tab===2&&b.dataset.meetings!==undefined){limit=15;selectMeetings(b.dataset.meetings==='conference');currentRoute(true);draw();return}
  if(b.dataset.cat!==undefined){category=b.dataset.cat;document.querySelectorAll('[data-cat]').forEach(el=>el.classList.toggle('on',el===b));reflectSelection();limit=15;draw()}
  if(b.dataset.t!==undefined){
   if(+b.dataset.t!==tab){practiceId='weekly';shelfId='douban';shelfTopic='featured';craftFacet=''}

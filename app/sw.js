@@ -1,11 +1,11 @@
 const name='slow-radar-mobile-v1';
-const shared=['../assets/research-craft.css?v=reading-20261216b','../assets/research-craft.js?v=reading-20261216b',
+const shared=['../assets/funding-meetings.js?v=meetings-20261216','../assets/research-craft.css?v=reading-20261216b','../assets/research-craft.js?v=reading-20261216b',
  '../assets/theme.css?v=journal-20261216','./mobile.css?v=journal-20261216',
  '../assets/signal-sweep.svg?v=journal-20261216',
  '../assets/research-practice.js?v=brief-20261216','../assets/teacher-shelf.js?v=craft-20261216',
- '../assets/research-practice.css?v=brief-20261216','../assets/teacher-shelf.css?v=craft-20261216'];
-const visuals=['../assets/images/grant-policy-research-path-light-20260701.png','../assets/screenshots/research-first-principles-20260701.png'];
-self.addEventListener('install',e=>e.waitUntil(caches.open(name).then(c=>c.addAll(['./','./mobile.js?v=reading-20261216b','./mobile.webmanifest',...shared])).then(()=>self.skipWaiting())));
+ '../assets/research-practice.css?v=meetings-20261216','../assets/teacher-shelf.css?v=craft-20261216'];
+const visuals=['../assets/images/grant-policy-research-path-pine-20261216.png','../assets/images/grant-policy-research-path-light-20260701.png','../assets/screenshots/research-first-principles-20260701.png'];
+self.addEventListener('install',e=>e.waitUntil(caches.open(name).then(c=>c.addAll(['./','./mobile.js?v=meetings-20261216','./mobile.webmanifest',...shared])).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{
  const u=new URL(e.request.url),root=new URL('./',self.location).href;

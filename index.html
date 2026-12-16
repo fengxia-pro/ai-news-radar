@@ -36,7 +36,7 @@
     <link rel="manifest" href="./site.webmanifest" />
     <link rel="stylesheet" href="./assets/theme.css?v=journal-20261216" />
     <link rel="stylesheet" href="./assets/styles.css?v=brief-20261216" />
-    <link rel="stylesheet" href="./assets/research-practice.css?v=brief-20261216" />
+    <link rel="stylesheet" href="./assets/research-practice.css?v=meetings-20261216" />
     <link rel="stylesheet" href="./assets/teacher-shelf.css?v=craft-20261216" />
     <link rel="stylesheet" href="./assets/research-craft.css?v=reading-20261216b" />
   </head>
@@ -70,6 +70,7 @@
           <div class="desk-tabs" id="deskTabs" role="tablist" aria-label="主栏目"></div>
           <div class="section-tabs" id="fundingSections" role="group" aria-label="基金与科研栏目" hidden></div>
           <div class="section-tabs" id="sectionTabs" role="group" aria-label="分类"></div>
+          <div id="meetingSources" class="meeting-sources" hidden></div>
           <div id="newsChannels" role="group" aria-label="资讯来源" hidden>
             <span>按来源</span>
             <button type="button" data-channel="">全部来源</button>
@@ -196,11 +197,14 @@
           <span id="grantPolicyUpdatedAt">专题数据待生成</span>
         </div>
         <figure class="grant-policy-visual">
-          <a href="./assets/images/grant-policy-research-path-light-20260701.png" target="_blank" rel="noopener noreferrer">
-            <img src="./assets/images/grant-policy-research-path-light-20260701.png" width="1146" height="640" loading="lazy" decoding="async"
+          <a class="funding-zoom" href="./assets/images/grant-policy-research-path-pine-20261216.png" target="_blank" rel="noopener noreferrer">
+            <img src="./assets/images/grant-policy-research-path-pine-20261216.png" width="1678" height="937" loading="lazy" decoding="async"
               alt="如何找寻科学问题？要明白国家研究方向从哪儿来。从顶层设计、酝酿阶段、指南公开发布到成果发布。" />
-            <span>查看完整原图 ↗</span>
           </a>
+          <figcaption class="funding-caption">
+            <a class="funding-enlarge" href="./assets/images/grant-policy-research-path-pine-20261216.png" target="_blank" rel="noopener noreferrer">放大看图 ↗</a>
+            <a class="funding-original" href="./assets/images/grant-policy-research-path-light-20260701.png" target="_blank" rel="noopener noreferrer">查看完整原图 ↗</a>
+          </figcaption>
         </figure>
         <details class="grant-references">
           <summary>国内外科研信息源</summary>
@@ -252,6 +256,7 @@
     <script src="./assets/research-practice.js?v=brief-20261216" defer></script>
     <script src="./assets/teacher-shelf.js?v=craft-20261216" defer></script>
     <script src="./assets/research-craft.js?v=reading-20261216b" defer></script>
-    <script src="./assets/app.js?v=craft-20261216" defer></script>
+    <script src="./assets/funding-meetings.js?v=meetings-20261216" defer></script>
+    <script src="./assets/app.js?v=meetings-20261216" defer></script>
   </body>
 </html>
