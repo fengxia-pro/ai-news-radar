@@ -1,0 +1,144 @@
+/* AI+科研雷达 · shared design system for the web and installed reader.
+   Section colours are accents. Paper, text and controls stay the same across desks. */
+:root {
+  color-scheme: light;
+  --pine: #163F3A;
+  --accent: #176B60;
+  --bg: #F5F6F3;
+  --surface: #FFFFFF;
+  --ink: #202B2A;
+  --muted: #52605D;
+  --gold: #B58B48;
+  --line: #DFE5E2;
+
+  --ink-soft: #35413F;
+  --line-soft: #E8ECE9;
+  --line-input: #818C88;
+  --surface-soft: #F8F9F7;
+  --surface-alt: #EFF2F0;
+  --bg-alt: var(--surface);
+  --muted-soft: var(--muted);
+  --accent-warm: #785319;
+  --field-checked: #E6F1ED;
+  --focus: #095C54;
+  --good: #226351;
+  --warn: #794813;
+  --bad: #983828;
+  --good-surface: #EAF4EF;
+  --warn-surface: #FBF3E6;
+  --bad-surface: #FFF0EC;
+  --good-line: #C9E1D7;
+  --warn-line: #EAD8B7;
+  --bad-line: #EDCBC3;
+  --disabled-bg: #EFF1EF;
+  --disabled-ink: #586360;
+  --chart-track: #E5EBE8;
+  --chart-data: #41796F;
+  --chart-history: #576D86;
+  --backdrop: rgb(19 32 30 / .48);
+  --shadow-quiet: 0 2px 6px rgb(22 42 38 / .035);
+  --shadow-hover: 0 5px 18px rgb(22 42 38 / .07);
+
+  --funding: var(--accent-warm);
+  --funding-soft: #FBF4E8;
+  --practice: #146257;
+  --practice-soft: #E7F3F0;
+  --news: #365E80;
+  --news-soft: #ECF2F8;
+  --library: #625379;
+  --library-soft: #F1EFF6;
+  --section: var(--pine);
+  --section-soft: var(--surface-alt);
+
+  --sans: "Segoe UI", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --serif: Georgia, "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", "Songti TC", "Microsoft YaHei", serif;
+  --digits: "Segoe UI", -apple-system, BlinkMacSystemFont, "Noto Sans SC", sans-serif;
+  --micro: .8125rem;
+  --small: .875rem;
+  --body: .9375rem;
+  --reading: 1rem;
+  --heading: clamp(1.25rem, 1.7vw, 1.5rem);
+  --display: clamp(1.4rem, 2.28vw, 2rem);
+  --leading: 1.78;
+  --radius-xs: 5px;
+  --radius: 8px;
+  --radius-card: 12px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --gutter: clamp(12px, 3vw, 36px);
+  --inset: clamp(16px, 2.12vw, 28px);
+  --hit: 44px;
+  --ease: .15s ease-out;
+}
+
+/* Main navigation and compact reader publish the selected desk on the body. */
+[data-section="funding"], [data-desk="funding"], nav [data-t="2"] {
+  --section: var(--funding); --section-soft: var(--funding-soft);
+}
+[data-section="practice"], [data-desk="practice"], nav [data-t="1"] {
+  --section: var(--practice); --section-soft: var(--practice-soft);
+}
+[data-section="news"], [data-desk="news"], nav [data-t="0"] {
+  --section: var(--news); --section-soft: var(--news-soft);
+}
+[data-section="library"], [data-desk="library"], nav [data-t="6"] {
+  --section: var(--library); --section-soft: var(--library-soft);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { min-height: 100%; background: var(--bg); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--bg);
+  font-family: var(--sans);
+  overflow-wrap: anywhere;
+}
+::selection { color: var(--pine); background: var(--good-line); }
+button, input, select, textarea { font: inherit; color: inherit; accent-color: var(--accent); }
+button, a, input, summary, select { touch-action: manipulation; }
+button, summary, select { cursor: pointer; }
+button, a, summary, select, input {
+  transition: color var(--ease), background-color var(--ease), border-color var(--ease), box-shadow var(--ease);
+}
+a { color: var(--accent); text-underline-offset: .21em; text-decoration-thickness: 1px; }
+:is(input,textarea)::placeholder { opacity: 1; color: var(--muted); }
+[hidden] { display: none !important; }
+:is(button,input,select,textarea):disabled, button[aria-disabled="true"] {
+  color: var(--disabled-ink) !important;
+  -webkit-text-fill-color: var(--disabled-ink);
+  background-color: var(--disabled-bg) !important;
+  border-color: var(--line) !important;
+  box-shadow: none !important;
+  cursor: not-allowed;
+  opacity: 1;
+}
+:focus-visible {
+  outline: 3px solid var(--focus) !important;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--surface);
+  scroll-margin-block: 12px;
+}
+:is(.desk-tabs, .reader-switch, nav, .mode-switch, .list-sort-tools, .bole-view-toggle) button:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline-offset: -4px;
+}
+[aria-busy="true"] { cursor: progress; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0s !important;
+  }
+}
+@media (forced-colors: active) {
+  :focus-visible { outline-color: Highlight !important; }
+  [aria-pressed="true"], [aria-selected="true"], [aria-current="page"] { text-decoration: underline; }
+}

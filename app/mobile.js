@@ -118,16 +118,28 @@ function draw(){
  $('#more').hidden=filtered.length<=limit;$('#empty').hidden=!!filtered.length;
  $('#empty').textContent=q?'没有匹配内容，试试其他关键词':tab===6?'点文章右上角的书签，就能在这里找到它。':'暂无可显示的内容';
 }
+// Publish the current visual context without changing routes, sourcing or saved data.
+function reflectSelection(){
+ const current=$('nav .on');
+ if(current)current.setAttribute('aria-current','page');
+ document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',String(b.classList.contains('on'))));
+}
 async function load(t,reset=true){
+ document.body.dataset.section=['news','practice','funding','practice','library','practice','saved','library'][t];
+ const focusGroup=document.activeElement?.closest('nav,#chips');
+ $('#list').setAttribute('aria-busy','true');
+ $('#empty').classList.remove('load-error');
  category='';const v=++version;tab=t;limit=15;if(reset){$('#query').value='';scrollTo(0,0)}
  $('nav').innerHTML=['今日','AI 科研实践','国自然','更多','收藏'].map((n,i)=>'<button data-t="'+[0,1,2,3,6][i]+'" class="'+((t===6?4:Math.min(t,3))===i?'on':'')+'">'+icon(['home','book','grant','grid','save'][i])+n+'</button>').join('');
  $('#chips').innerHTML=(t>=3&&t<=5||t===7)?[3,4,5,7].map((j,i)=>'<button data-t="'+j+'" class="'+(t===j?'on':'')+'">'+['模型评分','公号文章','GitHub','教师书架'][i]+'</button>').join(''):'';
  if(!t)$('#chips').innerHTML=Object.entries(cats).map(([k,n])=>'<button data-cat="'+k+'" class="'+(k?'':'on')+'">'+n+'</button>').join('');
+ reflectSelection();
+ if(focusGroup)focusGroup.querySelector('.on')?.focus({preventScroll:true});
  $('#heading').textContent=titles[t];$('#notice').textContent='';$('#feature').innerHTML='';$('#readingVisual').replaceChildren();$('#readingVisual').hidden=false;items=[];filtered=[];pending=true;$('#list').replaceChildren();$('#count').textContent='';$('#more').hidden=true;$('#empty').hidden=false;$('#empty').textContent='正在加载…';
  $('#query').placeholder=t===7?'搜索书名、作者、导读':t===1?'搜索作者、任务、出处':t===3?'搜索模型或测试指标':'搜索当前栏目';
  if(t===2)$('#readingVisual').append(visual('../assets/images/grant-policy-research-path-light-20260701.png','如何找寻科学问题？要明白国家研究方向从哪儿来'));
  if(t===3)$('#readingVisual').append(visual('../assets/screenshots/research-first-principles-20260701.png','研究生14大学科科研的第一性原理'));
- if(t===6){items=saved;pending=false;draw();return}
+ if(t===6){items=saved;pending=false;draw();$('#list').setAttribute('aria-busy','false');return}
  try{
  if(t===1||t===7) {
   const [a,b]=await Promise.allSettled(t===1?
@@ -147,13 +159,14 @@ async function load(t,reset=true){
  if(t===4)stamp='慢老师文章存档';
  if(r.headers.has('X-Radar-Cache'))$('#notice').textContent='暂时无法联网，当前显示上次保存的内容。';
  if(!t&&Date.now()-Date.parse(d.generated_at)>86400000)$('#notice').textContent+=' 新闻已超过24小时未更新。';
- if(!t&&items.length){const x=items[0];$('#feature').innerHTML='<section class="hero"><div class="row"><b>今日关注　/　24 H</b><button class="save" data-i="0">'+icon('save')+'</button></div>'+link(x)+'<h2>'+esc(title(x))+'</h2></a><div class="row"><span>'+esc(source(x))+'</span>'+link(x)+'<strong>↗</strong></a></div></section>'}
+ if(!t&&items.length){const x=items[0];$('#feature').innerHTML='<section class="hero"><svg class="signal-art" aria-hidden="true" focusable="false" viewBox="0 0 360 272"><use href="../assets/signal-sweep.svg?v=journal-20261216#radar"/></svg><div class="row"><b>今日关注　/　24 H</b><button class="save" data-i="0">'+icon('save')+'</button></div>'+link(x)+'<h2>'+esc(title(x))+'</h2></a><div class="row"><span>'+esc(source(x))+'</span>'+link(x)+'<strong aria-hidden="true">↗</strong><span class="sr-only">阅读原文</span></a></div></section>'}
  (t===2||t===3?$('#readingVisual'):$('#feature')).insertAdjacentHTML('beforeend','<div class="muted stamp">'+esc(stamp)+'</div>');pending=false;draw()
- }catch{if(v===version){$('#empty').hidden=false;$('#empty').textContent='栏目暂时无法加载，请联网后点右上角刷新。'}}
+ }catch{if(v===version){$('#empty').classList.add('load-error');$('#empty').hidden=false;$('#empty').textContent='栏目暂时无法加载，请联网后点右上角刷新。'}}
+ finally{if(v===version)$('#list').setAttribute('aria-busy','false')}
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
- if(b.dataset.cat!==undefined){category=b.dataset.cat;document.querySelectorAll('[data-cat]').forEach(el=>el.classList.toggle('on',el===b));limit=15;draw()}
+ if(b.dataset.cat!==undefined){category=b.dataset.cat;document.querySelectorAll('[data-cat]').forEach(el=>el.classList.toggle('on',el===b));reflectSelection();limit=15;draw()}
  if(b.dataset.t!==undefined){
   if(+b.dataset.t!==tab){practiceId='weekly';shelfId='douban';shelfTopic=''}
   load(+b.dataset.t);currentRoute(true);

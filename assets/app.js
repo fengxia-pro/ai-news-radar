@@ -787,6 +787,7 @@ function renderSectionTabs() {
     main.append(tab);
   }
   sectionTabsEl.replaceChildren();
+  document.body.dataset.section = desk.id;
   sectionTabsEl.dataset.deskView = desk.id;
   sectionTabsEl.setAttribute("aria-label", desk.label + "分类");
   function focusBranch() {
@@ -2843,6 +2844,10 @@ function buildTopStoryCard(row, rank) {
   meta.append(signalPart("time", "signal-date", date));
 
   const title = signalPart("h3", "top-story-title", itemTitleText(item));
+  if (rank === 1) {
+    // The decorative plot contains no data and never labels the link.
+    link.insertAdjacentHTML("afterbegin", '<svg class="signal-art" aria-hidden="true" focusable="false" viewBox="0 0 360 272"><use href="./assets/signal-sweep.svg?v=journal-20261216#radar"/></svg>');
+  }
   link.append(meta, title);
   const text = grant ? grantReading(item)
     : itemSections(item).has("github_projects") ? githubProjectPlainDescription(item, 160)
@@ -4317,6 +4322,7 @@ async function init() {
     updatedAtEl.textContent = fmtTime(state.generatedAt);
   } else {
     state.newsLoadError = true;
+    updatedAtEl.classList?.add("load-error");
     updatedAtEl.textContent = "新闻数据加载失败";
   }
 
@@ -4341,6 +4347,7 @@ async function init() {
   // Independent topic data remains usable when the main news request fails.
   setStats();
   rerenderCurrentView();
+  document.querySelector?.(".shell")?.setAttribute("aria-busy", "false");
   document.dispatchEvent(new CustomEvent("aiRadar:ready"));
 }
 

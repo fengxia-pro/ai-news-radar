@@ -1,13 +1,16 @@
 const name='slow-radar-mobile-v1';
-const shared=['../assets/research-practice.js?v=practice-20261215','../assets/teacher-shelf.js?v=books-20261215',
- '../assets/research-practice.css?v=practice-20261215','../assets/teacher-shelf.css?v=books-20261215'];
+const shared=['../assets/theme.css?v=journal-20261216','./mobile.css?v=journal-20261216',
+ '../assets/signal-sweep.svg?v=journal-20261216',
+ '../assets/research-practice.js?v=practice-20261215','../assets/teacher-shelf.js?v=books-20261215',
+ '../assets/research-practice.css?v=journal-20261216','../assets/teacher-shelf.css?v=journal-20261216'];
 const visuals=['../assets/images/grant-policy-research-path-light-20260701.png','../assets/screenshots/research-first-principles-20260701.png'];
-self.addEventListener('install',e=>e.waitUntil(caches.open(name).then(c=>c.addAll(['./','./mobile.js?v=practice-20261215','./mobile.webmanifest',...shared])).then(()=>self.skipWaiting())));
+self.addEventListener('install',e=>e.waitUntil(caches.open(name).then(c=>c.addAll(['./','./mobile.js?v=journal-20261216','./mobile.webmanifest',...shared])).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{
  const u=new URL(e.request.url),root=new URL('./',self.location).href;
  const data=u.href.startsWith(new URL('../data/',root).href)&&/\/(latest-24h|research-ai-weekly|research-ai-practice|book-ratings|book-guides|grant-books|latest-grants-24h|model-scores|latest-slow-professor-7d|github-projects)\.json$/.test(u.pathname);
- const asset=[...shared,...visuals].some(p=>new URL(p,root).href===u.href);
+ // SVG <use> addresses a symbol, while the cache holds its enclosing file.
+ const asset=[...shared,...visuals].some(p=>new URL(p,root).href===u.href.split('#')[0]);
  if(!data&&!asset&&!u.href.startsWith(root))return;
  e.respondWith((async()=>{
  const c=await caches.open(name),k=e.request.mode==='navigate'?root:u.href;
