@@ -121,13 +121,15 @@ function draw(){
  if(pending)return;
  if([1,3,7,8].includes(tab)){drawReader(q);return}
  const hero=$('.hero');if(hero){hero.hidden=!!(q||category);const on=saved.some(y=>key(y)===key(items[0]));hero.querySelector('.save').classList.toggle('on',on);hero.querySelector('.save').setAttribute('aria-pressed',String(on));hero.querySelector('.save').setAttribute('aria-label',on?'取消收藏':'收藏')}
- filtered=items.filter(x=>(!category||category===x.ai_label)&&[x.title,title(x),source(x),x.summary,x.task].join(' ').toLowerCase().includes(q));
+ filtered=items.filter(x=>(!category||category===x.ai_label)&&[x.title,title(x),source(x),x.summary,x.task,...(x.reader?[x.reader,x.scene,x.application]:[])].join(' ').toLowerCase().includes(q));
  $('#count').textContent=filtered.length+(tab===1?' 篇':' 条');
  $('#list').innerHTML=filtered.slice(0,limit).map((x,i)=>{
  if(!tab&&!category&&!q&&!i&&items.length>1)return '';
  const on=saved.some(y=>key(y)===key(x));
  return '<article><div class="row"><span>'+esc(source(x))+'</span><button class="save '+(on?'on':'')+'" aria-label="'+(on?'取消收藏':'收藏')+'" aria-pressed="'+on+'" data-i="'+i+'">'+icon('save')+'</button></div>'+link(x)+'<h3>'+esc(title(x))+'</h3></a><small>'+esc([x.article_type,x.published_date||date(x.published_at)].filter(Boolean).join(' · '))+'</small>'+
- (x.summary&&x.summary.trim()!==title(x)?.trim()?'<p>'+esc(x.summary)+'</p>':'')+(x.application?'<details><summary>科研用法与证据限制</summary><p>'+esc(x.application)+'</p><p>'+esc(x.boundary)+'</p></details>':'')+
+ (x.summary&&x.summary.trim()!==title(x)?.trim()?'<p>'+esc(x.summary)+'</p>':'')+
+ (x.reader&&/^[a-z]+$/.test(x.id)?'<p><strong>适合谁读</strong>　'+esc(x.reader)+'</p><a class="saved-craft" href="#craft/'+encodeURIComponent(x.id)+'">查看完整导读</a>':
+  (x.application?'<details><summary>科研用法与证据限制</summary><p>'+esc(x.application)+'</p><p>'+esc(x.boundary)+'</p></details>':''))+
  (/^https?:\/\//i.test(x.url)?link(x)+'<small>阅读原文 ↗</small></a>':'')+'</article>'}).join('');
  $('#more').hidden=filtered.length<=limit;$('#empty').hidden=!!filtered.length;
  $('#empty').textContent=q?'没有匹配内容，试试其他关键词':tab===6?'点文章右上角的书签，就能在这里找到它。':'暂无可显示的内容';
@@ -137,6 +139,14 @@ function reflectSelection(){
  const current=$('nav .on');
  if(current)current.setAttribute('aria-current','page');
  document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',String(b.classList.contains('on'))));
+}
+// Resolve editorial updates for the same paper without rewriting existing bookmarks.
+function savedItems() {
+ const guides=Array.isArray(craftData?.items)?craftData.items:[];
+ return saved.map(entry=>{
+  const g=entry.doi && guides.find(a=>a.reader && a.id===entry.id && a.doi===entry.doi && a.title===entry.title);
+  return g?{...entry,...g,title_zh:g.question}:entry;
+ });
 }
 async function load(t,reset=true){
  document.body.dataset.section=['news','practice','funding','practice','library','practice','saved','library','funding'][t];
@@ -153,7 +163,21 @@ async function load(t,reset=true){
  $('#query').placeholder=t===8?'搜索科研问题、文章或期刊':t===7?'搜索书名、作者、导读':t===1?'搜索作者、任务、出处':t===3?'搜索模型或测试指标':'搜索当前栏目';
  if(t===2)$('#readingVisual').append(visual('../assets/images/grant-policy-research-path-light-20260701.png','如何找寻科学问题？要明白国家研究方向从哪儿来'));
  if(t===3)$('#readingVisual').append(visual('../assets/screenshots/research-first-principles-20260701.png','研究生14大学科科研的第一性原理'));
- if(t===6){items=saved;pending=false;draw();$('#list').setAttribute('aria-busy','false');return}
+ if(t===6){
+  items=savedItems();pending=false;draw();$('#list').setAttribute('aria-busy','false');
+  if((!craftData || !reset) && saved.some(x=>x.doi && x.question && x.basis)){
+   try{
+    const latest=await RadarPractice.fetchData('../data/research-craft.json');
+    if(v!==version || !latest?.items)return;
+    craftData=latest;
+    const updated=savedItems();
+    if(updated.some((x,i)=>x.summary!==items[i]?.summary || x.reader!==items[i]?.reader || (items[i] && title(x)!==title(items[i])))) {
+     items=updated;draw();
+    }
+   }catch{ /* Local bookmarks remain usable without a connection. */ }
+  }
+  return;
+ }
  try{
  if(t===1||t===7||t===8) {
   const [a,b]=await Promise.allSettled(t===1?
@@ -189,7 +213,7 @@ document.addEventListener('click',e=>{
  if(b.dataset.i!==undefined){
  const x=filtered[+b.dataset.i],on=b.classList.contains('on'),next=on?saved.filter(y=>key(y)!==key(x)):[x,...saved];
  try{localStorage.setItem('radarSaved',JSON.stringify(next));saved=next}catch{$('#notice').textContent='设备无法保存收藏，请检查浏览器存储空间。';return}
- if(tab===6){items=saved;draw()}else{b.classList.toggle('on');b.setAttribute('aria-pressed',String(!on));b.setAttribute('aria-label',on?'收藏':'取消收藏')}
+ if(tab===6){items=savedItems();draw()}else{b.classList.toggle('on');b.setAttribute('aria-pressed',String(!on));b.setAttribute('aria-label',on?'收藏':'取消收藏')}
  }
 });
 $('#query').oninput=()=>{limit=15;draw()};$('#more').onclick=()=>{limit+=15;draw()};

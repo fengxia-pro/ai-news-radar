@@ -16,7 +16,7 @@
 .craft-wrap { grid-column: 1/-1; color: var(--ink); line-height: 1.65; overflow-wrap: anywhere; }
 .craft-wrap, .craft-back, .shelf-back, .shelf-wrap { scroll-margin-top: 74px; }
 .craft-tasks { flex-wrap: wrap; }
-.craft-years, .craft-meta, .craft-stamp, .craft-pair-links, .craft-foot {
+.craft-years, .craft-meta, .craft-stamp, .craft-foot {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -54,22 +54,13 @@
 .craft-wrap :is(summary,a):hover, a.shelf-back:hover { text-decoration: underline; text-underline-offset: .24em; }
 .craft-wrap details[open] { flex-basis: 100%; background: var(--surface-soft); padding: 6px 14px 10px; border-radius: var(--radius); }
 .craft-wrap details p { margin: 2px 0; font-size: var(--small); line-height: 1.75; }
-.craft-pair {
-  background: linear-gradient(100deg,var(--funding-soft),var(--surface-soft));
-  border-inline-start: 3px solid var(--gold);
-  padding: 16px var(--inset) 12px;
-  border-radius: 0 var(--radius) var(--radius) 0;
-}
-.craft-card h3, .craft-pair h3 {
+.craft-card h3 {
   font: 700 clamp(1.2rem,1.63vw,1.48rem)/1.52 var(--serif);
   color: var(--ink);
   margin: 0;
   text-wrap: pretty;
 }
-.craft-pair h3 { font-size: clamp(1.14rem,1.5vw,1.34rem); }
-.craft-pair p, .craft-intro, .craft-empty { margin: 5px 0; color: var(--ink-soft); font-size: var(--body); line-height: 1.75; }
-.craft-pair-links { gap: 6px 28px; }
-.craft-pair-links a { font-size: var(--body); }
+.craft-intro, .craft-empty { margin: 5px 0; color: var(--ink-soft); font-size: var(--body); line-height: 1.75; }
 .craft-card {
   padding: var(--inset) var(--inset) 8px;
   background: var(--surface);
@@ -83,12 +74,42 @@
 .craft-meta time { margin-inline-start: auto; font-variant-numeric: tabular-nums; }
 .craft-role { background: var(--funding-soft); color: var(--funding); padding: 3px 9px; font-weight: 650; border-radius: var(--radius-xs); }
 .craft-wrap .craft-original { color: var(--muted); margin: 4px 0 0; font-size: var(--body); line-height: 1.55; text-wrap: pretty; }
+.craft-intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2.35fr) minmax(14rem, 1fr);
+  gap: var(--inset);
+  margin: 16px 0 18px;
+}
+.craft-card .craft-brief {
+  color: var(--ink);
+  margin: 0;
+  font-size: var(--reading);
+  line-height: var(--leading);
+  text-wrap: pretty;
+}
+.craft-brief:only-child { grid-column: 1 / -1; max-width: 52em; }
+.craft-reader {
+  align-self: start;
+  color: var(--ink-soft);
+  border-inline-start: 1px solid var(--line);
+  padding-inline-start: var(--inset);
+}
+.craft-reader strong { color: var(--accent); font-size: var(--small); font-weight: 700; }
+.craft-reader p { font-size: var(--body); line-height: 1.8; margin: 4px 0 0; text-wrap: pretty; }
+.craft-wrap .craft-foot details[open] { padding: 8px 16px 14px; }
+.craft-foot .craft-evidence summary, .craft-example summary span { color: var(--ink-soft); font-weight: 500; }
+.craft-foot .craft-evidence summary:hover { color: var(--accent); }
+.craft-foot .craft-example summary { color: var(--accent); }
+.craft-example .craft-limit, .craft-extra { border-top: 1px solid var(--line); padding-top: 9px; }
+.craft-extra, .craft-note, .craft-limit { color: var(--muted); }
+.craft-extra { margin-block-start: 6px; }
+.craft-foot .craft-example .craft-link { color: var(--accent); font-weight: 600; }
 .craft-columns { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); margin: 16px 0; }
 .craft-columns > div:first-child { padding-right: var(--inset); }
 .craft-columns > div + div { border-left: 1px solid var(--line); padding-left: var(--inset); }
 .craft-columns b { color: var(--funding); font-size: var(--small); }
 .craft-columns > div + div b { color: var(--accent); }
-.craft-columns p { margin: 5px 0 0; font-size: var(--reading); line-height: var(--leading); text-wrap: pretty; color: var(--ink-soft); }
+.craft-wrap .craft-columns p { margin: 5px 0 0; font-size: var(--reading); line-height: var(--leading); text-wrap: pretty; color: var(--ink-soft); }
 .craft-foot { padding-top: 5px; border-top: 1px solid var(--line); gap: 3px 20px; }
 .craft-foot .craft-source { margin-left: auto; white-space: nowrap; }
 .craft-foot .craft-link { color: var(--ink-soft); font-weight: 500; }
@@ -97,10 +118,15 @@
 .craft-recent h3 { font-size: 1.18rem; }
 .craft-recent .craft-foot { margin-top: 8px; }
 @media (max-width: 840px) {
+  .craft-intro-grid { grid-template-columns: minmax(0,1fr); gap: 10px; margin: 12px 0; }
+  .craft-reader { border: 0; padding: 0; line-height: 1.75; }
+  .craft-reader strong { margin-inline-end: 9px; }
+  .craft-reader p { display: inline; font-size: var(--small); }
+  .craft-example summary span { display: none; }
+  .craft-example[open] summary span { display: inline; }
   .craft-columns { grid-template-columns: 1fr; gap: 12px; }
   .craft-columns > div:first-child { padding: 0; }
   .craft-columns > div + div { border: 0; padding: 0; }
-  .craft-pair-links a { font-size: var(--small); }
   .craft-stamp { gap: 3px 12px; }
   .craft-stamp > :nth-child(2) { margin: 0; }
   .craft-foot { gap: 4px 16px; }
@@ -139,20 +165,23 @@
   .craft-stamp { margin: 9px 0 12px; }
   .craft-stamp > :first-child { flex-basis: 100%; }
   .craft-stamp details { margin-left: auto; }
-  .craft-pair { padding: 14px 14px 10px; }
-  .craft-pair-links { gap: 0 14px; }
-  .craft-pair-links a { min-height: 36px; }
   .craft-card { padding: 14px 14px 8px; }
   .craft-meta { gap: 4px 8px; }
   .craft-meta time { flex-shrink: 0; }
   .craft-card h3 { font-size: 1.16rem; }
-  .craft-foot { align-items: baseline; gap: 0 12px; }
+  .craft-foot { align-items: baseline; gap: 0 14px; padding-top: 2px; }
   .craft-foot .craft-link { flex-basis: 100%; }
-  .craft-foot .craft-source { margin-left: 0; }
+  .craft-foot .craft-source { margin-left: auto; }
+  .craft-wrap .craft-foot details[open] { padding: 4px 10px 10px; }
+  .craft-wrap .craft-original { font-size: var(--small); }
   .craft-wrap summary, .craft-foot a { padding-block: 8px; line-height: 1.55; }
 }
 @media(max-width:365px) {
+  .craft-foot { gap: 0 9px; }
+  .craft-foot a.craft-source, .craft-foot summary { font-size: var(--micro); }
   .craft-years { grid-template-columns: 1fr 1fr; }
   .craft-years button, .craft-years button[aria-pressed=true] { flex-direction: row; gap: 4px; }
   .reader-switch.craft-tasks button:first-child { padding-inline: 5px; }
 }
+
+#list .saved-craft { display: inline-block; padding-block: 8px; margin-right: 18px; color: var(--accent); font-size: var(--small); font-weight: 600; }

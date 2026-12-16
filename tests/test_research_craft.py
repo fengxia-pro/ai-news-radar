@@ -150,3 +150,36 @@ def test_guide_references_are_bidirectional_and_valid():
         assert not paper.get("book") or "douban-"+paper["book"] in books
     for guide in guides:
         assert not guide.get("related") or guide["related"] in ids
+
+
+def test_plain_language_guides_keep_journal_evidence_separate_from_site_examples():
+    papers = read("research-craft.json")["items"]
+    books = {g["id"]: g for g in read("book-guides.json")["items"]}
+    questions = {p["id"]: p["question"] for p in papers}
+    for article in papers:
+        for key in ("summary", "reader", "basis", "title", "date", "doi", "url"):
+            assert article[key].strip()
+        assert article["summary"] != article["application"]
+        if article.get("scene"):
+            assert all(article.get(k) for k in ("exampleLabel", "sceneTitle", "exampleTitle", "application"))
+        if article.get("book"):
+            book = books["douban-" + article["book"]]
+            assert article.get("bookNote") and book.get("related") == article["id"]
+        if article["id"] in ("reply", "review"):
+            assert not article.get("book")
+    for book in books.values():
+        if book.get("related"):
+            assert book["relatedLabel"] == questions[book["related"]]
+
+
+def test_daily_search_cannot_overwrite_handwritten_articles_even_when_offline():
+    data = read("research-craft.json")
+    before = json.loads(json.dumps(data))
+
+    def failed(*args, **kwargs):
+        raise requests.ConnectionError("offline")
+
+    after = craft.snapshot(data, [], date(2026, 12, 16), failed, 0)
+    for k in ("items", "edited_at", "reading_prompts", "reviewed_at"):
+        assert after[k] == before[k]
+    assert all("reader" not in item for item in after["discovery"]["items"])

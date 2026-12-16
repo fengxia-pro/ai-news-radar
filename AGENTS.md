@@ -15,6 +15,12 @@ GitHub Actions refresh jobs, and GitHub Pages publishing.
 - Prefer stable public RSS/Atom/OPML sources before adding custom scrapers.
 - Keep the reader-facing product simple: default to a curated AI-focused view, hide noisy or advanced source details behind existing filters/docs.
 
+## 科研基本功
+
+- 本栏目按 [科研基本功的导读怎么写](docs/RESEARCH_CRAFT.md#科研基本功的导读怎么写) 编辑。每篇先用一个读者关心的问题作标题，用一段大白话说清原文的核心内容，再用「适合谁读」帮读者判断是否值得点开原文。
+- 本站案例单独折叠并注明来源。不得将题名推测、课题组练习或书架推荐写成期刊的观点。仅查到题名的文章放在「近期新文」。每日查新必须保留已审核的导读。
+- 发布前核对来源、正文与原文链接，检查电脑、手机、平板和收藏页。
+
 ## Source Strategy
 
 Read `docs/SOURCE_COVERAGE.md` before adding or removing sources.
