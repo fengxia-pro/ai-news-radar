@@ -43,6 +43,9 @@ const state = {
   storiesMerged: null,
   storiesDataUrl: "data/stories-merged.json",
   activeSection: "grant_policy",
+  grantGroup: "",
+  newsChannel: "",
+  grantNotes: new Map(),
   boleView: "timeline",
   boleExpanded: false,
   listSort: "priority",
@@ -184,23 +187,36 @@ const MODEL_SCORE_LEADERBOARD_URL = "https://www.vellum.ai/llm-leaderboard";
 const MODEL_SCORE_RESEARCH_IMAGE = "./assets/screenshots/research-first-principles-20260701.png";
 
 const SECTION_DEFS = [
-  { id: "grant_policy", label: "国自然", short: "国自然", description: "国自然、科研政策、基础研究期刊和国际对标入口" },
-  { id: "slow_professor", label: "慢教授的科研江湖文章", short: "慢教授的科研江湖文章", description: "慢教授的科研江湖文章与已确认入口" },
-  { id: "github_projects", label: "GitHub", short: "GitHub", description: "HelloGitHub、科技爱好者周刊、Awesome 推荐的好玩开源项目" },
-  { id: "model_scores", label: "模型评分", short: "模型评分", description: "Vellum LLM Leaderboard 的最新模型评分与任务榜单" },
-  { id: "hot", label: "热点流（优先看）", short: "热点流", description: "高优先级信号流：按来源质量、AI 相关度、时间和编辑分排序" },
-  { id: "models", label: "模型", short: "模型", description: "模型发布、能力升级、评测与开源权重" },
-  { id: "products", label: "产品", short: "产品", description: "AI 应用、Agent、生成工具和用户产品更新" },
-  { id: "devtools", label: "开发者", short: "开发者", description: "编程工具、API、开源项目、推理与工程实践" },
-  { id: "hn", label: "HN热议", short: "HN", description: "Hacker News 过去 24 小时的 AI 关键词讨论与高互动 story" },
-  { id: "industry", label: "行业", short: "行业", description: "公司战略、融资收购、监管、芯片与产业变化" },
-  { id: "research", label: "研究", short: "研究", description: "论文、基准、方法、数据集与研究团队动态" },
-  { id: "research_ai", label: "科研人员如何用AI", short: "科研用AI", description: "Nature、Science及子刊近七天科研AI实践精选" },
-  { id: "community", label: "社区", short: "社区", description: "WaytoAGI、中文社区、AIbase、公众号和 Builders/X 信号" },
-  { id: "grant_books", label: "高校教师书架", short: "教师书架", description: "按慢老师读书方法论组织的高校教师科研成长书架" },
+  { id: "grant_policy", label: "基金与科研" },
+  { id: "research_ai", label: "科研人员如何用AI" },
+  { id: "model_scores", label: "模型评分" },
+  { id: "github_projects", label: "GitHub 开源项目" },
+  { id: "hot", label: "全部资讯" },
+  { id: "models", label: "模型动态" },
+  { id: "products", label: "产品应用" },
+  { id: "devtools", label: "开发工具" },
+  { id: "research", label: "AI 研究" },
+  { id: "industry", label: "产业动态" },
+  { id: "general", label: "综合动态" },
+  { id: "slow_professor", label: "慢老师文章" },
+  { id: "grant_books", label: "高校教师书架" },
 ];
+const SECTION_BY_ID = Object.fromEntries(SECTION_DEFS.map(section => [section.id, section]));
+const desks = [
+  { id:"funding", label:"基金与科研", sections:["grant_policy"],
+    icon:"M2 9 12 3l10 6H2Zm2 12h16M6 12v6m6-6v6m6-6v6" },
+  { id:"practice", label:"科研用 AI", sections:["research_ai", "model_scores", "github_projects"],
+    icon:"M9 3h6m-5 0v7L4 20q0 1 1 1h14q1 0 1-1l-6-10V3M8 15h8M18 6h4m-2-2v4" },
+  { id:"news", label:"AI 资讯", sections:["hot","models","products","devtools","research","industry","general"],
+    icon:"M3 4h14v14a2 2 0 0 0 4 0V8h-4M3 4v14a2 2 0 0 0 2 2h14M7 8h6M7 12h6M7 16h3" },
+  { id:"library", label:"慢老师专栏", sections:["slow_professor","grant_books"],
+    icon:"M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14" },
+];
+function deskFor(sectionId) {
+  return desks.find(desk => desk.sections.includes(sectionId));
+}
 
-const SECTION_BY_ID = Object.fromEntries(SECTION_DEFS.map((section) => [section.id, section]));
+
 
 const LIST_SORT_DEFS = [
   { id: "priority", label: "综合" },
@@ -259,12 +275,10 @@ function setStats() {
   const status = state.sourceStatus;
   const totalSites = Array.isArray(status?.sites) ? status.sites.length : 0;
   const okSites = Number(status?.successful_sites || 0);
-  const health = totalSites ? `${fmtNumber(okSites)}/${fmtNumber(totalSites)}正常` : "加载中";
   const cards = [
-    ["AI", `${fmtNumber(state.totalAi || items.length)}条`],
-    ["高优", `${fmtNumber(highCount)}条`],
-    ["精选", `${fmtNumber(curatedCount)}条`],
-    ["源", health],
+    ["AI 动态", fmtNumber(state.totalAi || items.length)],
+    ["高优先级", fmtNumber(highCount)],
+    ["精选", fmtNumber(curatedCount)],
   ];
   statsEl.setAttribute(
     "aria-label",
@@ -273,7 +287,7 @@ function setStats() {
 
   const prefix = document.createElement("div");
   prefix.className = "stat-prefix";
-  prefix.textContent = "过去 24 小时：";
+  prefix.textContent = "近 24 小时";
   statsEl.appendChild(prefix);
 
   cards.forEach(([k, v]) => {
@@ -660,42 +674,163 @@ function itemMatchesSignalLevel(item, multiSourceKeys = new Set()) {
   return true;
 }
 
-function sectionStats(sectionId) {
-  const items = sectionItems(modeItems(), sectionId);
-  const highCount = items.filter((item) => isHighPriorityItem(item)).length;
-  const sourceSet = new Set(items.map((item) => item.source || item.site_name || item.site_id).filter(Boolean));
-  return { items, count: items.length, highCount, sourceCount: sourceSet.size };
+// A reader browses one primary topic per record. Keep cross-cutting tags for discovery.
+// Source, aggregator name and URL are deliberately excluded from topic matching.
+const newsClassification = new WeakMap();
+function newsTopic(item) {
+  if (!newsClassification.has(item)) newsClassification.set(item, classifyNews(item));
+  return newsClassification.get(item);
 }
 
+function classifyNews(item) {
+  const text = [item.title_zh, item.title, item.title_en, item.title_original].filter(Boolean).join(" ");
+  const label = item.ai_label;
+  if (/融资|估值|上市|监管|收购|裁员|财报|诉讼|版权|法案|反垄断|财务|股票|股市|股价|收盘|资本开支|市值|亿美[元金]|首席执行官|董事会|数据中心|产业链|法规|立法|\b(ipo|acquires?|funding|valuation|lawsuit|stocks?|shares?|copyright|laws?|senate|ceo|billion|data cent(?:er|re)s?|regulat\w+|layoffs?)\b/i.test(text)) return "industry";
+  if (/论文|数据集|研究发现|研究表明|实证研究|基准测试|学术|科研|猜想|科学家|临床试验|\b(arxiv|dataset|benchmark|researchers?|paper|study)\b/i.test(text)) return "research";
+  if (/开发者|编程|开源框架|代码库|编译|命令行|软件开发|云数据库|组件库|脚本|开源项目|网关|软件包|代码审查|\b(github|codex|sdk|api|cli|mcp|compiler|coding|npm|python|programming|rust|package|database|linux|javascript|open.source)\b/i.test(text)) return "devtools";
+  if (/权重|开源模型|大模型|大模型发布|模型发布|模型训练|\b(weights|llms?|fine-tuning)\b/i.test(text)) return "models";
+  if (/智能体|助手|应用|浏览器|机器人|插件|工作流|手机|应用程序|产品|智能硬件|工作平台|豆包|小程序|\b(agents?|copilot|app|ios|siri|android|workflow|plugin|assistant)\b/i.test(text)) return "products";
+  const explicit = {
+    research_paper:"research", developer_tool:"devtools", developer_tooling:"devtools",
+    ai_product_update:"products", agent_workflow:"products", robotics:"products",
+    industry_business:"industry", infra_compute:"industry", model_release:"models",
+  };
+  if (Object.prototype.hasOwnProperty.call(explicit, label)) return explicit[label];
+  if (/算法|学术|科学家|\b(scientists?|algorithm|proof)\b/i.test(text)) return "research";
+  if (/芯片|算力|产业|投资|数据中心|\b(chips?|nvidia|investment|datacenter)\b/i.test(text)) return "industry";
+  if (/模型|多模态|通义千问|\b(claude|gpt|qwen|gemini|llama|deepseek|kimi|models?)\b/i.test(text)) return "models";
+  return "general";
+}
+
+function newsChannel(item) {
+  const source = [item.source, item.site_name].filter(Boolean).join(" ");
+  if (["hackernews","zeli"].includes(item.site_id) || /hacker\s*news|hn algolia/i.test(source)) return "hn";
+  if (["waytoagi","followbuilders","aibase","wechat_slow_professor"].includes(item.site_id)
+    || /社区|公众号|掘金|少数派|readhub|reddit|v2ex/i.test(source)) return "community";
+  return "other";
+}
+
+function navButton(label, current, count, select) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "section-tab" + (current ? " active" : "");
+  button.setAttribute("aria-pressed", String(current));
+  button.append(signalPart("span", "", label));
+  if (count !== null) button.append(signalPart("strong", "", fmtNumber(count)));
+  button.addEventListener("click", select);
+  return button;
+}
+
+function selectReadingSection(sectionId, group = "", channel = "") {
+  const desk = deskFor(sectionId);
+  if (!desk) return;
+  if (desk !== deskFor(state.activeSection)) {
+    searchInputEl.value = state.query = "";
+    document.querySelector(".advanced-panel").open = false;
+  }
+  if (state.activeSection !== sectionId || group !== state.grantGroup || channel !== state.newsChannel) {
+    state.siteFilter = state.authorFilter = state.sourceTypeFilter = state.signalLevelFilter = "";
+    sourceTypeSelectEl.value = signalLevelSelectEl.value = "";
+  }
+  state.activeSection = sectionId;
+  state.grantGroup = group;
+  state.newsChannel = channel;
+  rerenderCurrentView();
+  const hash = "#" + sectionId + (group || channel ? "/" + (group || channel) : "");
+  if (location.hash !== hash) history.pushState(null, "", hash);
+}
+
+function readLocation() {
+  const [id, facet] = location.hash.slice(1).split("/");
+  const desk = deskFor(id);
+  state.activeSection = desk ? id : "grant_policy";
+  state.grantGroup = id === "grant_policy" && grantGroups.some(([key]) => key === facet) ? facet : "";
+  state.newsChannel = desk?.id === "news" && ["hn","community","other"].includes(facet) ? facet : "";
+}
+
+window.addEventListener("popstate", () => {
+  readLocation();
+  searchInputEl.value = state.query = state.siteFilter = state.authorFilter = "";
+  state.sourceTypeFilter = state.signalLevelFilter = sourceTypeSelectEl.value = signalLevelSelectEl.value = "";
+  rerenderCurrentView();
+});
+
 function renderSectionTabs() {
-  const advancedPanel = document.querySelector(".advanced-panel");
-  if (advancedPanel) advancedPanel.hidden = state.activeSection === "research_ai";
-  if (!sectionTabsEl) return;
-  sectionTabsEl.innerHTML = "";
-  SECTION_DEFS.forEach((section) => {
-    const stats = sectionStats(section.id);
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = `section-tab ${state.activeSection === section.id ? "active" : ""}`;
-    btn.setAttribute("role", "tab");
-    btn.setAttribute("aria-selected", state.activeSection === section.id ? "true" : "false");
-    btn.dataset.section = section.id;
-    btn.innerHTML = `<span>${section.label}</span><strong>${fmtNumber(stats.count)}</strong>`;
-    btn.addEventListener("click", () => {
-      state.activeSection = section.id;
-      state.boleExpanded = false;
-      renderSectionTabs();
-      renderModeSwitch();
-      renderSiteFilters();
-      renderBolePicks();
-      if (state.waytoagiData) renderWaytoagi(state.waytoagiData);
-      renderGrantPolicy();
-      renderList();
+  const desk = deskFor(state.activeSection);
+  const news = desk.id === "news";
+  document.querySelector(".advanced-panel").hidden = ["research_ai","model_scores"].includes(state.activeSection);
+  document.getElementById("newsMode").hidden = !news;
+  sourceTypeSelectEl.closest(".field").hidden = !news;
+  signalLevelSelectEl.closest(".field").hidden = !news;
+  const main = document.getElementById("deskTabs");
+  main.replaceChildren();
+  for (const entry of desks) {
+    const tab = navButton(entry.label, entry === desk, null, () => {
+      selectReadingSection(entry.sections[0]);
+      main.querySelector(".active").focus({preventScroll:true});
     });
-    sectionTabsEl.appendChild(btn);
-  });
+    tab.dataset.desk = entry.id;
+    tab.setAttribute("role","tab");
+    tab.tabIndex = entry === desk ? 0 : -1;
+    tab.removeAttribute("aria-pressed");
+    tab.setAttribute("aria-selected", String(entry === desk));
+    if (entry.id === "practice") tab.setAttribute("aria-label", "科研用 AI · 科研人员如何用AI");
+    tab.insertAdjacentHTML("afterbegin", `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${entry.icon}"/></svg>`);
+    main.append(tab);
+  }
+  sectionTabsEl.replaceChildren();
+  sectionTabsEl.dataset.deskView = desk.id;
+  sectionTabsEl.setAttribute("aria-label", desk.label + "分类");
+  function focusBranch() {
+    sectionTabsEl.querySelector(".active").focus({preventScroll:true});
+  }
+  if (desk.id === "funding") {
+    const records = uniqueGrantLinks(state.grantPolicyItems);
+    for (const [key, label] of grantGroups) {
+      const count = key ? records.filter(item => grantGroup(item) === key).length : records.length;
+      if (!count && key === "other") continue;
+      const button = navButton(label, state.grantGroup === key, count, () => {
+        selectReadingSection("grant_policy", key);
+        focusBranch();
+      });
+      button.dataset.group = key;
+      sectionTabsEl.append(button);
+    }
+  } else {
+    for (const id of desk.sections) {
+      const section = SECTION_BY_ID[id];
+      let items = sectionItems(modeItems(), id);
+      if (news && state.newsChannel) items = items.filter(item => newsChannel(item) === state.newsChannel);
+      if (id === "slow_professor") items = items.filter(item => !pendingArticle(item));
+      const count = id === "model_scores" ? state.modelScoreData?.research_metrics?.length || 0 : items.length;
+      const button = navButton(section.label, id === state.activeSection, count, () => {
+        selectReadingSection(id, "", state.newsChannel);
+        focusBranch();
+      });
+      button.dataset.section = id;
+      sectionTabsEl.append(button);
+    }
+  }
+  document.getElementById("newsChannels").hidden = !news;
+  for (const button of document.querySelectorAll("[data-channel]")) {
+    button.setAttribute("aria-pressed", String(state.newsChannel === button.dataset.channel));
+  }
   renderSectionFilterSelect();
 }
+
+document.getElementById("deskTabs").addEventListener("keydown", event => {
+  if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+  event.preventDefault();
+  const tabs = [...event.currentTarget.children];
+  const step = event.key === "ArrowLeft" ? -1 : 1;
+  const pos = (tabs.indexOf(event.target) + step + tabs.length) % tabs.length;
+  tabs[event.key === "Home" ? 0 : event.key === "End" ? tabs.length - 1 : pos].click();
+});
+
+document.getElementById("newsChannels").addEventListener("click", event => {
+  const button = event.target.closest("[data-channel]");
+  if (button) selectReadingSection(state.activeSection, "", button.dataset.channel);
+});
 
 function renderSectionFilterSelect() {
   if (!sectionSelectEl) return;
@@ -724,7 +859,7 @@ function renderSectionSummary(filteredItems = null) {
   if (state.activeSection === "grant_policy") {
     const datedCount = items.filter((item) => item.published_at && item.grant_date_status !== "unknown").length;
     const unknownDateCount = Math.max(0, items.length - datedCount);
-    sectionSummaryEl.textContent = `专题池 · ${fmtNumber(items.length)} 条国自然 / 科研政策信号 · ${fmtNumber(datedCount)} 条有发布时间 · ${fmtNumber(unknownDateCount)} 条日期待核 · ${fmtNumber(sources.size)} 个来源`;
+    sectionSummaryEl.textContent = `共 ${fmtNumber(items.length)} 条 · ${fmtNumber(sources.size)} 个信息入口${unknownDateCount ? " · " + fmtNumber(unknownDateCount) + " 条日期待核" : ""}`;
     renderStickySummary();
     return;
   }
@@ -736,30 +871,27 @@ function renderSectionSummary(filteredItems = null) {
     return;
   }
   if (state.activeSection === "slow_professor") {
-    const totalCount = state.slowProfessorItems.length;
-    const recentCount = slowProfessorRecent7dCount();
-    const confirmedCount = state.slowProfessorConfirmedEntries.length;
-    const mode = slowProfessorSourceModeLabel(state.slowProfessorData?.source_mode);
-    sectionSummaryEl.textContent = `专题池 · 累计 ${fmtNumber(totalCount)} 篇 · 近一周 ${fmtNumber(recentCount)} 篇 · 已确认入口 ${fmtNumber(confirmedCount)} 条 · ${mode} · 历史文章永久保留`;
+    const pending = items.filter(pendingArticle).length;
+    sectionSummaryEl.textContent = `收录 ${fmtNumber(items.length)} 个入口 · 已有标题 ${fmtNumber(items.length-pending)} 篇 · 待核实 ${fmtNumber(pending)} 条`;
     renderStickySummary();
     return;
   }
   if (state.activeSection === "github_projects") {
     const starTotal = items.reduce((sum, item) => sum + Number(item.stars || 0), 0);
-    sectionSummaryEl.textContent = `专题池 · ${fmtNumber(items.length)} 个好玩项目 · ${fmtNumber(sources.size)} 个推荐来源 · 合计 ${fmtNumber(starTotal)} stars · 小白友好优先`;
+    sectionSummaryEl.textContent = `${fmtNumber(items.length)} 个项目 · ${fmtNumber(sources.size)} 个推荐来源 · 共 ${fmtNumber(starTotal)} stars`;
     renderStickySummary();
     return;
   }
   if (state.activeSection === "model_scores") {
     const updated = modelScoreTimeText();
     const count = state.modelScoreData?.research_metrics?.length || 0;
-    sectionSummaryEl.textContent = `专题池 · ${count} 个科研与工作流指标 · 来源 Vellum LLM Leaderboard · ${updated}`;
+    sectionSummaryEl.textContent = `${count} 个科研与工作流指标 · ${updated}`;
     renderStickySummary();
     return;
   }
   const modeText = state.mode === "all" ? (state.allDedup ? "全量去重" : "全量原始") : "AI强相关";
   const windowText = state.activeSection === "creator" ? `过去 ${fmtNumber(state.creatorWindowDays)} 天 · 热度优先` : "过去 24 小时";
-  const sectionName = section.id === "hot" ? "热点流" : section.label;
+  const sectionName = section.id === "hot" ? "资讯" : section.label;
   sectionSummaryEl.textContent = `${windowText} · ${fmtNumber(items.length)} 条 ${sectionName}信号 · ${fmtNumber(highCount)} 条高优先级 · ${fmtNumber(sources.size)} 个来源 · ${modeText}`;
   renderStickySummary();
 }
@@ -840,7 +972,7 @@ function renderModeSwitch() {
   if (allDedupeToggleEl) allDedupeToggleEl.checked = state.allDedup;
   if (allDedupeLabelEl) allDedupeLabelEl.textContent = state.allDedup ? "去重开" : "去重关";
   if (state.activeSection === "grant_policy") {
-    modeHintEl.textContent = `科研政策 · ${fmtNumber(state.grantPolicyItems.length)} 条`;
+    modeHintEl.textContent = "科研政策 · 按原文链接去重";
   } else if (state.activeSection === "grant_books") {
     modeHintEl.textContent = `高校教师书架 · ${fmtNumber(state.grantBookItems.length)} 条`;
   } else if (state.activeSection === "slow_professor") {
@@ -869,10 +1001,11 @@ function renderModeSwitch() {
 function listTitleText() {
   if (state.activeSection === "research_ai") return "科研人员如何用AI · 一周精选";
   const section = SECTION_BY_ID[state.activeSection] || SECTION_BY_ID.hot;
+  if (state.activeSection === "grant_policy") return "按来源浏览";
   if (state.activeSection === "grant_books") return "高校教师书架 · 阅读门槛";
   if (state.activeSection === "slow_professor") return "慢教授的科研江湖文章";
   if (state.activeSection === "github_projects") return "GitHub · 好玩项目榜";
-  if (state.activeSection === "model_scores") return `模型评分 · Vellum LLM Leaderboard · ${modelScoreTimeText("title")}`;
+  if (state.activeSection === "model_scores") return "模型评分";
   const pool = state.mode === "all"
     ? (state.allDedup ? "情报流 · 全量去重" : "情报流 · 全量原始")
     : "情报流";
@@ -936,6 +1069,25 @@ function sortItemsForList(items) {
 
 function effectiveAllItems() {
   return state.allDedup ? state.itemsAll : state.itemsAllRaw;
+}
+
+function pendingArticle(item) {
+  return !item.title && !item.title_zh || /标题待核实/.test(itemTitleText(item));
+}
+
+function appendPendingArticles(items) {
+  if (!items.length) return;
+  const details = document.createElement("details");
+  details.className = "pending-articles";
+  details.append(signalPart("summary", "", "标题待核实的公众号原文（" + items.length + "）"));
+  for (const item of items) {
+    const link = signalPart("a", "", itemTitleText(item) + " ↗");
+    link.href = item.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    details.append(link);
+  }
+  newsListEl.append(details);
 }
 
 function slowProfessorDisplayItems() {
@@ -1009,9 +1161,62 @@ function grantBookSearchText(item) {
   ].filter(Boolean).join(" ");
 }
 
+// Keep source-specific searches intact: deduplicate only after filtering by site.
+function uniqueGrantLinks(items) {
+  const seen = new Set();
+  return items.filter(({url}) => {
+    if (!url || url === "#") return true;
+    if (seen.has(url)) return false;
+    seen.add(url);
+    return true;
+  });
+}
+
+const grantGroups = [
+  ["", "全部"], ["official", "国自然"], ["policy", "政策研究"],
+  ["journal", "学术期刊"], ["conference", "学术会议"], ["other", "其他"],
+];
+
+function grantGroup(item) {
+  if (item.site_id === "grant_nsfc" || item.site_id === "grant_nsfc_guides") return "official";
+  if (["policy", "research_policy"].includes(item.grant_source_type)) return "policy";
+  if (["journal", "conference"].includes(item.grant_source_type)) return item.grant_source_type;
+  return "other";
+}
+
+function grantTopic(item) {
+  const note = state.grantNotes.get(item.url);
+  if (note?.type) return note.type;
+  if (grantGroup(item) === "official") {
+    if (/征集.*指南建议/.test(item.title)) return "指南建议征集";
+    if (/评审会议|启动会|召开/.test(item.title)) return "基金委动态";
+    if (/项目指南|申报指南|申请指南/.test(item.title)) return "项目指南";
+  }
+  return item.grant_topic || item.source || "科研动态";
+}
+
+// Chinese notice dates are calendar dates, even for readers outside China.
+function grantDate(item) {
+  if (!item.published_at || item.grant_date_status === "unknown") return item.grant_date_label || "日期待核";
+  const date = new Date(item.published_at);
+  if (!Number.isFinite(date.getTime())) return "日期待核";
+  return date.toLocaleDateString("sv-SE", {timeZone:"Asia/Shanghai"}).replaceAll("-", ".");
+}
+
+function grantReading(item) {
+  const note = state.grantNotes.get(item.url);
+  if (note) return note.summary;
+  const text = cleanBriefText(item.summary_zh || item.summary || item.abstract || "", 190);
+  if (text.startsWith("中国科技期刊国际传播和知识服务平台是")) return "";
+  // Some feeds only provide a month/day or a duplicate headline.
+  return text.length >= 12 && text !== itemTitleText(item) ? text : "";
+}
+
 function getFilteredItems() {
   const q = state.query.trim().toLowerCase();
   const preliminary = sectionItems().filter((item) => {
+    if (state.newsChannel && newsChannel(item) !== state.newsChannel) return false;
+    if (state.activeSection === "grant_policy" && state.grantGroup && grantGroup(item) !== state.grantGroup) return false;
     if (state.siteFilter && item.site_id !== state.siteFilter) return false;
     if (state.authorFilter && (item.site_id !== "socialdata_x" || item.source !== state.authorFilter)) return false;
     if (state.sourceTypeFilter && itemSourceType(item) !== state.sourceTypeFilter) return false;
@@ -1021,8 +1226,9 @@ function getFilteredItems() {
       : `${item.title || ""} ${item.title_zh || ""} ${item.title_en || ""} ${item.site_name || ""} ${item.source || ""}`.toLowerCase();
     return hay.includes(q);
   });
-  const multiKeys = multiSourceEventKeys(preliminary);
-  return preliminary.filter((item) => itemMatchesSignalLevel(item, multiKeys));
+  const items = state.activeSection === "grant_policy" ? uniqueGrantLinks(preliminary) : preliminary;
+  const multiKeys = multiSourceEventKeys(items);
+  return items.filter((item) => itemMatchesSignalLevel(item, multiKeys));
 }
 
 function itemTitleText(item) {
@@ -1291,11 +1497,11 @@ function itemSections(item) {
 }
 
 function itemMatchesSection(item, sectionId) {
-  return sectionId === "hot" || itemSections(item).has(sectionId);
+  return sectionId === "hot" || newsTopic(item) === sectionId;
 }
 
 function sectionBadgeLabel(sectionId) {
-  return SECTION_BY_ID[sectionId]?.short || "栏目";
+  return SECTION_BY_ID[sectionId]?.label || "栏目";
 }
 
 function reasonText(item) {
@@ -1346,9 +1552,7 @@ function timelineMs(item) {
 }
 
 function timeLabelText(item, fallbackIso = "") {
-  if (itemSections(item).has("grant_policy") && item.grant_date_status === "unknown") {
-    return item.grant_date_label || "日期待核";
-  }
+  if (itemSections(item).has("grant_policy")) return grantDate(item);
   if (itemSections(item).has("slow_professor")) {
     if (item.date_status === "confirmed_entry") return item.date_label || "已确认入口";
     if (!item.published_at) return item.date_label || "日期待核";
@@ -1753,119 +1957,6 @@ function paperFeynmanLine(plainText, evidence = "") {
   return cleanEvidence ? `${plainText} 原文线索：${cleanEvidence}` : plainText;
 }
 
-function grantPolicyFeynmanText(item) {
-  const title = cleanBriefText(itemTitleText(item), 180);
-  const site = item.site_name || item.source || "公开来源";
-  const topic = item.grant_topic || "科研政策";
-  const sourceType = item.grant_source_type || "";
-  const hay = `${title} ${site} ${topic} ${sourceType}`.toLowerCase();
-  const has = (...words) => words.some((word) => hay.includes(String(word).toLowerCase()));
-
-  if (paperLikeItem(item)) {
-    const problem = titleProblemClause(title);
-    if (title.includes("Corrigendum") || title.includes("更正")) {
-      return "大白话：这是论文更正，不是新项目通知。主要提醒你原论文有修订信息；只有正在引用或跟进这篇论文时，才值得优先点开。";
-    }
-    if (problem) {
-      return `大白话：这是一篇基础研究论文，核心是在讲${problem.replace(/。$/, "")}。如果你的选题、方法或基金论证和这个问题相近，再点开看它的方法、数据和结论。`;
-    }
-    return "大白话：这是一篇基础研究论文。先把它当作“别人正在研究什么问题”的线索；如果题目和你的方向贴近，再点开看它解决了什么、怎么做、结果是否能借鉴。";
-  }
-
-  if (has("求是")) {
-    return "大白话：这不是具体申报通知，更像政策风向标。它在告诉你国家为什么更重视基础研究、接下来可能鼓励什么方向，适合用来判断选题叙事和申报书背景。";
-  }
-
-  if (has("重要指示", "习近平")) {
-    return "大白话：这是最高层对基础研究和基金委工作的定调。它不告诉你今天怎么填表，但会影响以后基金支持什么、评审更看重什么。";
-  }
-
-  if (has("项目指南")) {
-    return "大白话：这就是“今年能报什么、按什么规则报”的说明书。准备申报的人要优先点开，看项目类型、条件、时间节点和材料要求。";
-  }
-
-  if (has("申报指南", "指南征求意见")) {
-    return "大白话：这条在提前征求项目指南意见，相当于正式发车前先让大家看路线。相关方向的老师可以看看主题设置，判断自己的课题能不能贴上去。";
-  }
-
-  if (has("申请初审结果", "初审结果")) {
-    return "大白话：这是项目申请过没过第一道形式审查的消息。重点不是学术水平，而是材料、资格、格式等有没有先被挡在门外。";
-  }
-
-  if (has("申请与结题", "结题", "有关事项")) {
-    return "大白话：这是申报和结题的时间表、材料清单和流程提醒。它像日历和办事指南，适合用来防止错过节点或漏交材料。";
-  }
-
-  if (has("依托单位注册", "注册申请")) {
-    return "大白话：这条主要给单位科研管理部门看。意思是单位要先完成注册，后面老师和团队才可能顺利通过这个单位报基金。";
-  }
-
-  if (has("评审会议", "评审会")) {
-    return "大白话：这说明相关项目已经进入专家评审阶段。对申请人来说，可以借它判断评审节奏；对旁观者来说，可以看基金委近期重点推进哪些项目类型。";
-  }
-
-  if (has("资助", "重点国际", "合作研究")) {
-    return "大白话：这类消息和“钱投向哪里、合作方向怎么定”有关。适合看资助导向、合作对象和后续布局机会。";
-  }
-
-  if (has("科研诚信")) {
-    return "大白话：这类消息讲科研底线和规则。它提醒你哪些行为会影响项目申请、评审和结题，属于申报前必须避坑的信息。";
-  }
-
-  if (has("科技日报", "新华社", "主任", "党组书记")) {
-    return "大白话：这是官方媒体或负责人对基金委工作的解读。它不一定是操作通知，但能帮你理解基金委接下来强调基础研究、原始创新和人才支持的方向。";
-  }
-
-  if (has("工作会议", "年度工作会议")) {
-    return "大白话：这是机构年度部署。重点看它今年准备把精力放在哪些科研任务、政策研究或管理改革上，可作为判断大方向的背景材料。";
-  }
-
-  if (has("巡视", "党组")) {
-    return "大白话：这类信息更多是机构治理和内部管理动态。和具体申报关系不大，但能看出科研机构最近在规范管理、监督和整改什么。";
-  }
-
-  if (has("招聘", "岗位")) {
-    return "大白话：这是人才招聘线索，不是基金通知。适合关心科研岗位、智库岗位或政策研究岗位的人点开看条件和方向。";
-  }
-
-  if (has("毕业典礼", "学位授予")) {
-    return "大白话：这是院校活动新闻，和基金申报关联较弱。除非你关注这个机构的人才培养和学科动态，否则可以低优先级处理。";
-  }
-
-  if (has("依申请公开")) {
-    return "大白话：这是政务公开入口类信息，不是具体新闻。你可以把它理解为“需要向机构申请公开材料时走这里”。";
-  }
-
-  if (has("香山科学会议")) {
-    const evidence = insightSummaryText(item, {}, 260);
-    if (topic.includes("会议公告")) {
-      return paperFeynmanLine("大白话：这是会前公告，重点看这场会是否召开、什么时候开、主题是不是贴近你的研究方向。", evidence);
-    }
-    if (topic.includes("会议动态")) {
-      return paperFeynmanLine("大白话：这是会议动态/会议简况，重点看专家们围绕什么科学问题讨论，以及有没有形成值得追踪的共识。", evidence);
-    }
-    return paperFeynmanLine("大白话：这是高层次学术会议线索。它常常反映一批专家正在讨论的前沿科学问题，适合用来寻找基础研究选题的早期信号。", evidence);
-  }
-
-  if (has("科技管理", "国家重点研发计划", "科技计划")) {
-    return "大白话：这类信息通常和科技项目管理有关。重点看有没有申报入口、指南变化、项目过程管理或验收要求。";
-  }
-
-  if (has("中国科学院", "中科院")) {
-    return "大白话：这是中科院体系相关动态。它不一定直接告诉你怎么报基金，但能帮你看国家科研机构最近关注的方向、组织方式和政策动作。";
-  }
-
-  if (topic.includes("项目申报")) {
-    return "大白话：这条和“能不能报、什么时候报、怎么报”有关。准备申请项目的人建议点开核对条件、时间和材料。";
-  }
-
-  if (topic.includes("资助评审")) {
-    return "大白话：这条和“项目怎么评、评到哪一步、钱可能投向哪里”有关。适合判断评审节奏和资助导向。";
-  }
-
-  return `大白话：这是一条来自${site}的${topic}信息。先看它是不是通知、指南、评审、政策风向或机构动态，再决定是否点开原文深读。`;
-}
-
 function paperInsightRows(item, context = {}) {
   const title = itemTitleText(item);
   const summary = insightSummaryText(item, context, 1600);
@@ -1934,7 +2025,7 @@ function paperInsightRows(item, context = {}) {
 
 function newsInsightText(item, context = {}) {
   if (itemSections(item).has("grant_policy")) {
-    return grantPolicyFeynmanText(item);
+    return grantReading(item);
   }
   const summary = insightSummaryText(item, context, 260);
   if (summary) return summary;
@@ -1953,7 +2044,7 @@ function buildInsightNode(item, context = {}) {
   title.className = "story-insight-title";
   title.textContent = isPaper
     ? `论文速读（${insightSummaryText(item, context) ? "摘要线索" : "题名线索"}）`
-    : itemSections(item).has("grant_policy") ? "简要内容（大白话）" : "简要内容";
+    : "简要内容";
   node.appendChild(title);
 
   if (isPaper) {
@@ -2023,6 +2114,15 @@ function buildBoleTimelineRow(row, rank) {
   link.href = item.url || "#";
   link.target = "_blank";
   link.rel = "noopener noreferrer";
+
+  if (state.activeSection === "grant_policy") {
+    link.className = "grant-followup";
+    link.append(signalPart("span", "follow-topic", grantTopic(item)),
+      signalPart("span", "follow-title", itemTitleText(item)),
+      signalPart("time", "follow-date", grantDate(item)),
+      signalPart("span", "signal-arrow", "↗"));
+    return link;
+  }
 
   const time = document.createElement("time");
   time.className = "bole-row-time";
@@ -2286,6 +2386,7 @@ function renderBoleFallback(picks) {
 function storyMatchesFilteredItems(story, filteredItems) {
   if (
     state.activeSection === "hot" &&
+    !state.newsChannel &&
     !state.siteFilter &&
     !state.authorFilter &&
     !state.sourceTypeFilter &&
@@ -2513,12 +2614,11 @@ function buildBoleFollowupPanel(rows, topCount, usesStories) {
   panel.className = "bole-story-panel";
   const heading = document.createElement("div");
   heading.className = "bole-story-panel-head";
-  const viewLabel = state.boleView === "hot" ? "当前热点" : "故事时间线";
-  heading.textContent = `${viewLabel} · ${fmtNumber(rows.length)} 条${usesStories ? "故事" : "候选"} · Top${topCount} 后续`;
+  heading.textContent = state.activeSection === "grant_policy" ? "更多科研动态" : "继续阅读";
   panel.appendChild(heading);
 
   const list = document.createElement("div");
-  list.className = "bole-compact-list bole-timeline";
+  list.className = state.activeSection === "grant_policy" ? "grant-followups" : "bole-compact-list bole-timeline";
   const followupLimit = 2;
   const visibleRows = state.boleExpanded ? remaining : remaining.slice(0, followupLimit);
   visibleRows.forEach((row, index) => {
@@ -2546,10 +2646,9 @@ function buildBoleFollowupPanel(rows, topCount, usesStories) {
 }
 
 function renderBolePicks() {
-  if (state.activeSection === "research_ai") { if (bolePicksWrapEl) bolePicksWrapEl.hidden = true; return; }
   if (!bolePicksListEl || !bolePicksMetaEl) return;
-  if (state.activeSection === "grant_books") {
-    if (bolePicksWrapEl) bolePicksWrapEl.hidden = true;
+  if (["research_ai", "grant_books", "model_scores"].includes(state.activeSection)) {
+    bolePicksWrapEl.hidden = true;
     return;
   }
   bolePicksListEl.innerHTML = "";
@@ -2558,8 +2657,14 @@ function renderBolePicks() {
   if (bolePicksWrapEl) bolePicksWrapEl.hidden = false;
 
   const section = SECTION_BY_ID[state.activeSection] || SECTION_BY_ID.hot;
-  const filtered = getFilteredItems();
-  const storyPools = state.activeSection === "grant_policy" || state.activeSection === "slow_professor"
+  const matched = getFilteredItems();
+  const filtered = state.activeSection === "slow_professor" ? matched.filter(item => !pendingArticle(item)) : matched;
+  if (matched.length && !filtered.length) {
+    bolePicksWrapEl.hidden = true;
+    return;
+  }
+  // A merged story can use a different primary article. Keep filtered views faithful to their rows.
+  const storyPools = state.activeSection !== "hot" || state.newsChannel || state.query.trim() || state.siteFilter || state.sourceTypeFilter || state.signalLevelFilter
     ? { brief: [], followup: [], merged: [] }
     : currentStoryPools(filtered);
   const availableStoryPool = storyPools.brief.length
@@ -2576,13 +2681,14 @@ function renderBolePicks() {
     ? storyRowsForPool(availableStoryPool)
     : rankedFallbackRows(filtered).slice(0, defaultLimit);
   const top = rows.slice(0, 3);
-  const remainingCount = Math.max(0, rows.length - top.length);
+  bolePicksListEl.classList.toggle("two-stories", top.length === 2);
   if (topStoriesTitleEl) {
-    topStoriesTitleEl.textContent = state.activeSection === "hot"
-      ? "当前热点"
-      : state.activeSection === "slow_professor"
-      ? "慢教授的科研江湖文章"
-      : `${section.label}重点信号`;
+    if (state.activeSection === "grant_policy") {
+      const active = grantGroups.find(([key]) => key === state.grantGroup);
+      topStoriesTitleEl.textContent = state.grantGroup ? active[1] + "动态" : "基金与科研要闻";
+    } else {
+      topStoriesTitleEl.textContent = state.activeSection === "hot" ? "今日 AI 资讯" : section.label;
+    }
   }
   const storyMeta = usesStories
     ? `展示池：当前热点 ${fmtNumber(candidateCounts.hot)}/${fmtNumber(candidateCounts.hotTotal)} · 多源聚合热点 · 时间线 ${fmtNumber(candidateCounts.timeline)}/${fmtNumber(candidateCounts.timelineTotal)}`
@@ -2600,8 +2706,8 @@ function renderBolePicks() {
     const empty = document.createElement("div");
     empty.className = "bole-empty";
     empty.textContent = state.activeSection === "slow_professor"
-      ? "暂无可核验的慢教授公众号文章。已确认入口只保留在数据说明里，不直接作为文章卡片。"
-      : "当前栏目和筛选条件下没有可展示的 Top 3。";
+      ? "没有匹配的公众号文章，请调整搜索或筛选条件。"
+      : "没有找到匹配的内容。请切换分类、清空搜索或调整筛选条件。";
     bolePicksListEl.appendChild(empty);
   } else {
     top.forEach((row, index) => {
@@ -2652,19 +2758,19 @@ function pickTopHeadlineClusters(clusters, limit = 3) {
 function itemTagLabels(item, row = null) {
   const tags = [];
   const sections = itemSections(item);
-  if (state.activeSection !== "hot") tags.push(sectionBadgeLabel(state.activeSection));
-  if (row && (row.sourceCount > 1 || row.mergedCount > 1)) tags.push("多源验证");
+  if (deskFor(state.activeSection)?.id === "news") tags.push(sectionBadgeLabel(newsTopic(item)));
+  if (row?.sourceCount > 1) tags.push("多源报道");
   if (item.site_id === "official_ai") tags.push("官方");
   if (item.site_id === "aihot") tags.push("AI HOT");
   if (sections.has("grant_policy")) tags.push("国自然");
   if (sections.has("slow_professor")) tags.push("慢教授的科研江湖文章");
   if (sections.has("github_projects")) tags.push("GitHub项目");
-  if (sections.has("models")) tags.push("模型发布");
+  if (sections.has("models")) tags.push("模型相关");
   if (sections.has("devtools")) tags.push("开发者");
-  if (sections.has("hn")) tags.push("社区热议");
+  if (newsChannel(item) === "hn") tags.push("HN 热议");
   if (sections.has("research")) tags.push("研究");
-  if (sections.has("creator")) tags.push("自媒体");
-  if (sections.has("community")) tags.push("社区");
+  if (sections.has("creator")) tags.push("创作者");
+  if (newsChannel(item) === "community") tags.push("社区");
   return Array.from(new Set(tags)).slice(0, 3);
 }
 
@@ -2703,150 +2809,54 @@ function priorityGrade(score) {
   return "C";
 }
 
-function rowSourceCount(row) {
-  const item = row.item || {};
-  const refs = itemSourceRefs(item, row);
-  const storyCount = row.story ? storySourceCount(row.story) : 0;
-  return Math.max(1, refs.length, Number(row.sourceCount || 0), Number(row.mergedCount || 0), storyCount);
-}
-
-function signalSummaryText(row) {
-  const item = row.item || {};
-  const story = row.story || {};
-  const label = story.importance_label || labelText(item);
-  const sourceCount = rowSourceCount(row);
-  const multi = row.sourceCount > 1 || row.mergedCount > 1;
-  if (itemSections(item).has("slow_professor") && item.summary) {
-    return item.summary;
-  }
-  if (itemSections(item).has("grant_policy")) {
-    return `${itemSourceDisplayName(item) || "公开来源"} · ${item.grant_topic || label} · 先看下方大白话简介判断是否点开。`;
-  }
-  if (itemSections(item).has("github_projects")) {
-    const stars = Number(item.stars || 0);
-    const lang = item.language || "多语言";
-    return `${item.repo_full_name || item.title} · ${lang}${stars ? ` · ${fmtNumber(stars)} stars` : ""} · ${githubProjectPlainDescription(item, 110)}`;
-  }
-  if (multi && label) return `${label}信号，已被 ${fmtNumber(sourceCount)} 个来源验证，适合优先判断是否继续深挖。`;
-  const reason = reasonText(item);
-  if (reason && !reason.startsWith("来源与标题")) return reason.replace(/^命中方向：/, "核心方向：");
-  return `${label}方向的新近更新，已进入 24 小时 AI 强相关池。`;
-}
-
-function whyImportantText(row) {
-  const item = row.item || {};
-  const story = row.story || {};
-  const sections = itemSections(item);
-  const reasons = Array.isArray(story.reasons) ? story.reasons : [];
-  if (sections.has("grant_policy")) {
-    return "科研政策和基金入口会影响选题窗口、申报节奏、评审导向和后续项目设计。";
-  }
-  if (sections.has("github_projects")) {
-    return "这些项目已经被中文月刊、技术周刊或 Awesome 目录筛过一轮，适合拿来扩展工具箱、找灵感或练手。";
-  }
-  if (reasons.includes("official_source") && reasons.includes("multi_source")) {
-    return "一手来源和聚合来源同时出现，说明它既有事实起点，也正在被外部信息流放大。";
-  }
-  if (sections.has("models")) {
-    return "模型能力或训练/推理方式变化会影响后续产品路线、开发者选型和评测基准。";
-  }
-  if (sections.has("devtools")) {
-    return "开发者工具和基础设施变化通常会很快传导到团队工作流、成本和可实现能力。";
-  }
-  if (sections.has("industry")) {
-    return "公司、监管、芯片或资本动态会改变 AI 生态的资源分配和落地节奏。";
-  }
-  if (sections.has("grant_policy")) {
-    return "科研政策和基金入口会影响选题窗口、申报节奏、评审导向和后续项目设计。";
-  }
-  if (sections.has("research")) {
-    return "研究信号可能还没产品化，但会提示下一轮模型、数据或方法的技术方向。";
-  }
-  if (sections.has("community") || sections.has("hn")) {
-    return "社区集中讨论代表开发者和早期用户正在形成共识，适合作为趋势验证入口。";
-  }
-  return "它在当前 24 小时窗口里同时具备相关度、新鲜度和来源权重，值得先读原文确认。";
-}
-
-function impactLabels(item) {
-  const sections = itemSections(item);
-  const labels = [];
-  if (sections.has("devtools")) labels.push("开发者");
-  if (sections.has("products")) labels.push("产品");
-  if (sections.has("industry")) labels.push("企业 / 投资");
-  if (sections.has("research")) labels.push("研究");
-  if (sections.has("grant_policy")) labels.push("基金 / 政策");
-  if (sections.has("slow_professor")) labels.push("科研写作");
-  if (sections.has("github_projects")) labels.push("开源项目");
-  if (sections.has("models")) labels.push("模型团队");
-  if (sections.has("community") || sections.has("hn")) labels.push("社区");
-  return labels.slice(0, 3).length ? labels.slice(0, 3) : ["AI 观察者"];
+function signalPart(tag, className, text) {
+  const node = document.createElement(tag);
+  node.className = className;
+  node.textContent = text;
+  return node;
 }
 
 function buildTopStoryCard(row, rank) {
   const item = row.item;
+  const grant = state.activeSection === "grant_policy";
+  const note = grant && state.grantNotes.get(item.url);
   const link = document.createElement("a");
-  link.className = `top-story-card ${rank === 1 ? "lead" : "secondary"}`;
+  link.className = "top-story-card " + (rank === 1 ? "lead" : "secondary");
   link.href = item.url || "#";
   link.target = "_blank";
   link.rel = "noopener noreferrer";
 
-  const rankEl = document.createElement("span");
-  rankEl.className = "top-rank";
-  rankEl.textContent = `#${rank}`;
+  const meta = signalPart("div", "signal-meta", "");
+  const archive = state.activeSection === "slow_professor";
+  const topic = grant ? grantTopic(item) : row.story?.importance_label || labelText(item);
+  const source = grant ? item.site_name || item.source : item.site_name || itemSourceRefs(item, row)[0]?.label;
+  const timeline = row.story?.latest_at || row.story?.earliest_at || "";
+  const date = grant ? grantDate(item) : timeLabelText(item, timeline);
+  meta.append(signalPart("span", "signal-topic", topic));
+  if (source && source !== topic) meta.append(signalPart("span", "signal-source", source));
+  meta.append(signalPart("time", "signal-date", date));
 
-  const meta = document.createElement("div");
-  meta.className = "intel-meta";
-  const time = document.createElement("time");
-  // Brief stories keep their timeline on the story object rather than repeating
-  // it on primary_item. Fall back to that aggregate time so Top 3 never shows
-  // "时间未知" when the story itself has a verified latest/earliest timestamp.
-  const storyTimeline = row.story?.latest_at || row.story?.earliest_at || "";
-  time.textContent = timeLabelText(item, storyTimeline);
-  const primarySource = itemSourceRefs(item, row)[0];
-  const score = document.createElement("strong");
-  const displayScore = row.story
-    ? Math.max(row.score || 0, storyScore(row.story))
-    : Math.max(row.score || 0, headlineClusterScore(row));
-  score.className = `intel-score ${scoreTone(displayScore)}`;
-  score.textContent = `优先级 ${priorityGrade(displayScore)}`;
-  const sourceCount = document.createElement("span");
-  sourceCount.className = "source-count";
-  sourceCount.textContent = `${fmtNumber(rowSourceCount(row))} 个来源`;
-  meta.append(rankEl, sourceChip(primarySource.label, primarySource.tone, "source-chip intel-source"), sourceCount, score, time);
+  const title = signalPart("h3", "top-story-title", itemTitleText(item));
+  link.append(meta, title);
+  const text = grant ? grantReading(item)
+    : itemSections(item).has("github_projects") ? githubProjectPlainDescription(item, 160)
+    : cleanBriefText(item.summary_zh || row.story?.summary || insightSummaryText(item, row), 180);
+  if (text && text !== title.textContent) link.append(signalPart("p", "top-story-summary", text));
 
-  const title = document.createElement("div");
-  title.className = "top-story-title";
-  title.textContent = itemTitleText(item);
-
-  const summary = document.createElement("p");
-  summary.className = "top-story-summary";
-  summary.textContent = signalSummaryText(row);
-  const insight = buildInsightNode(item, row);
-
-  const why = document.createElement("div");
-  why.className = "top-story-why";
-  const whyLabel = document.createElement("span");
-  whyLabel.textContent = "为什么重要";
-  const whyText = document.createElement("p");
-  whyText.textContent = whyImportantText(row);
-  why.append(whyLabel, whyText);
-
-  const tags = document.createElement("div");
-  tags.className = "intel-tags";
-  itemTagLabels(item, row).forEach((label) => {
-    tags.appendChild(itemTagChip(label));
-  });
-
-  const impact = document.createElement("div");
-  impact.className = "impact-row";
-  impactLabels(item).forEach((label) => {
-    const chip = document.createElement("span");
-    chip.textContent = label;
-    impact.appendChild(chip);
-  });
-
-  link.append(meta, title, summary, insight, why, tags, impact);
+  const foot = signalPart("div", "signal-foot", "");
+  if (note?.window) foot.append(signalPart("span", "signal-window", "申报期　" + note.window));
+  if (note?.byline) foot.append(signalPart("span", "signal-byline", note.byline));
+  if (!grant && !archive) {
+    const grade = priorityGrade(Math.max(row.score || 0, row.story ? storyScore(row.story) : headlineClusterScore(row)));
+    const labels = itemTagLabels(item, row).filter(label => label !== topic && label !== source);
+    foot.append(signalPart("span", "signal-byline", ["优先级 " + grade, ...labels].join(" · ")));
+  }
+  const action = signalPart("span", "signal-action", note?.action || "阅读原文");
+  const arrow = signalPart("span", "signal-arrow", "↗");
+  arrow.setAttribute("aria-hidden", "true");
+  action.append(arrow);
+  foot.append(action);
+  link.append(foot);
   return link;
 }
 
@@ -2900,10 +2910,8 @@ function buildIntelCard(item, rank) {
 
 function feedSummaryText(item) {
   if (itemSections(item).has("grant_policy")) {
-    if (item.grant_source_type === "journal" && item.summary_zh) {
-      return `中文摘要：${cleanBriefText(item.summary_zh, 420)} ${grantPolicyFeynmanText(item)}`;
-    }
-    return grantPolicyFeynmanText(item);
+    const note = state.grantNotes.get(item.url);
+    return [grantReading(item), note?.window ? "申报期为 " + note.window : ""].filter(Boolean).join(" ");
   }
   if (itemSections(item).has("github_projects")) {
     return githubProjectExplainerText(item);
@@ -2933,6 +2941,16 @@ function renderItemNode(item, context = {}) {
   siteEl.textContent = itemSourceDisplayName(item);
   if (context.source && (context.source === item.source || context.source === itemSourceDisplayName(item))) {
     siteEl.hidden = true;
+  }
+  if (state.activeSection === "grant_policy") {
+    node.querySelector(".title").textContent = itemTitleText(item);
+    node.querySelector(".title").href = item.url;
+    metaRow.replaceChildren(signalPart("span", "signal-topic", grantTopic(item)),
+      signalPart("time", "signal-date", grantDate(item)));
+    const summary = node.querySelector(".news-summary");
+    summary.textContent = feedSummaryText(item);
+    summary.hidden = !summary.textContent;
+    return node;
   }
   const kind = sourceKind(item.site_id);
   const categoryEl = node.querySelector(".category");
@@ -2997,7 +3015,10 @@ function renderItemNode(item, context = {}) {
     titleEl.insertAdjacentElement("afterend", themeEl);
   }
   const summaryEl = node.querySelector(".news-summary");
-  if (summaryEl) summaryEl.textContent = feedSummaryText(item);
+  if (summaryEl) {
+    summaryEl.textContent = feedSummaryText(item);
+    summaryEl.hidden = !summaryEl.textContent;
+  }
   return node;
 }
 
@@ -3287,17 +3308,12 @@ function renderModelScoreEmbed() {
   const head = document.createElement("div");
   head.className = "model-score-research-head";
   const titleWrap = document.createElement("div");
-  const eyebrow = document.createElement("p");
-  eyebrow.className = "section-eyebrow";
-  eyebrow.textContent = "RESEARCH MODEL SCORE";
   const title = document.createElement("h3");
-  title.textContent = "科研与工作流最相关的六类模型能力";
-  const meta = document.createElement("p");
-  meta.textContent = "GPQA 看科学推理，AIME 看数学推理，ARC-AGI 看抽象泛化，Work Automations 看办公流程执行，Computer Use 看真实电脑操作，Terminal Use 看终端环境执行。";
+  title.textContent = "按科研任务查看模型表现";
   const timeMeta = document.createElement("p");
   timeMeta.className = "model-score-time";
-  timeMeta.textContent = `更新时间：${modelScoreTimeText()}`;
-  titleWrap.append(eyebrow, title, timeMeta, meta);
+  timeMeta.textContent = "不同任务使用不同测试，分数不能直接跨榜比较。";
+  titleWrap.append(title, timeMeta);
 
   const link = document.createElement("a");
   link.className = "model-score-open";
@@ -3338,7 +3354,10 @@ function renderModelScoreEmbed() {
   chartGrid.className = "model-score-chart-grid";
   metrics.forEach((metric) => chartGrid.appendChild(renderModelScoreChart(metric)));
 
-  panel.append(head, imagePanel, metricIntro, chartGrid);
+  const help = document.createElement("details");
+  help.className = "metric-help";
+  help.append(signalPart("summary", "", "这些指标分别适合判断什么？"), metricIntro, imagePanel);
+  panel.append(head, chartGrid, help);
   newsListEl.appendChild(panel);
   document.dispatchEvent(new CustomEvent("aiRadar:listRendered"));
 }
@@ -3606,6 +3625,7 @@ function renderGrantBookList() {
 }
 
 function renderList() {
+  if (state.waytoagiData) renderWaytoagi(state.waytoagiData);
   if (state.activeSection === "research_ai") { ++_renderListToken; renderResearchAiList(); return; }
   const token = ++_renderListToken; // Invalidate pending news renders even for special sections.
   if (state.activeSection === "grant_books") {
@@ -3642,20 +3662,24 @@ function renderList() {
     if (token !== _renderListToken) return;   // stale render, abort
     const sorted = sortItemsForList(filtered);
     newsListEl.innerHTML = "";
-    renderSiteGroups(sorted);
+    if (state.activeSection === "slow_professor") {
+      renderSiteGroups(sorted.filter(item => !pendingArticle(item)));
+      appendPendingArticles(sorted.filter(pendingArticle));
+    } else {
+      renderSiteGroups(sorted);
+    }
   });
 }
 
 function rerenderCurrentView() {
   const advanced = document.querySelector(".advanced-panel");
-  if (advanced) advanced.hidden = state.activeSection === "research_ai";
+  if (advanced) advanced.hidden = ["research_ai", "model_scores"].includes(state.activeSection);
   state.boleExpanded = false;
   state.siteGroupsExpanded = false;
   renderSectionTabs();
   renderModeSwitch();
   renderSiteFilters();
   renderBolePicks();
-  if (state.waytoagiData) renderWaytoagi(state.waytoagiData);
   renderGrantPolicy();
   renderList();
 }
@@ -3671,9 +3695,9 @@ function waytoagiViews(waytoagi) {
 
 function renderWaytoagi(waytoagi) {
   if (waytoagiWrapEl) {
-    waytoagiWrapEl.hidden = state.activeSection !== "community";
+    waytoagiWrapEl.hidden = state.newsChannel !== "community" || state.activeSection !== "hot" || Boolean(state.query.trim() || state.siteFilter || state.sourceTypeFilter || state.signalLevelFilter);
   }
-  if (state.activeSection !== "community") return;
+  if (waytoagiWrapEl?.hidden) return;
   const { updates7d, updatesToday, latestDate } = waytoagiViews(waytoagi);
   if (waytoagiTodayBtnEl) waytoagiTodayBtnEl.classList.toggle("active", state.waytoagiMode === "today");
   if (waytoagi7dBtnEl) waytoagi7dBtnEl.classList.toggle("active", state.waytoagiMode === "7d");
@@ -3761,9 +3785,8 @@ function renderGrantPolicy(data = state.grantPolicyData) {
     grantPolicyMetaEl.innerHTML = "";
     const parts = [
       `公开源 ${fmtNumber(okSources)}/${fmtNumber(sources.length)}`,
-      `专题条目 ${fmtNumber(items.length)}`,
-      `国际入口 ${fmtNumber(refs.length)}`,
-      "公众号已拆到慢教授的科研江湖文章",
+      `去重后 ${fmtNumber(uniqueGrantLinks(items).length)} 条`,
+      `国际入口 ${fmtNumber(refs.length)} 个`,
     ];
     parts.forEach((text, index) => {
       if (index) {
@@ -3846,6 +3869,7 @@ function selectSocialdataAuthor(author) {
   state.authorFilter = author;
   state.siteFilter = "socialdata_x";
   state.activeSection = "hot";
+  state.newsChannel = state.grantGroup = "";
   state.boleExpanded = false;
   state.siteGroupsExpanded = false;
   state.xAuthorsExpanded = false;
@@ -4210,7 +4234,7 @@ async function init() {
     if (!Array.isArray(payload.items)) throw new Error("invalid research AI feed");
     state.researchAiData = payload;
   } catch { state.researchAiError = true; }
-  const [newsResult, waytoagiResult, statusResult, briefResult, storiesResult, grantsResult, grantBooksResult, slowProfessorResult, githubProjectsResult, modelScoresResult] = await Promise.allSettled([
+  const [newsResult, waytoagiResult, statusResult, briefResult, storiesResult, grantsResult, grantBooksResult, slowProfessorResult, githubProjectsResult, modelScoresResult, notesResult] = await Promise.allSettled([
     loadNewsData(),
     loadWaytoagiData(),
     loadSourceStatusData(),
@@ -4221,7 +4245,12 @@ async function init() {
     loadSlowProfessorData(),
     loadGithubProjectData(),
     loadModelScoreData(),
+    fetch("./data/grant-reading-notes.json", {signal: AbortSignal.timeout?.(5000)})
+      .then(response => response.ok ? response.json() : null),
   ]);
+  if (notesResult.status === "fulfilled" && Array.isArray(notesResult.value?.items)) {
+    state.grantNotes = new Map(notesResult.value.items.filter(n => n?.url && n.summary).map(n => [n.url, n]));
+  }
 
   if (briefResult.status === "fulfilled") {
     state.dailyBrief = briefResult.value;
@@ -4329,7 +4358,7 @@ async function init() {
     state.waytoagiData = waytoagiResult.value;
     renderWaytoagi(state.waytoagiData);
   } else {
-    if (waytoagiWrapEl) waytoagiWrapEl.hidden = state.activeSection !== "community";
+    if (waytoagiWrapEl) waytoagiWrapEl.hidden = true;
     waytoagiUpdatedAtEl.textContent = "加载失败";
     waytoagiListEl.innerHTML = `<div class="waytoagi-error">${waytoagiResult.reason.message}</div>`;
   }
@@ -4342,6 +4371,7 @@ async function init() {
 
 searchInputEl.addEventListener("input", (e) => {
   state.query = e.target.value;
+  state.boleExpanded = false;
   renderBolePicks();
   renderList();
 });
@@ -4357,8 +4387,7 @@ siteSelectEl.addEventListener("change", (e) => {
 
 if (sectionSelectEl) {
   sectionSelectEl.addEventListener("change", (e) => {
-    state.activeSection = e.target.value || "hot";
-    rerenderCurrentView();
+    selectReadingSection(e.target.value || "hot");
   });
 }
 
@@ -4453,4 +4482,5 @@ if (boleTimelineBtnEl) {
   });
 }
 
+readLocation();
 init();

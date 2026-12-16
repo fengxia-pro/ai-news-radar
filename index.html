@@ -19,7 +19,7 @@
     <meta property="og:image" content="https://fengxia-pro.github.io/ai-news-radar/assets/logo.jpg" />
     <meta property="og:site_name" content="AI+科研雷达（慢老师，微信公号：慢教授的科研江湖）" />
     <meta name="application-name" content="AI+科研雷达（慢老师，微信公号：慢教授的科研江湖）" />
-    <meta name="theme-color" content="#f4faee" />
+    <meta name="theme-color" content="#103f37" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="AI+科研雷达（慢老师，微信公号：慢教授的科研江湖）" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -34,24 +34,23 @@
     <link rel="icon" href="./assets/icons/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" sizes="180x180" />
     <link rel="manifest" href="./site.webmanifest" />
-    <link rel="stylesheet" href="./assets/styles.css?v=research-ai-20261206b" />
+    <link rel="stylesheet" href="./assets/styles.css?v=signals-20261215b" />
   </head>
   <body>
-    <a href="./app/" style="display:block;text-align:center;padding:11px;background:#103f34;color:#edffd5;font-size:14px;text-decoration:none">打开手机 / 平板版 · 添加到主屏幕 ↗</a>
     <main class="shell">
       <header class="hero">
         <div class="hero-main">
           <div class="hero-headline">
-            <img class="hero-logo" src="./assets/logo.jpg" alt="AI+科研雷达（慢老师，微信公号：慢教授的科研江湖）Logo" />
+            <img class="hero-logo" src="./assets/logo.jpg" alt="" />
             <div>
-              <p class="hero-tag">AI + RESEARCH INTELLIGENCE RADAR</p>
-              <h1>AI+科研雷达（慢老师，微信公号：慢教授的科研江湖）</h1>
+              <h1>AI+科研雷达<span>（慢老师，微信公号：慢教授的科研江湖）</span></h1>
             </div>
           </div>
         </div>
+        <section class="stats" id="stats"></section>
         <div class="hero-meta">
-          <span class="updated-label">更新时间</span>
-          <span class="updated" id="updatedAt">加载中...</span>
+          <a class="app-entry" href="./app/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg><span>手机<span class="tablet-label"> / 平板</span>版</span></a>
+          <div class="update-line"><span class="updated-label">更新于 </span><span class="updated" id="updatedAt">加载中...</span></div>
           <span class="source-status-pill" id="sourceStatusPill">源状态加载中</span>
           <div class="hero-links" aria-label="项目入口" hidden>
             <a
@@ -63,37 +62,37 @@
           </div>
         </div>
 
-        <section class="stats" id="stats"></section>
-
         <section class="section-nav-wrap" aria-label="内容栏目">
-          <div class="section-tabs" id="sectionTabs" role="tablist" aria-label="AI 新闻栏目"></div>
-          <div class="section-summary" id="sectionSummary">正在整理栏目...</div>
+          <div class="desk-tabs" id="deskTabs" role="tablist" aria-label="主栏目"></div>
+          <div class="section-tabs" id="sectionTabs" role="group" aria-label="分类"></div>
+          <div id="newsChannels" role="group" aria-label="资讯来源" hidden>
+            <span>按来源</span>
+            <button type="button" data-channel="">全部来源</button>
+            <button type="button" data-channel="hn" title="Hacker News 及其聚合入口">HN 热议</button>
+            <button type="button" data-channel="community" title="WaytoAGI、AIbase、Follow Builders 等社区来源">社区</button>
+            <button type="button" data-channel="other">其他来源</button>
+          </div>
         </section>
       </header>
 
-      <section class="primary-controls">
-        <input id="searchInput" type="search" placeholder="搜索 AI 信号 / 来源" />
-        <div class="mode-hint" id="modeHint">AI强相关</div>
-      </section>
-
-      <div class="sticky-summary-bar" aria-label="当前视图摘要">
-        <strong>AI+科研雷达（慢老师，微信公号：慢教授的科研江湖）</strong>
-        <span id="stickySummaryText">正在整理 24 小时信号...</span>
-      </div>
-
-      <details class="advanced-panel">
+      <div class="reader-tools">
+        <div class="section-summary" id="sectionSummary" aria-live="polite">正在整理栏目...</div>
+        <label class="primary-controls">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+          <input id="searchInput" type="search" aria-label="搜索当前栏目" placeholder="搜索标题、来源" />
+        </label>
+        <details class="advanced-panel">
         <summary>
-          <span>高级筛选</span>
-          <span class="advanced-summary" id="advancedSummary">加载中...</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>
+          <span>筛选</span>
         </summary>
         <div class="advanced-content">
+          <div class="reader-status">
+            <span hidden id="modeHint"></span>
+            <span id="stickySummaryText"></span>
+            <span class="advanced-summary" hidden id="advancedSummary"></span>
+          </div>
           <div class="advanced-controls">
-            <label class="field">
-              <span>时间范围</span>
-              <select id="timeRangeSelect" aria-label="时间范围">
-                <option value="24h">过去 24 小时</option>
-              </select>
-            </label>
             <label class="field">
               <span>来源类型</span>
               <select id="sourceTypeSelect">
@@ -106,7 +105,7 @@
                 <option value="community">社区 / HN / Builders</option>
                 <option value="rss">RSS / OPML</option>
                 <option value="aggregate">聚合源</option>
-                <option value="creator">自媒体</option>
+                <option value="creator">创作者来源</option>
                 <option value="advanced">进阶源</option>
               </select>
             </label>
@@ -120,7 +119,7 @@
                 <option value="">全部信号</option>
                 <option value="high">高优先级</option>
                 <option value="curated">精选 / 官方</option>
-                <option value="multi">多源验证</option>
+                <option value="multi">多源报道</option>
               </select>
             </label>
             <label class="field">
@@ -129,7 +128,7 @@
                 <option value="">全部站点</option>
               </select>
             </label>
-            <div class="field">
+            <div class="field" id="newsMode">
               <span>AI 相关度</span>
               <div class="mode-switch">
                 <button id="modeAiBtn" class="mode-btn active" type="button">AI强相关</button>
@@ -151,12 +150,13 @@
             <section class="site-pills" id="sitePills"></section>
           </details>
         </div>
-      </details>
+        </details>
+      </div>
 
-      <section class="bole-picks-wrap" aria-label="今日 Top 3" id="bolePicksWrap">
+      <section class="bole-picks-wrap" aria-labelledby="topStoriesTitle" id="bolePicksWrap">
         <div class="bole-picks-head">
-          <div>
-            <p class="section-eyebrow">TODAY'S SIGNALS</p>
+          <div class="signal-heading">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9M17 12a5 5 0 1 1-5-5m0 5 8-8"/><circle cx="12" cy="12" r="1.1"/></svg>
             <h2 id="topStoriesTitle">今日重点信号</h2>
           </div>
           <div class="bole-head-tools">
@@ -185,18 +185,15 @@
         <div id="waytoagiList" class="waytoagi-list"></div>
       </section>
 
-      <section class="grant-policy-wrap" id="grantPolicyWrap" hidden>
-        <div class="grant-policy-head">
-          <div>
-            <p class="section-eyebrow">RESEARCH FUNDING RADAR</p>
-            <h2>国自然 / 科研政策</h2>
-          </div>
+      <details class="grant-policy-wrap" id="grantPolicyWrap" hidden>
+        <summary class="grant-policy-head">
+          <strong>科研路径图与国内外信息源</strong>
           <span id="grantPolicyUpdatedAt">专题数据待生成</span>
-        </div>
+        </summary>
         <figure class="grant-policy-visual">
           <img
             src="assets/images/grant-policy-research-path-light-20260701.png"
-            alt="计划性科研路径：从高层次规划研讨、酝酿阶段、国家基金指南到顶刊 SCI 的流程图"
+            loading="lazy" alt="计划性科研路径：从高层次规划研讨、酝酿阶段、国家基金指南到顶刊 SCI 的流程图"
             decoding="async"
           />
         </figure>
@@ -209,7 +206,7 @@
           <h3>国际对标入口</h3>
           <div id="grantPolicyReference" class="grant-reference-grid"></div>
         </div>
-      </section>
+      </details>
 
       <section class="list-wrap">
         <div class="list-head">
@@ -244,6 +241,6 @@
 
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" integrity="sha384-HOvlOYPIs/zjoIkWUGXkVmXsjr8GuZLV+Q+rcPwmJOVZVpvTSXQChiN4t9Euv9Vc" crossorigin="anonymous" defer></script>
     <script src="./assets/motion.js?v=ui-loading-compact-0701a" defer></script>
-    <script src="./assets/app.js?v=research-ai-20261206b" defer></script>
+    <script src="./assets/app.js?v=signals-20261215b" defer></script>
   </body>
 </html>
