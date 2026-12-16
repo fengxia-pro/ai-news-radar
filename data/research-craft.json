@@ -1,0 +1,317 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-12-16T09:51:02.339689+00:00",
+  "items": [
+    {
+      "id": "reply",
+      "group": "投稿与审稿",
+      "role": "作者",
+      "question": "审稿人要求补实验，哪些需要补，哪些可以解释？",
+      "title": "How to write a rebuttal letter",
+      "journal": "Nature Methods",
+      "date": "2026-10-07",
+      "type": "社论",
+      "key": "s41592-026-03261-0",
+      "summary": "编辑建议先概括主要修改，再逐条回应审稿意见，标出修改位置。若实验无法实施或对结论帮助有限，也要解释理由。",
+      "application": "先判断那条意见质疑的是哪一句结论。补了对照，就指向具体图号和行号。若现有证据分不开两种解释，就收窄结论并在回复中说清楚。",
+      "boundary": "这篇谈修回时的回复信。已收到拒稿决定时，要另看期刊的申诉流程。",
+      "basis": "期刊公开正文及参考文献",
+      "paired": "review",
+      "book": "35519608",
+      "url": "https://www.nature.com/articles/s41592-026-03261-0",
+      "doi": "10.1038/s41592-026-03261-0"
+    },
+    {
+      "id": "review",
+      "group": "投稿与审稿",
+      "role": "审稿人",
+      "question": "审一篇方法论文，怎样区分关键缺口和锦上添花？",
+      "title": "The good referee",
+      "journal": "Nature Methods",
+      "date": "2018-01-30",
+      "type": "社论",
+      "key": "nmeth.4603",
+      "summary": "编辑请审稿人把建议放在支撑核心主张所缺的证据上，保持简明、具体和公允。",
+      "application": "写下“请补一个实验”之前，先补全“少了这组对照，文中哪项判断就站不住”。如果只关系到新的应用场景，可列为拓展建议。",
+      "boundary": "原文针对方法论文。具体审稿要求以目标期刊为准。",
+      "basis": "期刊公开正文",
+      "paired": "reply",
+      "book": "35519608",
+      "url": "https://www.nature.com/articles/nmeth.4603",
+      "doi": "10.1038/nmeth.4603"
+    },
+    {
+      "id": "appeal",
+      "group": "投稿与审稿",
+      "role": "作者",
+      "question": "拿到拒稿信，还值得向编辑申诉吗？",
+      "title": "Appeals: what, why, when, how",
+      "journal": "Nature Methods",
+      "date": "2026-04-14",
+      "type": "社论",
+      "key": "s41592-026-03081-2",
+      "summary": "编辑说明本刊会怎样看待对拒稿决定的复议。作者需要交代分歧在哪里，以及哪些新数据或实验计划可能改变原判断。",
+      "application": "把拒稿理由和手头的新证据一一对应。若主要分歧是适用范围，就先判断自己的数据能否回应这个问题，再决定申诉或改投。",
+      "boundary": "各刊政策不同，这篇只解释 Nature Methods 的做法。",
+      "basis": "期刊公开文本节选",
+      "paired": "reply",
+      "book": "",
+      "url": "https://www.nature.com/articles/s41592-026-03081-2",
+      "doi": "10.1038/s41592-026-03081-2"
+    },
+    {
+      "id": "reviewmix",
+      "group": "投稿与审稿",
+      "role": "跨学科合作",
+      "question": "审稿人希望做真实场景，作者研究的却是因果机制，怎么办？",
+      "title": "A biologist, a psychologist, and a computer scientist review a paper...",
+      "journal": "Science Advances",
+      "date": "2024-07-03",
+      "type": "社论",
+      "key": "10.1126/sciadv.adr0989",
+      "summary": "Tali Sharot 以神经科学为例，讨论不同学科对受控实验与真实场景观察的重视程度如何影响评审。",
+      "application": "如果稿件只测过模拟废水，先把“解释反应机理”和“能处理实际废水”拆成两句，各自写出支持证据，缺哪种验证就说明哪种局限。",
+      "boundary": "这里的废水例子是课题组练习，原社论讨论跨学科评审。",
+      "basis": "Science Advances 公开社论",
+      "paired": "review",
+      "book": "26949945",
+      "url": "https://www.science.org/doi/10.1126/sciadv.adr0989",
+      "doi": "10.1126/sciadv.adr0989"
+    },
+    {
+      "id": "zero",
+      "group": "图表与数据",
+      "role": "作者",
+      "question": "图上的零值消失了，读者会不会以为没做这组实验？",
+      "title": "When nothing really matters",
+      "journal": "Nature Methods",
+      "date": "2026-12-09",
+      "type": "可视化专栏",
+      "key": "s41592-026-03419-w",
+      "summary": "作者展示了同一组数据在不同图形里的样子。数值为零时，气泡面积或柱高也为零，点图和热图更容易保留这个观测。",
+      "application": "重看组里的去除率图，把测得为零、低于检出限、没有测量三种情况分别标记，在图注说明符号。",
+      "boundary": "原文讨论零值的视觉呈现。检出限如何处理需按实际测量方法决定。",
+      "basis": "期刊公开导语及图 1 图注",
+      "paired": "data",
+      "book": "26663704",
+      "url": "https://www.nature.com/articles/s41592-026-03419-w",
+      "doi": "10.1038/s41592-026-03419-w"
+    },
+    {
+      "id": "data",
+      "group": "图表与数据",
+      "role": "通讯作者",
+      "question": "图已经改到第六版，源数据还是同一版吗？",
+      "title": "Source data under scrutiny",
+      "journal": "Nature Biomedical Engineering",
+      "date": "2026-09-16",
+      "type": "社论",
+      "key": "s41551-026-01808-2",
+      "summary": "编辑提醒作者在每次改图时同步保留与图对应的源数据，投稿前由作者团队核查，通讯作者尤其需要把关。",
+      "application": "从准备投稿的文件中抽一张图，请没有参与绘图的学生从交付表格重画。核对样本数、单位、误差线和图号，记录差异再提交。",
+      "boundary": "独立重画是这里给出的练习。文件格式以目标期刊要求为准。",
+      "basis": "期刊公开社论",
+      "paired": "zero",
+      "book": "1316642",
+      "url": "https://www.nature.com/articles/s41551-026-01808-2",
+      "doi": "10.1038/s41551-026-01808-2"
+    },
+    {
+      "id": "meet",
+      "group": "组会与指导",
+      "role": "导师",
+      "question": "组会怎样让还没想清楚的人也能贡献意见？",
+      "title": "Twenty-two easy ways to power up your lab meetings",
+      "journal": "Nature",
+      "date": "2026-08-19",
+      "type": "职业专题",
+      "key": "d41586-026-02037-y",
+      "summary": "多位研究者分享了开组会的做法，包括给讨论留出会后书面交流的时间，也有人把文献讨论的一部分留给“还能怎么推进”。",
+      "application": "汇报前先收一个最希望同伴帮忙回答的问题。会后留一天收书面意见，下一次组会先看哪条建议改变了实验计划。",
+      "boundary": "报道汇集不同实验室的做法。具体效果要在自己的组里观察。",
+      "basis": "期刊公开报道及受访者节选",
+      "paired": "",
+      "book": "26701760",
+      "url": "https://www.nature.com/articles/d41586-026-02037-y",
+      "doi": "10.1038/d41586-026-02037-y"
+    },
+    {
+      "id": "replicate",
+      "group": "实验设计",
+      "role": "研究生",
+      "question": "同一块电极测三次，能算三个独立样本吗？",
+      "title": "Replication",
+      "journal": "Nature Methods",
+      "date": "2014-08-28",
+      "type": "统计专栏",
+      "key": "nmeth.3091",
+      "summary": "公开图注指出，不同重复测量对估计变异的贡献不同，忽视观测之间的依赖可能低估总体变异。",
+      "application": "如果要比较制备批次的差异，同一块电极的三次读数只能帮助了解该电极的重复测量波动。先列出独立制备的批次、电极数和每块测几次。",
+      "boundary": "为哪种结论计算样本量，取决于实验单位和研究设计。电极场景是本站举例。",
+      "basis": "期刊公开导语与图注，未据此声称通读全文",
+      "paired": "data",
+      "book": "26317334",
+      "url": "https://www.nature.com/articles/nmeth.3091",
+      "doi": "10.1038/nmeth.3091"
+    }
+  ],
+  "discovery": {
+    "attempted_at": "2026-12-16T10:21:37Z",
+    "window_days": 28,
+    "timezone": "America/New_York",
+    "start": "2026-11-19",
+    "end": "2026-12-16",
+    "sources": [
+      {
+        "journal": "Nature",
+        "ok": true,
+        "mode": "crossref",
+        "checked_at": "2026-12-16T10:21:09Z",
+        "last_full_check": "2026-12-16T10:21:09Z",
+        "scanned": 362
+      },
+      {
+        "journal": "Nature Methods",
+        "ok": true,
+        "mode": "crossref",
+        "checked_at": "2026-12-16T10:21:15Z",
+        "last_full_check": "2026-12-16T10:21:15Z",
+        "scanned": 75
+      },
+      {
+        "journal": "Nature Biotechnology",
+        "ok": true,
+        "mode": "crossref",
+        "checked_at": "2026-12-16T10:21:20Z",
+        "last_full_check": "2026-12-16T10:21:20Z",
+        "scanned": 23
+      },
+      {
+        "journal": "Nature Biomedical Engineering",
+        "ok": true,
+        "mode": "crossref",
+        "checked_at": "2026-12-16T10:21:25Z",
+        "last_full_check": "2026-12-16T10:21:25Z",
+        "scanned": 19
+      },
+      {
+        "journal": "Science",
+        "ok": true,
+        "mode": "crossref",
+        "checked_at": "2026-12-16T10:21:30Z",
+        "last_full_check": "2026-12-16T10:21:30Z",
+        "scanned": 163
+      },
+      {
+        "journal": "Science Advances",
+        "ok": true,
+        "mode": "crossref",
+        "checked_at": "2026-12-16T10:21:36Z",
+        "last_full_check": "2026-12-16T10:21:36Z",
+        "scanned": 330
+      }
+    ],
+    "items": [
+      {
+        "id": "craft-10.1038-d41586-026-04088-7",
+        "group": "组会与指导",
+        "journal": "Nature",
+        "date": "2026-12-15",
+        "title": "Power to the PhDs: early-career researchers must organize for greater research autonomy",
+        "doi": "10.1038/d41586-026-04088-7",
+        "url": "https://www.nature.com/articles/d41586-026-04088-7",
+        "checked_at": "2026-12-16T10:21:09Z"
+      },
+      {
+        "id": "craft-10.1038-s41592-026-03362-w",
+        "group": "图表与数据",
+        "journal": "Nature Methods",
+        "date": "2026-12-04",
+        "title": "Scientists should still avoid red–green",
+        "doi": "10.1038/s41592-026-03362-w",
+        "url": "https://www.nature.com/articles/s41592-026-03362-w",
+        "checked_at": "2026-12-16T10:21:15Z"
+      },
+      {
+        "id": "craft-10.1038-d41586-026-03884-5",
+        "group": "投稿与审稿",
+        "journal": "Nature",
+        "date": "2026-11-30",
+        "title": "The history of peer review is messy and modern",
+        "doi": "10.1038/d41586-026-03884-5",
+        "url": "https://www.nature.com/articles/d41586-026-03884-5",
+        "checked_at": "2026-12-16T10:21:09Z"
+      },
+      {
+        "id": "craft-10.1126-science.aee9867",
+        "group": "组会与指导",
+        "journal": "Science",
+        "date": "2026-11-26",
+        "title": "Advancing undergraduates’ skills for communicating science with the public",
+        "doi": "10.1126/science.aee9867",
+        "url": "https://www.science.org/doi/10.1126/science.aee9867",
+        "checked_at": "2026-12-16T10:21:30Z"
+      },
+      {
+        "id": "craft-10.1038-d41586-026-02752-6",
+        "group": "组会与指导",
+        "journal": "Nature",
+        "date": "2026-11-26",
+        "title": "Navigating grief in academia: ways to find balance",
+        "doi": "10.1038/d41586-026-02752-6",
+        "url": "https://www.nature.com/articles/d41586-026-02752-6",
+        "checked_at": "2026-12-16T10:21:09Z"
+      },
+      {
+        "id": "craft-10.1038-d41586-026-03542-w",
+        "group": "投稿与审稿",
+        "journal": "Nature",
+        "date": "2026-11-24",
+        "title": "Who did figure 3? Why scientists should make experimental contributions visible",
+        "doi": "10.1038/d41586-026-03542-w",
+        "url": "https://www.nature.com/articles/d41586-026-03542-w",
+        "checked_at": "2026-12-16T10:21:09Z"
+      },
+      {
+        "id": "craft-10.1038-d41586-026-03465-6",
+        "group": "组会与指导",
+        "journal": "Nature",
+        "date": "2026-11-20",
+        "title": "How to turn impostor syndrome into a superpower",
+        "doi": "10.1038/d41586-026-03465-6",
+        "url": "https://www.nature.com/articles/d41586-026-03465-6",
+        "checked_at": "2026-12-16T10:21:09Z"
+      }
+    ]
+  },
+  "reading_prompts": {
+    "10.1038/d41586-026-04088-7": {
+      "title": "Power to the PhDs: early-career researchers must organize for greater research autonomy",
+      "question": "博士生怎样争取在选题和研究安排上有更多自主权？"
+    },
+    "10.1038/s41592-026-03362-w": {
+      "title": "Scientists should still avoid red–green",
+      "question": "论文图中用红绿区分两组数据，哪些读者会看不出差别？"
+    },
+    "10.1038/d41586-026-03884-5": {
+      "title": "The history of peer review is messy and modern",
+      "question": "今天熟悉的同行评审制度是怎样形成的？"
+    },
+    "10.1126/science.aee9867": {
+      "title": "Advancing undergraduates’ skills for communicating science with the public",
+      "question": "怎样让本科生把一项研究讲给专业以外的人听？"
+    },
+    "10.1038/d41586-026-02752-6": {
+      "title": "Navigating grief in academia: ways to find balance",
+      "question": "经历丧失和悲伤时，怎样安排自己的科研工作？"
+    },
+    "10.1038/d41586-026-03542-w": {
+      "title": "Who did figure 3? Why scientists should make experimental contributions visible",
+      "question": "究竟是谁做了图 3 的实验，论文里能看出来吗？"
+    },
+    "10.1038/d41586-026-03465-6": {
+      "title": "How to turn impostor syndrome into a superpower",
+      "question": "总觉得自己不配取得眼前的成绩，怎样看待这种感受？"
+    }
+  }
+}

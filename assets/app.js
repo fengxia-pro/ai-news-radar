@@ -23,7 +23,9 @@ const state = {
   practiceView: "weekly",
   shelfData: null,
   shelfView: "douban",
-  shelfTopic: "",
+  shelfTopic: "featured",
+  craftFacet: "",
+  craftData: null,
   modelScoreData: null,
   modelScoreItems: [],
   statsAi: [],
@@ -191,7 +193,8 @@ const MODEL_SCORE_LEADERBOARD_URL = "https://www.vellum.ai/llm-leaderboard";
 const MODEL_SCORE_RESEARCH_IMAGE = "./assets/screenshots/research-first-principles-20260701.png";
 
 const SECTION_DEFS = [
-  { id: "grant_policy", label: "基金与科研" },
+  { id: "grant_policy", label: "国自然与政策" },
+  { id: "craft", label: "科研基本功" },
   { id: "research_ai", label: "AI 科研实践" },
   { id: "model_scores", label: "模型评分" },
   { id: "github_projects", label: "GitHub 开源项目" },
@@ -207,7 +210,7 @@ const SECTION_DEFS = [
 ];
 const SECTION_BY_ID = Object.fromEntries(SECTION_DEFS.map(section => [section.id, section]));
 const desks = [
-  { id:"funding", label:"基金与科研", sections:["grant_policy"],
+  { id:"funding", label:"基金与科研", sections:["grant_policy","craft"],
     icon:"M2 9 12 3l10 6H2Zm2 12h16M6 12v6m6-6v6m6-6v6" },
   { id:"practice", label:"科研用 AI", sections:["research_ai", "model_scores", "github_projects"],
     icon:"M9 3h6m-5 0v7L4 20q0 1 1 1h14q1 0 1-1l-6-10V3M8 15h8M18 6h4m-2-2v4" },
@@ -344,7 +347,7 @@ function renderStickySummary() {
     stickySummaryTextEl.textContent = `${fmtNumber(filteredCount)} 条 · 科研政策专题${filters.length ? ` · ${filters.join(" · ")}` : ""}`;
     return;
   }
-  if (["research_ai","grant_books"].includes(state.activeSection)) {
+  if (["research_ai","grant_books","craft"].includes(state.activeSection)) {
     stickySummaryTextEl.textContent = section.label + (query ? " · 搜索“" + query + "”" : "");
     return;
   }
@@ -596,6 +599,7 @@ function computeSiteStats(items) {
 }
 
 function currentSiteStats() {
+  if (state.activeSection === "craft") return [];
   if (state.activeSection === "research_ai") return computeSiteStats(researchAiItems());
   if (state.activeSection === "grant_policy") {
     return computeSiteStats(state.grantPolicyItems || []);
@@ -724,7 +728,7 @@ function navButton(label, current, count, select) {
 function selectReadingSection(sectionId, group = "", channel = "") {
   const desk = deskFor(sectionId);
   if (!desk) return;
-  if (desk !== deskFor(state.activeSection)) {
+  if (desk !== deskFor(state.activeSection) || (desk.id === "funding" && sectionId !== state.activeSection)) {
     searchInputEl.value = state.query = "";
     document.querySelector(".advanced-panel").open = false;
   }
@@ -734,7 +738,8 @@ function selectReadingSection(sectionId, group = "", channel = "") {
   }
   state.practiceView = "weekly";
   state.shelfView = "douban";
-  state.shelfTopic = "";
+  state.shelfTopic = "featured";
+  state.craftFacet = "";
   state.activeSection = sectionId;
   state.grantGroup = group;
   state.newsChannel = channel;
@@ -748,8 +753,10 @@ function readLocation() {
   const desk = deskFor(id);
   state.activeSection = desk ? id : "grant_policy";
   state.practiceView = id === "research_ai" && ["notes","reports"].includes(facet) ? facet : "weekly";
-  state.shelfView = id === "grant_books" && ["jd","notes"].includes(facet) ? facet : "douban";
-  state.shelfTopic = "";
+  const shelf = globalThis.TeacherShelf?.route?.(id === "grant_books" ? facet : "");
+  state.shelfView = shelf?.view || "douban";
+  state.shelfTopic = shelf?.topic || "";
+  state.craftFacet = id === "craft" && /^[a-z.]+$/.test(facet || "") ? facet : "";
   state.grantGroup = id === "grant_policy" && grantGroups.some(([key]) => key === facet) ? facet : "";
   state.newsChannel = desk?.id === "news" && ["hn","community","other"].includes(facet) ? facet : "";
 }
@@ -759,14 +766,25 @@ window.addEventListener("popstate", () => {
   searchInputEl.value = state.query = state.siteFilter = state.authorFilter = "";
   state.sourceTypeFilter = state.signalLevelFilter = sourceTypeSelectEl.value = signalLevelSelectEl.value = "";
   rerenderCurrentView();
+  if (["craft","grant_books"].includes(state.activeSection)) globalThis.RadarCraft?.reveal(newsListEl);
 });
+
+function syncStudyRoute() {
+  const reader = document.querySelector(".app-entry");
+  if (!reader) return;
+  const key = state.activeSection === "craft" ? state.craftFacet :
+    state.activeSection === "grant_books" ? globalThis.TeacherShelf?.facet?.(state.shelfView,state.shelfTopic) : "";
+  const route = ["craft","grant_books"].includes(state.activeSection) ? "#"+state.activeSection+(key?"/"+key:"") : "";
+  reader.setAttribute("href","./app/"+route);
+}
 
 function renderSectionTabs() {
   const desk = deskFor(state.activeSection);
   const news = desk.id === "news";
-  searchInputEl.placeholder = state.activeSection === "research_ai" ? "搜索作者、任务、出处" :
+  syncStudyRoute();
+  searchInputEl.placeholder = state.activeSection === "craft" ? "搜索科研问题、文章或期刊" : state.activeSection === "research_ai" ? "搜索作者、任务、出处" :
     state.activeSection === "grant_books" ? "搜索书名、作者、导读" : state.activeSection === "model_scores" ? "搜索模型或测试指标" : "搜索标题、来源";
-  document.querySelector(".advanced-panel").hidden = ["research_ai","grant_books","model_scores"].includes(state.activeSection);
+  document.querySelector(".advanced-panel").hidden = ["research_ai","grant_books","model_scores","craft"].includes(state.activeSection);
   document.getElementById("newsMode").hidden = !news;
   sourceTypeSelectEl.closest(".field").hidden = !news;
   signalLevelSelectEl.closest(".field").hidden = !news;
@@ -793,9 +811,22 @@ function renderSectionTabs() {
   function focusBranch() {
     sectionTabsEl.querySelector(".active").focus({preventScroll:true});
   }
+  const branches = document.getElementById("fundingSections");
+  branches.replaceChildren();
+  branches.hidden = desk.id !== "funding";
+  sectionTabsEl.hidden = state.activeSection === "craft";
   if (desk.id === "funding") {
+    for (const id of desk.sections) {
+      const button = navButton(SECTION_BY_ID[id].label, id === state.activeSection, null, () => {
+        selectReadingSection(id);
+        branches.querySelector(".active")?.focus({preventScroll:true});
+      });
+      button.dataset.section = id;
+      branches.append(button);
+    }
+    sectionTabsEl.setAttribute("aria-label","国自然与政策来源");
     const records = uniqueGrantLinks(state.grantPolicyItems);
-    for (const [key, label] of grantGroups) {
+    for (const [key, label] of sectionTabsEl.hidden ? [] : grantGroups) {
       const count = key ? records.filter(item => grantGroup(item) === key).length : records.length;
       if (!count && key === "other") continue;
       const button = navButton(label, state.grantGroup === key, count, () => {
@@ -855,6 +886,11 @@ function renderSectionFilterSelect() {
 }
 
 function renderSectionSummary(filteredItems = null) {
+  if (state.activeSection === "craft") {
+    if (sectionSummaryEl) sectionSummaryEl.textContent = "跟着 Nature、Science 及其子刊学做科研。";
+    renderStickySummary();
+    return;
+  }
   if (state.activeSection === "research_ai") {
     if (sectionSummaryEl) sectionSummaryEl.textContent = "研究者把哪一步交给 AI，又怎样核实结果？";
     renderStickySummary();
@@ -980,6 +1016,8 @@ function renderModeSwitch() {
   if (allDedupeLabelEl) allDedupeLabelEl.textContent = state.allDedup ? "去重开" : "去重关";
   if (state.activeSection === "grant_policy") {
     modeHintEl.textContent = "科研政策 · 按原文链接去重";
+  } else if (state.activeSection === "craft") {
+    modeHintEl.textContent = "按任务找方法 · 每日检索近期新文";
   } else if (state.activeSection === "grant_books") {
     modeHintEl.textContent = "豆瓣高分 · 京东好评 · 读书笔记";
   } else if (state.activeSection === "slow_professor") {
@@ -1006,6 +1044,7 @@ function renderModeSwitch() {
 }
 
 function listTitleText() {
+  if (state.activeSection === "craft") return "科研基本功";
   if (state.activeSection === "research_ai") return "全球学者的 AI 科研实践";
   const section = SECTION_BY_ID[state.activeSection] || SECTION_BY_ID.hot;
   if (state.activeSection === "grant_policy") return "按来源浏览";
@@ -1021,8 +1060,8 @@ function listTitleText() {
 
 function renderListSortTools() {
   if (!listSortToolsEl) return;
-  listSortToolsEl.hidden = state.activeSection === "model_scores" || state.activeSection === "grant_books";
-  if (state.activeSection === "model_scores" || state.activeSection === "grant_books") return;
+  listSortToolsEl.hidden = ["model_scores","grant_books","craft"].includes(state.activeSection);
+  if (["model_scores","grant_books","craft"].includes(state.activeSection)) return;
   const validSort = LIST_SORT_DEFS.some((item) => item.id === state.listSort);
   if (!validSort) state.listSort = "priority";
   listSortToolsEl.querySelectorAll("[data-sort]").forEach((button) => {
@@ -1112,6 +1151,7 @@ function modeItems() {
 }
 
 function sectionItems(items = modeItems(), sectionId = state.activeSection) {
+  if (sectionId === "craft") return [];
   if (sectionId === "research_ai") return researchAiItems();
   if (sectionId === "grant_policy") {
     return [...(state.grantPolicyItems || [])].sort((a, b) => timelineMs(b) - timelineMs(a));
@@ -2654,7 +2694,7 @@ function buildBoleFollowupPanel(rows, topCount, usesStories) {
 
 function renderBolePicks() {
   if (!bolePicksListEl || !bolePicksMetaEl) return;
-  if (["research_ai", "grant_books", "model_scores"].includes(state.activeSection)) {
+  if (["research_ai", "grant_books", "model_scores", "craft"].includes(state.activeSection)) {
     bolePicksWrapEl.hidden = true;
     return;
   }
@@ -3623,14 +3663,34 @@ function renderGrantBookList() {
     state.shelfTopic,state.query,renderGrantBookCard,(view,topic,focus)=>{
       state.shelfView=view;
       state.shelfTopic=topic;
-      readerLocation("grant_books",view,"douban");
+      readerLocation("grant_books",TeacherShelf.facet(view,topic),"");
+      syncStudyRoute();
       renderGrantBookList();
       newsListEl.querySelector(focus)?.focus({preventScroll:true});
     });
 }
 
+function renderCraftList() {
+  ++_renderListToken;
+  renderListSortTools();
+  renderSectionSummary();
+  if (!window.RadarCraft) {
+    newsListEl.replaceChildren(signalPart("p","empty","科研基本功组件未加载，请刷新页面。"));
+    resultCountEl.textContent = "";
+    return;
+  }
+  RadarCraft.draw(newsListEl,resultCountEl,state.craftData,state.shelfData,state.craftFacet,state.query,(key,part)=>{
+    state.craftFacet=key;
+    readerLocation("craft",key,"");
+    syncStudyRoute();
+    renderCraftList();
+    RadarCraft.focus(newsListEl,part);
+  });
+}
+
 function renderList() {
   if (state.waytoagiData) renderWaytoagi(state.waytoagiData);
+  if (state.activeSection === "craft") { renderCraftList(); return; }
   if (state.activeSection === "research_ai") { ++_renderListToken; renderResearchAiList(); return; }
   const token = ++_renderListToken; // Invalidate pending news renders even for special sections.
   if (state.activeSection === "grant_books") {
@@ -3678,7 +3738,7 @@ function renderList() {
 
 function rerenderCurrentView() {
   const advanced = document.querySelector(".advanced-panel");
-  if (advanced) advanced.hidden = ["research_ai","grant_books","model_scores"].includes(state.activeSection);
+  if (advanced) advanced.hidden = ["research_ai","grant_books","model_scores","craft"].includes(state.activeSection);
   state.boleExpanded = false;
   state.siteGroupsExpanded = false;
   renderSectionTabs();
@@ -4208,7 +4268,7 @@ async function loadModelScoreData() {
 }
 
 async function init() {
-  const [newsResult, waytoagiResult, statusResult, briefResult, storiesResult, grantsResult, grantBooksResult, slowProfessorResult, githubProjectsResult, modelScoresResult, notesResult, weeklyResult, archiveResult, shelfResult] = await Promise.allSettled([
+  const [newsResult, waytoagiResult, statusResult, briefResult, storiesResult, grantsResult, grantBooksResult, slowProfessorResult, githubProjectsResult, modelScoresResult, notesResult, weeklyResult, archiveResult, shelfResult, craftResult] = await Promise.allSettled([
     loadNewsData(),
     loadWaytoagiData(),
     loadSourceStatusData(),
@@ -4224,10 +4284,12 @@ async function init() {
     globalThis.RadarPractice?.fetchData("./data/research-ai-weekly.json"),
     globalThis.RadarPractice?.fetchData("./data/research-ai-practice.json"),
     globalThis.TeacherShelf?.load("./data/book-ratings.json"),
+    globalThis.RadarPractice?.fetchData("./data/research-craft.json"),
   ]);
   state.researchAiData = weeklyResult.value || null;
   state.practiceArchive = archiveResult.value || null;
   state.shelfData = shelfResult.value || null;
+  state.craftData = craftResult.value || null;
   if (notesResult.status === "fulfilled" && Array.isArray(notesResult.value?.items)) {
     state.grantNotes = new Map(notesResult.value.items.filter(n => n?.url && n.summary).map(n => [n.url, n]));
   }

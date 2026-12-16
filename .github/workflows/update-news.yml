@@ -111,6 +111,16 @@ jobs:
         continue-on-error: true
         run: python scripts/update_book_ratings.py
 
+      - name: Recheck teaching editions and discover highly rated books
+        timeout-minutes: 4
+        continue-on-error: true
+        run: python scripts/update_shelf_topics.py
+
+      - name: Check research practice journals and preserve editorial guides
+        timeout-minutes: 4
+        continue-on-error: true
+        run: python scripts/update_research_craft.py
+
       - name: Validate fresh snapshot before publishing
         run: |
           python - <<'PY'

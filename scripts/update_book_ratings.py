@@ -47,13 +47,15 @@ def daystamp():
 def fetch(url):
     # Only fixed, public listing pages. No authentication, challenges or private APIs.
     response = requests.get(url, headers=HEADERS, timeout=(4, 8), allow_redirects=False)
+    if response.status_code in (403, 429):
+        response.raise_for_status()
     if response.status_code != 200 or len(response.content) > 3000000:
         raise ValueError("listing unavailable")
     encoding = "gb18030" if re.search(br'charset=[ "]*gb(?:k|2312|18030)', response.content[:2500], re.I) else "utf-8"
     return BeautifulSoup(response.content.decode(encoding, "replace"), "html.parser")
 
 
-def douban_rows(page, topic, source):
+def douban_rows(page, topic, source, title_pattern=None):
     if not page.title or "豆瓣图书标签" not in page.title.get_text() or topic not in page.title.get_text():
         raise ValueError("wrong tag")
     rows, parsed = [], 0
@@ -79,7 +81,7 @@ def douban_rows(page, topic, source):
         parsed += 1
         if rating < THRESHOLDS["douban"] or count < MIN_COUNT or UNRELATED.search(title):
             continue
-        if not re.search(DOUBAN[topic], title, re.I):
+        if not re.search(title_pattern or DOUBAN[topic], title, re.I):
             continue
         sid = match.group(1)
         rows.append({"id": "douban-"+sid, "title": title, "edition": " · ".join([parts[0],parts[date_idx-1],parts[date_idx]]),

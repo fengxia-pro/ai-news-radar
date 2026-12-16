@@ -20,14 +20,15 @@ function context(extra = {}) {
     renderSectionSummary() {}, renderListSortTools() {}, ...extra});
 }
 
-for (const section of ['model_scores', 'grant_books']) {
+for (const section of ['model_scores', 'grant_books', 'craft']) {
   test(`pending news frame cannot overwrite ${section}`, () => {
     const frames = [];
     let displayed = '';
     const ctx = context({requestAnimationFrame: fn => frames.push(fn), getFilteredItems: () => [{}],
       currentFilterLabel: () => '', renderLoadingNotice() {}, sortItemsForList: x => x,
       renderSiteGroups() {displayed = 'news';}, renderModelScoreEmbed() {displayed = 'model_scores';},
-      renderGrantBookList() {displayed = 'grant_books';}});
+      renderGrantBookList() {displayed = 'grant_books';},
+      renderCraftList() {vm.runInContext('++_renderListToken',ctx);displayed = 'craft';}});
     vm.runInContext('let _renderListToken=0;\n' + extract('function renderList()', 'function rerenderCurrentView()'), ctx);
     vm.runInContext('renderList()', ctx);
     ctx.state.activeSection = section;
@@ -82,4 +83,27 @@ test('a new or renamed edition must not inherit a previous reading guide', () =>
   assert.equal(match(ratings, {id:'jd-3',title:guide.title}), null);
   assert.equal(match(ratings, {id:'jd-2',title:'文献综述（第三版）'}), null);
   assert.equal(match(null, guide), null);
+  const version = {...guide, isbn:'9781234567897'};
+  assert.equal(match({guides:new Map([[version.id,version]])},{...version,isbn:'9781234567880'}), null);
+});
+
+test('shelf topic and edition deep links round-trip without evaluating user input', () => {
+  const source = fs.readFileSync(path.join(__dirname, '../assets/teacher-shelf.js'),'utf8');
+  const api = vm.runInNewContext(source+'; window.TeacherShelf',{window:{}});
+  for(const tag of ['', 'story', 'marketing', 'self', 'students','methods','all','jd','notes','daily','book-26701760']) {
+    const {view,topic}=api.route(tag);
+    assert.equal(api.facet(view,topic),tag);
+  }
+  assert.equal(api.route('book-javascript:').topic,'featured');
+});
+
+test('invalid scores and duplicate discovery entries never inflate the edition count', () => {
+  const source = fs.readFileSync(path.join(__dirname, '../assets/teacher-shelf.js'),'utf8');
+  const api = vm.runInNewContext(source+'; window.TeacherShelf',{window:{}});
+  const b = {id:'douban-123',title:'教材',count:100,score:8.5};
+  const t = {topic:'研究方法',platform:'douban',ok:true,books:[b],checked_at:'2026-12-16T01:00:00Z'};
+  const data = {thresholds:{douban:8.5,daily:8.5,jd:98}, min_count:100,topics:[
+    {...t,platform:'daily'},t,{...t,books:[b,{...b,id:'x',count:99},{...b,id:'y',score:8.4}]}]};
+  assert.equal(api.counts(data).douban,1);
+  assert.equal(api.featured(data)[0].id,b.id);
 });
