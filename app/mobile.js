@@ -2,7 +2,7 @@ const $=s=>document.querySelector(s), paths={
 home:'M3 10l9-7 9 7v11h-6v-7H9v7H3z',book:'M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5q-6-2-10 1v15',grant:'M2 9l10-6 10 6H2zm3 3v6m5-6v6m4-6v6m5-6v6M2 21h20',save:'M5 3h14v18l-7-5-7 5z',grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',refresh:'M20 11a8 8 0 1 0-2 7M20 4v7h-7',help:'M12 3v12m-5-5 5 5 5-5M3 15v6h18v-6',search:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0m-2 5 6 6'};
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[k]+'"/></svg>';
 for(const k of ['refresh','help','glass'])$('#'+k).innerHTML=icon(k==='glass'?'search':k);
-const titles=['今日资讯','科研人员如何用AI','国自然与科研政策','模型评分','慢教授的科研江湖','GitHub 项目','我的收藏'],files=['latest-24h','research-ai-weekly','latest-grants-24h','model-scores','latest-slow-professor-7d','github-projects'];
+const titles=['今日资讯','全球学者的 AI 科研实践','国自然与科研政策','模型评分','慢教授的科研江湖','GitHub 项目','我的收藏','高校教师书架'],files=['latest-24h','research-ai-weekly','latest-grants-24h','model-scores','latest-slow-professor-7d','github-projects'];
 const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const link=x=>/^https?:\/\//i.test(x.url)?'<a target="_blank" rel="noopener noreferrer" href="'+esc(x.url)+'">':'<a>';
 const date=x=>x?new Date(x).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}):'';
@@ -12,8 +12,100 @@ try{saved=JSON.parse(localStorage.getItem('radarSaved')||'[]')}catch{}
 const key=x=>x.id||x.url;
 let category='';
 const cats={'':'全部',research_paper:'研究',model_release:'模型',agent_workflow:'智能体',developer_tool:'开发'};
+const routes=['hot','research_ai','grant_policy','model_scores','slow_professor','github_projects','saved','grant_books'];
+let practiceId='weekly',shelfId='douban',shelfTopic='',week,archive,ratings,notes,scores,pending=false;
+function currentRoute(push=false) {
+ const facet=tab===1&&practiceId!=='weekly'?practiceId:tab===7&&shelfId!=='douban'?shelfId:'';
+ const hash='#'+routes[tab]+(facet?'/'+facet:'');
+ if(hash!==location.hash)history[push?'pushState':'replaceState'](null,'',hash);
+}
+function openRoute(){
+ const [section,facet]=location.hash.slice(1).split('/');
+ const t=Math.max(0,routes.indexOf(section));
+ practiceId=['notes','reports'].includes(facet)?facet:'weekly';
+ shelfId=['jd','notes'].includes(facet)?facet:'douban';
+ shelfTopic='';load(t);
+}
+function saveButton(x,i){
+ const btn=document.createElement('button'),on=saved.some(y=>key(y)===key(x));
+ btn.className='save'+(on?' on':'');btn.type='button';btn.setAttribute('aria-pressed',String(on));
+ btn.setAttribute('aria-label',on?'取消收藏':'收藏');btn.dataset.i=i;btn.innerHTML=icon('save');
+ return btn;
+}
+function visual(path,alt) {
+ const a=document.createElement('a');a.className='mobile-funding-visual';
+ a.href=path;a.target='_blank';a.rel='noopener noreferrer';
+ const img=document.createElement('img');img.src=path;img.alt=alt;img.decoding='auto';img.fetchPriority='high';
+ const label=document.createElement('span');label.textContent='查看完整原图 ↗';a.append(img,label);return a;
+}
+function mobileNote(x){
+ const card=document.createElement('article');card.className='grant-book-card';
+ const fields=[x.gate_decision,x.authors,x.publisher,x.published_date,x.isbn?'ISBN '+x.isbn:''].filter(Boolean);
+ card.innerHTML='<div class="grant-book-card-head">'+esc(fields.join(' · '))+'</div><h3>'+esc(x.title)+'</h3><p class="grant-book-conclusion">'+esc((x.one_sentence_conclusion||'').replace(/^建议(?:先读局部|继续深读|暂不深读)[：:]\s*/,''))+'</p>';
+ const details=document.createElement('details');details.className='shelf-fold';
+ details.innerHTML='<summary>展开阅读建议</summary>';
+ for(const [label,value] of [['适合谁',x.fit],['先读什么',x.first_reading_route],['阅读依据',x.evidence_boundary]]){
+  if(value)details.insertAdjacentHTML('beforeend','<p><b>'+label+'</b>　'+esc(value)+'</p>');
+ }
+ if(x.deep_read_available&&x.deep_read_framework){
+  for(const [k,label] of Object.entries({plain_logic:'核心逻辑',core_claim:'核心论点',logic_chain:'逻辑链',chapter_function_map:'章节安排',key_mechanisms:'关键机制',original_evidence:'原书证据',method_translation:'方法建议',inference_advice:'推断建议',reading_questions:'阅读问题'})){
+   const v=x.deep_read_framework[k];
+   if(v)details.insertAdjacentHTML('beforeend','<p><b>'+label+'</b>　'+esc(Array.isArray(v)?v.join('　'):v)+'</p>');
+  }
+ }
+ if(x.source_url)details.insertAdjacentHTML('beforeend',link({url:x.source_url})+'查看书目来源 ↗</a>');
+ card.append(details);return card;
+}
+function drawScores(q){
+ const shown=(scores?.research_metrics||[]).filter(m=>[m.title,m.label,m.why,...m.items.map(x=>x.model)].join(' ').toLowerCase().includes(q));
+ const list=$('#list');list.replaceChildren();filtered=[];
+ $('#count').textContent=shown.length+' 个指标';
+ $('#empty').hidden=!!shown.length;$('#empty').textContent=q?'没有匹配的模型或指标。':'指标暂不可用。';
+ $('#readingVisual').hidden=!!q;
+ for(const m of shown){
+  const node=document.createElement('article');node.className='mobile-score-card';
+  const day=stamp=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai'}).format(new Date(stamp));
+  const old=m.refresh_status?.ok===false;
+  const failed=scores.refresh_status?.ok===false || Date.now()-Date.parse(m.generated_at)>36*3600000;
+  const when=m.generated_at?day(m.generated_at):'日期待核';
+  const note=old?'历史数据 · '+when+'（北京） · '+(m.refresh_status?.error||'原榜暂无同版成绩'):(failed?'上次采集 ':'采集于 ')+when+' · 北京时间';
+  node.innerHTML='<small>'+esc(m.label)+'</small><h3>'+esc(m.title)+'</h3><p>'+esc(m.why)+'</p><p class="score-date'+(old||failed?' retained':'')+'">'+esc(note)+'</p>';
+  for(const [index,item] of m.items.entries()){
+   const record=scores.items.find(r=>r.id==='vellum-'+m.id+'-'+(index+1));
+   const pos=m.items.findIndex(other=>other.score===item.score)+1;
+   const row=document.createElement('div');row.className='m-score-row';
+   row.innerHTML=link({url:item.source_url||m.source_url||scores.source_url})+pos+'. '+esc(item.model)+'</a><strong>'+esc(item.score)+'%</strong>';
+   if(record)row.append(saveButton(record,filtered.push(record)-1));
+   node.append(row);
+  }
+  list.append(node);
+ }
+}
+function drawReader(q) {
+ const list=$('#list');
+ $('#more').hidden=true;$('#empty').hidden=true;
+ if(tab===3){drawScores(q);return}
+ if(tab===7){
+  TeacherShelf.draw(list,$('#count'),ratings,notes,shelfId,shelfTopic,q,mobileNote,(id,topic,focus)=>{
+   shelfId=id;shelfTopic=topic;currentRoute(true);draw();list.querySelector(focus)?.focus({preventScroll:true});
+  });return;
+ }
+ const rp=RadarPractice, series=rp.groups(week,archive,q);
+ const active=series[practiceId];
+ filtered=active||[];
+ const note=document.createElement('p');note.className='practice-caption';note.textContent=rp.intro(practiceId,week,archive);
+ list.replaceChildren(rp.navigation(series,practiceId,id=>{
+  practiceId=id;currentRoute(true);draw();list.querySelector('[data-practice][aria-pressed=true]')?.focus({preventScroll:true});
+ }),note);
+ $('#count').textContent=active?active.length+' 篇':'暂不可用';
+ if(!filtered.length){$('#empty').hidden=false;$('#empty').textContent=rp.emptyMessage(series,practiceId,q)}
+ filtered.forEach((x,i)=>list.append(rp.card(x,archive,saveButton(x,i))));
+}
+
 function draw(){
  const q=$('#query').value.trim().toLowerCase();
+ if(pending)return;
+ if([1,3,7].includes(tab)){drawReader(q);return}
  const hero=$('.hero');if(hero){hero.hidden=!!(q||category);const on=saved.some(y=>key(y)===key(items[0]));hero.querySelector('.save').classList.toggle('on',on);hero.querySelector('.save').setAttribute('aria-pressed',String(on));hero.querySelector('.save').setAttribute('aria-label',on?'取消收藏':'收藏')}
  filtered=items.filter(x=>(!category||category===x.ai_label)&&[x.title,title(x),source(x),x.summary,x.task].join(' ').toLowerCase().includes(q));
  $('#count').textContent=filtered.length+(tab===1?' 篇':' 条');
@@ -28,32 +120,44 @@ function draw(){
 }
 async function load(t,reset=true){
  category='';const v=++version;tab=t;limit=15;if(reset){$('#query').value='';scrollTo(0,0)}
- $('nav').innerHTML=['今日','科研 AI','国自然','更多','收藏'].map((n,i)=>'<button data-t="'+[0,1,2,3,6][i]+'" class="'+((t===6?4:Math.min(t,3))===i?'on':'')+'">'+icon(['home','book','grant','grid','save'][i])+n+'</button>').join('');
- $('#chips').innerHTML=t>=3&&t<=5?[3,4,5].map((j,i)=>'<button data-t="'+j+'" class="'+(t===j?'on':'')+'">'+['模型评分','公号文章','GitHub'][i]+'</button>').join(''):'';
+ $('nav').innerHTML=['今日','AI 科研实践','国自然','更多','收藏'].map((n,i)=>'<button data-t="'+[0,1,2,3,6][i]+'" class="'+((t===6?4:Math.min(t,3))===i?'on':'')+'">'+icon(['home','book','grant','grid','save'][i])+n+'</button>').join('');
+ $('#chips').innerHTML=(t>=3&&t<=5||t===7)?[3,4,5,7].map((j,i)=>'<button data-t="'+j+'" class="'+(t===j?'on':'')+'">'+['模型评分','公号文章','GitHub','教师书架'][i]+'</button>').join(''):'';
  if(!t)$('#chips').innerHTML=Object.entries(cats).map(([k,n])=>'<button data-cat="'+k+'" class="'+(k?'':'on')+'">'+n+'</button>').join('');
- $('#heading').textContent=titles[t];$('#notice').textContent='';$('#feature').innerHTML='';items=[];draw();$('#empty').textContent='正在加载…';
- if(t===6){items=saved;draw();return}
+ $('#heading').textContent=titles[t];$('#notice').textContent='';$('#feature').innerHTML='';$('#readingVisual').replaceChildren();$('#readingVisual').hidden=false;items=[];filtered=[];pending=true;$('#list').replaceChildren();$('#count').textContent='';$('#more').hidden=true;$('#empty').hidden=false;$('#empty').textContent='正在加载…';
+ $('#query').placeholder=t===7?'搜索书名、作者、导读':t===1?'搜索作者、任务、出处':t===3?'搜索模型或测试指标':'搜索当前栏目';
+ if(t===2)$('#readingVisual').append(visual('../assets/images/grant-policy-research-path-light-20260701.png','如何找寻科学问题？要明白国家研究方向从哪儿来'));
+ if(t===3)$('#readingVisual').append(visual('../assets/screenshots/research-first-principles-20260701.png','研究生14大学科科研的第一性原理'));
+ if(t===6){items=saved;pending=false;draw();return}
  try{
+ if(t===1||t===7) {
+  const [a,b]=await Promise.allSettled(t===1?
+   [RadarPractice.fetchData('../data/research-ai-weekly.json'),RadarPractice.fetchData('../data/research-ai-practice.json')]:
+   [TeacherShelf.load('../data/book-ratings.json'),RadarPractice.fetchData('../data/grant-books.json')]);
+  if(v!==version)return;
+  if(t===1){week=a.value;archive=b.value}else{ratings=a.value;notes=b.value}
+  if(a.value?.cached||b.value?.cached)$('#notice').textContent='当前使用了离线保存的内容，请留意各栏核验日期。';
+  pending=false;draw();return;
+ }
  const r=await fetch('../data/'+files[t]+'.json',{cache:'no-store',signal:AbortSignal.timeout?.(20000)});
  if(!r.ok)throw Error();const d=await r.json();if(v!==version)return;
  items=d.items;if(!Array.isArray(items))throw Error();
+ if(t===2){const known=new Set();items=items.filter(x=>{if(!x.url)return true;if(known.has(x.url))return false;known.add(x.url);return true})}
  let stamp='更新于 '+date(d.generated_at)+' · 本地时间';
- if(t===1){
- const day=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York'}).format(new Date());
- items=items.filter(x=>x.reviewed&&x.published_date<=day&&Date.parse(day)-Date.parse(x.published_date)<7*86400000).sort((a,b)=>b.published_date.localeCompare(a.published_date));
- stamp='近七天精选 · 最近检索 '+d.reviewed_at}
- if(t===3)stamp='榜单标注 '+d.updated_label+' · 采集于 '+date(d.generated_at);
+ if(t===3){scores=d;stamp='原榜标注 '+(d.updated_label||'暂无日期')+' · 同版比较 · 历史成绩单独标明'}
  if(t===4)stamp='慢老师文章存档';
  if(r.headers.has('X-Radar-Cache'))$('#notice').textContent='暂时无法联网，当前显示上次保存的内容。';
  if(!t&&Date.now()-Date.parse(d.generated_at)>86400000)$('#notice').textContent+=' 新闻已超过24小时未更新。';
  if(!t&&items.length){const x=items[0];$('#feature').innerHTML='<section class="hero"><div class="row"><b>今日关注　/　24 H</b><button class="save" data-i="0">'+icon('save')+'</button></div>'+link(x)+'<h2>'+esc(title(x))+'</h2></a><div class="row"><span>'+esc(source(x))+'</span>'+link(x)+'<strong>↗</strong></a></div></section>'}
- $('#feature').insertAdjacentHTML('beforeend','<div class="muted stamp">'+esc(stamp)+'</div>');draw()
+ (t===2||t===3?$('#readingVisual'):$('#feature')).insertAdjacentHTML('beforeend','<div class="muted stamp">'+esc(stamp)+'</div>');pending=false;draw()
  }catch{if(v===version){$('#empty').hidden=false;$('#empty').textContent='栏目暂时无法加载，请联网后点右上角刷新。'}}
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.dataset.cat!==undefined){category=b.dataset.cat;document.querySelectorAll('[data-cat]').forEach(el=>el.classList.toggle('on',el===b));limit=15;draw()}
- if(b.dataset.t!==undefined)load(+b.dataset.t);
+ if(b.dataset.t!==undefined){
+  if(+b.dataset.t!==tab){practiceId='weekly';shelfId='douban';shelfTopic=''}
+  load(+b.dataset.t);currentRoute(true);
+ }
  if(b.dataset.i!==undefined){
  const x=filtered[+b.dataset.i],on=b.classList.contains('on'),next=on?saved.filter(y=>key(y)!==key(x)):[x,...saved];
  try{localStorage.setItem('radarSaved',JSON.stringify(next));saved=next}catch{$('#notice').textContent='设备无法保存收藏，请检查浏览器存储空间。';return}
@@ -66,4 +170,5 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent
 $('#install').onclick=async()=>{await promptEvent.prompt();$('#install').hidden=true};
 if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{$('#notice').textContent='离线功能暂不可用。'});
 let hiddenAt=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)hiddenAt=Date.now();else if(Date.now()-hiddenAt>1800000)load(tab,false)});
-load(0);
+window.addEventListener('popstate',openRoute);
+openRoute();

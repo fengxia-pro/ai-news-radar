@@ -35,6 +35,8 @@
     <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" sizes="180x180" />
     <link rel="manifest" href="./site.webmanifest" />
     <link rel="stylesheet" href="./assets/styles.css?v=signals-20261215b" />
+    <link rel="stylesheet" href="./assets/research-practice.css?v=practice-20261215" />
+    <link rel="stylesheet" href="./assets/teacher-shelf.css?v=books-20261215" />
   </head>
   <body>
     <main class="shell">
@@ -185,28 +187,31 @@
         <div id="waytoagiList" class="waytoagi-list"></div>
       </section>
 
-      <details class="grant-policy-wrap" id="grantPolicyWrap" hidden>
-        <summary class="grant-policy-head">
-          <strong>科研路径图与国内外信息源</strong>
+      <section class="grant-policy-wrap" id="grantPolicyWrap" aria-labelledby="fundingTitle" hidden>
+        <div class="grant-policy-head funding-visual-title">
+          <div><small>RESEARCH FUNDING RADAR</small><h2 id="fundingTitle">国自然 / 科研政策</h2></div>
           <span id="grantPolicyUpdatedAt">专题数据待生成</span>
-        </summary>
+        </div>
         <figure class="grant-policy-visual">
-          <img
-            src="assets/images/grant-policy-research-path-light-20260701.png"
-            loading="lazy" alt="计划性科研路径：从高层次规划研讨、酝酿阶段、国家基金指南到顶刊 SCI 的流程图"
-            decoding="async"
-          />
+          <a href="./assets/images/grant-policy-research-path-light-20260701.png" target="_blank" rel="noopener noreferrer">
+            <img src="./assets/images/grant-policy-research-path-light-20260701.png" width="1146" height="640" loading="lazy" decoding="async"
+              alt="如何找寻科学问题？要明白国家研究方向从哪儿来。从顶层设计、酝酿阶段、指南公开发布到成果发布。" />
+            <span>查看完整原图 ↗</span>
+          </a>
         </figure>
-        <div id="grantPolicyMeta" class="grant-policy-meta"></div>
-        <div class="grant-policy-block">
-          <h3>公开信息源</h3>
-          <div id="grantPolicySources" class="grant-source-grid"></div>
-        </div>
-        <div class="grant-policy-block">
-          <h3>国际对标入口</h3>
-          <div id="grantPolicyReference" class="grant-reference-grid"></div>
-        </div>
-      </details>
+        <details class="grant-references">
+          <summary>国内外科研信息源</summary>
+          <div id="grantPolicyMeta" class="grant-policy-meta"></div>
+          <div class="grant-policy-block">
+            <h3>公开信息源</h3>
+            <div id="grantPolicySources" class="grant-source-grid"></div>
+          </div>
+          <div class="grant-policy-block">
+            <h3>国际对标入口</h3>
+            <div id="grantPolicyReference" class="grant-reference-grid"></div>
+          </div>
+        </details>
+      </section>
 
       <section class="list-wrap">
         <div class="list-head">
@@ -241,6 +246,8 @@
 
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" integrity="sha384-HOvlOYPIs/zjoIkWUGXkVmXsjr8GuZLV+Q+rcPwmJOVZVpvTSXQChiN4t9Euv9Vc" crossorigin="anonymous" defer></script>
     <script src="./assets/motion.js?v=ui-loading-compact-0701a" defer></script>
-    <script src="./assets/app.js?v=signals-20261215b" defer></script>
+    <script src="./assets/research-practice.js?v=practice-20261215" defer></script>
+    <script src="./assets/teacher-shelf.js?v=books-20261215" defer></script>
+    <script src="./assets/app.js?v=practice-20261215" defer></script>
   </body>
 </html>

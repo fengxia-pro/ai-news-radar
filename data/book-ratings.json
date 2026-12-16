@@ -1,0 +1,429 @@
+{
+  "schema_version": 1,
+  "attempted_at": "2026-12-16T03:13:20Z",
+  "thresholds": {
+    "douban": 8.5,
+    "jd": 98
+  },
+  "min_count": 100,
+  "topics": [
+    {
+      "topic": "学术写作",
+      "platform": "douban",
+      "sources": [
+        "https://book.douban.com/tag/%E5%AD%A6%E6%9C%AF%E5%86%99%E4%BD%9C?type=S"
+      ],
+      "ok": true,
+      "checked_at": "2026-12-16T03:13:12Z",
+      "books": [
+        {
+          "id": "douban-10567201",
+          "title": "Writing Science · How to Write Papers That Get Cited and Proposals That Get Funded",
+          "edition": "Joshua Schimel · Oxford University Press · 2011-11-29",
+          "score": 9.8,
+          "count": 315,
+          "count_display": "315 人评价",
+          "url": "https://book.douban.com/subject/10567201/",
+          "source": "https://book.douban.com/tag/%E5%AD%A6%E6%9C%AF%E5%86%99%E4%BD%9C?type=S"
+        },
+        {
+          "id": "douban-4473481",
+          "title": "Science Research Writing · A Guide for Non-Native Speakers of English",
+          "edition": "Glasman-Deal Hilary、希拉里·格拉斯曼-蒂欧 · Imperial College Press · 2010-12-18",
+          "score": 9.5,
+          "count": 359,
+          "count_display": "359 人评价",
+          "url": "https://book.douban.com/subject/4473481/",
+          "source": "https://book.douban.com/tag/%E5%AD%A6%E6%9C%AF%E5%86%99%E4%BD%9C?type=S"
+        },
+        {
+          "id": "douban-26337833",
+          "title": "学术期刊论文写作必修课",
+          "edition": "温迪·劳拉·贝尔彻 · 教育科学出版社 · 2015-2",
+          "score": 9.3,
+          "count": 254,
+          "count_display": "254 人评价",
+          "url": "https://book.douban.com/subject/26337833/",
+          "source": "https://book.douban.com/tag/%E5%AD%A6%E6%9C%AF%E5%86%99%E4%BD%9C?type=S"
+        },
+        {
+          "id": "douban-3289337",
+          "title": "Academic Vocabulary in Use with Answers",
+          "edition": "Michael McCarthy、Felicity O'Dell · Cambridge University Press · 2008-1-21",
+          "score": 9.3,
+          "count": 101,
+          "count_display": "101 人评价",
+          "url": "https://book.douban.com/subject/3289337/",
+          "source": "https://book.douban.com/tag/%E5%AD%A6%E6%9C%AF%E5%86%99%E4%BD%9C?type=S"
+        },
+        {
+          "id": "douban-26895836",
+          "title": "不发表 就出局",
+          "edition": "李连江 · 中国政法大学出版社 · 2016-10-1",
+          "score": 9.1,
+          "count": 2097,
+          "count_display": "2,097 人评价",
+          "url": "https://book.douban.com/subject/26895836/",
+          "source": "https://book.douban.com/tag/%E5%AD%A6%E6%9C%AF%E5%86%99%E4%BD%9C?type=S"
+        }
+      ]
+    },
+    {
+      "topic": "科研",
+      "platform": "douban",
+      "sources": [
+        "https://book.douban.com/tag/%E7%A7%91%E7%A0%94?type=S"
+      ],
+      "ok": true,
+      "checked_at": "2026-12-16T03:13:14Z",
+      "books": [
+        {
+          "id": "douban-2265256",
+          "title": "Advice for a Young Investigator",
+          "edition": "Santiago Ramón y Cajal · A Bradford Book · 1999-2-26",
+          "score": 9.3,
+          "count": 100,
+          "count_display": "100 人评价",
+          "url": "https://book.douban.com/subject/2265256/",
+          "source": "https://book.douban.com/tag/%E7%A7%91%E7%A0%94?type=S"
+        },
+        {
+          "id": "douban-20284332",
+          "title": "学术研究，你的成功之道 · 献给奋斗在科学工程领域的人们",
+          "edition": "凌晓峰、杨强 · 清华大学出版社 · 2012-11",
+          "score": 9.0,
+          "count": 257,
+          "count_display": "257 人评价",
+          "url": "https://book.douban.com/subject/20284332/",
+          "source": "https://book.douban.com/tag/%E7%A7%91%E7%A0%94?type=S"
+        },
+        {
+          "id": "douban-36288429",
+          "title": "带一本书去读研 · 研究生关键学术技能快速入门",
+          "edition": "[美] 扎卡里·肖尔 · 新华出版社 · 2023-2",
+          "score": 8.9,
+          "count": 891,
+          "count_display": "891 人评价",
+          "url": "https://book.douban.com/subject/36288429/",
+          "source": "https://book.douban.com/tag/%E7%A7%91%E7%A0%94?type=S"
+        },
+        {
+          "id": "douban-35703173",
+          "title": "做研究是有趣的 · 给学术新人的科研入门笔记",
+          "edition": "刀熊 · 中国政法大学出版社 · 2022-1",
+          "score": 8.9,
+          "count": 723,
+          "count_display": "723 人评价",
+          "url": "https://book.douban.com/subject/35703173/",
+          "source": "https://book.douban.com/tag/%E7%A7%91%E7%A0%94?type=S"
+        },
+        {
+          "id": "douban-2372323",
+          "title": "科学研究的艺术",
+          "edition": "(英)贝弗里奇、威廉·贝弗里奇 · 科学出版社 · 1979",
+          "score": 8.9,
+          "count": 211,
+          "count_display": "211 人评价",
+          "url": "https://book.douban.com/subject/2372323/",
+          "source": "https://book.douban.com/tag/%E7%A7%91%E7%A0%94?type=S"
+        }
+      ]
+    },
+    {
+      "topic": "研究方法",
+      "platform": "douban",
+      "sources": [
+        "https://book.douban.com/tag/%E7%A0%94%E7%A9%B6%E6%96%B9%E6%B3%95?type=S"
+      ],
+      "ok": true,
+      "checked_at": "2026-12-16T03:13:16Z",
+      "books": [
+        {
+          "id": "douban-22277048",
+          "title": "回归分析",
+          "edition": "谢宇 · 社会科学文献出版社 · 2013-3",
+          "score": 9.6,
+          "count": 170,
+          "count_display": "170 人评价",
+          "url": "https://book.douban.com/subject/22277048/",
+          "source": "https://book.douban.com/tag/%E7%A0%94%E7%A9%B6%E6%96%B9%E6%B3%95?type=S"
+        },
+        {
+          "id": "douban-26789650",
+          "title": "大众传播学研究方法导论（第二版）",
+          "edition": "陈阳 · 中国人民大学出版社 · 2015-9-1",
+          "score": 9.4,
+          "count": 250,
+          "count_display": "250 人评价",
+          "url": "https://book.douban.com/subject/26789650/",
+          "source": "https://book.douban.com/tag/%E7%A0%94%E7%A9%B6%E6%96%B9%E6%B3%95?type=S"
+        },
+        {
+          "id": "douban-26883575",
+          "title": "The Craft of Research, Fourth Edition",
+          "edition": "Wayne C. Booth、Gregory G. Colomb、Joseph M. Williams、Joseph Bizup、William T. FitzGerald · University Of Chicago Press · 2016-10-18",
+          "score": 9.4,
+          "count": 120,
+          "count_display": "120 人评价",
+          "url": "https://book.douban.com/subject/26883575/",
+          "source": "https://book.douban.com/tag/%E7%A0%94%E7%A9%B6%E6%96%B9%E6%B3%95?type=S"
+        },
+        {
+          "id": "douban-3149410",
+          "title": "词学研究方法十讲",
+          "edition": "王兆鹏 · 北京大学出版社 · 2008-6",
+          "score": 9.3,
+          "count": 145,
+          "count_display": "145 人评价",
+          "url": "https://book.douban.com/subject/3149410/",
+          "source": "https://book.douban.com/tag/%E7%A0%94%E7%A9%B6%E6%96%B9%E6%B3%95?type=S"
+        },
+        {
+          "id": "douban-20492544",
+          "title": "社会学方法与定量研究",
+          "edition": "谢宇 · 社会科学文献出版社 · 2012-12",
+          "score": 9.2,
+          "count": 146,
+          "count_display": "146 人评价",
+          "url": "https://book.douban.com/subject/20492544/",
+          "source": "https://book.douban.com/tag/%E7%A0%94%E7%A9%B6%E6%96%B9%E6%B3%95?type=S"
+        }
+      ]
+    },
+    {
+      "topic": "统计学",
+      "platform": "douban",
+      "sources": [
+        "https://book.douban.com/tag/%E7%BB%9F%E8%AE%A1%E5%AD%A6?type=S"
+      ],
+      "ok": true,
+      "checked_at": "2026-12-16T03:13:18Z",
+      "books": [
+        {
+          "id": "douban-20536852",
+          "title": "Mastering 'Metrics · The Path from Cause to Effect",
+          "edition": "Joshua D. Angrist、Jörn-Steffen Pischke · Princeton University Press · 2014-12-21",
+          "score": 9.7,
+          "count": 122,
+          "count_display": "122 人评价",
+          "url": "https://book.douban.com/subject/20536852/",
+          "source": "https://book.douban.com/tag/%E7%BB%9F%E8%AE%A1%E5%AD%A6?type=S"
+        },
+        {
+          "id": "douban-26842322",
+          "title": "行为科学统计精要（第8版）",
+          "edition": "[美] 弗雷德里克·J. 格雷维特、[美] 拉里·B. 瓦尔诺 · 中国人民大学出版社 · 2016-4-1",
+          "score": 9.6,
+          "count": 576,
+          "count_display": "576 人评价",
+          "url": "https://book.douban.com/subject/26842322/",
+          "source": "https://book.douban.com/tag/%E7%BB%9F%E8%AE%A1%E5%AD%A6?type=S"
+        },
+        {
+          "id": "douban-36140702",
+          "title": "行为科学统计 · 原书第9版",
+          "edition": "[美] Frederick J Gravetter、[美] Larry B. Wallnau · 机械工业出版社 · 2023-1",
+          "score": 9.6,
+          "count": 113,
+          "count_display": "113 人评价",
+          "url": "https://book.douban.com/subject/36140702/",
+          "source": "https://book.douban.com/tag/%E7%BB%9F%E8%AE%A1%E5%AD%A6?type=S"
+        },
+        {
+          "id": "douban-3996242",
+          "title": "数理统计学教程",
+          "edition": "陈希孺 · 中国科学技术大学出版社 · 2009-7-1",
+          "score": 9.5,
+          "count": 188,
+          "count_display": "188 人评价",
+          "url": "https://book.douban.com/subject/3996242/",
+          "source": "https://book.douban.com/tag/%E7%BB%9F%E8%AE%A1%E5%AD%A6?type=S"
+        },
+        {
+          "id": "douban-2201479",
+          "title": "概率论与数理统计",
+          "edition": "陈希孺 · 中国科学技术大学出版社 · 2009-2",
+          "score": 9.4,
+          "count": 1301,
+          "count_display": "1,301 人评价",
+          "url": "https://book.douban.com/subject/2201479/",
+          "source": "https://book.douban.com/tag/%E7%BB%9F%E8%AE%A1%E5%AD%A6?type=S"
+        }
+      ]
+    },
+    {
+      "topic": "教学",
+      "platform": "douban",
+      "sources": [
+        "https://book.douban.com/tag/%E6%95%99%E5%AD%A6?type=S"
+      ],
+      "ok": true,
+      "checked_at": "2026-12-16T03:13:20Z",
+      "books": [
+        {
+          "id": "douban-30199746",
+          "title": "教学七律",
+          "edition": "约翰·格里高利 · 团结出版社 · 2018-2",
+          "score": 9.4,
+          "count": 133,
+          "count_display": "133 人评价",
+          "url": "https://book.douban.com/subject/30199746/",
+          "source": "https://book.douban.com/tag/%E6%95%99%E5%AD%A6?type=S"
+        },
+        {
+          "id": "douban-27177467",
+          "title": "教学机智 · 教育智慧的意蕴",
+          "edition": "[加] 马克斯·范梅南 · 教育科学出版社 · 2014-12",
+          "score": 9.0,
+          "count": 116,
+          "count_display": "116 人评价",
+          "url": "https://book.douban.com/subject/27177467/",
+          "source": "https://book.douban.com/tag/%E6%95%99%E5%AD%A6?type=S"
+        },
+        {
+          "id": "douban-20285243",
+          "title": "聪明教学7原理 · 基于学习科学的教学策略",
+          "edition": "[美] 苏珊·A.安布罗斯 · 华东师范大学出版社 · 2012-11",
+          "score": 8.9,
+          "count": 273,
+          "count_display": "273 人评价",
+          "url": "https://book.douban.com/subject/20285243/",
+          "source": "https://book.douban.com/tag/%E6%95%99%E5%AD%A6?type=S"
+        },
+        {
+          "id": "douban-25887255",
+          "title": "教学勇气 (十周年纪念版)",
+          "edition": "帕克•帕尔默 · 华东师范大学出版社 · 2014-5",
+          "score": 8.6,
+          "count": 331,
+          "count_display": "331 人评价",
+          "url": "https://book.douban.com/subject/25887255/",
+          "source": "https://book.douban.com/tag/%E6%95%99%E5%AD%A6?type=S"
+        }
+      ]
+    },
+    {
+      "topic": "文献综述",
+      "platform": "jd",
+      "sources": [
+        "https://yp.jd.com/1713f9f950dbea6fb800.html",
+        "https://www.jd.com/hotitem/1713f9f950dbea6fb800.html"
+      ],
+      "ok": true,
+      "checked_at": "2026-12-16T03:13:13Z",
+      "books": [
+        {
+          "id": "jd-12403870",
+          "title": "如何做好文献综述（第3版）",
+          "edition": "京东商品编号 12403870",
+          "count": 100000,
+          "count_display": "100,000+ 条评论",
+          "score": 99.0,
+          "url": "https://item.jd.com/12403870.html",
+          "source": "https://yp.jd.com/1713f9f950dbea6fb800.html",
+          "count_source": "https://www.jd.com/hotitem/1713f9f950dbea6fb800.html"
+        },
+        {
+          "id": "jd-14148954",
+          "title": "会写才会读：完成文献综述的10个要点",
+          "edition": "京东商品编号 14148954",
+          "count": 100000,
+          "count_display": "100,000+ 条评论",
+          "score": 99.0,
+          "url": "https://item.jd.com/14148954.html",
+          "source": "https://yp.jd.com/1713f9f950dbea6fb800.html",
+          "count_source": "https://www.jd.com/hotitem/1713f9f950dbea6fb800.html"
+        },
+        {
+          "id": "jd-15525080",
+          "title": "文献综述为什么这么难 文献综述写作实战指南",
+          "edition": "京东商品编号 15525080",
+          "count": 10000,
+          "count_display": "10,000+ 条评论",
+          "score": 99.0,
+          "url": "https://item.jd.com/15525080.html",
+          "source": "https://yp.jd.com/1713f9f950dbea6fb800.html",
+          "count_source": "https://www.jd.com/hotitem/1713f9f950dbea6fb800.html"
+        },
+        {
+          "id": "jd-13441946",
+          "title": "十大文献综述：妙理与实例（庖丁解牛式解读文献综述、实现文献综述的转化，论文、专著、项目申报适用）",
+          "edition": "京东商品编号 13441946",
+          "count": 5000,
+          "count_display": "5,000+ 条评论",
+          "score": 99.0,
+          "url": "https://item.jd.com/13441946.html",
+          "source": "https://yp.jd.com/1713f9f950dbea6fb800.html",
+          "count_source": "https://www.jd.com/hotitem/1713f9f950dbea6fb800.html"
+        },
+        {
+          "id": "jd-12886172",
+          "title": "怎样做文献综述——六步走向成功（第二版）",
+          "edition": "京东商品编号 12886172",
+          "count": 2000,
+          "count_display": "2,000+ 条评论",
+          "score": 99.0,
+          "url": "https://item.jd.com/12886172.html",
+          "source": "https://yp.jd.com/1713f9f950dbea6fb800.html",
+          "count_source": "https://www.jd.com/hotitem/1713f9f950dbea6fb800.html"
+        }
+      ]
+    },
+    {
+      "topic": "统计分析",
+      "platform": "jd",
+      "sources": [
+        "https://yp.jd.com/1713dacdda53eab72ae4.html",
+        "https://www.jd.com/hotitem/1713dacdda53eab72ae4.html"
+      ],
+      "ok": true,
+      "checked_at": "2026-12-16T03:13:17Z",
+      "books": [
+        {
+          "id": "jd-12747626",
+          "title": "统计分析：从小数据到大数据(博文视点出品)",
+          "edition": "京东商品编号 12747626",
+          "count": 50000,
+          "count_display": "50,000+ 条评论",
+          "score": 99.0,
+          "url": "https://item.jd.com/12747626.html",
+          "source": "https://yp.jd.com/1713dacdda53eab72ae4.html",
+          "count_source": "https://www.jd.com/hotitem/1713dacdda53eab72ae4.html"
+        },
+        {
+          "id": "jd-13376661",
+          "title": "Python统计分析基础及实践 比SPSS更简单比R语言更好学 案例丰富赠送全部源代码 利用python进行数据分析入门书数据处理大数据时代机器学习深度学习基础技能workbuddy",
+          "edition": "京东商品编号 13376661",
+          "count": 20000,
+          "count_display": "20,000+ 条评论",
+          "score": 99.0,
+          "url": "https://item.jd.com/13376661.html",
+          "source": "https://yp.jd.com/1713dacdda53eab72ae4.html",
+          "count_source": "https://www.jd.com/hotitem/1713dacdda53eab72ae4.html"
+        },
+        {
+          "id": "jd-13870550",
+          "title": "R速成：统计分析和科研数据分析快速上手(博文视点出品)",
+          "edition": "京东商品编号 13870550",
+          "count": 20000,
+          "count_display": "20,000+ 条评论",
+          "score": 99.0,
+          "url": "https://item.jd.com/13870550.html",
+          "source": "https://yp.jd.com/1713dacdda53eab72ae4.html",
+          "count_source": "https://www.jd.com/hotitem/1713dacdda53eab72ae4.html"
+        },
+        {
+          "id": "jd-14204910",
+          "title": "统计分析入门与应用：SPSS+SmartPLS（第2版）（新时代·技术新未来）",
+          "edition": "京东商品编号 14204910",
+          "count": 20000,
+          "count_display": "20,000+ 条评论",
+          "score": 99.0,
+          "url": "https://item.jd.com/14204910.html",
+          "source": "https://yp.jd.com/1713dacdda53eab72ae4.html",
+          "count_source": "https://www.jd.com/hotitem/1713dacdda53eab72ae4.html"
+        }
+      ]
+    }
+  ]
+}

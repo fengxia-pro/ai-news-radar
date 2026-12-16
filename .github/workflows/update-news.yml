@@ -106,6 +106,11 @@ jobs:
       - name: Refresh model scores (daily, preserve snapshot on failure)
         run: python scripts/update_model_scores.py
 
+      - name: Refresh teacher bookshelf from public rating lists
+        timeout-minutes: 2
+        continue-on-error: true
+        run: python scripts/update_book_ratings.py
+
       - name: Validate fresh snapshot before publishing
         run: |
           python - <<'PY'

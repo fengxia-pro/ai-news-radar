@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import argparse
 from copy import deepcopy
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 import json
 import math
 from pathlib import Path
@@ -62,8 +62,39 @@ def parse_source(html: str) -> tuple[list[dict], list[dict], str]:
     benchmarks = max((v for v in arrays("benchmarks") if all("cohorts" in x for x in v)), key=len, default=[])
     if not models or not benchmarks:
         raise ValueError("Vellum model/cohort data not found")
+    # Some released scores appear only in the published HTML top five.
+    # Only reconcile the identical 1.0.6 private, 657-task API/strict track.
+    supplement_automation(soup, benchmarks, {model['id'] for model in models})
     label = re.search(r"Data as of:\s*([A-Za-z]+ \d{1,2}, \d{4})", soup.get_text(" ", strip=True))
     return models, benchmarks, label.group(1) if label else ""
+
+
+def supplement_automation(soup, benchmarks, known_ids):
+    official = soup.select_one('article.benchmark-card a[href="/benchmarks/automationbench"]')
+    if not official or official.get_text(" ", strip=True).rstrip(" ↗") != "AutomationBench 1.0.6":
+        return
+    rows = [c for b in benchmarks if b["slug"] == "automationbench" for c in b["cohorts"]
+            if c.get("benchmarkId") == "automationbench-zapier-1-0-6"
+            and c.get("version") == "1.0.6 / Zapier held-out private set" and not c.get("setup")]
+    if len(rows) != 1:
+        return
+    results = rows[0]["models"]
+    seen = {r["id"] for r in results}
+    for li in official.find_parent("article").select("ol.benchmark-ranking li[data-score][data-model-id]"):
+        model, url = li["data-model-id"], li.get("data-source","")
+        settings = li.get("title","")
+        if model in seen or model not in known_ids or not url.startswith("https://"):
+            continue
+        if not all(term in settings.lower() for term in ("private held-out 657 tasks","api mode","strict completion")):
+            continue
+        try:
+            score = float(li["data-score"])
+        except (TypeError, ValueError):
+            continue
+        if not 0 <= score <= 100:
+            continue
+        results.append({"id":model, "score":score, "source":url, "settings":settings})
+        seen.add(model)
 
 
 def build_snapshot(previous: dict, html: str, now: datetime) -> dict:
@@ -79,8 +110,18 @@ def build_snapshot(previous: dict, html: str, now: datetime) -> dict:
         metric.setdefault("generated_at", previous.get("generated_at"))
         try:
             if metric["id"] not in COHORTS:
-                raise ValueError("当前来源未提供此测试版本，保留历史数据")
-            slug, benchmark_id, title = COHORTS[metric["id"]]
+                # Missing versions are reconsidered on every refresh. Never substitute a different year.
+                expected = {"aime":("aime-2025","AIME 2025"),"arc-agi":("arc-agi-2","ARC-AGI 2")}[metric["id"]]
+                slug, title = expected
+                benchmark_id = slug
+                available = [b for b in benchmarks if b.get("slug") == slug]
+                if not available:
+                    raise ValueError("原榜没有提供同版成绩")
+                matches = [c for c in available[0]["cohorts"] if c.get("benchmarkId")==slug and not c.get("setup")]
+                if len(matches) != 1 or matches[0].get("version") != title:
+                    raise ValueError("同版测试分组待核实")
+            else:
+                slug, benchmark_id, title = COHORTS[metric["id"]]
             benchmark = next(b for b in benchmarks if b["slug"] == slug)
             # An empty setup is a distinct upstream comparison cohort.
             cohorts = [c for c in benchmark["cohorts"] if c["benchmarkId"] == benchmark_id and c.get("setup", "") == ""]
@@ -102,7 +143,7 @@ def build_snapshot(previous: dict, html: str, now: datetime) -> dict:
                 raise ValueError("该分组没有有效评分")
             ranked.sort(key=lambda row: row["score"], reverse=True)
             metric.update(label=title, items=ranked[:5], source_field=benchmark_id,
-                          source_url=f"https://www.vellum.ai/benchmarks/{slug}",
+                          source_url=f"https://llmleaderboard.com/benchmarks/{slug}",
                           evaluation_version=cohort["version"], evaluation_setup=cohort.get("setup", ""),
                           generated_at=stamp, refresh_status={"ok": True, "checked_at": stamp},
                           available_models=len(ranked))
@@ -134,7 +175,9 @@ def refresh(path: Path, now: datetime, force: bool = False, get=requests.get) ->
     checked = previous.get("refresh_status", {}).get("checked_at")
     if checked and not force:
         try:
-            if timedelta(0) <= now - datetime.fromisoformat(checked.replace("Z", "+00:00")) < timedelta(days=1):
+            # The existing daily job may start slightly earlier than yesterday.
+            prior = datetime.fromisoformat(checked.replace("Z", "+00:00"))
+            if prior.astimezone(timezone.utc).date() == now.astimezone(timezone.utc).date() and now >= prior:
                 return previous
         except ValueError:
             pass
@@ -162,5 +205,7 @@ if __name__ == "__main__":
     snapshot = refresh(args.output, datetime.now(timezone.utc), args.force)
     status = snapshot.get("refresh_status", {})
     print(f"Model scores: {'OK' if status.get('ok') else 'retained previous snapshot'}; captured {snapshot['generated_at']}")
+    if status.get("partial"):
+        print("::warning::Historical benchmarks: " + ", ".join(status['retained_metrics']))
     if not status.get("ok"):
         print(f"::warning::Model scores refresh failed: {status.get('error', 'unknown error')}")

@@ -19,7 +19,11 @@ const state = {
   githubProjectItems: [],
   githubProjectSources: [],
   researchAiData: null,
-  researchAiError: false,
+  practiceArchive: null,
+  practiceView: "weekly",
+  shelfData: null,
+  shelfView: "douban",
+  shelfTopic: "",
   modelScoreData: null,
   modelScoreItems: [],
   statsAi: [],
@@ -188,7 +192,7 @@ const MODEL_SCORE_RESEARCH_IMAGE = "./assets/screenshots/research-first-principl
 
 const SECTION_DEFS = [
   { id: "grant_policy", label: "基金与科研" },
-  { id: "research_ai", label: "科研人员如何用AI" },
+  { id: "research_ai", label: "AI 科研实践" },
   { id: "model_scores", label: "模型评分" },
   { id: "github_projects", label: "GitHub 开源项目" },
   { id: "hot", label: "全部资讯" },
@@ -242,19 +246,13 @@ function fmtTime(iso) {
 }
 
 function modelScoreTimeText(style = "detail") {
-  if (!state.modelScoreData?.generated_at && !state.modelScoreData?.updated_label) {
-    return style === "title" ? "更新时间待生成" : "更新时间待生成";
-  }
-  const collectedAt = fmtTime(state.modelScoreData?.generated_at);
-  const sourceLabel = state.modelScoreData?.updated_label || "";
-  const stale = state.modelScoreData?.refresh_status?.ok === false
-    || Date.now() - Date.parse(state.modelScoreData?.generated_at) > 3 * 86400000;
-  const warning = stale ? "（更新待恢复，展示保留数据）" : state.modelScoreData?.refresh_status?.partial ? "（部分指标为历史数据，详见各图）" : "";
-  if (style === "title") return `本站采集 ${collectedAt}${warning}`;
-  return [
-    sourceLabel ? `Vellum 标注：${sourceLabel}` : "",
-    `本站采集：${collectedAt}${warning}`,
-  ].filter(Boolean).join(" · ");
+  const data = state.modelScoreData;
+  if (!data?.generated_at) return "评分数据暂不可用";
+  const date = new Intl.DateTimeFormat("sv-SE", {timeZone:"Asia/Shanghai"}).format(new Date(data.generated_at));
+  const stale = data.refresh_status?.ok === false || Date.now()-Date.parse(data.generated_at)>36*3600000;
+  const old = (data.research_metrics||[]).filter(metric=>metric.refresh_status?.ok === false).length;
+  const label = style==="title" || !data.updated_label ? "" : "原榜标注 "+data.updated_label+" · ";
+  return label + "本站采集 "+date+"（北京）" + (stale ? " · 等待刷新" : "") + (old ? " · "+old+" 项沿用历史成绩" : "");
 }
 
 function fmtDate(iso) {
@@ -346,8 +344,8 @@ function renderStickySummary() {
     stickySummaryTextEl.textContent = `${fmtNumber(filteredCount)} 条 · 科研政策专题${filters.length ? ` · ${filters.join(" · ")}` : ""}`;
     return;
   }
-  if (state.activeSection === "grant_books") {
-    stickySummaryTextEl.textContent = `${fmtNumber(filteredCount)} 条 · 高校教师书架${filters.length ? ` · ${filters.join(" · ")}` : ""}`;
+  if (["research_ai","grant_books"].includes(state.activeSection)) {
+    stickySummaryTextEl.textContent = section.label + (query ? " · 搜索“" + query + "”" : "");
     return;
   }
   if (state.activeSection === "slow_professor") {
@@ -525,7 +523,9 @@ function renderCoverageStrip(errorMessage = "") {
     ? `公开源 ${fmtNumber(grantPolicy.ok_sources || 0)}/${fmtNumber(grantPolicy.source_total || 0)} · 国际入口 ${fmtNumber(grantPolicy.reference_source_count || 0)}`
     : "国自然 / 科研政策专题源";
   const grantBookCount = Number(grantBooks.total_items || state.grantBookItems.length || 0);
-  const grantBookCandidateCount = Number(grantBooks.candidate_count || 0);
+  const rated = globalThis.TeacherShelf?.counts(state.shelfData);
+  const ratingSummary = rated?.douban == null && rated?.jd == null ? "榜单暂不可用"
+    : `豆瓣 ${rated.douban ?? "—"} · 京东 ${rated.jd ?? "—"}`;
   const slowProfessorItemCount = state.slowProfessorItems.length || slowProfessor.item_count || 0;
   const slowProfessorValue = slowProfessor.enabled
     ? `${fmtNumber(slowProfessorItemCount)} 篇`
@@ -553,7 +553,7 @@ function renderCoverageStrip(errorMessage = "") {
     ["官方/日报源池", `${fmtNumber(officialCount + newsletterCount)} 条`, "官方节点 + AI Breakfast", "official"],
     ["精选媒体源池", `${fmtNumber(curatedMediaCount)} 条`, "The Decoder / TC / Verge / MTP 等", "signal"],
     ["国自然专题", grantValue, grantMeta, "official"],
-    ["高校教师书架", `${fmtNumber(grantBookCount)} 条`, `候选待核 ${fmtNumber(grantBookCandidateCount)} 条 · 慢老师读书方法论`, "official"],
+    ["高校教师书架", ratingSummary, state.grantBookData ? `读书笔记 ${fmtNumber(grantBookCount)} 本` : "读书笔记暂不可用", "official"],
     ["慢教授的科研江湖文章", slowProfessorValue, slowProfessorMeta, "private"],
     ["GitHub项目", githubValue, githubMeta, "builders"],
     ["Builders/X源池", `${fmtNumber(buildersCount)} 条`, "Follow Builders公开feed", "builders"],
@@ -732,6 +732,9 @@ function selectReadingSection(sectionId, group = "", channel = "") {
     state.siteFilter = state.authorFilter = state.sourceTypeFilter = state.signalLevelFilter = "";
     sourceTypeSelectEl.value = signalLevelSelectEl.value = "";
   }
+  state.practiceView = "weekly";
+  state.shelfView = "douban";
+  state.shelfTopic = "";
   state.activeSection = sectionId;
   state.grantGroup = group;
   state.newsChannel = channel;
@@ -744,6 +747,9 @@ function readLocation() {
   const [id, facet] = location.hash.slice(1).split("/");
   const desk = deskFor(id);
   state.activeSection = desk ? id : "grant_policy";
+  state.practiceView = id === "research_ai" && ["notes","reports"].includes(facet) ? facet : "weekly";
+  state.shelfView = id === "grant_books" && ["jd","notes"].includes(facet) ? facet : "douban";
+  state.shelfTopic = "";
   state.grantGroup = id === "grant_policy" && grantGroups.some(([key]) => key === facet) ? facet : "";
   state.newsChannel = desk?.id === "news" && ["hn","community","other"].includes(facet) ? facet : "";
 }
@@ -758,7 +764,9 @@ window.addEventListener("popstate", () => {
 function renderSectionTabs() {
   const desk = deskFor(state.activeSection);
   const news = desk.id === "news";
-  document.querySelector(".advanced-panel").hidden = ["research_ai","model_scores"].includes(state.activeSection);
+  searchInputEl.placeholder = state.activeSection === "research_ai" ? "搜索作者、任务、出处" :
+    state.activeSection === "grant_books" ? "搜索书名、作者、导读" : state.activeSection === "model_scores" ? "搜索模型或测试指标" : "搜索标题、来源";
+  document.querySelector(".advanced-panel").hidden = ["research_ai","grant_books","model_scores"].includes(state.activeSection);
   document.getElementById("newsMode").hidden = !news;
   sourceTypeSelectEl.closest(".field").hidden = !news;
   signalLevelSelectEl.closest(".field").hidden = !news;
@@ -774,7 +782,7 @@ function renderSectionTabs() {
     tab.tabIndex = entry === desk ? 0 : -1;
     tab.removeAttribute("aria-pressed");
     tab.setAttribute("aria-selected", String(entry === desk));
-    if (entry.id === "practice") tab.setAttribute("aria-label", "科研用 AI · 科研人员如何用AI");
+    if (entry.id === "practice") tab.setAttribute("aria-label", "科研用 AI · AI 科研实践（科研人员如何用AI）");
     tab.insertAdjacentHTML("afterbegin", `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${entry.icon}"/></svg>`);
     main.append(tab);
   }
@@ -803,7 +811,7 @@ function renderSectionTabs() {
       if (news && state.newsChannel) items = items.filter(item => newsChannel(item) === state.newsChannel);
       if (id === "slow_professor") items = items.filter(item => !pendingArticle(item));
       const count = id === "model_scores" ? state.modelScoreData?.research_metrics?.length || 0 : items.length;
-      const button = navButton(section.label, id === state.activeSection, count, () => {
+      const button = navButton(section.label, id === state.activeSection, ["research_ai","grant_books"].includes(id) ? null : count, () => {
         selectReadingSection(id, "", state.newsChannel);
         focusBranch();
       });
@@ -847,7 +855,7 @@ function renderSectionFilterSelect() {
 
 function renderSectionSummary(filteredItems = null) {
   if (state.activeSection === "research_ai") {
-    if (sectionSummaryEl) sectionSummaryEl.textContent = `近七天精选 · ${researchAiItems().length} 篇 · Nature / Science及子刊 · 最近检索 ${state.researchAiData?.reviewed_at || "未获取"} · 仅收录已核实内容`;
+    if (sectionSummaryEl) sectionSummaryEl.textContent = "研究者把哪一步交给 AI，又怎样核实结果？";
     renderStickySummary();
     return;
   }
@@ -864,9 +872,7 @@ function renderSectionSummary(filteredItems = null) {
     return;
   }
   if (state.activeSection === "grant_books") {
-    const candidateCount = Number(state.grantBookData?.candidate_count || 0);
-    const continueCount = items.filter((item) => item.gate_decision === "继续深读").length;
-    sectionSummaryEl.textContent = `专题池 · ${fmtNumber(items.length)} 条已核验阅读门槛 · ${fmtNumber(continueCount)} 条建议继续深读 · 候选待核 ${fmtNumber(candidateCount)} 条 · 不做普通书名堆叠`;
+    sectionSummaryEl.textContent = "按主题选书，也可以搜索导读里的教学和科研问题。";
     renderStickySummary();
     return;
   }
@@ -974,7 +980,7 @@ function renderModeSwitch() {
   if (state.activeSection === "grant_policy") {
     modeHintEl.textContent = "科研政策 · 按原文链接去重";
   } else if (state.activeSection === "grant_books") {
-    modeHintEl.textContent = `高校教师书架 · ${fmtNumber(state.grantBookItems.length)} 条`;
+    modeHintEl.textContent = "豆瓣高分 · 京东好评 · 读书笔记";
   } else if (state.activeSection === "slow_professor") {
     modeHintEl.textContent = `慢教授的科研江湖文章 · 累计 ${fmtNumber(state.slowProfessorItems.length)} 篇 · 近一周 ${fmtNumber(slowProfessorRecent7dCount())} 篇`;
   } else if (state.activeSection === "github_projects") {
@@ -982,7 +988,7 @@ function renderModeSwitch() {
   } else if (state.activeSection === "model_scores") {
     modeHintEl.textContent = `模型评分 · ${fmtNumber(state.modelScoreItems.length)} 条`;
   } else if (state.activeSection === "research_ai") {
-    modeHintEl.textContent = `近七天 · ${researchAiItems().length} 篇精选`;
+    modeHintEl.textContent = "顶刊周选 · 学者手记 · 调查与报告";
   } else if (state.mode === "ai") {
     modeHintEl.textContent = `AI强相关 · ${fmtNumber(state.totalAi)} 条`;
   } else {
@@ -999,10 +1005,10 @@ function renderModeSwitch() {
 }
 
 function listTitleText() {
-  if (state.activeSection === "research_ai") return "科研人员如何用AI · 一周精选";
+  if (state.activeSection === "research_ai") return "全球学者的 AI 科研实践";
   const section = SECTION_BY_ID[state.activeSection] || SECTION_BY_ID.hot;
   if (state.activeSection === "grant_policy") return "按来源浏览";
-  if (state.activeSection === "grant_books") return "高校教师书架 · 阅读门槛";
+  if (state.activeSection === "grant_books") return "高校教师书架";
   if (state.activeSection === "slow_professor") return "慢教授的科研江湖文章";
   if (state.activeSection === "github_projects") return "GitHub · 好玩项目榜";
   if (state.activeSection === "model_scores") return "模型评分";
@@ -3309,10 +3315,10 @@ function renderModelScoreEmbed() {
   head.className = "model-score-research-head";
   const titleWrap = document.createElement("div");
   const title = document.createElement("h3");
-  title.textContent = "按科研任务查看模型表现";
+  title.textContent = "科研与工作流程中的六类模型能力";
   const timeMeta = document.createElement("p");
   timeMeta.className = "model-score-time";
-  timeMeta.textContent = "不同任务使用不同测试，分数不能直接跨榜比较。";
+  timeMeta.textContent = "每项只比较同一测试分组，最多展示 5 个模型。不同任务的分数不能直接比较。";
   titleWrap.append(title, timeMeta);
 
   const link = document.createElement("a");
@@ -3320,7 +3326,7 @@ function renderModelScoreEmbed() {
   link.href = sourceUrl;
   link.target = "_blank";
   link.rel = "noopener noreferrer";
-  link.textContent = "Vellum 原榜单";
+  link.textContent = "查看原榜 ↗";
   head.append(titleWrap, link);
 
   const imagePanel = document.createElement("figure");
@@ -3330,8 +3336,15 @@ function renderModelScoreEmbed() {
   image.alt = "研究生14大学科科研的第一性原理";
   image.loading = "lazy";
   const caption = document.createElement("figcaption");
-  caption.textContent = "这张图解释了为什么科研模型评分不能只看聊天体验：基础学科看科学和数学推理，交叉学科看抽象泛化与机制发现，日常科研工作还要看自动化、电脑操作和终端执行能力。";
-  imagePanel.append(image, caption);
+  caption.textContent = "选模型时，先明确要做的科研任务。下方分数反映特定测试中的表现，不能直接证明模型能判断科研创新性或独立完成研究。";
+  image.width = 2005;
+  image.height = 1125;
+  const zoom = document.createElement("a");
+  zoom.href = image.src;
+  zoom.rel = "noopener noreferrer";
+  zoom.target = "_blank";
+  zoom.append(image, signalPart("span","","查看完整原图 ↗"));
+  imagePanel.append(zoom, caption);
 
   const metricIntro = document.createElement("div");
   metricIntro.className = "model-score-intro";
@@ -3356,8 +3369,10 @@ function renderModelScoreEmbed() {
 
   const help = document.createElement("details");
   help.className = "metric-help";
-  help.append(signalPart("summary", "", "这些指标分别适合判断什么？"), metricIntro, imagePanel);
-  panel.append(head, chartGrid, help);
+  help.append(signalPart("summary", "", "这些指标分别适合判断什么？"), metricIntro);
+  panel.append(head);
+  if (!query) panel.append(imagePanel);
+  panel.append(chartGrid, help);
   newsListEl.appendChild(panel);
   document.dispatchEvent(new CustomEvent("aiRadar:listRendered"));
 }
@@ -3377,7 +3392,12 @@ function renderModelScoreChart(metric) {
   head.append(label, title, why);
   const freshness = document.createElement("p");
   const historical = metric.refresh_status?.ok === false;
-  freshness.textContent = `${historical ? "历史数据" : "采集时间"}：${fmtDate(metric.generated_at || state.modelScoreData?.generated_at)}${historical ? ` · ${metric.refresh_status.error || "等待来源恢复"}` : ` · ${metric.evaluation_version || ""} · ${metric.available_models || metric.items?.length || 0} 个模型有评分`}`;
+  const timestamp = metric.generated_at || state.modelScoreData?.generated_at;
+  const date = timestamp ? new Intl.DateTimeFormat("sv-SE", {timeZone:"Asia/Shanghai"}).format(new Date(timestamp)) : "日期待核";
+  const waiting = state.modelScoreData?.refresh_status?.ok === false || Date.now()-Date.parse(timestamp)>36*3600000;
+  freshness.className = historical || waiting ? "score-date retained" : "score-date";
+  freshness.textContent = historical ? "历史数据 · "+date+"（北京） · "+(metric.refresh_status.error || "原榜暂无同版成绩")
+    : (waiting ? "上次采集 " : "采集于 ")+date+" · "+(metric.available_models || metric.items?.length || 0)+" 个模型有评分";
   head.appendChild(freshness);
 
   const rows = document.createElement("div");
@@ -3390,7 +3410,8 @@ function renderModelScoreChart(metric) {
     const top = document.createElement("div");
     top.className = "model-score-bar-top";
     const model = document.createElement("span");
-    model.textContent = `${index + 1}. ${item.model}`;
+    const rank = items.findIndex(other=>other.score===item.score)+1;
+    model.textContent = rank+". "+item.model;
     const score = document.createElement("strong");
     score.textContent = `${item.score}%`;
     top.append(model, score);
@@ -3404,6 +3425,13 @@ function renderModelScoreChart(metric) {
   });
 
   card.append(head, rows);
+  if (!historical && metric.source_url?.startsWith("https://llmleaderboard.com/benchmarks/")) {
+    const anchor = signalPart("a","metric-source","测试来源与版本 ↗");
+    anchor.href = metric.source_url;
+    anchor.target = "_blank";
+    anchor.rel = "noopener noreferrer";
+    card.append(anchor);
+  }
   return card;
 }
 
@@ -3463,7 +3491,7 @@ function renderGrantBookCard(item) {
 
   const conclusion = document.createElement("p");
   conclusion.className = "grant-book-conclusion";
-  conclusion.textContent = item.one_sentence_conclusion || "";
+  conclusion.textContent = (item.one_sentence_conclusion || "").replace(/^建议(?:先读局部|继续深读|暂不深读)[：:]\s*/, "");
 
   const stageOne = document.createElement("div");
   stageOne.className = "grant-book-stage";
@@ -3476,7 +3504,7 @@ function renderGrantBookCard(item) {
     item.fit ? `适合：${item.fit}` : "",
     item.not_fit ? `不适合：${item.not_fit}` : "",
   ].filter(Boolean));
-  appendGrantBookFact(stageOne, "4. 是否建议继续读？", `${item.gate_decision || "先读局部"}：${item.one_sentence_conclusion || ""}`);
+  appendGrantBookFact(stageOne, "4. 是否建议继续读？", item.one_sentence_conclusion || item.gate_decision);
   appendGrantBookFact(stageOne, "5. 如果继续，先读哪些章节？", item.first_reading_route);
 
   const details = document.createElement("details");
@@ -3565,63 +3593,35 @@ function renderGrantBookCard(item) {
   status.textContent = `${item.source_check?.version_status || "证据待核"} · ${item.deep_read_available ? "已有深读框架" : "Stage 1 简介门槛"}`;
   actions.appendChild(status);
 
-  card.append(head, title, conclusion, stageOne, stageTwo, details);
-  if (access) card.appendChild(access);
-  card.appendChild(actions);
+  const notes = document.createElement("details");
+  notes.className = "shelf-fold";
+  notes.append(signalPart("summary","",item.deep_read_available ? "展开阅读建议与深读笔记" : "展开阅读建议"),stageOne);
+  if (item.deep_read_available) notes.append(stageTwo);
+  notes.append(details);
+  card.append(head, title, conclusion, notes);
+  if (access) notes.appendChild(access);
+  notes.appendChild(actions);
   return card;
 }
 
 function renderGrantBookList() {
-  const filtered = getFilteredItems();
+  ++_renderListToken;
   renderListSortTools();
-  resultCountEl.textContent = `${fmtNumber(filtered.length)} 条`;
-  renderSectionSummary(filtered);
-  newsListEl.innerHTML = "";
-  _renderListToken += 1;
-
-  if (!filtered.length) {
-    const empty = document.createElement("div");
-    empty.className = "empty";
-    empty.textContent = "当前没有符合筛选条件的已核验书目。候选书不会公开展示，需要先补齐来源核查和证据边界。";
-    newsListEl.appendChild(empty);
+  renderSectionSummary();
+  newsListEl.replaceChildren();
+  if (!window.TeacherShelf) {
+    resultCountEl.textContent = "";
+    for (const item of state.grantBookItems) newsListEl.append(renderGrantBookCard(item));
     return;
   }
-
-  const groups = state.grantBookData?.groups || [];
-  groups.forEach((group) => {
-    const groupItems = filtered.filter((item) => item.group === group.id);
-    if (!groupItems.length) return;
-    const section = document.createElement("section");
-    section.className = "grant-book-group";
-    const head = document.createElement("div");
-    head.className = "grant-book-group-head";
-    const title = document.createElement("h3");
-    title.textContent = group.title || group.id;
-    const desc = document.createElement("p");
-    desc.textContent = group.description || "";
-    head.append(title, desc);
-    const grid = document.createElement("div");
-    grid.className = "grant-book-grid";
-    groupItems.forEach((item) => grid.appendChild(renderGrantBookCard(item)));
-    section.append(head, grid);
-    newsListEl.appendChild(section);
-  });
-
-  const ungrouped = filtered.filter((item) => !groups.some((group) => group.id === item.group));
-  if (ungrouped.length) {
-    const fallback = document.createElement("section");
-    fallback.className = "grant-book-group";
-    const head = document.createElement("div");
-    head.className = "grant-book-group-head";
-    const title = document.createElement("h3");
-    title.textContent = "未分组";
-    head.appendChild(title);
-    const grid = document.createElement("div");
-    grid.className = "grant-book-grid";
-    ungrouped.forEach((item) => grid.appendChild(renderGrantBookCard(item)));
-    fallback.append(head, grid);
-    newsListEl.appendChild(fallback);
-  }
+  TeacherShelf.draw(newsListEl,resultCountEl,state.shelfData,state.grantBookData,state.shelfView,
+    state.shelfTopic,state.query,renderGrantBookCard,(view,topic,focus)=>{
+      state.shelfView=view;
+      state.shelfTopic=topic;
+      readerLocation("grant_books",view,"douban");
+      renderGrantBookList();
+      newsListEl.querySelector(focus)?.focus({preventScroll:true});
+    });
 }
 
 function renderList() {
@@ -3673,7 +3673,7 @@ function renderList() {
 
 function rerenderCurrentView() {
   const advanced = document.querySelector(".advanced-panel");
-  if (advanced) advanced.hidden = ["research_ai", "model_scores"].includes(state.activeSection);
+  if (advanced) advanced.hidden = ["research_ai","grant_books","model_scores"].includes(state.activeSection);
   state.boleExpanded = false;
   state.siteGroupsExpanded = false;
   renderSectionTabs();
@@ -4164,60 +4164,36 @@ async function loadGithubProjectData() {
 }
 
 function researchAiItems(data = state.researchAiData, now = new Date()) {
-  const parts = new Intl.DateTimeFormat("en-US", {timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit"}).formatToParts(now);
-  const part = (key) => parts.find((p) => p.type === key).value;
-  const today = `${part("year")}-${part("month")}-${part("day")}`;
-  const cutoff = new Date(`${today}T12:00:00Z`);
-  cutoff.setUTCDate(cutoff.getUTCDate() - 6);
-  const start = cutoff.toISOString().slice(0, 10);
-  const seen = new Set();
-  return (data?.items || []).filter((item) => {
-    if (!item.reviewed || !/^\d{4}-\d{2}-\d{2}$/.test(item.published_date || "")) return false;
-    if (item.published_date < start || item.published_date > today) return false;
-    try {
-      const u = new URL(item.url);
-      if (u.protocol !== "https:" || !["www.nature.com", "nature.com", "www.science.org", "science.org"].includes(u.hostname)) return false;
-      if (seen.has(u.pathname)) return false;
-      seen.add(u.pathname);
-    } catch { return false; }
-    return true;
-  }).sort((a, b) => (a.priority || 99) - (b.priority || 99) || b.published_date.localeCompare(a.published_date));
+  return window.RadarPractice?.weekly(data, now) || [];
+}
+
+function readerLocation(id, key, first) {
+  const hash = "#" + id + (key === first ? "" : "/" + key);
+  if (location.hash !== hash) history.pushState(null, "", hash);
 }
 
 function renderResearchAiList() {
-  const query = state.query.trim().toLowerCase();
-  const items = researchAiItems().filter((item) => !query || [item.title, item.title_zh, item.task, item.journal, item.summary].join(" ").toLowerCase().includes(query));
-  listTitleEl.textContent = "科研人员如何用AI · 一周精选";
-  resultCountEl.textContent = `${items.length} 篇`;
+  const rp = window.RadarPractice;
+  listTitleEl.textContent = listTitleText();
   if (listSortToolsEl) listSortToolsEl.hidden = true;
   renderSectionSummary();
   newsListEl.replaceChildren();
-  const note = document.createElement("p");
-  note.className = "research-ai-note";
-  note.textContent = "只看近七天与科研工作有关的AI实践和方法文章。每篇区分原文信息、使用建议与证据限制；日期按纽约时间计算，过期文章自动退出本栏。";
-  newsListEl.append(note);
-  if (!items.length) {
-    const empty = document.createElement("p");
-    empty.className = "empty";
-    empty.textContent = state.researchAiError ? "本栏加载失败，请稍后刷新；这不代表本周没有文章。" : query ? "没有符合搜索条件的本周精选。" : "最近七天暂无已核实且符合主题的文章，不用旧文或泛AI新闻补足数量。";
-    newsListEl.append(empty);
+  if (!rp) {
+    resultCountEl.textContent = "";
+    newsListEl.append(signalPart("p","empty","专栏组件未加载，请刷新页面重试。"));
+    return;
   }
-  items.forEach((item) => {
-    const card = document.createElement("article"); card.className = "research-ai-card";
-    const meta = document.createElement("p"); meta.className = "research-ai-meta";
-    meta.textContent = `${item.journal} · ${item.article_type} · ${item.published_date}`;
-    const h = document.createElement("h3"); const a = document.createElement("a");
-    a.textContent = item.title_zh; a.href = item.url; a.target = "_blank"; a.rel = "noopener noreferrer"; h.append(a);
-    const en = document.createElement("p"); en.className = "research-ai-en"; en.textContent = item.title;
-    card.append(meta, h, en);
-    [["科研环节", item.task], ["文章讲什么", item.summary], ["可以怎样用（研究转译）", item.application], ["证据与限制", item.boundary], ["本卡依据", item.evidence_level]].forEach(([label, value]) => {
-      const para = document.createElement("p"); const strong = document.createElement("strong"); strong.textContent = `${label}：`; para.append(strong, document.createTextNode(value || "待核实")); card.append(para);
-    });
-    if (item.related_url && /^https:\/\/openai\.com\//.test(item.related_url)) {
-      const related = document.createElement("a"); related.href = item.related_url; related.textContent = item.related_label; related.target = "_blank"; related.rel = "noopener noreferrer"; card.append(related);
-    }
-    newsListEl.append(card);
-  });
+  const id = state.practiceView, week = state.researchAiData, archive = state.practiceArchive;
+  const series = rp.groups(week,archive,state.query);
+  resultCountEl.textContent = series[id] ? series[id].length+" 篇" : "暂不可用";
+  newsListEl.append(rp.navigation(series,id,key=>{
+    state.practiceView = key;
+    readerLocation("research_ai",key,"weekly");
+    renderResearchAiList();
+    newsListEl.querySelector("[data-practice][aria-pressed=true]").focus({preventScroll:true});
+  }),signalPart("p","practice-caption",rp.intro(id,week,archive)));
+  if (!series[id]?.length) newsListEl.append(signalPart("p","empty",rp.emptyMessage(series,id,state.query)));
+  for (const x of series[id]||[]) newsListEl.append(rp.card(x,archive));
 }
 
 async function loadModelScoreData() {
@@ -4227,14 +4203,7 @@ async function loadModelScoreData() {
 }
 
 async function init() {
-  try {
-    const response = await fetch(`./data/research-ai-weekly.json?t=${Date.now()}`, {signal: AbortSignal.timeout(10000)});
-    if (!response.ok) throw new Error("research AI feed unavailable");
-    const payload = await response.json();
-    if (!Array.isArray(payload.items)) throw new Error("invalid research AI feed");
-    state.researchAiData = payload;
-  } catch { state.researchAiError = true; }
-  const [newsResult, waytoagiResult, statusResult, briefResult, storiesResult, grantsResult, grantBooksResult, slowProfessorResult, githubProjectsResult, modelScoresResult, notesResult] = await Promise.allSettled([
+  const [newsResult, waytoagiResult, statusResult, briefResult, storiesResult, grantsResult, grantBooksResult, slowProfessorResult, githubProjectsResult, modelScoresResult, notesResult, weeklyResult, archiveResult, shelfResult] = await Promise.allSettled([
     loadNewsData(),
     loadWaytoagiData(),
     loadSourceStatusData(),
@@ -4247,7 +4216,13 @@ async function init() {
     loadModelScoreData(),
     fetch("./data/grant-reading-notes.json", {signal: AbortSignal.timeout?.(5000)})
       .then(response => response.ok ? response.json() : null),
+    globalThis.RadarPractice?.fetchData("./data/research-ai-weekly.json"),
+    globalThis.RadarPractice?.fetchData("./data/research-ai-practice.json"),
+    globalThis.TeacherShelf?.load("./data/book-ratings.json"),
   ]);
+  state.researchAiData = weeklyResult.value || null;
+  state.practiceArchive = archiveResult.value || null;
+  state.shelfData = shelfResult.value || null;
   if (notesResult.status === "fulfilled" && Array.isArray(notesResult.value?.items)) {
     state.grantNotes = new Map(notesResult.value.items.filter(n => n?.url && n.summary).map(n => [n.url, n]));
   }

@@ -15,6 +15,7 @@ function element() {
 function context(extra = {}) {
   return vm.createContext({state: {query: '', activeSection: 'hot', creatorItemsAll: []},
     document: {createElement: element, dispatchEvent() {}}, CustomEvent: class {},
+    signalPart: element, AbortSignal, fetch: async () => ({ok: false}),
     resultCountEl: element(), newsListEl: element(), fmtNumber: String,
     renderSectionSummary() {}, renderListSortTools() {}, ...extra});
 }
@@ -69,4 +70,16 @@ test('failed main news request still initializes independent topic views', async
   assert.equal(ctx.state.newsLoadError, true);
   assert.equal(ctx.state.grantPolicyItems[0].id, 'available');
   assert.equal(ctx.state.slowProfessorItems[0].id, 'available');
+});
+
+test('a new or renamed edition must not inherit a previous reading guide', () => {
+  const text = fs.readFileSync(path.join(__dirname, '../assets/teacher-shelf.js'), 'utf8');
+  const match = vm.runInNewContext(text.slice(text.indexOf('function matchedGuide('),
+    text.indexOf('function button(')) + '; matchedGuide');
+  const guide = {id:'jd-2', title:'文献综述（第二版）', content:'简介', reason:'理由'};
+  const ratings = {guides:new Map([[guide.id,guide]])};
+  assert.equal(match(ratings, {id:'jd-2',title:guide.title}), guide);
+  assert.equal(match(ratings, {id:'jd-3',title:guide.title}), null);
+  assert.equal(match(ratings, {id:'jd-2',title:'文献综述（第三版）'}), null);
+  assert.equal(match(null, guide), null);
 });
