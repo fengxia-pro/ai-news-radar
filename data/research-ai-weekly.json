@@ -24,7 +24,15 @@
       "site_id": "research_ai",
       "site_name": "Nature Methods",
       "source": "Nature Methods",
-      "source_tier": "research_ai"
+      "source_tier": "research_ai",
+      "reading_brief": {
+        "problem": "显微镜能看着刚拍的图，决定下一步拍哪里吗？",
+        "before": "研究者预设位置和参数，仪器逐步执行。",
+        "gap": "目标一旦移动，预设位置就可能错过变化。",
+        "method": "把 AI 对当前图像的判断用于下一步定位和成像。",
+        "result": "系统能分步寻找目标区域、调整成像参数。论文展示的是半自主观测。",
+        "basis": "核对 Nature Methods 公开摘要和代码说明，文章展示的是半自主观测。未复现实验。"
+      }
     },
     {
       "id": "nchemeng-human-ai-co2-20261211",
@@ -44,7 +52,15 @@
       "site_id": "research_ai",
       "site_name": "Nature Chemical Engineering",
       "source": "Nature Chemical Engineering",
-      "source_tier": "research_ai"
+      "source_tier": "research_ai",
+      "reading_brief": {
+        "problem": "二氧化碳电还原的下一组实验怎么选？",
+        "before": "逐个改变条件，或按预定方案批量测试。",
+        "gap": "催化剂、局部环境和装置相互影响，难辨哪项起了作用。",
+        "method": "作者建议由 AI 分析上轮结果，研究者审定下一步，设备执行并反馈。",
+        "result": "作者认为计算最接近自主循环，实时表征仍是难点。公开摘要未给出整套方案的实测增益。",
+        "basis": "依据 Nature Chemical Engineering 公开摘要。这是一篇观点文章。技术成熟度是作者的分析，未据此推断催化性能的提升幅度。"
+      }
     },
     {
       "id": "s43588-026-01087-6",
@@ -64,7 +80,15 @@
       "site_id": "research_ai",
       "site_name": "Nature Computational Science",
       "source": "Nature Computational Science",
-      "source_tier": "research_ai"
+      "source_tier": "research_ai",
+      "reading_brief": {
+        "problem": "能从光谱看出分子在反应中怎样扭转吗？",
+        "before": "许多模型只预测哪些原子连在一起。",
+        "gap": "原子连法相同，分子的空间形状仍可能不同。",
+        "method": "模型结合分子式和四类光谱，先推断原子连接关系，再重建三维构象。",
+        "result": "团队用实验光谱追踪到异构化时分子的局部扭转，模型能还原关键二面角的变化。",
+        "basis": "核对 Nature Computational Science 公开摘要和数据、代码说明。四类光谱为红外、拉曼、紫外可见和核磁共振。二面角描述分子局部的扭转。"
+      }
     },
     {
       "id": "s42256-026-01341-6",
@@ -84,7 +108,15 @@
       "site_id": "research_ai",
       "site_name": "Nature Machine Intelligence",
       "source": "Nature Machine Intelligence",
-      "source_tier": "research_ai"
+      "source_tier": "research_ai",
+      "reading_brief": {
+        "problem": "说不清好谱图的标准，能让 AI 帮忙调加速器吗？",
+        "before": "把几项特征合成一个分数，按分数调参。",
+        "gap": "公式漏掉关键细节，高分谱图也可能不好用。",
+        "method": "专家两两比较谱图，AI 学习其偏好后调参。",
+        "result": "另用 45 次选择验证，区分专家偏好的 AUC 达 0.831，高于两种旧方法的 0.647 和 0.700。",
+        "basis": "核对原文图 3 右图和方法中的独立验证。AUC 是受试者工作特征曲线下面积，这里越大表示越能区分专家的偏好。0.831 不能读作答对了 83.1%。"
+      }
     },
     {
       "id": "s42003-026-11413-3",
@@ -104,7 +136,15 @@
       "site_id": "research_ai",
       "site_name": "Communications Biology",
       "source": "Communications Biology",
-      "source_tier": "research_ai"
+      "source_tier": "research_ai",
+      "reading_brief": {
+        "problem": "多组学模型分数很高，换一批患者还准吗？",
+        "before": "有的研究把同一人的记录打散后随机分组。",
+        "gap": "同一人出现在训练和测试两边，分数可能虚高。",
+        "method": "作者建议按患者分组，再用独立研究的数据验证。",
+        "result": "这样能检验模型对新患者的预测是否可靠。文章提出验证建议，未报告统一的准确率增幅。",
+        "basis": "核对 Communications Biology 原文中关于数据泄漏、按患者分组和独立队列验证的内容。本文提出十条方法建议，这里只讲其中的验证问题。"
+      }
     },
     {
       "id": "s41524-026-02387-1",
@@ -124,7 +164,15 @@
       "site_id": "research_ai",
       "site_name": "npj Computational Materials",
       "source": "npj Computational Materials",
-      "source_tier": "research_ai"
+      "source_tier": "research_ai",
+      "reading_brief": {
+        "problem": "AI 看懂了应力云图，能给出可靠的改法吗？",
+        "before": "工程师逐张看图，结合材料和受力条件提出改法。",
+        "gap": "人工判读费时，旧测试也很少检验 AI 给的改法。",
+        "method": "用 655 个测试案例，分别给解读和建议打分。",
+        "result": "GPT‑5.1 解读得 4.732 分，建议得 4.320 分（AI 评分，满分 5 分）。改后性能仍待验证。",
+        "basis": "核对论文第 4 页及表 2、表 3。这里是评审模型给出的平均分，三位专家抽查的是参考答案。作者将改后重新仿真列为后续工作。"
+      }
     }
   ]
 }

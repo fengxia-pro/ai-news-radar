@@ -1,8 +1,8 @@
 const name='slow-radar-mobile-v1';
 const shared=['../assets/theme.css?v=journal-20261216','./mobile.css?v=journal-20261216',
  '../assets/signal-sweep.svg?v=journal-20261216',
- '../assets/research-practice.js?v=practice-20261215','../assets/teacher-shelf.js?v=books-20261215',
- '../assets/research-practice.css?v=journal-20261216','../assets/teacher-shelf.css?v=journal-20261216'];
+ '../assets/research-practice.js?v=brief-20261216','../assets/teacher-shelf.js?v=books-20261215',
+ '../assets/research-practice.css?v=brief-20261216','../assets/teacher-shelf.css?v=journal-20261216'];
 const visuals=['../assets/images/grant-policy-research-path-light-20260701.png','../assets/screenshots/research-first-principles-20260701.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(name).then(c=>c.addAll(['./','./mobile.js?v=journal-20261216','./mobile.webmanifest',...shared])).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));

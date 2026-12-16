@@ -43,6 +43,30 @@ window.RadarPractice = (() => {
     if (!Array.isArray(data?.items)) throw Error("Invalid practice feed");
     return {...data, cached:r.headers.has("X-Radar-Cache")};
   }
+  // The five lines are written against each paper. Never infer results from a tip.
+  const briefFields = [
+    ["problem", "要解决什么"],
+    ["before", "以前怎么做"],
+    ["gap", "难在哪里"],
+    ["method", "这次怎么做"],
+    ["result", "结果怎样"]
+  ];
+  function readingBrief(x) {
+    const brief = x.reading_brief;
+    if (x.group === "notes" || x.group === "reports" || !x.published_date || !x.reviewed || !brief) return null;
+    const keys = [...briefFields.map(([key]) => key), "basis"];
+    return keys.every(key => typeof brief[key] === "string" && brief[key].trim()) ? brief : null;
+  }
+  function briefPanel(brief) {
+    const panel = el("dl", "practice-review practice-brief");
+    panel.setAttribute("aria-label", "论文五问");
+    for (const [key, label] of briefFields) {
+      const row = el("div", "brief-row brief-" + key);
+      row.append(el("dt", "", label), el("dd", "", brief[key]));
+      panel.append(row);
+    }
+    return panel;
+  }
   function groups(week, archive, query="") {
     const series = {weekly:weekly(week),notes:[],reports:[]};
     const key = u => u.hostname.replace(/^www\./,"")+u.pathname.replace(/\/$/,"");
@@ -55,7 +79,12 @@ window.RadarPractice = (() => {
     }
     const q = query.trim().toLowerCase();
     for (const [id] of sections) {
-      if (q) series[id] = series[id].filter(x=>[x.author,x.field,x.title,x.title_zh,x.task,x.journal,x.article_type,x.summary,x.application,x.boundary].join(" ").toLowerCase().includes(q));
+      if (q) series[id] = series[id].filter(x => {
+        const brief = id === "weekly" ? readingBrief(x) : null;
+        const terms = [x.author,x.field,x.title,x.title_zh,x.task,x.journal,x.article_type,x.summary,x.application,x.boundary];
+        if (brief) terms.push(...briefFields.map(([key]) => brief[key]), brief.basis);
+        return terms.join(" ").toLowerCase().includes(q);
+      });
       if (!(id==="weekly" ? week : archive)) series[id] = null;
     }
     return series;
@@ -95,7 +124,8 @@ window.RadarPractice = (() => {
     h.append(link(x.url,x.title_zh,"practice-title"));
     const body=el("div","practice-main");
     body.append(h,el("p","practice-who",[x.author,x.field,x.task].filter(Boolean).join(" · ")),el("p","practice-copy",x.summary));
-    const review=el("div","practice-review");
+    const brief=readingBrief(x);
+    const review=el("div",brief ? "practice-application" : "practice-review");
     for (const [name,text] of [[x.group==="reports"?"怎样读这份调查":"可以怎样借鉴",x.application],["证据与限制",x.boundary]]) {
       if (!text) continue;
       const block=el("div");
@@ -103,10 +133,17 @@ window.RadarPractice = (() => {
       review.append(block);
     }
     const grid=el("div","practice-columns");
-    grid.append(body,review);
+    grid.append(body,brief ? briefPanel(brief) : review);
     const foot=el("div","practice-foot");
     const details=el("details","practice-proof");
-    details.append(el("summary","","原题与阅读依据"),el("p","",x.title),el("p","",x.evidence_level));
+    if (brief) {
+      details.append(el("summary","","借鉴建议、证据与原题"),review,
+        el("b","","五问依据"),el("p","",brief.basis),
+        el("b","","摘要依据"),el("p","",x.evidence_level),
+        el("b","","原题"),el("p","",x.title));
+    } else {
+      details.append(el("summary","","原题与阅读依据"),el("p","",x.title),el("p","",x.evidence_level));
+    }
     foot.append(details,link(x.url,"阅读原文 ↗","practice-read"));
     article.append(top,grid,foot);
     const pair=Array.isArray(archive?.related)?archive.related.find(p=>p.reviewed && p.for_url===x.url && safeURL(p.url)):null;

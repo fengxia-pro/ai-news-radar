@@ -235,3 +235,74 @@
 #readingVisual:not(:empty) { margin-bottom: var(--space-4); }
 #readingVisual .mobile-funding-visual { margin-top: 0; }
 #readingVisual .stamp { margin-top: var(--space-2); }
+
+/* Weekly papers only: keep the research comparison visible and the reader's
+   own possible applications in the disclosure, outside the reported results. */
+.practice-card dl.practice-brief {
+  container: paper-brief / inline-size;
+  margin: 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  font-size: var(--body);
+  line-height: 1.62;
+  min-width: 0;
+}
+.practice-brief .brief-row {
+  display: grid;
+  grid-template-columns: 5.1em minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+}
+.practice-brief dt {
+  font-size: var(--small);
+  font-weight: 650;
+  color: var(--practice);
+}
+.practice-brief dd {
+  margin: 0;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  font-variant-numeric: tabular-nums;
+}
+.practice-brief .brief-result {
+  border-top: 1px solid var(--line);
+  padding-top: 9px;
+  margin-top: 2px;
+}
+.practice-brief .brief-result dd { color: var(--ink); font-weight: 550; }
+.practice-brief .brief-result dt { color: var(--pine); }
+.practice-card .practice-proof { min-width: 0; }
+.practice-card .practice-application { display: grid; gap: 4px; }
+.practice-proof b {
+  display: block;
+  margin-block: 3px;
+  font-size: var(--small);
+  color: var(--practice);
+}
+.practice-proof .practice-application p { font-size: var(--small); }
+/* The width available to an answer can shrink on zoom, even on a large display. */
+@container paper-brief (max-width: 14.5em) {
+  .practice-brief .brief-row { display: block; }
+  .practice-brief dd { text-wrap: pretty; }
+}
+@media (max-width: 880px) {
+  .practice-card dl.practice-brief { gap: 9px; }
+}
+@media (max-width: 560px) {
+  .practice-card:has(.practice-brief) { container: paper-card / inline-size; }
+  .practice-brief .brief-row {
+    grid-template-columns: 5em minmax(0, 1fr);
+    gap: 8px;
+  }
+  .practice-card dl.practice-brief { line-height: 1.72; }
+  .practice-foot:has(.practice-application) { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 10px; }
+  .practice-foot:has(.practice-application) .practice-proof { grid-area: 1 / 1 / 2 / 3; }
+  .practice-foot:has(.practice-application) summary { margin-right: calc(5.75em + 12px); }
+  .practice-foot:has(.practice-application) .practice-read { grid-area: 1 / 2; align-self: start; }
+}
+@container paper-card (max-width: 14rem) {
+  .practice-foot:has(.practice-application) { display: block; }
+  .practice-foot:has(.practice-application) summary { margin-right: 0; }
+  .practice-foot:has(.practice-application) .practice-read { display: block; width: fit-content; }
+}

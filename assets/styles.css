@@ -3032,6 +3032,22 @@ input, select {
   .app-entry { font-size: .75rem; }
 }
 
+/* Make room for the masthead, counts and reader link at larger text sizes. */
+@media (max-width: 660px) {
+  .hero { container: radar-head / inline-size; }
+  .stats { flex-wrap: wrap; }
+}
+@container radar-head (max-width: 17.5rem) {
+  .hero-headline > div { max-width: none; }
+  .hero-headline { align-items: start; }
+  .hero h1 span { margin: .5em 0 0 -46px; }
+  .hero-meta { flex-wrap: wrap; }
+  .app-entry { position: static; }
+  .stats { gap: 8px 4px; white-space: normal; }
+  .stat-prefix { flex-basis: 100%; padding-right: 0; border-right: 0; }
+  .stat { flex: 1; flex-direction: column-reverse; text-align: center; }
+}
+
 /* Reviewed weekly research-AI reading cards. */
 .research-ai-note { grid-column: 1 / -1; margin: 0 0 12px; color: var(--muted); line-height: 1.7; }
 .research-ai-card { grid-column: 1 / -1; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; overflow-wrap: anywhere; }
