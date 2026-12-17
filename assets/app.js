@@ -1,5 +1,6 @@
 const state = {
   itemsAi: [],
+  periodicals: {items: []},
   itemsAll: [],
   itemsAllRaw: [],
   creatorItemsAi: [],
@@ -363,6 +364,10 @@ function renderStickySummary() {
   }
   if (state.activeSection === "github_projects") {
     stickySummaryTextEl.textContent = `${fmtNumber(filteredCount)} 个 · GitHub好玩项目${filters.length ? ` · ${filters.join(" · ")}` : ""}`;
+    return;
+  }
+  if (!filteredCount && filteredIssues().length) {
+    stickySummaryTextEl.textContent = RadarWeekly.site + " · " + filteredIssues().length + " 期";
     return;
   }
   const mode = state.mode === "all" ? "全量" : "AI强相关";
@@ -893,6 +898,14 @@ function renderSectionFilterSelect() {
   sectionSelectEl.value = state.activeSection;
 }
 
+// Periodicals have issue dates, not 24-hour scores. Respect the current desk and filters.
+function filteredIssues() {
+  if (state.activeSection !== "hot" || (state.newsChannel && state.newsChannel !== "other") ||
+      (state.siteFilter && state.siteFilter !== "bestblogs") || state.authorFilter ||
+      (state.sourceTypeFilter && state.sourceTypeFilter !== "aggregate") || state.signalLevelFilter) return [];
+  return state.periodicals.items.filter(item => RadarWeekly.matches(item, state.query));
+}
+
 function renderSectionSummary(filteredItems = null) {
   if (state.activeSection === "craft") {
     if (sectionSummaryEl) sectionSummaryEl.textContent = "跟着 Nature、Science 及其子刊学做科研。";
@@ -943,6 +956,11 @@ function renderSectionSummary(filteredItems = null) {
     renderStickySummary();
     return;
   }
+  if (!items.length && filteredIssues().length) {
+    sectionSummaryEl.textContent = "周刊按期号从新到旧排列，点击标题可阅读原文。";
+    renderStickySummary();
+    return;
+  }
   const modeText = state.mode === "all" ? (state.allDedup ? "全量去重" : "全量原始") : "AI强相关";
   const windowText = state.activeSection === "creator" ? `过去 ${fmtNumber(state.creatorWindowDays)} 天 · 热度优先` : "过去 24 小时";
   const sectionName = section.id === "hot" ? "资讯" : section.label;
@@ -951,6 +969,7 @@ function renderSectionSummary(filteredItems = null) {
 }
 
 function siteRatioText(siteStats) {
+  if (siteStats.issues) return fmtNumber(siteStats.issues) + " 期";
   const count = Number(siteStats.count || 0);
   const raw = Number(siteStats.raw_count ?? siteStats.count ?? 0);
   if (!raw) {
@@ -964,7 +983,10 @@ function siteRatioText(siteStats) {
 }
 
 function renderSiteFilters() {
-  const stats = currentSiteStats();
+  const stats = [...currentSiteStats()];
+  if (state.activeSection === "hot" && (!state.newsChannel || state.newsChannel === "other") && state.periodicals.items.length) {
+    stats.push({site_id:"bestblogs", site_name:RadarWeekly.site, issues:state.periodicals.items.length});
+  }
 
   siteSelectEl.innerHTML = '<option value="">全部站点</option>';
   stats.forEach((s) => {
@@ -2720,7 +2742,7 @@ function renderBolePicks() {
   const section = SECTION_BY_ID[state.activeSection] || SECTION_BY_ID.hot;
   const matched = getFilteredItems();
   const filtered = state.activeSection === "slow_professor" ? matched.filter(item => !pendingArticle(item)) : matched;
-  if (matched.length && !filtered.length) {
+  if (!filtered.length && (matched.length || filteredIssues().length)) {
     bolePicksWrapEl.hidden = true;
     return;
   }
@@ -3703,6 +3725,8 @@ function renderCraftList() {
 }
 
 function renderList() {
+  const wrap = newsListEl.parentElement;
+  wrap?.classList.remove("bb-only");
   if (state.waytoagiData) renderWaytoagi(state.waytoagiData);
   if (state.activeSection === "craft") { renderCraftList(); return; }
   if (state.activeSection === "research_ai") { ++_renderListToken; renderResearchAiList(); return; }
@@ -3717,12 +3741,21 @@ function renderList() {
     return;
   }
   const filtered = getFilteredItems();
+  const issues = globalThis.RadarWeekly ? filteredIssues() : [];
   renderListSortTools();
-  resultCountEl.textContent = `${fmtNumber(filtered.length)} 条`;
+  resultCountEl.textContent = fmtNumber(filtered.length) + " 条";
+  if (issues.length) {
+    if (filtered.length) resultCountEl.append(" · ", RadarWeekly.jump(issues.length));
+    else resultCountEl.textContent = issues.length + " 期";
+  }
   renderSectionSummary(filtered);
 
   newsListEl.innerHTML = "";
-
+  if (!filtered.length && issues.length) {
+    wrap?.classList.add("bb-only");
+    newsListEl.append(RadarWeekly.panel(issues, state.periodicals));
+    return;
+  }
   if (!filtered.length) {
     const empty = document.createElement("div");
     empty.className = "empty";
@@ -3746,6 +3779,7 @@ function renderList() {
       appendPendingArticles(sorted.filter(pendingArticle));
     } else {
       renderSiteGroups(sorted);
+      if (issues.length) newsListEl.append(RadarWeekly.panel(issues, state.periodicals));
     }
   });
 }
@@ -4028,6 +4062,7 @@ function renderSourceStatusTable(status) {
   if (!status || !Array.isArray(status.sites) || !status.sites.length) return;
 
   const rows = status.sites
+    .filter(site => site.site_id !== "bestblogs") // Weekly editions have no daily relevance ratio.
     .map((site) => {
       const ai = aiSiteStat(site.site_id);
       const aiCount = Number(ai?.count || 0);
@@ -4168,6 +4203,24 @@ async function loadNewsData() {
   return res.json();
 }
 
+// Older caches still contain entire issues in the headline, story and raw lists.
+function withoutIssues(rows) {
+  return rows.filter(item => !(globalThis.RadarWeekly?.isIssue(item) ?? (item.site_id === "bestblogs")));
+}
+
+function setAllNews(payload, fallback = [], legacyCount = 0) {
+  const raw = payload.items_all_raw || payload.items_all || fallback;
+  const all = payload.items_all || fallback;
+  state.itemsAllRaw = withoutIssues(raw);
+  state.itemsAll = withoutIssues(all);
+  state.totalRaw = payload.total_items_raw
+    ? Math.max(0, payload.total_items_raw - (raw.length ? raw.length - state.itemsAllRaw.length : legacyCount))
+    : state.itemsAllRaw.length;
+  state.totalAllMode = payload.total_items_all_mode
+    ? Math.max(0, payload.total_items_all_mode - (all.length ? all.length - state.itemsAll.length : legacyCount))
+    : state.itemsAll.length;
+}
+
 async function loadAllModeData() {
   if (state.allDataLoaded) return;
   if (!state.allDataPromise) {
@@ -4177,10 +4230,7 @@ async function loadAllModeData() {
         return res.json();
       })
       .then((payload) => {
-        state.itemsAllRaw = payload.items_all_raw || payload.items_all || state.itemsAi;
-        state.itemsAll = payload.items_all || state.itemsAi;
-        state.totalRaw = payload.total_items_raw || state.itemsAllRaw.length;
-        state.totalAllMode = payload.total_items_all_mode || state.itemsAll.length;
+        setAllNews(payload, state.itemsAi);
         state.allDataLoaded = true;
       })
       .catch((err) => {
@@ -4206,13 +4256,17 @@ async function loadSourceStatusData() {
 async function loadDailyBriefData() {
   const res = await fetch(`./data/daily-brief.json?t=${Date.now()}`);
   if (!res.ok) throw new Error(`加载 daily-brief.json 失败: ${res.status}`);
-  return res.json();
+  const data = await res.json();
+  if (Array.isArray(data.items)) data.items = withoutIssues(data.items);
+  return data;
 }
 
 async function loadStoriesData() {
   const res = await fetch(`./${state.storiesDataUrl}?t=${Date.now()}`);
   if (!res.ok) throw new Error(`加载 stories-merged.json 失败: ${res.status}`);
-  return res.json();
+  const data = await res.json();
+  if (Array.isArray(data.stories)) data.stories = withoutIssues(data.stories);
+  return data;
 }
 
 async function loadGrantPolicyData() {
@@ -4282,7 +4336,7 @@ async function loadModelScoreData() {
 }
 
 async function init() {
-  const [newsResult, waytoagiResult, statusResult, briefResult, storiesResult, grantsResult, grantBooksResult, slowProfessorResult, githubProjectsResult, modelScoresResult, notesResult, weeklyResult, archiveResult, shelfResult, craftResult] = await Promise.allSettled([
+  const [newsResult, waytoagiResult, statusResult, briefResult, storiesResult, grantsResult, grantBooksResult, slowProfessorResult, githubProjectsResult, modelScoresResult, notesResult, weeklyResult, archiveResult, shelfResult, craftResult, periodicalsResult] = await Promise.allSettled([
     loadNewsData(),
     loadWaytoagiData(),
     loadSourceStatusData(),
@@ -4299,6 +4353,7 @@ async function init() {
     globalThis.RadarPractice?.fetchData("./data/research-ai-practice.json"),
     globalThis.TeacherShelf?.load("./data/book-ratings.json"),
     globalThis.RadarPractice?.fetchData("./data/research-craft.json"),
+    globalThis.RadarWeekly?.load("./data/bestblogs-weekly.json"),
   ]);
   state.researchAiData = weeklyResult.value || null;
   state.practiceArchive = archiveResult.value || null;
@@ -4370,19 +4425,20 @@ async function init() {
     state.modelScoreItems = [];
   }
 
+  const headlines = newsResult.value?.items_ai || newsResult.value?.items || [];
+  if (globalThis.RadarWeekly) state.periodicals = RadarWeekly.collection(periodicalsResult.value, headlines);
   if (newsResult.status === "fulfilled") {
     const payload = newsResult.value;
     const loadedStoriesDataUrl = state.storiesDataUrl;
-    state.itemsAi = payload.items_ai || payload.items || [];
-    state.itemsAllRaw = payload.items_all_raw || payload.items_all || [];
-    state.itemsAll = payload.items_all || [];
+    state.itemsAi = withoutIssues(headlines);
+    const legacyCount = headlines.length - state.itemsAi.length;
+    const weeklyStat = payload.site_stats?.find(s => s.site_id === "bestblogs");
+    setAllNews(payload, [], Number(weeklyStat?.raw_count ?? legacyCount));
     state.creatorItemsAi = payload.creator_items_ai || [];
     state.creatorItemsAll = payload.creator_items_all || state.creatorItemsAi;
     state.creatorWindowDays = Number(payload.creator_window_days || 7);
-    state.statsAi = payload.site_stats || [];
-    state.totalAi = payload.total_items || state.itemsAi.length;
-    state.totalRaw = payload.total_items_raw || state.itemsAllRaw.length;
-    state.totalAllMode = payload.total_items_all_mode || state.itemsAll.length;
+    state.statsAi = (payload.site_stats || []).filter(site => site.site_id !== "bestblogs");
+    state.totalAi = payload.total_items ? Math.max(0, payload.total_items - legacyCount) : state.itemsAi.length;
     state.allDataUrl = payload.all_mode_data_url || state.allDataUrl;
     state.storiesDataUrl = payload.stories_data_url || state.storiesDataUrl;
     if (state.storiesDataUrl !== loadedStoriesDataUrl) {

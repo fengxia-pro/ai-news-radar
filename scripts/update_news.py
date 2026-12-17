@@ -3799,94 +3799,133 @@ def fetch_iris(session: requests.Session, now: datetime) -> list[RawItem]:
     return out
 
 
-def fetch_bestblogs(session: requests.Session, now: datetime) -> list[RawItem]:
-    site_id = "bestblogs"
-    site_name = "BestBlogs"
+BESTBLOGS_BASE = "https://www.bestblogs.dev"
+BESTBLOGS_FILE = "bestblogs-weekly.json"
+BESTBLOGS_LIMIT = 10
 
-    api = "https://api.bestblogs.dev/api/newsletter/list"
-    out: list[RawItem] = []
-    seen: set[str] = set()
 
-    try:
-        current_page = 1
-        page_count = 1
+def bestblogs_intro(card: Any) -> str:
+    """Use a complete opening thought only. Never flatten the whole cover or its links."""
+    block = card.select_one("[data-testid='issue-description'], div.line-clamp-3, div.line-clamp-4, p")
+    if not block:
+        return ""
+    intro = re.sub(r"\s+", " ", block.get_text(" ", strip=True))[:420]
+    if not has_cjk(intro):
+        return ""
+    intro = re.sub(r"^(?:大家好[！!]?\s*)?欢迎(?:阅读|来到)\s*BestBlogs[^。]{0,70}。\s*", "", intro)
+    # The descriptions also contain adverts, a multi-item digest and a sign-off.
+    sentences = re.findall(r"[^。！？]+[。！？]", intro)
+    result = ""
+    for part in sentences[:3]:
+        part = part.strip()
+        if (len(result + part) > 92 or re.search(r"(?i)https?://|BestBlogs|读见|内测|欢迎|下周见|扫码|本周有\s*\d+\s*个", part)
+                or not has_cjk(part)):
+            break
+        result += part
+        if len(result) >= 32 and not re.match(r"^上(?:周|期)", result):
+            break
+        if len(result) >= 52:
+            break
+    return result if len(result) >= 12 else ""
 
-        while current_page <= page_count and current_page <= 12:
-            payload = {
-                "currentPage": current_page,
-                "pageSize": 20,
-                "userLanguage": "en",
-            }
-            r = session.post(api, json=payload, timeout=30)
-            r.raise_for_status()
-            body = r.json()
-            data = body.get("data", {})
-            page_count = int(data.get("pageCount", 1) or 1)
 
-            for issue in data.get("dataList", []):
-                issue_id = str(issue.get("id", "")).strip()
-                title = str(issue.get("title", "")).strip()
-                if not issue_id or not title:
+def bestblogs_issues(page: str) -> list[RawItem]:
+    """The public issue index contains full essays inside <a>. Only h3 is the title."""
+    soup = BeautifulSoup(page, "html.parser")
+    rows: dict[int, RawItem] = {}
+    for card in soup.select('a[href*="/newsletter/issue"]'):
+        try:
+            path = urlparse(urljoin(BESTBLOGS_BASE, card.get("href", "")))
+        except ValueError:
+            continue
+        match = re.fullmatch(r"/(?:en/|zh/)?newsletter/issue([1-9]\d{0,7})/?", path.path)
+        if not match or path.scheme not in {"http", "https"} or path.hostname not in {"www.bestblogs.dev", "bestblogs.dev"}:
+            continue
+        number = int(match[1])
+        heading = card.select_one("h3, [data-testid='issue-title'], h2")
+        if not heading or number in rows:
+            continue
+        title = re.sub(r"\s+", " ", heading.get_text(" ", strip=True))
+        title = re.sub(rf"^(?:BestBlogs(?:\s*\.dev)?\s*)?(?:第\s*{number}\s*期|Issue\s*#?{number})\s*[:：·-]?\s*", "", title, flags=re.I)
+        if not title or len(title) > 96 or re.search(r"欢迎阅读|https?://|Welcome to BestBlogs", title, re.I):
+            continue
+        date_label = ""
+        # The current issue's date appears in the footer, not on its cover.
+        time_tag = card.select_one("time[datetime]")
+        stamp = time_tag.get("datetime", "")[:10] if time_tag else ""
+        candidates = [stamp[5:]] if re.fullmatch(r"\d{4}-\d{2}-\d{2}", stamp) else []
+        for value in (*candidates, *card.stripped_strings):
+            if re.fullmatch(r"\d{2}-\d{2}", value):
+                try:
+                    date.fromisoformat("2000-" + value)
+                    date_label = value
+                    break
+                except ValueError:
                     continue
-                url = f"https://www.bestblogs.dev/en/newsletter#{issue_id}"
-                if url in seen:
-                    continue
-                seen.add(url)
-
-                published = parse_unix_timestamp(issue.get("createdTimestamp"))
-                out.append(
-                    RawItem(
-                        site_id=site_id,
-                        site_name=site_name,
-                        source="Weekly Newsletter",
-                        title=title,
-                        url=url,
-                        published_at=published,
-                        meta={
-                            "issue_id": issue_id,
-                            "article_count": issue.get("articleCount"),
-                        },
-                    )
-                )
-            current_page += 1
-    except Exception:
-        pass
-
-    if out:
-        return out
-
-    r = session.get("https://www.bestblogs.dev/en/newsletter", timeout=30)
-    r.raise_for_status()
-    soup = BeautifulSoup(r.text, "html.parser")
-
-    for a in soup.select("a[href*='/newsletter']"):
-        href = (a.get("href") or "").strip()
-        if not href:
-            continue
-        url = href if href.startswith("http") else urljoin("https://www.bestblogs.dev", href)
-        title = a.get_text(" ", strip=True)
-        if len(title) < 8:
-            continue
-        if url in seen:
-            continue
-        seen.add(url)
-        dt = None
-        time_tag = a.select_one("time")
-        if time_tag:
-            dt = parse_date_any(time_tag.get("datetime") or time_tag.get_text(" ", strip=True), now)
-        out.append(
-            RawItem(
-                site_id=site_id,
-                site_name=site_name,
-                source="Weekly Newsletter",
-                title=title,
-                url=url,
-                published_at=dt,
-                meta={},
-            )
+        lang = "en" if path.path.startswith("/en/") else "zh"
+        rows[number] = RawItem(
+            site_id="bestblogs", site_name="BestBlogs", source="BestBlogs 精选周刊",
+            title=title, url=f"{BESTBLOGS_BASE}/{lang}/newsletter/issue{number}",
+            # MM-DD is a label, not a timestamp. Never replace it with scrape time.
+            published_at=None,
+            meta={"issue": number, "date_label": date_label, "summary": bestblogs_intro(card), "lang": lang},
         )
+    return [rows[i] for i in sorted(rows, reverse=True)[:BESTBLOGS_LIMIT]]
 
-    return out
+
+def fetch_bestblogs(session: requests.Session, now: datetime) -> list[RawItem]:
+    # Both public indexes have dedicated issue headings. The legacy list API can return 403.
+    for language in ("zh", "en"):
+        try:
+            response = session.get(f"{BESTBLOGS_BASE}/{language}/newsletter",
+                                   headers={"Accept-Language": "zh-CN,zh;q=0.9" if language == "zh" else "en"},
+                                   timeout=15)
+            response.raise_for_status()
+            response.encoding = "utf-8"
+            issues = bestblogs_issues(response.text)
+            if issues:
+                return issues
+        except requests.RequestException:
+            continue
+    raise ValueError("BestBlogs 周刊目录未能读取有效期号和标题，保留上次成功的周刊。")
+
+
+def write_bestblogs_weekly(path: Path, weekly: list[RawItem], now: datetime) -> None:
+    """Keep ten issues across daily windows. Preserve reviewed notes on the same edition."""
+    try:
+        previous = json.loads(path.read_text("utf-8")) if path.exists() else {}
+    except (OSError, ValueError):
+        previous = {}
+    if not isinstance(previous, dict) or not isinstance(previous.get("items"), list):
+        previous = {}
+    rows = {row["issue"]: row for row in previous.get("items", [])
+            if isinstance(row, dict) and isinstance(row.get("issue"), int)}
+    if not weekly and not rows:
+        return
+    status = "ok" if weekly else "retained"
+    if weekly and rows and max(it.meta["issue"] for it in weekly) < max(rows):
+        status = "retained"
+    if status == "ok":
+        for it in weekly:
+            n = it.meta["issue"]
+            old = rows.get(n, {})
+            if it.meta.get("lang") == "en" and old.get("lang") == "zh":
+                continue
+            item = dict(it.meta, title=it.title, url=it.url)
+            if old.get("title") == it.title:
+                for field in ("guide", "title_en", "date_label", "summary"):
+                    if old.get(field) and not item.get(field):
+                        item[field] = old[field]
+            if item.get("guide"):
+                item.pop("summary", None)
+            rows[n] = item
+    payload = {
+        "checked_at": iso(now),
+        "last_success": iso(now) if status == "ok" else previous.get("last_success"),
+        "status": status,
+        "items": [rows[n] for n in sorted(rows, reverse=True)[:BESTBLOGS_LIMIT]],
+    }
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def fetch_tophub(session: requests.Session, now: datetime) -> list[RawItem]:
@@ -8522,6 +8561,9 @@ def main() -> int:
     session = create_session()
     print("[stage] core sources", flush=True)
     raw_items, statuses = collect_all(session, now)
+    # The periodical has its own publication cycle. Do not rank an old issue as today's AI news.
+    weekly_issues = [it for it in raw_items if it.site_id == "bestblogs"]
+    raw_items = [it for it in raw_items if it.site_id != "bestblogs"]
     print("[stage] grant sources", flush=True)
     grant_policy_items, grant_policy_statuses = collect_grant_policy_sources(session, now)
     statuses.extend(grant_policy_statuses)
@@ -8750,6 +8792,8 @@ def main() -> int:
     window_start = now - timedelta(hours=args.window_hours)
     latest_items_all: list[dict[str, Any]] = []
     for record in archive.values():
+        if record.get("site_id") == "bestblogs":
+            continue  # legacy unstructured covers remain in the archive until normal expiry
         ts = event_time(record)
         if not ts:
             continue
@@ -8838,6 +8882,8 @@ def main() -> int:
         site_name_by_id[record["site_id"]] = record["site_name"]
     for s in statuses:
         sid = s["site_id"]
+        if sid == "bestblogs":
+            continue  # Keep service health in source-status, separate from daily AI rankings.
         if sid not in site_name_by_id:
             site_name_by_id[sid] = s.get("site_name") or sid
 
@@ -9006,6 +9052,7 @@ def main() -> int:
     }
 
     print("[stage] write snapshots", flush=True)
+    write_bestblogs_weekly(output_dir / BESTBLOGS_FILE, weekly_issues, now)
     latest_payload, latest_all_payload = build_latest_payloads(latest_payload)
 
     latest_path.write_text(json.dumps(sanitize_public_payload(latest_payload), ensure_ascii=False, indent=2), encoding="utf-8")

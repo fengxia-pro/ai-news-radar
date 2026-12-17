@@ -9,7 +9,11 @@ const date=x=>x?new Date(x).toLocaleString('zh-CN',{month:'numeric',day:'numeric
 const title=x=>x.title_zh||x.title,source=x=>x.journal||x.source||x.site_name;
 let tab=0,limit=15,version=0,items=[],filtered=[],saved=[],promptEvent;
 try{saved=JSON.parse(localStorage.getItem('radarSaved')||'[]')}catch{}
-const key=x=>x.id||x.url;
+let periodicals={items:[]};
+function key(x){
+ const n=globalThis.RadarWeekly?.isIssue(x)&&RadarWeekly.number(x);
+ return n?'bestblogs-'+n:x.id||x.url;
+}
 let category='';
 const cats={'':'全部',research_paper:'研究',model_release:'模型',agent_workflow:'智能体',developer_tool:'开发'};
 const routes=['hot','research_ai','grant_policy','model_scores','slow_professor','github_projects','saved','grant_books','craft'];
@@ -150,17 +154,23 @@ function draw(){
  if(pending)return;
  if([1,3,7,8].includes(tab)){drawReader(q);return}
  const hero=$('.hero');if(hero){hero.hidden=!!(q||category);const on=saved.some(y=>key(y)===key(items[0]));hero.querySelector('.save').classList.toggle('on',on);hero.querySelector('.save').setAttribute('aria-pressed',String(on));hero.querySelector('.save').setAttribute('aria-label',on?'取消收藏':'收藏')}
- filtered=items.filter(x=>(tab!==2||!meetingsOnly||RadarMeetings.isMeeting(x))&&(!category||category===x.ai_label)&&[x.title,title(x),source(x),x.summary,x.task,RadarMeetings.kind(x)==='grant_xssc'?'香山会议':'',...(x.reader?[x.reader,x.scene,x.application]:[])].join(' ').toLowerCase().includes(q));
- $('#count').textContent=filtered.length+(tab===1?' 篇':' 条');
+ filtered=items.filter(x=>(tab!==2||!meetingsOnly||RadarMeetings.isMeeting(x))&&(!category||category===x.ai_label)&&(globalThis.RadarWeekly?.isIssue(x)?RadarWeekly.matches(x,q):[x.title,title(x),source(x),x.summary,x.task,RadarMeetings.kind(x)==='grant_xssc'?'香山会议':'',...(x.reader?[x.reader,x.scene,x.application]:[])].join(' ').toLowerCase().includes(q)));
+ const issues=!tab&&!category?periodicals.items.filter(x=>RadarWeekly.matches(x,q)):[];
+ if(!tab)$('#heading').textContent=q?'搜索结果':titles[0];
+ $('#count').textContent=filtered.length||!issues.length?filtered.length+' 条':'';
+ if(issues.length&&filtered.length)$('#count').append(' · ',RadarWeekly.jump(issues.length));
+ $('#more').textContent=!tab?'加载更多资讯':'加载更多';
  $('#list').innerHTML=filtered.slice(0,limit).map((x,i)=>{
  if(!tab&&!category&&!q&&!i&&items.length>1)return '';
  const on=saved.some(y=>key(y)===key(x));
- return '<article><div class="row"><span>'+esc(source(x))+'</span><button class="save '+(on?'on':'')+'" aria-label="'+(on?'取消收藏':'收藏')+'" aria-pressed="'+on+'" data-i="'+i+'">'+icon('save')+'</button></div>'+link(x)+'<h3>'+esc(title(x))+'</h3></a><small>'+esc([x.article_type,tab===2&&RadarMeetings.isMeeting(x)?RadarMeetings.localDate(x):x.published_date||date(x.published_at)].filter(Boolean).join(' · '))+'</small>'+
+ return '<article><div class="row"><span>'+esc(source(x))+'</span><button class="save '+(on?'on':'')+'" aria-label="'+(on?'取消收藏':'收藏')+'" aria-pressed="'+on+'" data-i="'+i+'">'+icon('save')+'</button></div>'+link(x)+'<h3>'+esc(title(x))+'</h3></a><small>'+esc([x.site_id==='bestblogs'?'第 '+x.issue+' 期':x.article_type,tab===2&&RadarMeetings.isMeeting(x)?RadarMeetings.localDate(x):x.published_date||x.date_label||date(x.published_at)].filter(Boolean).join(' · '))+'</small>'+
  (x.summary&&x.summary.trim()!==title(x)?.trim()?'<p>'+esc(x.summary)+'</p>':'')+
  (x.reader&&/^[a-z]+$/.test(x.id)?'<p><strong>适合谁读</strong>　'+esc(x.reader)+'</p><a class="saved-craft" href="#craft/'+encodeURIComponent(x.id)+'">查看完整导读</a>':
   (x.application?'<details><summary>科研用法与证据限制</summary><p>'+esc(x.application)+'</p><p>'+esc(x.boundary)+'</p></details>':''))+
  (/^https?:\/\//i.test(x.url)?link(x)+'<small>阅读原文 ↗</small></a>':'')+'</article>'}).join('');
- $('#more').hidden=filtered.length<=limit;$('#empty').hidden=!!filtered.length;
+ $('#more').hidden=filtered.length<=limit;$('#empty').hidden=!!(filtered.length||issues.length);
+ // Keep issue buttons out of daily pagination. A saved issue holds only its short reading note.
+ if(issues.length)$('#list').append(RadarWeekly.panel(issues,periodicals,x=>saveButton(x,filtered.push(x)-1)));
  $('#empty').textContent=q?'没有匹配内容，试试其他关键词':tab===6?'点文章右上角的书签，就能在这里找到它。':'暂无可显示的内容';
 }
 // Publish the current visual context without changing routes, sourcing or saved data.
@@ -173,6 +183,7 @@ function reflectSelection(){
 function savedItems() {
  const guides=Array.isArray(craftData?.items)?craftData.items:[];
  return saved.map(entry=>{
+  if(globalThis.RadarWeekly?.isIssue(entry))return RadarWeekly.resolveSaved(entry,periodicals);
   const g=entry.doi && guides.find(a=>a.reader && a.id===entry.id && a.doi===entry.doi && a.title===entry.title);
   return g?{...entry,...g,title_zh:g.question}:entry;
  });
@@ -195,6 +206,11 @@ async function load(t,reset=true){
  if(t===3)$('#readingVisual').append(visual('../assets/screenshots/research-first-principles-20260701.png','研究生14大学科科研的第一性原理'));
  if(t===6){
   items=savedItems();pending=false;draw();$('#list').setAttribute('aria-busy','false');
+  if(globalThis.RadarWeekly&&saved.some(RadarWeekly.isIssue)&&(!periodicals.items.length||!reset)){
+   const index=await RadarWeekly.load('../data/bestblogs-weekly.json');
+   if(v!==version)return;
+   if(index){periodicals=RadarWeekly.collection(index);items=savedItems();draw()}
+  }
   if((!craftData || !reset) && saved.some(x=>x.doi && x.question && x.basis)){
    try{
     const latest=await RadarPractice.fetchData('../data/research-craft.json');
@@ -219,9 +235,16 @@ async function load(t,reset=true){
   if(a.value?.cached||b.value?.cached)$('#notice').textContent='当前使用了离线保存的内容，请留意各栏核验日期。';
   pending=false;draw();return;
  }
- const r=await fetch('../data/'+files[t]+'.json',{cache:'no-store',signal:AbortSignal.timeout?.(20000)});
+ const [r,index]=await Promise.all([
+  fetch('../data/'+files[t]+'.json',{cache:'no-store',signal:AbortSignal.timeout?.(20000)}),
+  !t?globalThis.RadarWeekly?.load('../data/bestblogs-weekly.json'):null
+ ]);
  if(!r.ok)throw Error();const d=await r.json();if(v!==version)return;
  items=d.items;if(!Array.isArray(items))throw Error();
+ if(!t){
+  if(globalThis.RadarWeekly)periodicals=RadarWeekly.collection(index,items);
+  items=items.filter(x=>!(globalThis.RadarWeekly?.isIssue(x)??(x.site_id==='bestblogs')));
+ }
  if(t===2){$('#query').placeholder='搜索香山会议、双清论坛或政策';const known=new Set();items=items.filter(x=>{if(!x.url)return true;if(known.has(x.url))return false;known.add(x.url);return true});meetingSources=d.sources||[];meetingFilters()}
  let stamp=(t===2?'国自然栏目更新于 ':'更新于 ')+date(d.generated_at)+' · 本地时间';
  if(t===3){scores=d;stamp='原榜标注 '+(d.updated_label||'暂无日期')+' · 同版比较 · 历史成绩单独标明'}

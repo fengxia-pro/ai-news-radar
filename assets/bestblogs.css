@@ -1,0 +1,118 @@
+/* The desktop feed and the phone reader use the same issue index. */
+.bb-weekly {
+  grid-column: 1/-1;
+  min-width: 0;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  font: var(--body)/1.65 var(--sans);
+  --bb-side: clamp(16px, 2vw, 24px);
+}
+.bb-weekly .bb-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px var(--bb-side);
+  border-bottom: 1px solid var(--line);
+}
+.bb-weekly .bb-icon { display: grid; color: var(--news); flex: none; }
+.bb-weekly .bb-icon svg { width: 21px; height: 21px; }
+.bb-weekly .bb-title {
+  margin: 0; color: var(--ink);
+  font: 700 1.125rem/1.5 var(--sans);
+  letter-spacing: 0;
+}
+.bb-weekly .bb-count { margin-left: auto; white-space: nowrap; font-size: var(--small); color: var(--muted); }
+.bb-weekly .bb-note { margin: 10px var(--bb-side) 0; font-size: var(--small); color: var(--warn); }
+.bb-weekly .bb-list { padding: 0; margin: 0; list-style: none; }
+.bb-weekly .bb-issue { position: relative; margin: 0; padding: 0; list-style: none; }
+.bb-weekly .bb-issue + .bb-issue::before {
+  content: ""; position: absolute; top: 0; inset-inline: var(--bb-side); height: 1px; background: var(--line-soft);
+}
+.bb-weekly .bb-link {
+  display: grid; align-items: center;
+  grid-template-columns: 6.5rem minmax(0,1fr) auto;
+  grid-template-areas: "meta text action";
+  padding: 18px var(--bb-side); gap: 16px;
+  text-decoration: none; color: var(--ink); background: transparent;
+  border: 0; border-radius: var(--radius);
+}
+.bb-weekly .bb-meta {
+  grid-area: meta; display: flex; flex-direction: column; gap: 6px;
+  color: var(--muted); font-size: var(--small); line-height: 1.5;
+  font-variant-numeric: tabular-nums; font-family: var(--digits); white-space: nowrap;
+  border-right: 1px solid var(--line);
+}
+.bb-weekly .bb-number { color: var(--news); font-size: var(--body); font-weight: 680; }
+.bb-weekly .bb-text { grid-area: text; display: grid; gap: 5px; min-width: 0; overflow-wrap: anywhere; }
+.bb-weekly .bb-heading {
+  color: var(--ink); font: 700 1.1875rem/1.45 var(--serif); text-wrap: pretty;
+}
+.bb-weekly .bb-guide { font-size: var(--body); color: var(--ink-soft); line-height: var(--leading); text-wrap: pretty; }
+.bb-weekly .bb-action {
+  grid-area: action; justify-self: end; display: inline-flex; gap: 4px;
+  color: var(--accent); white-space: nowrap; font-size: var(--small); font-weight: 600;
+}
+.bb-weekly .bb-arrow { font-family: var(--sans); }
+.bb-weekly .bb-can-save .bb-link { padding-right: calc(var(--bb-side) + 48px); }
+.bb-weekly .bb-issue > .save {
+  position: absolute; inset: calc(50% - 22px) calc(var(--bb-side) - 9px) auto auto;
+  margin: 0; display: grid; place-items: center;
+}
+.bb-weekly .bb-past { padding: 0; margin: 0; border: 0; border-top: 1px solid var(--line); background: transparent; }
+.bb-weekly .bb-toggle {
+  display: flex; gap: 10px; align-items: center; justify-content: center;
+  min-height: 46px; padding: 8px 15px; margin: 0; border-radius: 0 0 var(--radius-card) var(--radius-card);
+  cursor: pointer; list-style: none; font: 600 var(--small)/1.5 var(--sans); color: var(--news);
+}
+.bb-weekly .bb-toggle::-webkit-details-marker { display: none; }
+.bb-weekly .bb-toggle::after {
+  content: ""; width: 7px; height: 7px; border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg);
+}
+.bb-weekly .bb-past[open] .bb-toggle { border-bottom: 1px solid var(--line); border-radius: 0; }
+.bb-weekly .bb-past[open] .bb-toggle::after { transform: translateY(2px) rotate(225deg); }
+.bb-weekly .bb-past[open] .bb-show, .bb-weekly .bb-past:not([open]) .bb-hide { display: none; }
+@media (hover: hover) {
+  .bb-weekly .bb-link:hover, .bb-weekly .bb-toggle:hover { background: var(--surface-soft); text-decoration: none; }
+  .bb-weekly .bb-link:hover .bb-heading { color: var(--accent); }
+  .bb-weekly .bb-link:hover .bb-action { text-decoration: underline; text-underline-offset: 4px; }
+}
+.bb-weekly :is(.bb-link,.bb-toggle,.save):focus-visible {
+  outline: 3px solid var(--focus); outline-offset: -3px; background: var(--news-soft);
+}
+.bb-weekly .bb-link:active, .bb-weekly .bb-toggle:active { background: var(--news-soft); }
+@media (max-width: 720px) {
+  .bb-weekly { --bb-side: 16px; }
+  .bb-weekly .bb-header { padding-block: 13px; gap: 8px; }
+  .bb-weekly .bb-title { font-size: 1.0625rem; }
+  .bb-weekly .bb-link, .bb-weekly .bb-can-save .bb-link {
+    grid-template-columns: minmax(0,1fr) auto; grid-template-areas: "meta action" "text text";
+    gap: 6px 8px; padding: 14px var(--bb-side) 16px;
+  }
+  .bb-weekly .bb-meta { flex-direction: row; gap: 10px; border: 0; align-items: center; }
+  .bb-weekly .bb-number, .bb-weekly .bb-date, .bb-weekly .bb-action { font-size: var(--micro); }
+  .bb-weekly .bb-can-save .bb-action { margin-right: 38px; }
+  .bb-weekly .bb-issue > .save { top: 2px; }
+  .bb-weekly .bb-heading { font-size: 1.125rem; }
+  .bb-weekly .bb-text { gap: 3px; }
+  .bb-weekly .bb-guide { line-height: 1.68; }
+}
+@media (max-width: 360px) {
+  .bb-weekly { --bb-side: 12px; }
+  .bb-weekly .bb-meta { gap: 7px; }
+  .bb-weekly .bb-title { font-size: 1rem; }
+  .bb-weekly .bb-icon { display: none; }
+}
+.bb-weekly { scroll-margin-block-start: 82px; }
+.bb-jump {
+  background: none; color: var(--news); border: 0; padding: 0 2px;
+  font: inherit; font-weight: 600; cursor: pointer; min-height: 36px;
+}
+.bb-jump:hover { text-decoration: underline; text-underline-offset: .2em; }
+.bb-jump:focus-visible, .bb-weekly:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+#count .bb-jump { min-height: var(--hit); margin-block: -10px; }
+.list-wrap.bb-only .list-head { display: none; }
+.list-wrap.bb-only .news-list { padding: 0; }
+.list-wrap.bb-only .bb-weekly { border: 0; }
