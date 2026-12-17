@@ -1,20 +1,20 @@
 {
-  "generated_at": "2026-12-17T14:06:49.291324Z",
+  "generated_at": "2026-12-17T18:28:18.408634Z",
   "sites": [
     {
       "site_id": "official_ai",
       "site_name": "Official AI Updates",
       "ok": true,
       "item_count": 278,
-      "duration_ms": 3211,
+      "duration_ms": 3308,
       "error": null
     },
     {
       "site_id": "curated_media",
       "site_name": "Curated Media",
       "ok": true,
-      "item_count": 22,
-      "duration_ms": 40990,
+      "item_count": 34,
+      "duration_ms": 2039,
       "error": null
     },
     {
@@ -22,7 +22,7 @@
       "site_name": "AI Breakfast",
       "ok": true,
       "item_count": 9,
-      "duration_ms": 709,
+      "duration_ms": 669,
       "error": null
     },
     {
@@ -38,7 +38,7 @@
       "site_name": "TechURLs",
       "ok": true,
       "item_count": 405,
-      "duration_ms": 761,
+      "duration_ms": 648,
       "error": null
     },
     {
@@ -46,7 +46,7 @@
       "site_name": "Buzzing",
       "ok": true,
       "item_count": 744,
-      "duration_ms": 558,
+      "duration_ms": 814,
       "error": null
     },
     {
@@ -54,7 +54,7 @@
       "site_name": "Info Flow",
       "ok": false,
       "item_count": 0,
-      "duration_ms": 1560,
+      "duration_ms": 1492,
       "error": "HTTPSConnectionPool(host='iris.findtruman.io', port=443): Max retries exceeded with url: /web/info_flow (Caused by ResponseError('too many 502 error responses'))"
     },
     {
@@ -62,31 +62,31 @@
       "site_name": "BestBlogs",
       "ok": true,
       "item_count": 10,
-      "duration_ms": 437,
+      "duration_ms": 621,
       "error": null
     },
     {
       "site_id": "tophub",
       "site_name": "TopHub",
       "ok": true,
-      "item_count": 3006,
-      "duration_ms": 1183,
+      "item_count": 3004,
+      "duration_ms": 1291,
       "error": null
     },
     {
       "site_id": "zeli",
       "site_name": "Zeli",
       "ok": true,
-      "item_count": 68,
-      "duration_ms": 831,
+      "item_count": 72,
+      "duration_ms": 767,
       "error": null
     },
     {
       "site_id": "hackernews",
       "site_name": "Hacker News",
       "ok": true,
-      "item_count": 2,
-      "duration_ms": 7213,
+      "item_count": 0,
+      "duration_ms": 7256,
       "error": null
     },
     {
@@ -94,7 +94,7 @@
       "site_name": "微信公众号：慢教授的科研江湖",
       "ok": true,
       "item_count": 0,
-      "duration_ms": 0,
+      "duration_ms": 5,
       "error": null
     },
     {
@@ -102,7 +102,7 @@
       "site_name": "微信公众号：兔教授是我",
       "ok": true,
       "item_count": 1,
-      "duration_ms": 4255,
+      "duration_ms": 5037,
       "error": null
     },
     {
@@ -110,7 +110,7 @@
       "site_name": "微信公众号：数字生命卡兹克",
       "ok": true,
       "item_count": 2,
-      "duration_ms": 6677,
+      "duration_ms": 6100,
       "error": null
     },
     {
@@ -118,7 +118,7 @@
       "site_name": "微信公众号：AI沃茨",
       "ok": true,
       "item_count": 1,
-      "duration_ms": 2695,
+      "duration_ms": 2798,
       "error": null
     },
     {
@@ -126,7 +126,7 @@
       "site_name": "AI HubToday",
       "ok": true,
       "item_count": 45,
-      "duration_ms": 400,
+      "duration_ms": 404,
       "error": null
     },
     {
@@ -134,7 +134,7 @@
       "site_name": "AIbase",
       "ok": true,
       "item_count": 20,
-      "duration_ms": 3156,
+      "duration_ms": 1792,
       "error": null
     },
     {
@@ -142,7 +142,7 @@
       "site_name": "AI HOT",
       "ok": false,
       "item_count": 0,
-      "duration_ms": 1235,
+      "duration_ms": 720,
       "error": "567 Server Error: Unknown Status for url: https://aihot.news/api/public/items?mode=selected&take=100"
     },
     {
@@ -150,7 +150,7 @@
       "site_name": "NewsNow",
       "ok": true,
       "item_count": 121,
-      "duration_ms": 941,
+      "duration_ms": 622,
       "error": null
     },
     {
@@ -158,7 +158,7 @@
       "site_name": "求是网",
       "ok": true,
       "item_count": 30,
-      "duration_ms": 1784,
+      "duration_ms": 1648,
       "error": null,
       "source_group": "grant_policy",
       "source_url": "https://www.qstheory.cn/",
@@ -169,7 +169,7 @@
       "site_name": "国家自然科学基金委员会",
       "ok": true,
       "item_count": 12,
-      "duration_ms": 767,
+      "duration_ms": 924,
       "error": null,
       "source_group": "grant_policy",
       "source_url": "https://www.nsfc.gov.cn/",
@@ -191,7 +191,7 @@
       "site_name": "Fundamental Research",
       "ok": false,
       "item_count": 0,
-      "duration_ms": 2717,
+      "duration_ms": 3651,
       "error": "ScienceDirect latest issue link not found",
       "source_group": "grant_policy",
       "source_url": "https://www.sciencedirect.com/journal/fundamental-research",
@@ -202,7 +202,7 @@
       "site_name": "中国科学基金",
       "ok": true,
       "item_count": 18,
-      "duration_ms": 4925,
+      "duration_ms": 2863,
       "error": null,
       "source_group": "grant_policy",
       "source_url": "https://www.sciengine.com/BNSFC/home",
@@ -213,7 +213,7 @@
       "site_name": "国家自然科学基金委员会 · 双清论坛",
       "ok": true,
       "item_count": 16,
-      "duration_ms": 188,
+      "duration_ms": 187,
       "error": null,
       "source_group": "grant_policy",
       "source_url": "https://www.nsfc.gov.cn/p1/4086/sqlt.html",
@@ -224,7 +224,7 @@
       "site_name": "香山科学会议 · 会后报道",
       "ok": true,
       "item_count": 9,
-      "duration_ms": 1534,
+      "duration_ms": 1551,
       "error": null,
       "source_group": "grant_policy",
       "source_url": "https://xssc.ac.cn/waiwangNew/index.html#/xsscNew/relatedDataListNew/ad6bcf267cbb49dc8623702f7ad20662/gdxw",
@@ -235,7 +235,7 @@
       "site_name": "香山科学会议",
       "ok": true,
       "item_count": 16,
-      "duration_ms": 953,
+      "duration_ms": 941,
       "error": null,
       "source_group": "grant_policy",
       "source_url": "https://xssc.ac.cn/waiwangNew/index.html#/xsscNew/homeNew",
@@ -246,7 +246,7 @@
       "site_name": "国家科技管理信息系统",
       "ok": true,
       "item_count": 0,
-      "duration_ms": 1684,
+      "duration_ms": 1674,
       "error": null,
       "source_group": "grant_policy",
       "source_url": "https://service.most.gov.cn/",
@@ -257,7 +257,7 @@
       "site_name": "科学通报",
       "ok": true,
       "item_count": 22,
-      "duration_ms": 14142,
+      "duration_ms": 6160,
       "error": null,
       "source_group": "grant_policy",
       "source_url": "https://www.sciengine.com/CSB/home",
@@ -268,7 +268,7 @@
       "site_name": "中国科学院科技战略咨询研究院",
       "ok": true,
       "item_count": 8,
-      "duration_ms": 1080,
+      "duration_ms": 956,
       "error": null,
       "source_group": "grant_policy",
       "source_url": "http://www.casisd.cn/",
@@ -277,31 +277,31 @@
     {
       "site_id": "github_hellogithub",
       "site_name": "HelloGitHub",
-      "ok": true,
-      "item_count": 48,
-      "duration_ms": 909,
-      "error": null,
+      "ok": false,
+      "item_count": 0,
+      "duration_ms": 46,
+      "error": "403 Client Error: rate limit exceeded for url: https://api.github.com/repos/521xueweihan/HelloGitHub/contents/content?ref=master",
       "source_group": "github_projects",
       "source_url": "https://github.com/521xueweihan/HelloGitHub",
-      "candidate": false
+      "candidate": true
     },
     {
       "site_id": "github_weekly",
       "site_name": "科技爱好者周刊",
-      "ok": true,
-      "item_count": 46,
-      "duration_ms": 899,
-      "error": null,
+      "ok": false,
+      "item_count": 0,
+      "duration_ms": 16,
+      "error": "403 Client Error: rate limit exceeded for url: https://api.github.com/repos/ruanyf/weekly/contents/docs?ref=master",
       "source_group": "github_projects",
       "source_url": "https://github.com/ruanyf/weekly",
-      "candidate": false
+      "candidate": true
     },
     {
       "site_id": "github_awesome",
       "site_name": "Awesome",
       "ok": true,
       "item_count": 42,
-      "duration_ms": 119,
+      "duration_ms": 145,
       "error": null,
       "source_group": "github_projects",
       "source_url": "https://github.com/sindresorhus/awesome",
@@ -312,7 +312,7 @@
       "site_name": "WaytoAGI",
       "ok": true,
       "item_count": 7,
-      "duration_ms": 7944,
+      "duration_ms": 6620,
       "error": null
     },
     {
@@ -320,8 +320,8 @@
       "site_name": "OPML RSS",
       "ok": true,
       "partial_failures": 0,
-      "item_count": 2784,
-      "duration_ms": 7642,
+      "item_count": 2788,
+      "duration_ms": 5846,
       "error": null,
       "feed_count": 13,
       "effective_feed_count": 13,
@@ -331,20 +331,23 @@
       "replaced_feed_count": 0
     }
   ],
-  "successful_sites": 32,
+  "successful_sites": 30,
   "failed_sites": [
     "iris",
     "aihot",
-    "grant_fundamental_research"
+    "grant_fundamental_research",
+    "github_hellogithub",
+    "github_weekly"
   ],
   "zero_item_sites": [
+    "hackernews",
     "wechat_slow_professor",
     "grant_most_service"
   ],
   "empty_advanced_sources": [],
-  "fetched_raw_items": 7547,
-  "items_before_topic_filter": 3608,
-  "items_in_24h": 461,
+  "fetched_raw_items": 7563,
+  "items_before_topic_filter": 4325,
+  "items_in_24h": 467,
   "grant_policy": {
     "enabled": true,
     "item_count": 156,
@@ -378,11 +381,17 @@
   },
   "github_projects": {
     "enabled": true,
-    "item_count": 45,
+    "item_count": 42,
     "source_total": 3,
-    "ok_sources": 3,
-    "failed_sources": [],
-    "candidate_sources": [],
+    "ok_sources": 1,
+    "failed_sources": [
+      "github_hellogithub",
+      "github_weekly"
+    ],
+    "candidate_sources": [
+      "github_hellogithub",
+      "github_weekly"
+    ],
     "data_url": "data/github-projects.json",
     "ranking": "source_weight_beginner_fun_stars_freshness_v1",
     "mode": "public_topic_lane"
@@ -408,7 +417,7 @@
         "effective_feed_url": "https://baoyu.io/feed.xml",
         "ok": true,
         "item_count": 50,
-        "duration_ms": 381,
+        "duration_ms": 417,
         "error": null,
         "skipped": false,
         "skip_reason": null,
@@ -424,7 +433,7 @@
         "effective_feed_url": "https://github.blog/changelog/feed/",
         "ok": true,
         "item_count": 10,
-        "duration_ms": 62,
+        "duration_ms": 64,
         "error": null,
         "skipped": false,
         "skip_reason": null,
@@ -440,7 +449,7 @@
         "effective_feed_url": "https://blog.google/technology/ai/rss/",
         "ok": true,
         "item_count": 20,
-        "duration_ms": 404,
+        "duration_ms": 296,
         "error": null,
         "skipped": false,
         "skip_reason": null,
@@ -456,7 +465,7 @@
         "effective_feed_url": "https://deepmind.google/blog/rss.xml",
         "ok": true,
         "item_count": 100,
-        "duration_ms": 440,
+        "duration_ms": 171,
         "error": null,
         "skipped": false,
         "skip_reason": null,
@@ -472,7 +481,7 @@
         "effective_feed_url": "https://blog.google/technology/developers/rss/",
         "ok": true,
         "item_count": 20,
-        "duration_ms": 603,
+        "duration_ms": 289,
         "error": null,
         "skipped": false,
         "skip_reason": null,
@@ -487,8 +496,8 @@
         "feed_url": "https://huggingface.co/blog/feed.xml",
         "effective_feed_url": "https://huggingface.co/blog/feed.xml",
         "ok": true,
-        "item_count": 941,
-        "duration_ms": 1011,
+        "item_count": 944,
+        "duration_ms": 371,
         "error": null,
         "skipped": false,
         "skip_reason": null,
@@ -504,7 +513,7 @@
         "effective_feed_url": "https://www.infoq.cn/feed",
         "ok": true,
         "item_count": 20,
-        "duration_ms": 1451,
+        "duration_ms": 1150,
         "error": null,
         "skipped": false,
         "skip_reason": null,
@@ -520,7 +529,7 @@
         "effective_feed_url": "https://blog.langchain.com/rss/",
         "ok": true,
         "item_count": 0,
-        "duration_ms": 1082,
+        "duration_ms": 872,
         "error": null,
         "skipped": false,
         "skip_reason": null,
@@ -536,7 +545,7 @@
         "effective_feed_url": "https://news.microsoft.com/source/topics/ai/feed/",
         "ok": true,
         "item_count": 10,
-        "duration_ms": 81,
+        "duration_ms": 172,
         "error": null,
         "skipped": false,
         "skip_reason": null,
@@ -552,7 +561,7 @@
         "effective_feed_url": "https://developer.nvidia.com/blog/category/generative-ai/feed/",
         "ok": true,
         "item_count": 100,
-        "duration_ms": 945,
+        "duration_ms": 813,
         "error": null,
         "skipped": false,
         "skip_reason": null,
@@ -567,8 +576,8 @@
         "feed_url": "https://openai.com/news/rss.xml",
         "effective_feed_url": "https://openai.com/news/rss.xml",
         "ok": true,
-        "item_count": 1473,
-        "duration_ms": 992,
+        "item_count": 1474,
+        "duration_ms": 1071,
         "error": null,
         "skipped": false,
         "skip_reason": null,
@@ -584,7 +593,7 @@
         "effective_feed_url": "https://simonwillison.net/atom/everything/",
         "ok": true,
         "item_count": 30,
-        "duration_ms": 148,
+        "duration_ms": 127,
         "error": null,
         "skipped": false,
         "skip_reason": null,
@@ -600,7 +609,7 @@
         "effective_feed_url": "https://www.wired.com/feed/tag/ai/latest/rss",
         "ok": true,
         "item_count": 10,
-        "duration_ms": 42,
+        "duration_ms": 33,
         "error": null,
         "skipped": false,
         "skip_reason": null,
