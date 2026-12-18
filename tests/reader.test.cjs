@@ -42,3 +42,16 @@ test('portable bookmarks remove extra fields and only append new usable stories'
   assert.deepEqual(result.rows,[second]);
   assert.throws(()=>bookmarks.merge({},[first],v=>v.id));
 });
+test('exact saved headlines gain Chinese display without changing the private original',()=>{
+  const row=Object.freeze({id:'a',site_id:'official_ai',url:'https://example.org/article',title:'Original version',summary:'old'});
+  const match={...row,title_en:row.title,title_zh:'中文原题',summary:'other'};
+  const render=bookmarks.headlines([match]);
+  assert.deepEqual(render(row),{...row,title_en:row.title,title_zh:'中文原题'});
+  assert.equal(row.title_zh,undefined);
+  for(const k of ['id','title','url','site_id']){
+    const different={...row,[k]:'different'};
+    assert.equal(render(different),different);
+  }
+  assert.equal(bookmarks.headlines([match,{...match,title_zh:'翻译有歧义'}])(row),row);
+  assert.equal(bookmarks.headlines([{...match,title_en:'different article'}])(row),row);
+});

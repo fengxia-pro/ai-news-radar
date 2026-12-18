@@ -210,13 +210,28 @@ function reflectSelection(){
  if(current)current.setAttribute('aria-current','page');
  document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',String(b.classList.contains('on'))));
 }
+// Resolve today's exact article in memory. Never send a reader's saved items to a translator.
+let resolveNewsTitle;
+async function savedHeadlines(v) {
+ if(resolveNewsTitle || !saved.some(x=>x.id && x.site_id && x.title))return;
+ try {
+  const url=new URL('../data/latest-24h.json',location.href);
+  const response=await globalThis.caches?.match(url.href,{cacheName:RadarCache.cacheName});
+  if(!response)return;
+  const data=await response.json();
+  if(v!==version || resolveNewsTitle || !RadarCache.valid(url.pathname,data))return;
+  resolveNewsTitle=RadarSaved.headlines(data.items);
+  const updated=savedItems();
+  if(updated.some((x,i)=>title(x)!==title(items[i]||{}))){items=updated;draw()}
+ }catch{ /* Saved articles always work without network or cache access. */ }
+}
 // Resolve editorial updates for the same paper without rewriting existing bookmarks.
 function savedItems() {
  const guides=Array.isArray(craftData?.items)?craftData.items:[];
  return saved.map(entry=>{
   if(globalThis.RadarWeekly?.isIssue(entry))return RadarWeekly.resolveSaved(entry,periodicals);
   const g=entry.doi && guides.find(a=>a.reader && a.id===entry.id && a.doi===entry.doi && a.title===entry.title);
-  return g?{...entry,...g,title_zh:g.question}:entry;
+  return g?{...entry,...g,title_zh:g.question}:resolveNewsTitle?.(entry)??entry;
  });
 }
 // The browser's online event can fire before the service worker has network access.
@@ -262,6 +277,7 @@ async function load(t,reset=true,recovered=null,attempt=0){
  if(t===3)$('#readingVisual').append(visual('../assets/screenshots/research-first-principles-20260701.png','研究生14大学科科研的第一性原理'));
  if(t===6){
   items=savedItems();pending=false;draw();$('#list').setAttribute('aria-busy','false');
+  void savedHeadlines(v);
   if(globalThis.RadarWeekly&&saved.some(RadarWeekly.isIssue)&&(!periodicals.items.length||!reset)){
    const index=await RadarWeekly.load('../data/bestblogs-weekly.json');
    if(v!==version)return;
@@ -304,6 +320,7 @@ async function load(t,reset=true,recovered=null,attempt=0){
  items=d.items;if(!Array.isArray(items))throw Error();
  if(!t){
   generatedAt=d.generated_at;
+  resolveNewsTitle=RadarSaved.headlines(items);
   if(globalThis.RadarWeekly)periodicals=RadarWeekly.collection(index,items);
   items=items.filter(x=>!(globalThis.RadarWeekly?.isIssue(x)??(x.site_id==='bestblogs')));
  }

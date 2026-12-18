@@ -1989,15 +1989,16 @@ def parse_grant_policy_feed_items(feed_content: bytes, source: dict[str, Any], n
         link = first_non_empty(entry.get("link"), entry.get("url"), entry.get("id"))
         if not title or not link:
             continue
-        published = parse_date_any(
-            first_non_empty(
-                entry.get("published"),
-                entry.get("published_parsed"),
-                entry.get("updated"),
-                entry.get("updated_parsed"),
-            ),
-            now,
-        )
+        # feedparser may synthesize "updated" from "published". Use only the actual fields.
+        dates = dict(entry)
+        published = parse_date_any(dates.get("published"), now) or parse_date_any(dates.get("updated"), now)
+        if published is None:
+            parsed_parts = dates.get("published_parsed") or dates.get("updated_parsed")
+            if isinstance(parsed_parts, tuple) and len(parsed_parts) >= 6:
+                try:
+                    published = datetime(*parsed_parts[:6], tzinfo=UTC)
+                except (ValueError, TypeError, OverflowError):
+                    pass
         if published and published > now + timedelta(days=2):
             published = None
         meta = grant_policy_meta(source, "基础研究期刊")

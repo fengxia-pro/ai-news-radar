@@ -36,6 +36,21 @@
     }
     return {rows,duplicates,invalid};
   }
+  // Same publisher, ID, URL and exact original title are all required. Only project the title.
+  function headlines(rows) {
+    const index=new Map();
+    for(const x of rows){
+      if(!x?.id || !x.site_id || !x.url || !x.title || x.title!==x.title_en ||
+         typeof x.title_zh!=="string" || !/[\u3400-\u9fff]/.test(x.title_zh))continue;
+      index.set(x.id,index.has(x.id)?null:
+        {site_id:x.site_id,url:x.url,title:x.title,title_zh:x.title_zh});
+    }
+    return entry=>{
+      const match=index.get(entry.id);
+      if(!match || entry.url!==match.url || entry.site_id!==match.site_id || entry.title!==match.title)return entry;
+      return {...entry,title_en:match.title,title_zh:match.title_zh};
+    };
+  }
   function display(visible) {
     document.querySelector("#savedTools").hidden=!visible;
     document.querySelector("#saveExport").disabled=!saved.length;
@@ -76,5 +91,5 @@
       } catch {notice.textContent="无法读取该文件。请选择本站导出的 JSON 收藏备份，原有收藏未改动。";}
     };
   }
-  root.RadarSaved=Object.freeze({setup,display,merge,pack,portable});
+  root.RadarSaved=Object.freeze({setup,display,merge,pack,portable,headlines});
 })(globalThis);

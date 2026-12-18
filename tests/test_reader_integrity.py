@@ -123,3 +123,19 @@ def test_unrelated_headlines_never_share_translations_because_of_one_homepage(mo
     result,_,_=update_news.add_bilingual_fields(rows,rows,None,{},0)
     assert result[0]["title_en"]==rows[0]["title"]
     assert result[0]["title_zh"] is None
+
+
+def test_journal_uses_published_date_even_when_a_more_recent_update_is_available():
+    source = {"site_id":"grant_fundamental_research","site_name":"Fundamental Research",
+              "source":"Journal","url":"https://example.org/feed.xml","source_type":"journal","max_items":5}
+    now = datetime(2026,12,18,tzinfo=timezone.utc)
+    xml = b"""<feed xmlns="http://www.w3.org/2005/Atom">
+    <entry><title>Research funding</title><link href="https://example.org/a"/>
+    <published>2026-12-11T04:01:02Z</published><updated>2026-12-17T03:02:01Z</updated></entry>
+    <entry><title>Review methods</title><link href="https://example.org/b"/>
+    <updated>2026-12-16T05:02:01Z</updated></entry></feed>"""
+    items = update_news.parse_grant_policy_feed_items(xml,source,now)
+    assert {x.url:x.published_at for x in items} == {
+        "https://example.org/a":datetime(2026,12,11,4,1,2,tzinfo=timezone.utc),
+        "https://example.org/b":datetime(2026,12,16,5,2,1,tzinfo=timezone.utc),
+    }
