@@ -1,5 +1,13 @@
-requests==2.32.3
+# For local use with requirements-dev.txt. Production checks each wheel via requirements-public.lock.
 beautifulsoup4==4.12.3
-feedparser==6.0.11
+certifi==2026.11.20
+charset-normalizer==3.4.7
+feedparser==6.0.14
+feedparser-sgmllib==2.1.0
+idna==3.22
 python-dateutil==2.9.0.post0
+requests==2.34.2
+six==1.17.0
+soupsieve==4.1.5
 tzdata==2026.2
+urllib3==2.8.1

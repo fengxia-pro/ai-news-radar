@@ -37,7 +37,7 @@ window.RadarPractice = (() => {
     }).sort((a,b)=>(a.priority||99)-(b.priority||99)||b.published_date.localeCompare(a.published_date));
   }
   async function fetchData(url) {
-    const r = await fetch(url,{cache:"no-store",signal:AbortSignal.timeout?.(10000)});
+    const r = globalThis.RadarCache ? await RadarCache.get(url,10000) : await fetch(url,{cache:"no-store",signal:AbortSignal.timeout?.(10000)});
     if (!r.ok) throw Error("Practice feed unavailable");
     const data = await r.json();
     if (!Array.isArray(data?.items)) throw Error("Invalid practice feed");

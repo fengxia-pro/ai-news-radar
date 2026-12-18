@@ -1,17 +1,23 @@
 <!doctype html><html lang="zh-CN"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; worker-src 'self'">
+    <meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI+科研雷达（慢老师，微信公号：慢教授的科研江湖）</title>
 <meta name="theme-color" content="#F5F6F3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="科研雷达">
 <link rel="manifest" href="mobile.webmanifest"><link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/theme.css?v=journal-20261216">
-<link rel="stylesheet" href="mobile.css?v=journal-20261216">
+<link rel="stylesheet" href="mobile.css?v=reader-20261218b">
 <link rel="stylesheet" href="../assets/research-practice.css?v=meetings-20261216">
 <link rel="stylesheet" href="../assets/teacher-shelf.css?v=craft-20261216">
 <link rel="stylesheet" href="../assets/research-craft.css?v=reading-20261216b">
 <link rel="stylesheet" href="../assets/bestblogs.css?v=weekly-20261217">
 </head><body><main>
 <header><div><h1>AI+科研雷达</h1><small>慢老师 · 微信公号：<strong>慢教授的科研江湖</strong></small></div><div class="row"><button id="refresh" aria-label="刷新"></button><button id="help" aria-label="安装与使用"></button></div></header>
-<div id="notice" role="status"></div><div id="feature"></div>
+<div id="notice" role="status"></div><div id="savedTools" hidden>
+<p>收藏只保存在这台设备上。换手机前先导出，再到新手机导入。重复的条目会自动跳过。</p>
+<div><button type="button" id="saveExport">导出收藏</button><button type="button" id="saveImport">导入收藏</button></div>
+<input id="savedFile" type="file" accept=".json,application/json" hidden></div><div id="feature"></div>
 <div class="tools"><span id="glass"></span><input id="query" type="search" placeholder="搜索当前栏目" aria-label="搜索当前栏目"></div>
 <div class="chips" id="chips"></div><div class="row section"><h2 id="heading">正在读取雷达</h2><small id="count"></small></div>
 <div id="meetingMobile" class="meeting-sources" hidden></div><div id="readingVisual"></div><div id="list"></div><p id="empty" role="status" hidden></p><button id="more" hidden>加载更多</button></main>
@@ -21,9 +27,12 @@
 <p><b>安卓手机和平板</b><br>用 Chrome 打开，点右上角菜单，选择“添加到主屏幕”或“安装应用”。</p>
 <p>微信内请先选择“在浏览器打开”。收藏仅保存在当前设备的浏览器中。离线时可阅读已缓存的栏目，原文需联网。</p>
 <button id="install" hidden>安装科研雷达</button><a href="../?desktop=1">打开完整网站</a></dialog>
-<script src="../assets/research-practice.js?v=brief-20261216"></script>
-<script src="../assets/teacher-shelf.js?v=craft-20261216"></script>
+<script src="../assets/research-practice.js?v=reader-20261218b"></script>
+<script src="../assets/teacher-shelf.js?v=reader-20261218b"></script>
 <script src="../assets/research-craft.js?v=reading-20261216b"></script>
 <script src="../assets/funding-meetings.js?v=meetings-20261216"></script>
 <script src="../assets/bestblogs.js?v=weekly-20261217"></script>
-<script src="mobile.js?v=weekly-20261217"></script></body></html>
+<script src="../assets/reader-utils.js?v=reader-20261218b"></script>
+<script src="reader-cache.js?v=reader-20261218b"></script>
+<script src="bookmarks.js?v=reader-20261218b"></script>
+<script src="mobile.js?v=reader-20261218b"></script></body></html>

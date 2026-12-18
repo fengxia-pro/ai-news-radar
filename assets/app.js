@@ -288,12 +288,12 @@ function setStats() {
   ];
   statsEl.setAttribute(
     "aria-label",
-    `过去 24 小时：AI 信号 ${fmtNumber(state.totalAi || items.length)} 条，高优先级 ${fmtNumber(highCount)} 条，精选 ${fmtNumber(curatedCount)} 条，源状态 ${totalSites ? `${fmtNumber(okSites)}/${fmtNumber(totalSites)} 源正常` : "加载中"}`,
+    `本次收录：AI 信号 ${fmtNumber(state.totalAi || items.length)} 条，高优先级 ${fmtNumber(highCount)} 条，精选 ${fmtNumber(curatedCount)} 条，源状态 ${totalSites ? `${fmtNumber(okSites)}/${fmtNumber(totalSites)} 源正常` : "加载中"}`,
   );
 
   const prefix = document.createElement("div");
   prefix.className = "stat-prefix";
-  prefix.textContent = "近 24 小时";
+  prefix.textContent = "本次收录";
   statsEl.appendChild(prefix);
 
   cards.forEach(([k, v]) => {
@@ -306,10 +306,30 @@ function setStats() {
   renderSourceStatusPill();
 }
 
+function rssCount(n) {
+  return Array.isArray(n) ? n.length : Number(n) || 0;
+}
+
+function displayFreshness() {
+  const el = document.getElementById("radarNotice");
+  const status = state.sourceStatus;
+  let msg = state.newsLoadError ? "资讯暂时无法读取。其他正常栏目仍可浏览。" :
+    RadarReader.freshness(state.generatedAt, status?.critical_failures);
+  if (status && status.generated_at !== state.generatedAt && !state.newsLoadError) msg += " 来源状态和新闻来自不同批次，请稍后刷新。";
+  if (status?.held_sections?.length) msg += " 本轮保留了上次的" + status.held_sections.join("、") + "，详情请看栏目日期。";
+  el.hidden = !msg;
+  el.textContent = msg;
+  if (state.newsLoadError) {
+    const button = signalPart("button", "retry-data", "重新加载资讯");
+    button.type = "button";
+    button.onclick = () => location.reload();
+    el.append(button);
+  }
+}
 function failedSourceCount(status = state.sourceStatus) {
   const failedSites = Array.isArray(status?.failed_sites) ? status.failed_sites.length : 0;
   const rss = status?.rss_opml || {};
-  const failedFeeds = Array.isArray(rss.failed_feeds) ? rss.failed_feeds.length : 0;
+  const failedFeeds = rssCount(rss.failed_feeds);
   return failedSites + failedFeeds;
 }
 
@@ -855,7 +875,9 @@ function renderSectionTabs() {
       let items = sectionItems(modeItems(), id);
       if (news && state.newsChannel) items = items.filter(item => newsChannel(item) === state.newsChannel);
       if (id === "slow_professor") items = items.filter(item => !pendingArticle(item));
-      const count = id === "model_scores" ? state.modelScoreData?.research_metrics?.length || 0 : items.length;
+      const count = id === "model_scores" ? state.modelScoreData?.research_metrics?.length ?? null :
+        id === "github_projects" && !state.githubProjectData ? state.sourceStatus?.github_projects?.item_count ?? null :
+        id === "slow_professor" && !state.slowProfessorData ? state.sourceStatus?.slow_professor?.item_count ?? null : items.length;
       const button = navButton(section.label, id === state.activeSection, ["research_ai","grant_books"].includes(id) ? null : count, () => {
         selectReadingSection(id, "", state.newsChannel);
         focusBranch();
@@ -964,7 +986,8 @@ function renderSectionSummary(filteredItems = null) {
   const modeText = state.mode === "all" ? (state.allDedup ? "全量去重" : "全量原始") : "AI强相关";
   const windowText = state.activeSection === "creator" ? `过去 ${fmtNumber(state.creatorWindowDays)} 天 · 热度优先` : "过去 24 小时";
   const sectionName = section.id === "hot" ? "资讯" : section.label;
-  sectionSummaryEl.textContent = `${windowText} · ${fmtNumber(items.length)} 条 ${sectionName}信号 · ${fmtNumber(highCount)} 条高优先级 · ${fmtNumber(sources.size)} 个来源 · ${modeText}`;
+  const dates = RadarReader.timeSummary(items, state.generatedAt);
+  sectionSummaryEl.textContent = dates || `${windowText} · ${fmtNumber(items.length)} 条 ${sectionName}信号 · ${modeText}`;
   renderStickySummary();
 }
 
@@ -1161,7 +1184,7 @@ function appendPendingArticles(items) {
   details.append(signalPart("summary", "", "标题待核实的公众号原文（" + items.length + "）"));
   for (const item of items) {
     const link = signalPart("a", "", itemTitleText(item) + " ↗");
-    link.href = item.url;
+    link.href = RadarReader.link(item.url) || "#";
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     details.append(link);
@@ -1279,6 +1302,7 @@ function grantTopic(item) {
 
 // Chinese notice dates are calendar dates, even for readers outside China.
 function grantDate(item) {
+  if (item.retained_at) return "上次收录 " + fmtTime(item.retained_at);
   if (RadarMeetings.isMeeting(item)) return RadarMeetings.localDate(item).replaceAll("-", ".");
   if (!item.published_at || item.grant_date_status === "unknown") return item.grant_date_label || "日期待核";
   const date = new Date(item.published_at);
@@ -1608,7 +1632,14 @@ function reasonText(item) {
   }
   const signals = Array.isArray(item.ai_signals) ? item.ai_signals.filter(Boolean).slice(0, 3) : [];
   if (signals.length) return `命中方向：${signals.join(" / ")}`;
-  if (item.ai_relevance_reason) return String(item.ai_relevance_reason).replaceAll("_", " ");
+  const explanation = {
+    matched_ai_signal: "内容涉及 AI 技术或应用",
+    matched_broad_ai_plus_tech_signal: "与 AI 相关的科技动态",
+    zeli_24h_hot_allowlist: "技术社区热门讨论",
+    curated_media_source_filter: "来自科技媒体精选",
+    trusted_ai_source_default_keep: "来自 AI 专业信息源"
+  };
+  if (Object.hasOwn(explanation,item.ai_relevance_reason)) return explanation[item.ai_relevance_reason];
   return "来源与标题信号通过筛选";
 }
 
@@ -1635,6 +1666,10 @@ function timelineMs(item) {
 }
 
 function timeLabelText(item, fallbackIso = "") {
+  if (item.retained_at) return "上次收录 " + fmtTime(item.retained_at);
+  if (deskFor(state.activeSection)?.id === "news" && (item.first_seen_at || item.published_at)) {
+    return RadarReader.when(item,state.generatedAt,fmtTime);
+  }
   if (itemSections(item).has("grant_policy")) return grantDate(item);
   if (itemSections(item).has("slow_professor")) {
     if (item.date_status === "confirmed_entry") return item.date_label || "已确认入口";
@@ -1903,9 +1938,9 @@ function boleReasonText(row) {
 function cleanBriefText(text, max = 220) {
   const raw = String(text || "").trim();
   if (!raw) return "";
-  const probe = document.createElement("div");
-  probe.innerHTML = raw.replace(/<br\s*\/?>/gi, " ");
-  const plain = (probe.textContent || raw).replace(/\s+/g, " ").trim();
+  const probe = document.createElement("textarea");
+  probe.innerHTML = raw.replace(/<[^>]*>/g, " ").replaceAll("<","&lt;");
+  const plain = (probe.value || probe.textContent || raw).replace(/\s+/g, " ").trim();
   if (!plain) return "";
   if (plain.length <= max) return plain;
   return `${plain.slice(0, Math.max(0, max - 1)).trim()}…`;
@@ -2160,7 +2195,7 @@ function buildBoleLead(row) {
   const { item, score } = row;
   const lead = document.createElement("a");
   lead.className = "bole-lead-card";
-  lead.href = item.url || "#";
+  lead.href = RadarReader.link(item.url) || "#";
   lead.target = "_blank";
   lead.rel = "noopener noreferrer";
 
@@ -2184,7 +2219,7 @@ function buildBoleLead(row) {
 
   const foot = document.createElement("div");
   foot.className = "bole-lead-foot";
-  foot.innerHTML = `<span>${item.site_name || "来源"}</span><span>${item.source || "未分区"}</span>`;
+  foot.append(signalPart("span","",item.site_name || "来源"),signalPart("span","",item.source || "未分区"));
 
   lead.append(top, title, reason, foot);
   return lead;
@@ -2194,7 +2229,7 @@ function buildBoleTimelineRow(row, rank) {
   const { item, score } = row;
   const link = document.createElement("a");
   link.className = "bole-row";
-  link.href = item.url || "#";
+  link.href = RadarReader.link(item.url) || "#";
   link.target = "_blank";
   link.rel = "noopener noreferrer";
 
@@ -2215,7 +2250,7 @@ function buildBoleTimelineRow(row, rank) {
   body.className = "bole-row-body";
   const meta = document.createElement("div");
   meta.className = "bole-row-meta";
-  meta.innerHTML = `<span>#${rank}</span><span>${item.site_name || "来源"}</span><strong>${score}分</strong>`;
+  meta.append(signalPart("span","","#"+rank),signalPart("span","",item.site_name || "来源"),signalPart("strong","",score+"分"));
   (row.sourceSignals || []).slice(0, 4).forEach((signal) => {
     appendSourceChip(meta, signal, sourceSignalTone(signal), "source-chip source-hit");
   });
@@ -2235,7 +2270,7 @@ function buildStoryCard(story, rank) {
   const link = document.createElement("a");
   link.className = "story-row";
   const primary = story.primary_item || {};
-  link.href = primary.url || story.primary_url || story.url || "#";
+  link.href = RadarReader.link(primary.url || story.primary_url || story.url) || "#";
   link.target = "_blank";
   link.rel = "noopener noreferrer";
 
@@ -2905,7 +2940,7 @@ function buildTopStoryCard(row, rank) {
   const note = grant && state.grantNotes.get(item.url);
   const link = document.createElement("a");
   link.className = "top-story-card " + (rank === 1 ? "lead" : "secondary");
-  link.href = item.url || "#";
+  link.href = RadarReader.link(item.url) || "#";
   link.target = "_blank";
   link.rel = "noopener noreferrer";
 
@@ -2966,7 +3001,7 @@ function buildIntelCard(item, rank) {
 
   const title = document.createElement("a");
   title.className = "intel-title";
-  title.href = item.url || "#";
+  title.href = RadarReader.link(item.url) || "#";
   title.target = "_blank";
   title.rel = "noopener noreferrer";
   title.textContent = itemTitleText(item);
@@ -3009,6 +3044,10 @@ function feedSummaryText(item) {
   if (itemSections(item).has("slow_professor") && item.summary) {
     return item.summary;
   }
+  if (deskFor(state.activeSection)?.id === "news") {
+    // Keyword matching is useful for filtering, but it isn't an article summary.
+    return item.title_en && !item.title_zh ? "中文译名待补，点击标题可阅读原文。" : "";
+  }
   const signals = Array.isArray(item.ai_signals) ? item.ai_signals.filter(Boolean).slice(0, 2) : [];
   if (signals.length) return `相关线索：${signals.join(" / ")}。`;
   const reason = reasonText(item);
@@ -3031,7 +3070,7 @@ function renderItemNode(item, context = {}) {
   }
   if (state.activeSection === "grant_policy") {
     node.querySelector(".title").textContent = itemTitleText(item);
-    node.querySelector(".title").href = item.url;
+    node.querySelector(".title").href = RadarReader.link(item.url) || "#";
     metaRow.replaceChildren(signalPart("span", "signal-topic", grantTopic(item)),
       signalPart("time", "signal-date", grantDate(item)));
     const summary = node.querySelector(".news-summary");
@@ -3076,19 +3115,16 @@ function renderItemNode(item, context = {}) {
   const titleEl = node.querySelector(".title");
   const zh = (item.title_zh || "").trim();
   const en = (item.title_en || "").trim();
-  titleEl.textContent = "";
+  titleEl.textContent = zh || item.title || en;
   if (zh && en && zh !== en) {
-    const primary = document.createElement("span");
-    primary.textContent = zh;
-    const sub = document.createElement("span");
-    sub.className = "title-sub";
-    sub.textContent = en;
-    titleEl.appendChild(primary);
-    titleEl.appendChild(sub);
-  } else {
-    titleEl.textContent = item.title || zh || en;
+    const original = document.createElement("details");
+    original.className = "news-original";
+    const sub = signalPart("p", "title-sub", en);
+    sub.lang = "en";
+    original.append(signalPart("summary", "", "英文原题"),sub);
+    titleEl.insertAdjacentElement("afterend", original);
   }
-  titleEl.href = item.url;
+  titleEl.href = RadarReader.link(item.url) || "#";
   const articleTheme = slowProfessorArticleThemeText(item);
   if (articleTheme) {
     const themeEl = document.createElement("p");
@@ -3125,7 +3161,7 @@ function buildSourceGroupNode(source, items, rawCount = items.length) {
   const header = document.createElement("header");
   header.className = "source-group-head";
   const title = document.createElement("h3");
-  title.textContent = source;
+  title.textContent = RadarReader.source(source);
   const count = document.createElement("span");
   count.className = "group-summary";
   count.textContent = subgroupSummary(items, rawCount);
@@ -3244,7 +3280,7 @@ function buildSiteGroupNode(site) {
   const header = document.createElement("header");
   header.className = "site-group-head";
   const title = document.createElement("h3");
-  title.textContent = site.siteName;
+  title.textContent = RadarReader.source(site.siteName);
   const count = document.createElement("span");
   count.className = "group-summary";
   count.textContent = subgroupSummary(site.items, site.rawCount);
@@ -3264,7 +3300,9 @@ function buildSiteGroupNode(site) {
       : sourceGroups.slice(0, SITE_SOURCE_GROUP_INITIAL_LIMIT);
     const frag = document.createDocumentFragment();
     visibleGroups.forEach((group) => {
-      frag.appendChild(buildSourceGroupNode(group.source, group.items, group.rawCount));
+      const block = buildSourceGroupNode(group.source, group.items, group.rawCount);
+      if (sourceGroups.length === 1 && RadarReader.source(group.source) === title.textContent) block.firstElementChild.hidden = true;
+      frag.appendChild(block);
     });
     siteListEl.appendChild(frag);
     if (sourceGroups.length > SITE_SOURCE_GROUP_INITIAL_LIMIT) {
@@ -3315,7 +3353,9 @@ function groupedSites(items) {
     .map(([siteId, site]) => {
       const sourceGroups = sourceGroupEntries(site.rawItems);
       return [siteId, {
-        siteName: site.siteName,
+        siteName: sourceGroups.length > 1 && deskFor(state.activeSection)?.id === "news"
+          ? RadarReader.source({official_ai: "Official AI Updates", curated_media: "Curated Media", opmlrss:"opmlrss"}[siteId] || site.rawItems[0]?.site_name || site.siteName)
+          : site.siteName,
         rawCount: site.rawItems.length,
         sourceGroups,
         items: sourceGroups.flatMap((group) => group.items),
@@ -3404,7 +3444,7 @@ function renderModelScoreEmbed() {
 
   const link = document.createElement("a");
   link.className = "model-score-open";
-  link.href = sourceUrl;
+  link.href = RadarReader.link(sourceUrl) || "#";
   link.target = "_blank";
   link.rel = "noopener noreferrer";
   link.textContent = "查看原榜 ↗";
@@ -3508,7 +3548,7 @@ function renderModelScoreChart(metric) {
   card.append(head, rows);
   if (!historical && metric.source_url?.startsWith("https://llmleaderboard.com/benchmarks/")) {
     const anchor = signalPart("a","metric-source","测试来源与版本 ↗");
-    anchor.href = metric.source_url;
+    anchor.href = RadarReader.link(metric.source_url) || "#";
     anchor.target = "_blank";
     anchor.rel = "noopener noreferrer";
     card.append(anchor);
@@ -3650,7 +3690,7 @@ function renderGrantBookCard(item) {
       accessList.className = "grant-book-access-links";
       accessLinks.forEach((accessLink) => {
         const link = document.createElement("a");
-        link.href = accessLink.url;
+        link.href = RadarReader.link(accessLink.url) || "#";
         link.target = "_blank";
         link.rel = "noopener noreferrer";
         link.textContent = accessLink.label || "获取入口";
@@ -3664,7 +3704,7 @@ function renderGrantBookCard(item) {
   actions.className = "grant-book-actions";
   if (item.source_url) {
     const link = document.createElement("a");
-    link.href = item.source_url;
+    link.href = RadarReader.link(item.source_url) || "#";
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     link.textContent = "查看来源";
@@ -3785,6 +3825,7 @@ function renderList() {
 }
 
 function rerenderCurrentView() {
+  if (!prepareSection()) return;
   const advanced = document.querySelector(".advanced-panel");
   if (advanced) advanced.hidden = ["research_ai","grant_books","model_scores","craft"].includes(state.activeSection);
   state.boleExpanded = false;
@@ -3818,12 +3859,12 @@ function renderWaytoagi(waytoagi) {
 
   waytoagiMetaEl.innerHTML = "";
   const rootLink = document.createElement("a");
-  rootLink.href = waytoagi.root_url || "#";
+  rootLink.href = RadarReader.link(waytoagi.root_url) || "#";
   rootLink.target = "_blank";
   rootLink.rel = "noopener noreferrer";
   rootLink.textContent = "主页面";
   const historyLink = document.createElement("a");
-  historyLink.href = waytoagi.history_url || "#";
+  historyLink.href = RadarReader.link(waytoagi.history_url) || "#";
   historyLink.target = "_blank";
   historyLink.rel = "noopener noreferrer";
   historyLink.textContent = "历史更新页";
@@ -3864,7 +3905,7 @@ function renderWaytoagi(waytoagi) {
   updates.forEach((u) => {
     const row = document.createElement("a");
     row.className = "waytoagi-item";
-    row.href = u.url || "#";
+    row.href = RadarReader.link(u.url) || "#";
     row.target = "_blank";
     row.rel = "noopener noreferrer";
     const dateEl = document.createElement("span");
@@ -3918,7 +3959,7 @@ function renderGrantPolicy(data = state.grantPolicyData) {
     sources.forEach((source) => {
       const card = document.createElement("a");
       card.className = `grant-source-card ${source.ok ? "ok" : "warn"}`;
-      card.href = source.url || "#";
+      card.href = RadarReader.link(source.url) || "#";
       card.target = "_blank";
       card.rel = "noopener noreferrer";
       const title = document.createElement("strong");
@@ -3937,7 +3978,7 @@ function renderGrantPolicy(data = state.grantPolicyData) {
     refs.forEach((ref) => {
       const link = document.createElement("a");
       link.className = "grant-ref-card";
-      link.href = ref.url || "#";
+      link.href = RadarReader.link(ref.url) || "#";
       link.target = "_blank";
       link.rel = "noopener noreferrer";
       const title = document.createElement("strong");
@@ -4044,7 +4085,7 @@ function renderSourceHealthSummaryNode(status, errorMessage = "") {
   node.className = "source-health-summary";
   if (!status) {
     node.classList.add(errorMessage ? "bad" : "warn");
-    node.innerHTML = `<strong>${errorMessage ? "源状态异常" : "源状态未生成"}</strong><span>${errorMessage || "等待 source-status.json"}</span>`;
+    node.append(signalPart("strong","",errorMessage ? "源状态异常" : "源状态未生成"),signalPart("span","",errorMessage || "等待来源状态"));
     return node;
   }
   const sites = Array.isArray(status.sites) ? status.sites : [];
@@ -4084,13 +4125,11 @@ function renderSourceStatusTable(status) {
   rows.forEach((site) => {
     const row = document.createElement("div");
     row.className = "source-table-row";
-    const statusText = site.ok ? "正常" : "异常";
-    row.innerHTML = `
-      <span>${site.site_name || site.site_id}</span>
-      <span>${fmtNumber(site.aiCount)} / ${fmtNumber(site.rawCount)}</span>
-      <span>${fmtNumber(site.ratio)}%</span>
-      <span class="${site.ok ? "ok" : "bad"}">${statusText}</span>
-    `;
+    const statusText = site.fallback ? "备用" : site.ok ? (site.item_count ? "正常" : "暂无内容") : "异常";
+    row.append(signalPart("span","",site.site_name || site.site_id),
+      signalPart("span","",fmtNumber(site.aiCount)+" / "+fmtNumber(site.rawCount)),
+      signalPart("span","",fmtNumber(site.ratio)+"%"),
+      signalPart("span",site.ok?"ok":"bad",statusText));
     table.appendChild(row);
   });
   sourceStatusTableEl.appendChild(table);
@@ -4119,9 +4158,9 @@ function renderSourceHealth(errorMessage = "") {
   const xApi = status.x_api || {};
   const socialdata = status.socialdata || {};
   const emptyAdvanced = Array.isArray(status.empty_advanced_sources) ? status.empty_advanced_sources : [];
-  const failedFeeds = Array.isArray(rss.failed_feeds) ? rss.failed_feeds : [];
-  const skippedFeeds = Array.isArray(rss.skipped_feeds) ? rss.skipped_feeds : [];
-  const replacedFeeds = Array.isArray(rss.replaced_feeds) ? rss.replaced_feeds : [];
+  const failedFeeds = rssCount(rss.failed_feeds);
+  const skippedFeeds = rssCount(rss.skipped_feeds);
+  const replacedFeeds = rssCount(rss.replaced_feeds);
   // Paid sources run on a protected interval. A skipped refresh can still have
   // usable records from the last successful run in today's data pool, so don't
   // hide them behind a misleading "待窗口" status.
@@ -4161,8 +4200,8 @@ function renderSourceHealth(errorMessage = "") {
       },
     } : {}),
     renderMetric("AgentMail", agentmail.enabled ? `${fmtNumber(agentmail.item_count || 0)}封` : "未启用", agentmail.error ? "bad" : ""),
-    renderMetric("失败源", fmtNumber(failedSites.length + failedFeeds.length), failedSites.length || failedFeeds.length ? "bad" : "ok"),
-    renderMetric("替换/跳过", `${fmtNumber(replacedFeeds.length)}/${fmtNumber(skippedFeeds.length)}`)
+    renderMetric("失败源", fmtNumber(failedSites.length + failedFeeds), failedSites.length || failedFeeds ? "bad" : "ok"),
+    renderMetric("替换/跳过", `${fmtNumber(replacedFeeds)}/${fmtNumber(skippedFeeds)}`)
   );
   sourceHealthEl.appendChild(renderSourceHealthSummaryNode(status, errorMessage));
   const detailTarget = sourceHealthDetailsEl || sourceHealthEl;
@@ -4173,14 +4212,28 @@ function renderSourceHealth(errorMessage = "") {
 
   const issues = document.createElement("div");
   issues.className = "health-issues";
-  if (failedSites.length) issues.appendChild(renderIssueList("失败站点", failedSites));
-  if (zeroSites.length) issues.appendChild(renderIssueList("零结果站点", zeroSites));
+  if (zeroSites.length) issues.appendChild(renderIssueList("本次没有新内容", zeroSites.map(id => sites.find(s => s.site_id === id)?.site_name || id)));
   if (emptyAdvanced.length) {
     issues.appendChild(renderIssueList("高级源暂无匹配", emptyAdvanced.map((item) => `${item.site_name || item.site_id} · 已连接，暂无匹配结果`)));
   }
-  if (failedFeeds.length) issues.appendChild(renderIssueList("失败 RSS", failedFeeds));
-  if (skippedFeeds.length) {
-    issues.appendChild(renderIssueList("跳过 RSS", skippedFeeds.map((item) => `${item.feed_url} · ${item.reason || "skipped"}`)));
+  if (failedFeeds || skippedFeeds) {
+    issues.appendChild(signalPart("p","", "另有 " + failedFeeds + " 个订阅暂时无法读取，跳过 " + skippedFeeds + " 个。"));
+  }
+  for (const row of sites.filter(s => !s.ok || s.fallback)) {
+    const prior = status.previous_headlines?.[row.site_id];
+    const notes = [row.site_name, row.fallback === "crossref" ? "期刊目录不可用，已改用 Crossref 题录" :
+      row.fallback === "rss_preview" ? "评分暂缺，下列公开订阅内容未参与排名" : row.error || "暂未获取"];
+    if (!row.ok && row.last_success_at) notes.push("上次成功 " + fmtTime(row.last_success_at));
+    const section = signalPart("div","source-recovery",notes.join(" · "));
+    for (const x of row.unscored || prior?.items || []) {
+      if (!RadarReader.link(x.url)) continue;
+      const a = signalPart("a","",x.title);
+      a.href = x.url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      section.append(a);
+    }
+    issues.appendChild(section);
   }
 
   if (issues.childElementCount) {
@@ -4200,7 +4253,14 @@ function renderSourceHealth(errorMessage = "") {
 async function loadNewsData() {
   const res = await fetch(`./data/latest-24h.json?t=${Date.now()}`);
   if (!res.ok) throw new Error(`加载 latest-24h.json 失败: ${res.status}`);
-  return res.json();
+  const data = await res.json();
+  const rows = data?.items_ai ?? data?.items;
+  if (!Array.isArray(rows) || !rows.length || (data.total_items != null && data.total_items !== rows.length) ||
+      !Number.isFinite(Date.parse(data.generated_at)) || !rows.every(x =>
+        typeof x?.title === "string" && x.title.trim() && RadarReader.link(x.url))) {
+    throw new Error("本次资讯不完整");
+  }
+  return data;
 }
 
 // Older caches still contain entire issues in the headline, story and raw lists.
@@ -4224,12 +4284,13 @@ function setAllNews(payload, fallback = [], legacyCount = 0) {
 async function loadAllModeData() {
   if (state.allDataLoaded) return;
   if (!state.allDataPromise) {
-    state.allDataPromise = fetch(`./${state.allDataUrl}?t=${Date.now()}`)
+    state.allDataPromise = bounded(fetch(`./${state.allDataUrl}?t=${Date.now()}`))
       .then((res) => {
         if (!res.ok) throw new Error(`加载 latest-24h-all.json 失败: ${res.status}`);
         return res.json();
       })
       .then((payload) => {
+        if (!Array.isArray(payload?.items_all) || !payload.items_all.length) throw new Error("全量资讯暂时不可用，请稍后重试。");
         setAllNews(payload, state.itemsAi);
         state.allDataLoaded = true;
       })
@@ -4250,7 +4311,13 @@ async function loadWaytoagiData() {
 async function loadSourceStatusData() {
   const res = await fetch(`./data/source-status.json?t=${Date.now()}`);
   if (!res.ok) throw new Error(`加载 source-status.json 失败: ${res.status}`);
-  return res.json();
+  const data = await res.json();
+  if (!Array.isArray(data?.sites) || !data.sites.length || !data.sites.every(x =>
+      typeof x?.site_id === "string" && typeof x.ok === "boolean") ||
+      !Array.isArray(data.failed_sites) || (data.held_sections && !Array.isArray(data.held_sections))) {
+    throw new Error("来源状态暂时不可用");
+  }
+  return data;
 }
 
 async function loadDailyBriefData() {
@@ -4335,98 +4402,128 @@ async function loadModelScoreData() {
   return res.json();
 }
 
+const sectionLoads = new Map();
+const settledSections = new Set();
+const failedSections = new Set();
+const fetchTopic = name => globalThis.RadarPractice?.fetchData("./data/" + name + ".json");
+const parts = {
+  grants: [loadGrantPolicyData, data => {
+    state.grantPolicyData = data;
+    state.grantPolicyItems = data.items || [];
+    state.grantPolicySources = data.sources || [];
+    state.grantPolicyReferenceSources = data.reference_sources || [];
+  }],
+  notes: [() => fetchTopic("grant-reading-notes"), data => {
+    state.grantNotes = new Map(data.items.filter(n => n?.url && n.summary).map(n => [n.url, n]));
+  }],
+  practice: [() => fetchTopic("research-ai-weekly"), data => { state.researchAiData = data; }],
+  archive: [() => fetchTopic("research-ai-practice"), data => { state.practiceArchive = data; }],
+  craft: [() => fetchTopic("research-craft"), data => { state.craftData = data; }],
+  shelf: [() => globalThis.TeacherShelf?.load("./data/book-ratings.json"), data => { state.shelfData = data; }],
+  books: [loadGrantBookData, data => {
+    state.grantBookData = data;
+    state.grantBookItems = data.items || [];
+  }],
+  essays: [loadSlowProfessorData, data => {
+    state.slowProfessorData = data;
+    state.slowProfessorItems = data.items || [];
+    state.slowProfessorConfirmedEntries = data.confirmed_entries || [];
+    state.slowProfessorSources = data.sources || [];
+  }],
+  github: [loadGithubProjectData, data => {
+    state.githubProjectData = data;
+    state.githubProjectItems = data.items || [];
+    state.githubProjectSources = data.sources || [];
+  }],
+  scores: [loadModelScoreData, data => {
+    state.modelScoreData = data;
+    state.modelScoreItems = data.items || [];
+  }],
+  stories: [loadStoriesData, data => { state.storiesMerged = data; }],
+  community: [loadWaytoagiData, data => { state.waytoagiData = data; }],
+  weekly: [() => globalThis.RadarWeekly?.load("./data/bestblogs-weekly.json"), data => {
+    state.periodicalSource = data;
+    state.periodicals = RadarWeekly.collection(data, state.itemsAi || []);
+  }],
+};
+function sectionParts(id = state.activeSection) {
+  if (deskFor(id)?.id === "news") return ["stories", "weekly", ...(state.newsChannel === "community" ? ["community"] : [])];
+  return ({
+    grant_policy: ["grants","notes"], craft: ["craft","shelf"],
+    research_ai: ["practice","archive"], model_scores: ["scores"],
+    github_projects: ["github"], slow_professor: ["essays"], grant_books: ["shelf","books"]
+  })[id] || [];
+}
+
+// A delayed optional feed should not hold every other reading tab open indefinitely.
+function bounded(task, ms = 18000) {
+  let timer;
+  const deadline = new Promise((_, reject) => {
+    timer = setTimeout(() => reject(new Error("读取超时，请稍后重试。")), ms);
+  });
+  return Promise.race([task, deadline]).finally(() => clearTimeout(timer));
+}
+
+function loadPart(key) {
+  if (!sectionLoads.has(key)) {
+    const [request, apply] = parts[key];
+    const result = bounded(Promise.resolve().then(request)).then(data => {
+      if (!data || (key !== "shelf" && !Array.isArray(data[key === "stories" ? "stories" : key === "community" ? "updates_7d" : "items"]))) {
+        throw new Error("栏目数据暂不可用");
+      }
+      apply(data);
+      if (key === "shelf" && (data.mainError || data.themeError || data.guideError)) failedSections.add(key);
+    }).catch(() => failedSections.add(key)).finally(() => settledSections.add(key));
+    sectionLoads.set(key, result);
+  }
+  return sectionLoads.get(key);
+}
+
+let viewGeneration = 0;
+function prepareSection() {
+  const generation = ++viewGeneration;
+  const needed = sectionParts();
+  const box = document.getElementById("radarLoad");
+  const waiting = needed.filter(key => !settledSections.has(key));
+  if (waiting.length) {
+    ++_renderListToken;
+    document.body.classList.add("radar-wait");
+    renderSectionTabs();
+    sectionSummaryEl.textContent = "正在读取" + (SECTION_BY_ID[state.activeSection]?.label || "栏目") + "…";
+    box.hidden = true;
+    Promise.all(waiting.map(loadPart)).then(() => {
+      if (generation !== viewGeneration) return;
+      const focused = document.activeElement?.closest("#sectionTabs, #deskTabs, #fundingSections");
+      rerenderCurrentView();
+      if (focused) focused.querySelector('[aria-selected="true"],.active')?.focus({preventScroll:true});
+      if (["grant_books","craft"].includes(state.activeSection)) globalThis.RadarCraft?.reveal(newsListEl);
+    });
+    return false;
+  }
+  document.body.classList.remove("radar-wait");
+  const failed = needed.filter(key => failedSections.has(key));
+  box.hidden = !failed.length;
+  box.replaceChildren();
+  if (failed.length) {
+    box.append("当前栏目有部分内容暂时无法读取。");
+    const retry = signalPart("button", "retry-data", "重新加载");
+    retry.type = "button";
+    retry.onclick = () => {
+      failed.forEach(key => {sectionLoads.delete(key);failedSections.delete(key);settledSections.delete(key);});
+      rerenderCurrentView();
+    };
+    box.append(retry);
+  }
+  return true;
+}
+
 async function init() {
-  const [newsResult, waytoagiResult, statusResult, briefResult, storiesResult, grantsResult, grantBooksResult, slowProfessorResult, githubProjectsResult, modelScoresResult, notesResult, weeklyResult, archiveResult, shelfResult, craftResult, periodicalsResult] = await Promise.allSettled([
-    loadNewsData(),
-    loadWaytoagiData(),
-    loadSourceStatusData(),
-    loadDailyBriefData(),
-    loadStoriesData(),
-    loadGrantPolicyData(),
-    loadGrantBookData(),
-    loadSlowProfessorData(),
-    loadGithubProjectData(),
-    loadModelScoreData(),
-    fetch("./data/grant-reading-notes.json", {signal: AbortSignal.timeout?.(5000)})
-      .then(response => response.ok ? response.json() : null),
-    globalThis.RadarPractice?.fetchData("./data/research-ai-weekly.json"),
-    globalThis.RadarPractice?.fetchData("./data/research-ai-practice.json"),
-    globalThis.TeacherShelf?.load("./data/book-ratings.json"),
-    globalThis.RadarPractice?.fetchData("./data/research-craft.json"),
-    globalThis.RadarWeekly?.load("./data/bestblogs-weekly.json"),
+  const [newsResult, statusResult, briefResult] = await Promise.allSettled([
+    bounded(loadNewsData()), bounded(loadSourceStatusData()), bounded(loadDailyBriefData()), ...sectionParts().map(loadPart),
   ]);
-  state.researchAiData = weeklyResult.value || null;
-  state.practiceArchive = archiveResult.value || null;
-  state.shelfData = shelfResult.value || null;
-  state.craftData = craftResult.value || null;
-  if (notesResult.status === "fulfilled" && Array.isArray(notesResult.value?.items)) {
-    state.grantNotes = new Map(notesResult.value.items.filter(n => n?.url && n.summary).map(n => [n.url, n]));
-  }
-
-  if (briefResult.status === "fulfilled") {
-    state.dailyBrief = briefResult.value;
-  } else {
-    state.dailyBrief = null;
-  }
-
-  if (storiesResult.status === "fulfilled") {
-    state.storiesMerged = storiesResult.value;
-  } else {
-    state.storiesMerged = null;
-  }
-
-  if (grantsResult.status === "fulfilled") {
-    state.grantPolicyData = grantsResult.value;
-    state.grantPolicyItems = Array.isArray(grantsResult.value.items) ? grantsResult.value.items : [];
-    state.grantPolicySources = Array.isArray(grantsResult.value.sources) ? grantsResult.value.sources : [];
-    state.grantPolicyReferenceSources = Array.isArray(grantsResult.value.reference_sources) ? grantsResult.value.reference_sources : [];
-  } else {
-    state.grantPolicyData = null;
-    state.grantPolicyItems = [];
-    state.grantPolicySources = [];
-    state.grantPolicyReferenceSources = [];
-  }
-
-  if (grantBooksResult.status === "fulfilled") {
-    state.grantBookData = grantBooksResult.value;
-    state.grantBookItems = Array.isArray(grantBooksResult.value.items) ? grantBooksResult.value.items : [];
-  } else {
-    state.grantBookData = null;
-    state.grantBookItems = [];
-  }
-
-  if (slowProfessorResult.status === "fulfilled") {
-    state.slowProfessorData = slowProfessorResult.value;
-    state.slowProfessorItems = Array.isArray(slowProfessorResult.value.items) ? slowProfessorResult.value.items : [];
-    state.slowProfessorConfirmedEntries = Array.isArray(slowProfessorResult.value.confirmed_entries) ? slowProfessorResult.value.confirmed_entries : [];
-    state.slowProfessorSources = Array.isArray(slowProfessorResult.value.sources) ? slowProfessorResult.value.sources : [];
-  } else {
-    state.slowProfessorData = null;
-    state.slowProfessorItems = [];
-    state.slowProfessorConfirmedEntries = [];
-    state.slowProfessorSources = [];
-  }
-
-  if (githubProjectsResult.status === "fulfilled") {
-    state.githubProjectData = githubProjectsResult.value;
-    state.githubProjectItems = Array.isArray(githubProjectsResult.value.items) ? githubProjectsResult.value.items : [];
-    state.githubProjectSources = Array.isArray(githubProjectsResult.value.sources) ? githubProjectsResult.value.sources : [];
-  } else {
-    state.githubProjectData = null;
-    state.githubProjectItems = [];
-    state.githubProjectSources = [];
-  }
-
-  if (modelScoresResult.status === "fulfilled") {
-    state.modelScoreData = modelScoresResult.value;
-    state.modelScoreItems = Array.isArray(modelScoresResult.value.items) ? modelScoresResult.value.items : [];
-  } else {
-    state.modelScoreData = null;
-    state.modelScoreItems = [];
-  }
-
+  state.dailyBrief = briefResult.value || null;
   const headlines = newsResult.value?.items_ai || newsResult.value?.items || [];
-  if (globalThis.RadarWeekly) state.periodicals = RadarWeekly.collection(periodicalsResult.value, headlines);
+  if (globalThis.RadarWeekly) state.periodicals = RadarWeekly.collection(state.periodicalSource, headlines);
   if (newsResult.status === "fulfilled") {
     const payload = newsResult.value;
     const loadedStoriesDataUrl = state.storiesDataUrl;
@@ -4439,8 +4536,8 @@ async function init() {
     state.creatorWindowDays = Number(payload.creator_window_days || 7);
     state.statsAi = (payload.site_stats || []).filter(site => site.site_id !== "bestblogs");
     state.totalAi = payload.total_items ? Math.max(0, payload.total_items - legacyCount) : state.itemsAi.length;
-    state.allDataUrl = payload.all_mode_data_url || state.allDataUrl;
-    state.storiesDataUrl = payload.stories_data_url || state.storiesDataUrl;
+    if (payload.all_mode_data_url === "data/latest-24h-all.json") state.allDataUrl = payload.all_mode_data_url;
+    if (payload.stories_data_url === "data/stories-merged.json") state.storiesDataUrl = payload.stories_data_url;
     if (state.storiesDataUrl !== loadedStoriesDataUrl) {
       try {
         state.storiesMerged = await loadStoriesData();
@@ -4452,6 +4549,7 @@ async function init() {
     state.generatedAt = payload.generated_at;
 
     updatedAtEl.textContent = fmtTime(state.generatedAt);
+    state.timeCounts = payload.time_counts;
   } else {
     state.newsLoadError = true;
     updatedAtEl.classList?.add("load-error");
@@ -4467,15 +4565,7 @@ async function init() {
     renderCoverageStrip(statusResult.reason.message);
   }
 
-  if (waytoagiResult.status === "fulfilled") {
-    state.waytoagiData = waytoagiResult.value;
-    renderWaytoagi(state.waytoagiData);
-  } else {
-    if (waytoagiWrapEl) waytoagiWrapEl.hidden = true;
-    waytoagiUpdatedAtEl.textContent = "加载失败";
-    waytoagiListEl.innerHTML = `<div class="waytoagi-error">${waytoagiResult.reason.message}</div>`;
-  }
-
+  displayFreshness();
   // Independent topic data remains usable when the main news request fails.
   setStats();
   rerenderCurrentView();
@@ -4537,12 +4627,13 @@ modeAllBtnEl.addEventListener("click", async () => {
   try {
     await loadAllModeData();
     rerenderCurrentView();
-  } catch (err) {
-    newsListEl.innerHTML = "";
-    const failed = document.createElement("div");
-    failed.className = "empty";
-    failed.textContent = err.message;
-    newsListEl.appendChild(failed);
+  } catch {
+    if (state.mode !== "all" || deskFor(state.activeSection)?.id !== "news") return;
+    state.mode = "ai";
+    rerenderCurrentView();
+    const box = document.getElementById("radarLoad");
+    box.hidden = false;
+    box.prepend("全量资讯读取失败，已保留 AI 资讯。请稍后再试。");
   }
 });
 

@@ -1,334 +1,289 @@
 {
   "generated_at": "2026-12-17T18:28:18.408634Z",
+  "items_in_24h": 467,
+  "items_before_topic_filter": 4325,
+  "fetched_raw_items": 7563,
+  "omitted_items": 0,
   "sites": [
     {
       "site_id": "official_ai",
       "site_name": "Official AI Updates",
       "ok": true,
       "item_count": 278,
-      "duration_ms": 3308,
-      "error": null
+      "error": null,
+      "last_success_at": "2026-12-17T18:28:18.408634Z"
     },
     {
       "site_id": "curated_media",
       "site_name": "Curated Media",
       "ok": true,
       "item_count": 34,
-      "duration_ms": 2039,
-      "error": null
+      "error": null,
+      "last_success_at": "2026-12-17T18:28:18.408634Z"
     },
     {
       "site_id": "aibreakfast",
       "site_name": "AI Breakfast",
       "ok": true,
       "item_count": 9,
-      "duration_ms": 669,
-      "error": null
+      "error": null,
+      "last_success_at": "2026-12-17T18:28:18.408634Z"
     },
     {
       "site_id": "followbuilders",
       "site_name": "Follow Builders",
       "ok": true,
       "item_count": 32,
-      "duration_ms": 470,
-      "error": null
+      "error": null,
+      "last_success_at": "2026-12-17T18:28:18.408634Z"
     },
     {
       "site_id": "techurls",
       "site_name": "TechURLs",
       "ok": true,
       "item_count": 405,
-      "duration_ms": 648,
-      "error": null
+      "error": null,
+      "last_success_at": "2026-12-17T18:28:18.408634Z"
     },
     {
       "site_id": "buzzing",
       "site_name": "Buzzing",
       "ok": true,
       "item_count": 744,
-      "duration_ms": 814,
-      "error": null
+      "error": null,
+      "last_success_at": "2026-12-17T18:28:18.408634Z"
     },
     {
       "site_id": "iris",
       "site_name": "Info Flow",
       "ok": false,
       "item_count": 0,
-      "duration_ms": 1492,
-      "error": "HTTPSConnectionPool(host='iris.findtruman.io', port=443): Max retries exceeded with url: /web/info_flow (Caused by ResponseError('too many 502 error responses'))"
+      "error": "来源未响应",
+      "last_success_at": null
     },
     {
       "site_id": "bestblogs",
       "site_name": "BestBlogs",
       "ok": true,
       "item_count": 10,
-      "duration_ms": 621,
-      "error": null
+      "error": null,
+      "last_success_at": "2026-12-17T18:28:18.408634Z"
     },
     {
       "site_id": "tophub",
       "site_name": "TopHub",
       "ok": true,
       "item_count": 3004,
-      "duration_ms": 1291,
-      "error": null
+      "error": null,
+      "last_success_at": "2026-12-17T18:28:18.408634Z"
     },
     {
       "site_id": "zeli",
       "site_name": "Zeli",
       "ok": true,
       "item_count": 72,
-      "duration_ms": 767,
-      "error": null
+      "error": null,
+      "last_success_at": "2026-12-17T18:28:18.408634Z"
     },
     {
       "site_id": "hackernews",
       "site_name": "Hacker News",
       "ok": true,
       "item_count": 0,
-      "duration_ms": 7256,
-      "error": null
+      "error": null,
+      "last_success_at": "2026-12-17T18:28:18.408634Z"
     },
     {
       "site_id": "wechat_slow_professor",
       "site_name": "微信公众号：慢教授的科研江湖",
       "ok": true,
       "item_count": 0,
-      "duration_ms": 5,
-      "error": null
+      "error": null,
+      "last_success_at": "2026-12-17T18:28:18.408634Z"
     },
     {
       "site_id": "wechat_rabbit_professor",
       "site_name": "微信公众号：兔教授是我",
       "ok": true,
       "item_count": 1,
-      "duration_ms": 5037,
-      "error": null
+      "error": null,
+      "last_success_at": "2026-12-17T18:28:18.408634Z"
     },
     {
       "site_id": "wechat_digital_life_khazix",
       "site_name": "微信公众号：数字生命卡兹克",
       "ok": true,
       "item_count": 2,
-      "duration_ms": 6100,
-      "error": null
+      "error": null,
+      "last_success_at": "2026-12-17T18:28:18.408634Z"
     },
     {
       "site_id": "wechat_ai_watts",
       "site_name": "微信公众号：AI沃茨",
       "ok": true,
       "item_count": 1,
-      "duration_ms": 2798,
-      "error": null
+      "error": null,
+      "last_success_at": "2026-12-17T18:28:18.408634Z"
     },
     {
       "site_id": "aihubtoday",
       "site_name": "AI HubToday",
       "ok": true,
       "item_count": 45,
-      "duration_ms": 404,
-      "error": null
+      "error": null,
+      "last_success_at": "2026-12-17T18:28:18.408634Z"
     },
     {
       "site_id": "aibase",
       "site_name": "AIbase",
       "ok": true,
       "item_count": 20,
-      "duration_ms": 1792,
-      "error": null
+      "error": null,
+      "last_success_at": "2026-12-17T18:28:18.408634Z"
     },
     {
       "site_id": "aihot",
       "site_name": "AI HOT",
       "ok": false,
       "item_count": 0,
-      "duration_ms": 720,
-      "error": "567 Server Error: Unknown Status for url: https://aihot.news/api/public/items?mode=selected&take=100"
+      "error": "来源未响应",
+      "last_success_at": null
     },
     {
       "site_id": "newsnow",
       "site_name": "NewsNow",
       "ok": true,
       "item_count": 121,
-      "duration_ms": 622,
-      "error": null
+      "error": null,
+      "last_success_at": "2026-12-17T18:28:18.408634Z"
     },
     {
       "site_id": "grant_qstheory",
       "site_name": "求是网",
       "ok": true,
       "item_count": 30,
-      "duration_ms": 1648,
       "error": null,
-      "source_group": "grant_policy",
-      "source_url": "https://www.qstheory.cn/",
-      "candidate": false
+      "last_success_at": "2026-12-17T18:28:18.408634Z"
     },
     {
       "site_id": "grant_nsfc",
       "site_name": "国家自然科学基金委员会",
       "ok": true,
       "item_count": 12,
-      "duration_ms": 924,
       "error": null,
-      "source_group": "grant_policy",
-      "source_url": "https://www.nsfc.gov.cn/",
-      "candidate": false
+      "last_success_at": "2026-12-17T18:28:18.408634Z"
     },
     {
       "site_id": "grant_nsfc_guides",
       "site_name": "国家自然科学基金委员会",
       "ok": true,
       "item_count": 25,
-      "duration_ms": 186,
       "error": null,
-      "source_group": "grant_policy",
-      "source_url": "https://www.nsfc.gov.cn/p1/3381/2824/zntg.html",
-      "candidate": false
+      "last_success_at": "2026-12-17T18:28:18.408634Z"
     },
     {
       "site_id": "grant_fundamental_research",
       "site_name": "Fundamental Research",
       "ok": false,
       "item_count": 0,
-      "duration_ms": 3651,
-      "error": "ScienceDirect latest issue link not found",
-      "source_group": "grant_policy",
-      "source_url": "https://www.sciencedirect.com/journal/fundamental-research",
-      "candidate": true
+      "error": "目录格式变化",
+      "last_success_at": null
     },
     {
       "site_id": "grant_bnsfc",
       "site_name": "中国科学基金",
       "ok": true,
       "item_count": 18,
-      "duration_ms": 2863,
       "error": null,
-      "source_group": "grant_policy",
-      "source_url": "https://www.sciengine.com/BNSFC/home",
-      "candidate": false
+      "last_success_at": "2026-12-17T18:28:18.408634Z"
     },
     {
       "site_id": "grant_shuangqing",
       "site_name": "国家自然科学基金委员会 · 双清论坛",
       "ok": true,
       "item_count": 16,
-      "duration_ms": 187,
       "error": null,
-      "source_group": "grant_policy",
-      "source_url": "https://www.nsfc.gov.cn/p1/4086/sqlt.html",
-      "candidate": false
+      "last_success_at": "2026-12-17T18:28:18.408634Z"
     },
     {
       "site_id": "grant_xssc_news",
       "site_name": "香山科学会议 · 会后报道",
       "ok": true,
       "item_count": 9,
-      "duration_ms": 1551,
       "error": null,
-      "source_group": "grant_policy",
-      "source_url": "https://xssc.ac.cn/waiwangNew/index.html#/xsscNew/relatedDataListNew/ad6bcf267cbb49dc8623702f7ad20662/gdxw",
-      "candidate": false
+      "last_success_at": "2026-12-17T18:28:18.408634Z"
     },
     {
       "site_id": "grant_xssc",
       "site_name": "香山科学会议",
       "ok": true,
       "item_count": 16,
-      "duration_ms": 941,
       "error": null,
-      "source_group": "grant_policy",
-      "source_url": "https://xssc.ac.cn/waiwangNew/index.html#/xsscNew/homeNew",
-      "candidate": false
+      "last_success_at": "2026-12-17T18:28:18.408634Z"
     },
     {
       "site_id": "grant_most_service",
       "site_name": "国家科技管理信息系统",
       "ok": true,
       "item_count": 0,
-      "duration_ms": 1674,
       "error": null,
-      "source_group": "grant_policy",
-      "source_url": "https://service.most.gov.cn/",
-      "candidate": true
+      "last_success_at": "2026-12-17T18:28:18.408634Z"
     },
     {
       "site_id": "grant_csb",
       "site_name": "科学通报",
       "ok": true,
       "item_count": 22,
-      "duration_ms": 6160,
       "error": null,
-      "source_group": "grant_policy",
-      "source_url": "https://www.sciengine.com/CSB/home",
-      "candidate": false
+      "last_success_at": "2026-12-17T18:28:18.408634Z"
     },
     {
       "site_id": "grant_casisd",
       "site_name": "中国科学院科技战略咨询研究院",
       "ok": true,
       "item_count": 8,
-      "duration_ms": 956,
       "error": null,
-      "source_group": "grant_policy",
-      "source_url": "http://www.casisd.cn/",
-      "candidate": false
+      "last_success_at": "2026-12-17T18:28:18.408634Z"
     },
     {
       "site_id": "github_hellogithub",
       "site_name": "HelloGitHub",
       "ok": false,
       "item_count": 0,
-      "duration_ms": 46,
-      "error": "403 Client Error: rate limit exceeded for url: https://api.github.com/repos/521xueweihan/HelloGitHub/contents/content?ref=master",
-      "source_group": "github_projects",
-      "source_url": "https://github.com/521xueweihan/HelloGitHub",
-      "candidate": true
+      "error": "访问受限",
+      "last_success_at": "2026-12-17T14:06:49.291324Z"
     },
     {
       "site_id": "github_weekly",
       "site_name": "科技爱好者周刊",
       "ok": false,
       "item_count": 0,
-      "duration_ms": 16,
-      "error": "403 Client Error: rate limit exceeded for url: https://api.github.com/repos/ruanyf/weekly/contents/docs?ref=master",
-      "source_group": "github_projects",
-      "source_url": "https://github.com/ruanyf/weekly",
-      "candidate": true
+      "error": "访问受限",
+      "last_success_at": "2026-12-17T14:06:49.291324Z"
     },
     {
       "site_id": "github_awesome",
       "site_name": "Awesome",
       "ok": true,
       "item_count": 42,
-      "duration_ms": 145,
       "error": null,
-      "source_group": "github_projects",
-      "source_url": "https://github.com/sindresorhus/awesome",
-      "candidate": false
+      "last_success_at": "2026-12-17T18:28:18.408634Z"
     },
     {
       "site_id": "waytoagi",
       "site_name": "WaytoAGI",
       "ok": true,
       "item_count": 7,
-      "duration_ms": 6620,
-      "error": null
+      "error": null,
+      "last_success_at": "2026-12-17T18:28:18.408634Z"
     },
     {
       "site_id": "opmlrss",
       "site_name": "OPML RSS",
       "ok": true,
-      "partial_failures": 0,
       "item_count": 2788,
-      "duration_ms": 5846,
       "error": null,
-      "feed_count": 13,
-      "effective_feed_count": 13,
-      "ok_feed_count": 13,
-      "failed_feed_count": 0,
-      "skipped_feed_count": 0,
-      "replaced_feed_count": 0
+      "last_success_at": "2026-12-17T18:28:18.408634Z"
     }
   ],
   "successful_sites": 30,
@@ -344,359 +299,42 @@
     "wechat_slow_professor",
     "grant_most_service"
   ],
-  "empty_advanced_sources": [],
-  "fetched_raw_items": 7563,
-  "items_before_topic_filter": 4325,
-  "items_in_24h": 467,
-  "grant_policy": {
+  "critical_failures": [],
+  "rss_opml": {
     "enabled": true,
+    "feed_total": 13,
+    "effective_feed_total": 13,
+    "ok_feeds": 13,
+    "failed_feeds": 0,
+    "zero_item_feeds": 1,
+    "skipped_feeds": 0,
+    "replaced_feeds": 0
+  },
+  "grant_policy": {
     "item_count": 156,
+    "reference_source_count": 4,
     "source_total": 11,
     "ok_sources": 10,
-    "failed_sources": [
-      "grant_fundamental_research"
-    ],
-    "candidate_sources": [
-      "grant_fundamental_research",
-      "grant_most_service"
-    ],
-    "data_url": "data/latest-grants-24h.json",
-    "reference_source_count": 4,
-    "mode": "public_topic_lane"
+    "enabled": true
   },
   "slow_professor": {
-    "enabled": true,
     "item_count": 56,
     "recent_7d_count": 0,
     "historical_count": 56,
     "confirmed_entry_count": 1,
     "source_total": 1,
     "ok_sources": 1,
-    "candidate_sources": [],
-    "data_url": "data/latest-slow-professor-7d.json",
     "window_hours": 168,
-    "source_mode": "manual_wechat_link",
-    "retention_mode": "cumulative_history",
-    "mode": "public_topic_lane"
+    "enabled": true
   },
   "github_projects": {
-    "enabled": true,
     "item_count": 42,
     "source_total": 3,
     "ok_sources": 1,
-    "failed_sources": [
-      "github_hellogithub",
-      "github_weekly"
-    ],
-    "candidate_sources": [
-      "github_hellogithub",
-      "github_weekly"
-    ],
-    "data_url": "data/github-projects.json",
-    "ranking": "source_weight_beginner_fun_stars_freshness_v1",
-    "mode": "public_topic_lane"
+    "enabled": true
   },
-  "rss_opml": {
-    "enabled": true,
-    "path": "configured",
-    "feed_total": 13,
-    "effective_feed_total": 13,
-    "ok_feeds": 13,
-    "failed_feeds": [],
-    "zero_item_feeds": [
-      "https://blog.langchain.com/rss/"
-    ],
-    "skipped_feeds": [],
-    "replaced_feeds": [],
-    "feeds": [
-      {
-        "site_id": "opmlrss:d9ed8f749d",
-        "site_name": "OPML RSS",
-        "feed_title": "Baoyu",
-        "feed_url": "https://baoyu.io/feed.xml",
-        "effective_feed_url": "https://baoyu.io/feed.xml",
-        "ok": true,
-        "item_count": 50,
-        "duration_ms": 417,
-        "error": null,
-        "skipped": false,
-        "skip_reason": null,
-        "replaced": false,
-        "bridge_type": null,
-        "topic_site_id": null
-      },
-      {
-        "site_id": "opmlrss:e62723262a",
-        "site_name": "OPML RSS",
-        "feed_title": "GitHub Changelog",
-        "feed_url": "https://github.blog/changelog/feed/",
-        "effective_feed_url": "https://github.blog/changelog/feed/",
-        "ok": true,
-        "item_count": 10,
-        "duration_ms": 64,
-        "error": null,
-        "skipped": false,
-        "skip_reason": null,
-        "replaced": false,
-        "bridge_type": null,
-        "topic_site_id": null
-      },
-      {
-        "site_id": "opmlrss:c39414c568",
-        "site_name": "OPML RSS",
-        "feed_title": "Google AI Blog",
-        "feed_url": "https://blog.google/technology/ai/rss/",
-        "effective_feed_url": "https://blog.google/technology/ai/rss/",
-        "ok": true,
-        "item_count": 20,
-        "duration_ms": 296,
-        "error": null,
-        "skipped": false,
-        "skip_reason": null,
-        "replaced": false,
-        "bridge_type": null,
-        "topic_site_id": null
-      },
-      {
-        "site_id": "opmlrss:0ea3c11e0b",
-        "site_name": "OPML RSS",
-        "feed_title": "Google DeepMind Blog",
-        "feed_url": "https://deepmind.google/blog/rss.xml",
-        "effective_feed_url": "https://deepmind.google/blog/rss.xml",
-        "ok": true,
-        "item_count": 100,
-        "duration_ms": 171,
-        "error": null,
-        "skipped": false,
-        "skip_reason": null,
-        "replaced": false,
-        "bridge_type": null,
-        "topic_site_id": null
-      },
-      {
-        "site_id": "opmlrss:11a1d8efe3",
-        "site_name": "OPML RSS",
-        "feed_title": "Google Developer Tools",
-        "feed_url": "https://blog.google/technology/developers/rss/",
-        "effective_feed_url": "https://blog.google/technology/developers/rss/",
-        "ok": true,
-        "item_count": 20,
-        "duration_ms": 289,
-        "error": null,
-        "skipped": false,
-        "skip_reason": null,
-        "replaced": false,
-        "bridge_type": null,
-        "topic_site_id": null
-      },
-      {
-        "site_id": "opmlrss:33e649875b",
-        "site_name": "OPML RSS",
-        "feed_title": "Hugging Face Blog",
-        "feed_url": "https://huggingface.co/blog/feed.xml",
-        "effective_feed_url": "https://huggingface.co/blog/feed.xml",
-        "ok": true,
-        "item_count": 944,
-        "duration_ms": 371,
-        "error": null,
-        "skipped": false,
-        "skip_reason": null,
-        "replaced": false,
-        "bridge_type": null,
-        "topic_site_id": null
-      },
-      {
-        "site_id": "opmlrss:969629fda3",
-        "site_name": "OPML RSS",
-        "feed_title": "InfoQ CN",
-        "feed_url": "https://www.infoq.cn/feed",
-        "effective_feed_url": "https://www.infoq.cn/feed",
-        "ok": true,
-        "item_count": 20,
-        "duration_ms": 1150,
-        "error": null,
-        "skipped": false,
-        "skip_reason": null,
-        "replaced": false,
-        "bridge_type": null,
-        "topic_site_id": null
-      },
-      {
-        "site_id": "opmlrss:fba8da98a4",
-        "site_name": "OPML RSS",
-        "feed_title": "LangChain Blog",
-        "feed_url": "https://blog.langchain.com/rss/",
-        "effective_feed_url": "https://blog.langchain.com/rss/",
-        "ok": true,
-        "item_count": 0,
-        "duration_ms": 872,
-        "error": null,
-        "skipped": false,
-        "skip_reason": null,
-        "replaced": false,
-        "bridge_type": null,
-        "topic_site_id": null
-      },
-      {
-        "site_id": "opmlrss:a53c22ca17",
-        "site_name": "OPML RSS",
-        "feed_title": "Microsoft AI Blog",
-        "feed_url": "https://news.microsoft.com/source/topics/ai/feed/",
-        "effective_feed_url": "https://news.microsoft.com/source/topics/ai/feed/",
-        "ok": true,
-        "item_count": 10,
-        "duration_ms": 172,
-        "error": null,
-        "skipped": false,
-        "skip_reason": null,
-        "replaced": false,
-        "bridge_type": null,
-        "topic_site_id": null
-      },
-      {
-        "site_id": "opmlrss:ebc5cd4677",
-        "site_name": "OPML RSS",
-        "feed_title": "NVIDIA Generative AI Blog",
-        "feed_url": "https://developer.nvidia.com/blog/category/generative-ai/feed/",
-        "effective_feed_url": "https://developer.nvidia.com/blog/category/generative-ai/feed/",
-        "ok": true,
-        "item_count": 100,
-        "duration_ms": 813,
-        "error": null,
-        "skipped": false,
-        "skip_reason": null,
-        "replaced": false,
-        "bridge_type": null,
-        "topic_site_id": null
-      },
-      {
-        "site_id": "opmlrss:3ae57466b5",
-        "site_name": "OPML RSS",
-        "feed_title": "OpenAI News",
-        "feed_url": "https://openai.com/news/rss.xml",
-        "effective_feed_url": "https://openai.com/news/rss.xml",
-        "ok": true,
-        "item_count": 1474,
-        "duration_ms": 1071,
-        "error": null,
-        "skipped": false,
-        "skip_reason": null,
-        "replaced": false,
-        "bridge_type": null,
-        "topic_site_id": null
-      },
-      {
-        "site_id": "opmlrss:d1c587ecba",
-        "site_name": "OPML RSS",
-        "feed_title": "Simon Willison",
-        "feed_url": "https://simonwillison.net/atom/everything/",
-        "effective_feed_url": "https://simonwillison.net/atom/everything/",
-        "ok": true,
-        "item_count": 30,
-        "duration_ms": 127,
-        "error": null,
-        "skipped": false,
-        "skip_reason": null,
-        "replaced": false,
-        "bridge_type": null,
-        "topic_site_id": null
-      },
-      {
-        "site_id": "opmlrss:965e5d5db4",
-        "site_name": "OPML RSS",
-        "feed_title": "Wired AI",
-        "feed_url": "https://www.wired.com/feed/tag/ai/latest/rss",
-        "effective_feed_url": "https://www.wired.com/feed/tag/ai/latest/rss",
-        "ok": true,
-        "item_count": 10,
-        "duration_ms": 33,
-        "error": null,
-        "skipped": false,
-        "skip_reason": null,
-        "replaced": false,
-        "bridge_type": null,
-        "topic_site_id": null
-      }
-    ]
-  },
-  "agentmail": {
-    "enabled": false,
-    "ok": null,
-    "item_count": 0,
-    "privacy": "metadata_only_no_body",
-    "published_by_default": false
-  },
-  "x_api": {
-    "enabled": false,
-    "enable_toggle": true,
-    "api_key_present": false,
-    "ok": null,
-    "item_count": 0,
-    "privacy": "public_posts_metadata_only",
-    "published_by_default": false,
-    "official_free_read_quota": false,
-    "unit_cost_usd_per_post_read": 0.005,
-    "daily_post_limit": 20,
-    "max_results_per_run": 20,
-    "effective_result_cap": 20,
-    "estimated_max_cost_usd_per_run": 0.1,
-    "run_utc_hour": 0,
-    "generated_date_utc": "2026-12-17",
-    "disabled_reason": "no_bearer_token"
-  },
-  "socialdata": {
-    "enabled": false,
-    "enable_toggle": true,
-    "api_key_present": false,
-    "ok": null,
-    "item_count": 0,
-    "privacy": "public_posts_metadata_only",
-    "published_by_default": false,
-    "unit_cost_usd_per_tweet_read": 0.0002,
-    "daily_tweet_limit": 20,
-    "max_results_per_run": 20,
-    "effective_result_cap": 20,
-    "search_result_cap": 20,
-    "list_result_cap": 50,
-    "combined_result_cap": 70,
-    "recency_days": 4,
-    "estimated_max_cost_usd_per_run": 0.014,
-    "run_interval_hours": 12,
-    "run_utc_hour": 0,
-    "run_utc_minute_max": 10,
-    "last_run_at": "2026-06-29T21:07:48.528628Z",
-    "last_success_at": "2026-06-29T21:07:48.528628Z",
-    "generated_date_utc": "2026-12-17",
-    "disabled_reason": "no_api_key"
-  },
-  "tikhub": {
-    "enabled": false,
-    "enable_toggle": true,
-    "api_key_present": false,
-    "enabled_by": "no_api_key",
-    "ok": null,
-    "item_count": 0,
-    "privacy": "public_social_posts_metadata_only",
-    "published_by_default": false,
-    "billing": "tikhub_charged_request",
-    "daily_item_limit": 20,
-    "max_results_per_run": 20,
-    "effective_result_cap": 20,
-    "platforms": [
-      "xiaohongshu"
-    ],
-    "xiaohongshu_profile_tracking": {
-      "configured": true,
-      "profile_count": 5,
-      "adapter_supported": false,
-      "mode": "keyword_search_only"
-    },
-    "run_interval_hours": 24,
-    "run_utc_hour": 0,
-    "run_utc_minute_max": 10,
-    "last_run_at": "2026-06-29T09:01:44.281285Z",
-    "last_success_at": "2026-06-29T09:01:44.281285Z",
-    "generated_date_utc": "2026-12-17",
-    "disabled_reason": "no_api_key"
+  "translation": {
+    "english": 241,
+    "pending": 0
   }
 }

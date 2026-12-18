@@ -1,63 +1,54 @@
-(function () {
-  if (!window.gsap) return;
+// Decorative motion should never block the data reader or require a third-party script.
+(() => {
+  "use strict";
+  if (!Element.prototype.animate || !window.matchMedia) return;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const playing = new Map();
 
-  const mm = gsap.matchMedia();
-
-  mm.add("(prefers-reduced-motion: no-preference)", function () {
-    gsap.defaults({ duration: 0.55, ease: "power3.out" });
-
-    // Stats and section tabs are data-driven. Wait until app.js has rendered
-    // them so GSAP never tries to animate missing targets on first load.
-    document.addEventListener("aiRadar:ready", function () {
-      const tl = gsap.timeline();
-      const addFrom = function (selector, vars, position) {
-        if (document.querySelector(selector)) tl.from(selector, vars, position);
-      };
-      addFrom(".hero-headline", { y: 18, duration: 0.5, clearProps: "transform" });
-      addFrom(".hero-sub", { y: 10, duration: 0.4, clearProps: "transform" }, "-=0.2");
-      addFrom(".hero-meta", { y: 10, duration: 0.4, clearProps: "transform" }, "-=0.25");
-      addFrom(".stat", { y: 10, scale: 0.98, stagger: 0.04, duration: 0.35, clearProps: "transform" }, "-=0.15");
-      addFrom(".section-tab", { y: 8, stagger: 0.03, duration: 0.3, clearProps: "transform" }, "-=0.2");
-      addFrom(".section-summary", { y: 6, duration: 0.3, clearProps: "transform" }, "-=0.25");
-      addFrom(".primary-controls", { y: 8, duration: 0.35, clearProps: "transform" }, "-=0.15");
-      addFrom(".advanced-panel", { y: 8, duration: 0.35, clearProps: "transform" }, "-=0.3");
-    }, { once: true });
-
-    // Top stories render after data loads; keep legacy selectors for old data views.
-    document.addEventListener("aiRadar:briefRendered", function () {
-      const brief = document.querySelector(".bole-picks-wrap");
-      const cards = Array.from(document.querySelectorAll(".top-story-card, .story-row, .bole-row")).slice(0, 24);
-      if (brief) {
-        gsap.fromTo(brief, { y: 12 }, { y: 0, duration: 0.35, clearProps: "transform" });
-      }
-      if (!cards.length) return;
-      gsap.killTweensOf(cards);
-      gsap.set(cards, { clearProps: "transform" });
-      gsap.from(cards, { autoAlpha: 0, stagger: 0.035, duration: 0.28, clearProps: "opacity,visibility" });
-    });
-
-    // List: animate first 30 visible cards on render/mode switch
-    document.addEventListener("aiRadar:listRendered", function () {
-      const cards = Array.from(document.querySelectorAll(".intel-card, .news-card")).slice(0, 30);
-      if (!cards.length) return;
-      gsap.from(cards, { autoAlpha: 0, y: 12, stagger: 0.03, duration: 0.4, clearProps: "transform,opacity,visibility" });
-    });
-
-    // Section scroll reveal via IntersectionObserver. Keep sections visible:
-    // hiding whole content blocks can leave blank viewports after responsive
-    // reflow or rapid mobile scrolling.
-    const revealEls = document.querySelectorAll(".bole-picks-wrap, .waytoagi-wrap, .list-wrap");
-    if (revealEls.length && window.IntersectionObserver) {
-      gsap.set(revealEls, { y: 14 });
-      const observer = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            gsap.to(entry.target, { y: 0, duration: 0.45, clearProps: "transform" });
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.08 });
-      revealEls.forEach(function (el) { observer.observe(el); });
+  function move(el, y, delay = 0, ms = 310, fade = false) {
+    if (reduced.matches || !el || !el.isConnected || !el.getClientRects().length) return;
+    playing.get(el)?.cancel();
+    const first = {transform: "translateY(" + y + "px)"};
+    const last = {transform: "translateY(0)"};
+    if (fade) {
+      first.opacity = 0.82;
+      last.opacity = 1;
     }
+    const animation = el.animate([first, last], {
+      duration: ms, delay, easing: "cubic-bezier(.2,.7,.25,1)", fill: "backwards"
+    });
+    playing.set(el, animation);
+    const remove = () => { if (playing.get(el) === animation) playing.delete(el); };
+    animation.onfinish = remove;
+    animation.oncancel = remove;
+  }
+
+  function animateGroup(selector, max, y, stagger, fade) {
+    if (reduced.matches) return;
+    Array.from(document.querySelectorAll(selector)).slice(0,max)
+      .forEach((el,i) => move(el,y,Math.min(i*stagger,140),280,fade));
+  }
+  reduced.addEventListener?.("change", () => {
+    if (reduced.matches) for (const item of playing.values()) item.cancel();
   });
-}());
+  document.addEventListener("aiRadar:ready", () => {
+    animateGroup(".hero-headline, .hero-sub, .hero-meta, .stat", 9, 9, 18, false);
+    animateGroup(".section-tab, .section-summary, .primary-controls, .advanced-panel", 24, 6, 12, false);
+  }, {once:true});
+  document.addEventListener("aiRadar:briefRendered", () => {
+    move(document.querySelector(".bole-picks-wrap"), 8);
+    animateGroup(".top-story-card, .story-row, .bole-row", 24, 0, 12, true);
+  });
+  document.addEventListener("aiRadar:listRendered", () => {
+    animateGroup(".intel-card, .news-card", 30, 7, 12, true);
+  });
+  if (window.IntersectionObserver) {
+    const seen = new IntersectionObserver(entries => {
+      for (const entry of entries) if (entry.isIntersecting) {
+        move(entry.target, 8, 0, 320);
+        seen.unobserve(entry.target);
+      }
+    }, {threshold:0.08});
+    document.querySelectorAll(".bole-picks-wrap, .waytoagi-wrap, .list-wrap").forEach(el=>seen.observe(el));
+  }
+})();

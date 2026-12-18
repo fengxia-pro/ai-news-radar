@@ -1,5 +1,7 @@
 # Source Coverage Plan
 
+For the deployed research reader, see [public collection and fallback rules](RELIABILITY.md). The production profile accepts only reviewed public feeds. The two project digests use their official issue indices. A verified journal catalogue can supply bibliographic records, while an unscored public feed remains separate from the AI HOT ranking. A failed source must retain its own time, independently of the date of the news edition.
+
 This project should help ordinary AI enthusiasts scan high-signal updates
 without forcing them to follow noisy timelines or manage many source choices.
 

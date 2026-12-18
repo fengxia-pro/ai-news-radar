@@ -2108,7 +2108,7 @@ def parse_grant_policy_html_items(page_html: str, source: dict[str, Any], now: d
 def enrich_grant_policy_journal_items(session: requests.Session, items: list[RawItem]) -> None:
     for item in items:
         meta = item.meta if isinstance(item.meta, dict) else {}
-        if str(meta.get("grant_source_type") or "") != "journal":
+        if meta.get("from_crossref") or str(meta.get("grant_source_type") or "") != "journal":
             continue
         summary = clean_feed_summary_text(meta.get("summary"), max_chars=80)
         if summary and item.published_at:
@@ -2456,6 +2456,49 @@ def parse_sciencedirect_issue_items(
     return out
 
 
+def crossref_issue_alternative(session: requests.Session, source: dict[str, Any], now: datetime) -> list[RawItem]:
+    """Use verified bibliographic records only. 'Issued in December' has no publication day."""
+    resp = session.get(
+        "https://api.crossref.org/journals/2667-3258/works",
+        params={
+            "filter": f"type:journal-article,from-pub-date:{(now - timedelta(days=120)).date()},until-pub-date:{now.date()}",
+            "sort": "issued", "order": "desc", "rows": 20,
+            "select": "DOI,container-title,issued,published-online,title",
+        }, timeout=15,
+    )
+    resp.raise_for_status()
+    out, seen = [], set()
+    for x in resp.json().get("message", {}).get("items", []):
+        titles = x.get("title") or []
+        text = clean_grant_policy_title(BeautifulSoup(titles[0], "html.parser").get_text(" ", strip=True)) if titles else ""
+        doi = str(x.get("DOI") or "").lower()
+        if ("Fundamental Research" not in (x.get("container-title") or []) or
+                not re.fullmatch(r"10\.1016/j\.fmre\.[a-z0-9.-]+", doi) or doi in seen or not text or
+                re.match(r"(?i)^(editorial board|contents|front matter|cover image)\b", text)):
+            continue
+        parts = (x.get("issued", {}).get("date-parts") or [[]])[0]
+        try:
+            if len(parts) not in (2, 3):
+                continue
+            day = date(*parts[:2], parts[2] if len(parts) == 3 else 1)
+        except (TypeError, ValueError):
+            continue
+        if day > now.date() or day < (now - timedelta(days=151)).date():
+            continue
+        seen.add(doi)
+        out.append(RawItem(
+            site_id=source["site_id"], site_name=source["site_name"],
+            source="Fundamental Research · Crossref 题录",
+            title=text, url="https://doi.org/" + doi,
+            published_at=datetime.combine(day, datetime.min.time(), tzinfo=UTC) if len(parts) == 3 else None,
+            meta={"grant_source_type": "journal", "grant_topic": "期刊论文",
+                  "index_month": day.strftime("%Y-%m"), "from_crossref": True},
+        ))
+    if not out:
+        raise ValueError("No verified journal records in backup index")
+    return out
+
+
 def fetch_sciencedirect_latest_issue_items(
     session: requests.Session,
     source: dict[str, Any],
@@ -2591,7 +2634,12 @@ def fetch_grant_policy_source(
             resp.raise_for_status()
             items = parse_sciengine_current_issue_items(resp.json(), source, now)
         elif source.get("kind") == "sciencedirect_latest_issue":
-            items = fetch_sciencedirect_latest_issue_items(session, source, now)
+            try:
+                items = fetch_sciencedirect_latest_issue_items(session, source, now)
+                if not items:
+                    raise ValueError("No verified articles")
+            except (requests.RequestException, ValueError):
+                items = crossref_issue_alternative(session, source, now)
         elif source.get("kind") == "xssc_news":
             items = fetch_xssc_news_items(session, source, now)
         elif source.get("kind") == "xssc_sections":
@@ -2623,6 +2671,8 @@ def fetch_grant_policy_source(
         "source_url": source.get("homepage_url") or source.get("url"),
         "candidate": error is not None or len(items) == 0,
     }
+    if items and items[0].meta.get("from_crossref"):
+        status["fallback"] = "crossref"
     return items, status
 
 
@@ -2655,7 +2705,9 @@ def grant_policy_record_from_raw(raw: RawItem, now: datetime) -> dict[str, Any]:
         "first_seen_at": iso(now),
         "last_seen_at": iso(now),
         "grant_date_status": "known" if date_known else "unknown",
-        "grant_date_label": "已核发布时间" if date_known else "日期待核",
+        "grant_date_label": "已核发布时间" if date_known else (
+            f"{meta['index_month']} 刊期 · 日期未标明" if meta.get("index_month") else "日期待核"
+        ),
         "ai_label": "research_policy",
         "ai_score": 0,
         "source_tier": "grant_policy",
@@ -2803,7 +2855,12 @@ def github_api_headers() -> dict[str, str]:
 
 
 def github_api_get_json(session: requests.Session, url: str) -> Any:
-    resp = session.get(url, headers=github_api_headers(), timeout=25)
+    parsed = urlparse(url)
+    if parsed.scheme != "https" or parsed.netloc != "api.github.com":
+        raise ValueError("Unrecognized repository API")
+    resp = session.get(url, headers=github_api_headers(), timeout=25, allow_redirects=False)
+    if 300 <= resp.status_code < 400:
+        raise ValueError("Repository moved; review the configured source")
     resp.raise_for_status()
     return resp.json()
 
@@ -2916,11 +2973,23 @@ def fetch_github_source_markdowns(session: requests.Session, source: dict[str, A
     repo = str(source["repo"])
     branch = str(source.get("branch") or "master")
     path = str(source.get("path") or "")
-    data = github_api_get_json(session, f"https://api.github.com/repos/{repo}/contents/{path}?ref={branch}")
-    if not isinstance(data, list):
-        raise ValueError(f"GitHub contents is not a list for {repo}/{path}")
-
     pattern = re.compile(str(source.get("file_pattern") or r".*\.md$"))
+    # Both publications maintain a public issue index. Only accept exact paths
+    # in their own repository, never URLs embedded in arbitrary markdown.
+    data = []
+    if source["site_id"] in {"github_hellogithub", "github_weekly"}:
+        try:
+            index = session.get(github_raw_url(repo, branch, "README.md"), timeout=15)
+            index.raise_for_status()
+            entries = re.findall(r"\]\(\s*(?:\./|/)?" + re.escape(path) + r"/([\w.-]+\.md)\s*\)", index.text)
+            data = [{"name": name} for name in dict.fromkeys(entries) if pattern.fullmatch(name)]
+        except requests.RequestException:
+            pass
+    if not data:
+        data = github_api_get_json(session, f"https://api.github.com/repos/{repo}/contents/{path}?ref={branch}")
+    if not isinstance(data, list):
+        raise ValueError("GitHub issue index unavailable")
+
     files: list[tuple[int, str, str]] = []
     for entry in data:
         name = str(entry.get("name") or "")
@@ -2931,7 +3000,9 @@ def fetch_github_source_markdowns(session: requests.Session, source: dict[str, A
             order = int(m.group(1))
         except Exception:
             order = 0
-        download_url = str(entry.get("download_url") or github_raw_url(repo, branch, f"{path}/{name}".strip("/")))
+        if not pattern.fullmatch(name):
+            continue
+        download_url = github_raw_url(repo, branch, f"{path}/{name}".strip("/"))
         files.append((order, name, download_url))
     files.sort(reverse=True)
 
@@ -2964,6 +3035,8 @@ def collect_github_project_sources(session: requests.Session, now: datetime) -> 
                         now=now,
                     )
                 )
+            if not candidates:
+                raise ValueError("No verified project links in issue index")
             candidates.sort(key=lambda item: item.get("base_score") or 0, reverse=True)
             candidates = candidates[: int(source.get("max_candidates") or 40)]
             all_candidates.extend(candidates)
@@ -2999,8 +3072,14 @@ def select_github_repos_for_meta(candidates: list[dict[str, Any]], limit: int = 
 
 
 def fetch_github_repo_meta(session: requests.Session, full_name: str) -> dict[str, Any]:
+    if getattr(session, "_radar_gh_limit", False):
+        return {}
     try:
         data = github_api_get_json(session, f"https://api.github.com/repos/{full_name}")
+    except requests.HTTPError as exc:
+        if getattr(exc.response, "status_code", None) in (403, 429):
+            session._radar_gh_limit = True
+        return {}
     except Exception:
         return {}
     if not isinstance(data, dict):
@@ -3548,6 +3627,9 @@ def waytoagi_updates_to_raw_items(payload: dict[str, Any], now: datetime) -> lis
     return out
 
 
+_PUBLIC_MODE = False
+
+
 def create_session() -> requests.Session:
     session = requests.Session()
     retry = Retry(
@@ -3560,7 +3642,15 @@ def create_session() -> requests.Session:
         status_forcelist=[429, 500, 502, 503, 504],
         allowed_methods=frozenset(["GET", "POST"]),
     )
-    adapter = HTTPAdapter(max_retries=retry)
+    if _PUBLIC_MODE:
+        if __package__:
+            from .public_transport import PublicAdapter
+        else:
+            from public_transport import PublicAdapter
+        adapter = PublicAdapter(max_retries=retry)
+        session.max_redirects = 6
+    else:
+        adapter = HTTPAdapter(max_retries=retry)
     session.mount("http://", adapter)
     session.mount("https://", adapter)
     session.headers.update({"User-Agent": BROWSER_UA, "Accept-Language": "zh-CN,zh;q=0.9"})
@@ -5507,19 +5597,37 @@ def collect_all(session: requests.Session, now: datetime) -> tuple[list[RawItem]
         print(f"[source] {site_id}: start", flush=True)
         error = None
         items = []
+        supplemental = {}
         try:
             # Each worker owns its session; requests.Session is not shared.
             with create_session() as worker_session:
                 items = fn(worker_session, now)
+                if site_id == "aihot" and not items:
+                    raise ValueError("No scored entries")
         except Exception as exc:
             error = str(exc)
+            if site_id == "aihot":
+                # This RSS feed is curated but lacks numerical scores. Keep it out of scored rankings.
+                try:
+                    with create_session() as backup_session:
+                        feed = backup_session.get(AIHOT_FEED_URL, timeout=12)
+                    feed.raise_for_status()
+                    rows = [x for x in parse_aihot_feed_items(feed.content, now)
+                            if x.published_at and now - timedelta(hours=24) <= x.published_at <= now]
+                    if rows:
+                        supplemental = {"fallback": "rss_preview", "unscored": [
+                            {"title": x.title[:165], "url": x.url, "published_at": iso(x.published_at)}
+                            for x in rows[:3]
+                        ]}
+                except (requests.RequestException, ValueError, TypeError):
+                    pass
         elapsed_ms = int((time.perf_counter() - start) * 1000)
         print(f"[source] {site_id}: {'failed' if error else 'done'} "
               f"items={len(items)} elapsed_ms={elapsed_ms}", flush=True)
         return items, {
             "site_id": site_id, "site_name": site_name,
             "ok": error is None, "item_count": len(items),
-            "duration_ms": elapsed_ms, "error": error,
+            "duration_ms": elapsed_ms, "error": error, **supplemental,
         }
 
     with ThreadPoolExecutor(max_workers=6) as executor:
@@ -5532,7 +5640,15 @@ def collect_all(session: requests.Session, now: datetime) -> tuple[list[RawItem]
 
 
 def parse_opml_subscriptions(opml_path: Path) -> list[dict[str, str]]:
-    root = ET.parse(opml_path).getroot()
+    if _PUBLIC_MODE:
+        if __package__:
+            from .public_feeds import approved_opml
+        else:
+            from public_feeds import approved_opml
+        clean, _, _ = approved_opml(opml_path.read_bytes())
+        root = ET.fromstring(clean)
+    else:
+        root = ET.parse(opml_path).getroot()
     out: list[dict[str, str]] = []
     seen: set[str] = set()
 
@@ -5777,14 +5893,12 @@ def fetch_opml_rss(
         local_items: list[RawItem] = []
 
         try:
-            resp = requests.get(
-                feed_url,
-                timeout=12,
-                headers={
-                    "User-Agent": BROWSER_UA,
-                    "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.8",
-                },
-            )
+            headers = {"User-Agent": BROWSER_UA, "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.8"}
+            if _PUBLIC_MODE:
+                with create_session() as session:
+                    resp = session.get(feed_url, timeout=12, headers=headers)
+            else:
+                resp = requests.get(feed_url, timeout=12, headers=headers)
             resp.raise_for_status()
 
             bridge_type = str(feed.get("bridge_type") or "")
@@ -7842,6 +7956,7 @@ def translate_to_zh_cn(session: requests.Session, text: str) -> str | None:
                 "dt": "t",
                 "q": s,
             },
+            allow_redirects=False,
             timeout=12,
         )
         r.raise_for_status()
@@ -7892,14 +8007,13 @@ def add_bilingual_fields(
             out["title_zh"] = title
             return out
 
-        if not is_mostly_english(title):
+        if not is_mostly_english(title) and title not in cache:
             return out
 
         out["title_en"] = title
 
-        zh_title = zh_by_url.get(url)
-        if not zh_title:
-            zh_title = cache.get(title)
+        # A general homepage URL can refer to multiple distinct headlines.
+        zh_title = cache.get(title) or (None if _PUBLIC_MODE else zh_by_url.get(url))
         if (not zh_title and allow_translate and translated_now < max_new_translations
                 and time.monotonic() < translation_deadline):
             # Failed translations also consume the attempt budget.
@@ -8528,7 +8642,19 @@ def main() -> int:
     parser.add_argument("--translate-max-new", type=int, default=80, help="Max new EN->ZH title translations per run")
     parser.add_argument("--rss-opml", default="", help="Optional OPML file path to include RSS sources")
     parser.add_argument("--rss-max-feeds", type=int, default=0, help="Optional max OPML RSS feeds to fetch (0 means all)")
+    parser.add_argument("--public-site", action="store_true", help="Free public sources only; reviewed subscriptions")
     args = parser.parse_args()
+    global _PUBLIC_MODE
+    _PUBLIC_MODE = bool(args.public_site)
+    if args.public_site:
+        # Enforce the public profile even when a runner has unrelated local settings.
+        for name in tuple(os.environ):
+            if name.startswith(("X_API_", "AGENTMAIL_", "SOCIALDATA_", "TIKHUB_", "EMAIL_DIGEST_")) or name in (
+                "X_BEARER_TOKEN", "SLOW_PROFESSOR_WECHAT_FEED_URL", "FOLLOW_OPML_B64"
+            ):
+                os.environ.pop(name, None)
+        for name in ("X_API_ENABLED", "SOCIALDATA_ENABLED", "TIKHUB_ENABLED", "EMAIL_DIGEST_ENABLED"):
+            os.environ[name] = "0"
 
     now = utc_now()
     output_dir = Path(args.output_dir)
@@ -8551,6 +8677,14 @@ def main() -> int:
     paid_source_state_path = output_dir / PAID_SOURCE_STATE_FILE
 
     archive = load_archive(archive_path)
+    if args.public_site:
+        if __package__:
+            from .public_snapshot import public_status, allowed_public_item, public_article_url
+        else:
+            from public_snapshot import public_status, allowed_public_item, public_article_url
+        archive = {k: row for k, row in archive.items() if allowed_public_item(
+            row.get("site_id"), row.get("url"), row.get("title"), row.get("source")
+        )}
     archive = {
         item_id: record
         for item_id, record in archive.items()
@@ -8727,6 +8861,15 @@ def main() -> int:
                 }
             )
 
+    omitted = 0
+    if args.public_site:
+        for candidate in raw_items:
+            candidate.url = public_article_url(candidate.url)
+        safe_rows = [x for x in raw_items if allowed_public_item(x.site_id, x.url, x.title, x.source)]
+        omitted = len(raw_items) - len(safe_rows)
+        raw_items = safe_rows
+        print(f"[privacy] omitted {omitted} entries before deduplication", flush=True)
+
     seen_this_run: set[str] = set()
 
     for raw in raw_items:
@@ -8734,7 +8877,7 @@ def main() -> int:
         url = normalize_url(raw.url)
         if not title or not url:
             continue
-        if not url.startswith("http"):
+        if not url.startswith("http") or (args.public_site and not allowed_public_item(raw.site_id, url, title, raw.source)):
             continue
 
         item_id = make_item_id(raw.site_id, raw.source, title, url)
@@ -8798,6 +8941,9 @@ def main() -> int:
         if not ts:
             continue
         if ts >= window_start:
+            # A future-dated headline appears once for review, never on every subsequent day.
+            if ts > now + timedelta(minutes=5) and (parse_iso(record.get("first_seen_at")) or now) < window_start:
+                continue
             normalized = dict(record)
             normalized["title"] = maybe_fix_mojibake(str(normalized.get("title") or ""))
             normalized["source"] = maybe_fix_mojibake(normalize_source_for_display(
@@ -8818,12 +8964,27 @@ def main() -> int:
     latest_items_all.sort(key=lambda x: event_time(x) or datetime.min.replace(tzinfo=UTC), reverse=True)
     latest_items = [record for record in latest_items_all if record.get("ai_is_related", is_ai_related_record(record))]
     title_cache = load_title_zh_cache(title_cache_path)
+    if args.public_site:
+        for prev in load_json_payload(latest_path).get("items", []):
+            if prev.get("title_en") and prev.get("title_zh") and has_cjk(prev["title_zh"]):
+                title_cache[prev["title_en"]] = prev["title_zh"]
+        # Never translate protected material or full feeds. Batch the news the reader will see.
+        if __package__:
+            from .news_titles import translate_public_titles
+        else:
+            from news_titles import translate_public_titles
+        review = translate_public_titles(
+            latest_items, title_cache,
+            lambda text: translate_to_zh_cn(session, text),
+            budget=max(0, args.translate_max_new),
+        )
+        print("[zh] requests={attempts} added={added} pending={remaining}".format(**review), flush=True)
     latest_items, latest_items_all, title_cache = add_bilingual_fields(
         latest_items,
         latest_items_all,
         session,
         title_cache,
-        max_new_translations=max(0, args.translate_max_new),
+        max_new_translations=0 if args.public_site else max(0, args.translate_max_new),
     )
     creator_items_ai = build_creator_hot_items(archive, now, ai_only=True)
     creator_items_all = build_creator_hot_items(archive, now, ai_only=False)
@@ -9051,6 +9212,9 @@ def main() -> int:
         "tikhub": tikhub_status,
     }
 
+    if args.public_site:
+        status_payload["omitted_items"] = omitted
+        status_payload = public_status(status_payload, load_json_payload(status_path))
     print("[stage] write snapshots", flush=True)
     write_bestblogs_weekly(output_dir / BESTBLOGS_FILE, weekly_issues, now)
     latest_payload, latest_all_payload = build_latest_payloads(latest_payload)

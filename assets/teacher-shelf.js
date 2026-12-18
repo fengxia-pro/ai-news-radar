@@ -42,7 +42,7 @@ window.TeacherShelf = (() => {
   }
   async function load(url) {
     async function get(path) {
-      const r=await fetch(path,{cache:"no-store",signal:AbortSignal.timeout?.(10000)});
+      const r=globalThis.RadarCache ? await RadarCache.get(path,10000) : await fetch(path,{cache:"no-store",signal:AbortSignal.timeout?.(10000)});
       if(!r.ok) throw Error("Book data unavailable");
       return {...await r.json(), cached:r.headers.has("X-Radar-Cache")};
     }

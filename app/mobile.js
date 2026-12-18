@@ -4,11 +4,41 @@ const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[k]+'
 for(const k of ['refresh','help','glass'])$('#'+k).innerHTML=icon(k==='glass'?'search':k);
 const titles=['今日资讯','全球学者的 AI 科研实践','国自然与科研政策','模型评分','慢教授的科研江湖','GitHub 项目','我的收藏','高校教师书架','科研基本功'],files=['latest-24h','research-ai-weekly','latest-grants-24h','model-scores','latest-slow-professor-7d','github-projects'];
 const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-const link=x=>/^https?:\/\//i.test(x.url)?'<a target="_blank" rel="noopener noreferrer" href="'+esc(x.url)+'">':'<a>';
+const link=x=>RadarReader.link(x.url)?'<a target="_blank" rel="noopener noreferrer" href="'+esc(x.url)+'">':'<a>';
 const date=x=>x?new Date(x).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}):'';
-const title=x=>x.title_zh||x.title,source=x=>x.journal||x.source||x.site_name;
+const title=x=>x.title_zh||x.title,source=x=>RadarReader.source(x.journal||x.source||x.site_name);
+let generatedAt="",cachedView=false;
+function original(x){
+ const text=x.title_en||"";
+ if(!text||!x.title_zh||text===x.title_zh)return "";
+ return '<details class="original-title"><summary>英文原题</summary><p lang="en">'+esc(text)+'</p></details>';
+}
+function mobileTime(x){
+ if(x.retained_at)return "上次收录 "+date(x.retained_at);
+ if(tab===2&&RadarMeetings.isMeeting(x))return RadarMeetings.localDate(x);
+ if(tab===0)return RadarReader.when(x,generatedAt,date);
+ return x.published_date||x.date_label||x.grant_date_label&&!x.published_at&&x.grant_date_label||date(x.published_at)
+}
+function showOfflineTime(response,v,rows){
+ const place=$('#feature .stamp');if(!place)return;
+ const info=document.createElement("span");
+ info.textContent=RadarReader.timeSummary(rows,generatedAt);
+ place.append(info);
+ const when=response.headers.get("X-Radar-Saved");
+ const label=document.createElement("span");
+ place.append(label);
+ shellReady.then(ok=>{
+   if(v!==version)return;
+   const done=!!(ok&&when);
+   label.className=done?"storage-ready":"storage-error";
+   label.textContent=done?"本机保存于 "+date(when)+" · 离线可读":navigator.onLine?"离线保存暂不可用，请保持联网。":"正在阅读本机旧版。";
+ });
+}
 let tab=0,limit=15,version=0,items=[],filtered=[],saved=[],promptEvent;
-try{saved=JSON.parse(localStorage.getItem('radarSaved')||'[]')}catch{}
+try{
+ const rows=JSON.parse(localStorage.getItem('radarSaved')||'[]');
+ if(Array.isArray(rows))saved=rows.filter(x=>x&&typeof x==="object"&&(x.title||x.title_zh||x.issue));
+}catch{}
 let periodicals={items:[]};
 function key(x){
  const n=globalThis.RadarWeekly?.isIssue(x)&&RadarWeekly.number(x);
@@ -152,9 +182,10 @@ function drawReader(q) {
 function draw(){
  const q=$('#query').value.trim().toLowerCase();
  if(pending)return;
+ if(tab===6)RadarSaved.display(true);
  if([1,3,7,8].includes(tab)){drawReader(q);return}
  const hero=$('.hero');if(hero){hero.hidden=!!(q||category);const on=saved.some(y=>key(y)===key(items[0]));hero.querySelector('.save').classList.toggle('on',on);hero.querySelector('.save').setAttribute('aria-pressed',String(on));hero.querySelector('.save').setAttribute('aria-label',on?'取消收藏':'收藏')}
- filtered=items.filter(x=>(tab!==2||!meetingsOnly||RadarMeetings.isMeeting(x))&&(!category||category===x.ai_label)&&(globalThis.RadarWeekly?.isIssue(x)?RadarWeekly.matches(x,q):[x.title,title(x),source(x),x.summary,x.task,RadarMeetings.kind(x)==='grant_xssc'?'香山会议':'',...(x.reader?[x.reader,x.scene,x.application]:[])].join(' ').toLowerCase().includes(q)));
+ filtered=items.filter(x=>(tab!==2||!meetingsOnly||RadarMeetings.isMeeting(x))&&(!category||category===x.ai_label)&&(globalThis.RadarWeekly?.isIssue(x)?RadarWeekly.matches(x,q):[x.title,x.title_en,x.source,title(x),source(x),x.summary,x.task,RadarMeetings.kind(x)==='grant_xssc'?'香山会议':'',...(x.reader?[x.reader,x.scene,x.application]:[])].join(' ').toLowerCase().includes(q)));
  const issues=!tab&&!category?periodicals.items.filter(x=>RadarWeekly.matches(x,q)):[];
  if(!tab)$('#heading').textContent=q?'搜索结果':titles[0];
  $('#count').textContent=filtered.length||!issues.length?filtered.length+' 条':'';
@@ -163,7 +194,7 @@ function draw(){
  $('#list').innerHTML=filtered.slice(0,limit).map((x,i)=>{
  if(!tab&&!category&&!q&&!i&&items.length>1)return '';
  const on=saved.some(y=>key(y)===key(x));
- return '<article><div class="row"><span>'+esc(source(x))+'</span><button class="save '+(on?'on':'')+'" aria-label="'+(on?'取消收藏':'收藏')+'" aria-pressed="'+on+'" data-i="'+i+'">'+icon('save')+'</button></div>'+link(x)+'<h3>'+esc(title(x))+'</h3></a><small>'+esc([x.site_id==='bestblogs'?'第 '+x.issue+' 期':x.article_type,tab===2&&RadarMeetings.isMeeting(x)?RadarMeetings.localDate(x):x.published_date||x.date_label||date(x.published_at)].filter(Boolean).join(' · '))+'</small>'+
+ return '<article><div class="row"><span>'+esc(source(x))+'</span><button class="save '+(on?'on':'')+'" aria-label="'+(on?'取消收藏':'收藏')+'" aria-pressed="'+on+'" data-i="'+i+'">'+icon('save')+'</button></div>'+link(x)+'<h3>'+esc(title(x))+'</h3></a>'+original(x)+'<small>'+esc([x.site_id==='bestblogs'?'第 '+x.issue+' 期':x.article_type,mobileTime(x)].filter(Boolean).join(' · '))+'</small>'+
  (x.summary&&x.summary.trim()!==title(x)?.trim()?'<p>'+esc(x.summary)+'</p>':'')+
  (x.reader&&/^[a-z]+$/.test(x.id)?'<p><strong>适合谁读</strong>　'+esc(x.reader)+'</p><a class="saved-craft" href="#craft/'+encodeURIComponent(x.id)+'">查看完整导读</a>':
   (x.application?'<details><summary>科研用法与证据限制</summary><p>'+esc(x.application)+'</p><p>'+esc(x.boundary)+'</p></details>':''))+
@@ -188,15 +219,40 @@ function savedItems() {
   return g?{...entry,...g,title_zh:g.question}:entry;
  });
 }
-async function load(t,reset=true){
+// The browser's online event can fire before the service worker has network access.
+// Keep the current list on screen until an uncached response is available.
+let retryTimer, recovering=false;
+function scheduleRecovery(attempt=0){
+ clearTimeout(retryTimer);
+ const waits=[500,1700,4000];
+ if(tab===6||!cachedView||attempt>=waits.length)return;
+ const screen=version,t=tab;
+ retryTimer=setTimeout(async()=>{
+  const same=()=>version===screen&&tab===t&&cachedView;
+  if(!same()||document.hidden||recovering)return;
+  if(!navigator.onLine){scheduleRecovery(attempt+1);return}
+  recovering=true;
+  try{
+   const file=t===7?'book-ratings':t===8?'research-craft':files[t];
+   const r=await RadarCache.get('../data/'+file+'.json',5500);
+   if(!r.ok||r.headers.has('X-Radar-Cache'))throw Error('Waiting for live data');
+   if(same())await load(t,false,r,attempt+1);
+  }catch{if(same())scheduleRecovery(attempt+1)}
+  finally{recovering=false}
+ },waits[attempt]);
+}
+async function load(t,reset=true,recovered=null,attempt=0){
+ clearTimeout(retryTimer);
  document.body.dataset.section=['news','practice','funding','practice','library','practice','saved','library','funding'][t];
+ cachedView=false;RadarSaved.display(t===6);
  const focusGroup=document.activeElement?.closest('nav,#chips');
  $('#list').setAttribute('aria-busy','true');
  $('#empty').classList.remove('load-error');
- category='';const v=++version;tab=t;limit=15;if(reset){$('#query').value='';scrollTo(0,0)}
+ if(reset||t!==tab){category='';limit=15}
+ const v=++version;tab=t;if(reset){$('#query').value='';scrollTo(0,0)}
  $('nav').innerHTML=['今日','AI 科研实践','国自然','更多','收藏'].map((n,i)=>'<button data-t="'+[0,1,2,3,6][i]+'" class="'+((t===6?4:Math.min(t,3))===i?'on':'')+'">'+icon(['home','book','grant','grid','save'][i])+n+'</button>').join('');
  $('#chips').innerHTML=(t>=3&&t<=5||t===7||t===8)?[3,4,5,8,7].map((j,i)=>'<button data-t="'+j+'" class="'+(t===j?'on':'')+'">'+['模型评分','公号文章','GitHub','科研基本功','教师书架'][i]+'</button>').join(''):'';
- if(!t)$('#chips').innerHTML=Object.entries(cats).map(([k,n])=>'<button data-cat="'+k+'" class="'+(k?'':'on')+'">'+n+'</button>').join('');
+ if(!t)$('#chips').innerHTML=Object.entries(cats).map(([k,n])=>'<button data-cat="'+k+'" class="'+(k===category?'on':'')+'">'+n+'</button>').join('');
  reflectSelection();
  if(focusGroup)focusGroup.querySelector('.on')?.focus({preventScroll:true});
  $('#heading').textContent=titles[t];$('#notice').textContent='';$('#feature').innerHTML='';$('#readingVisual').replaceChildren();$('#readingVisual').hidden=false;items=[];filtered=[];pending=true;$('#list').replaceChildren();$('#count').textContent='';$('#more').hidden=true;$('#empty').hidden=false;$('#empty').textContent='正在加载…';
@@ -232,16 +288,22 @@ async function load(t,reset=true){
    [TeacherShelf.load('../data/book-ratings.json'),RadarPractice.fetchData('../data/grant-books.json')]);
   if(v!==version)return;
   if(t===1){week=a.value;archive=b.value}else if(t===8){craftData=a.value;ratings=b.value}else{ratings=a.value;notes=b.value}
-  if(a.value?.cached||b.value?.cached)$('#notice').textContent='当前使用了离线保存的内容，请留意各栏核验日期。';
+  const missing=a.status==='rejected'||b.status==='rejected'||ratings?.mainError&&t===7;
+  cachedView=!!(a.value?.cached||b.value?.cached||missing);
+  if(cachedView)$('#notice').textContent=missing?'部分内容暂时无法读取，请联网后刷新。':'当前使用了离线保存的内容，请留意各栏核验日期。';
   pending=false;draw();return;
  }
  const [r,index]=await Promise.all([
-  fetch('../data/'+files[t]+'.json',{cache:'no-store',signal:AbortSignal.timeout?.(20000)}),
-  !t?globalThis.RadarWeekly?.load('../data/bestblogs-weekly.json'):null
+  recovered||RadarCache.get('../data/'+files[t]+'.json'),
+  !t?RadarCache.get('../data/bestblogs-weekly.json',5000).then(async response=>{
+    if(!response.ok)return null;
+    return {...await response.json(),cached:response.headers.has('X-Radar-Cache')};
+  }).catch(()=>null):null
  ]);
  if(!r.ok)throw Error();const d=await r.json();if(v!==version)return;
  items=d.items;if(!Array.isArray(items))throw Error();
  if(!t){
+  generatedAt=d.generated_at;
   if(globalThis.RadarWeekly)periodicals=RadarWeekly.collection(index,items);
   items=items.filter(x=>!(globalThis.RadarWeekly?.isIssue(x)??(x.site_id==='bestblogs')));
  }
@@ -249,12 +311,21 @@ async function load(t,reset=true){
  let stamp=(t===2?'国自然栏目更新于 ':'更新于 ')+date(d.generated_at)+' · 本地时间';
  if(t===3){scores=d;stamp='原榜标注 '+(d.updated_label||'暂无日期')+' · 同版比较 · 历史成绩单独标明'}
  if(t===4)stamp='慢老师文章存档';
- if(r.headers.has('X-Radar-Cache'))$('#notice').textContent='暂时无法联网，当前显示上次保存的内容。';
- if(!t&&Date.now()-Date.parse(d.generated_at)>86400000)$('#notice').textContent+=' 新闻已超过24小时未更新。';
- if(!t&&items.length){const x=items[0];$('#feature').innerHTML='<section class="hero"><svg class="signal-art" aria-hidden="true" focusable="false" viewBox="0 0 360 272"><use href="../assets/signal-sweep.svg?v=journal-20261216#radar"/></svg><div class="row"><b>今日关注　/　24 H</b><button class="save" data-i="0">'+icon('save')+'</button></div>'+link(x)+'<h2>'+esc(title(x))+'</h2></a><div class="row"><span>'+esc(source(x))+'</span>'+link(x)+'<strong aria-hidden="true">↗</strong><span class="sr-only">阅读原文</span></a></div></section>'}
- (t===2||t===3?$('#readingVisual'):$('#feature')).insertAdjacentHTML('beforeend','<div class="muted stamp">'+esc(stamp)+'</div>');pending=false;draw()
- }catch{if(v===version){$('#empty').classList.add('load-error');$('#empty').hidden=false;$('#empty').textContent='栏目暂时无法加载，请联网后点右上角刷新。'}}
- finally{if(v===version)$('#list').setAttribute('aria-busy','false')}
+ cachedView=r.headers.has('X-Radar-Cache');
+ const alerts=[];
+ if(cachedView)alerts.push("暂时无法获取新数据，正在显示本机上次保存的内容。");
+ if(!t){
+  alerts.push(RadarReader.freshness(d.generated_at,d.critical_failures));
+  if(!index)alerts.push("周刊目录暂不可用，其他资讯可正常阅读。");
+ }
+ if(t===2&&d.sources?.some(x=>!x.ok&&/^grant_(nsfc|xssc|shuangqing)/.test(x.site_id)))alerts.push("部分基金或会议来源本次未更新，请以官网通知为准。");
+ $('#notice').textContent=alerts.filter(Boolean).join(" ");
+ if(!t&&items.length){const x=items[0];$('#feature').innerHTML='<section class="hero"><svg class="signal-art" aria-hidden="true" focusable="false" viewBox="0 0 360 272"><use href="../assets/signal-sweep.svg?v=journal-20261216#radar"/></svg><div class="row"><b>今日关注　/　24 H</b><button class="save" data-i="0">'+icon('save')+'</button></div>'+link(x)+'<h2>'+esc(title(x))+'</h2></a>'+original(x)+'<div class="row"><span>'+esc(source(x))+'</span>'+link(x)+'<strong aria-hidden="true">↗</strong><span class="sr-only">阅读原文</span></a></div></section>'}
+ (t===2||t===3?$('#readingVisual'):$('#feature')).insertAdjacentHTML('beforeend','<div class="muted stamp">'+esc(stamp)+'</div>');
+ if(!t)showOfflineTime(r,v,items);
+ pending=false;draw()
+ }catch{if(v===version){cachedView=true;$('#empty').classList.add('load-error');$('#empty').hidden=false;$('#empty').textContent='栏目暂时无法加载，请联网后点右上角刷新。'}}
+ finally{if(v===version){$('#list').setAttribute('aria-busy','false');if(cachedView)scheduleRecovery(attempt)}}
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
@@ -265,7 +336,8 @@ document.addEventListener('click',e=>{
   load(+b.dataset.t);currentRoute(true);
  }
  if(b.dataset.i!==undefined){
- const x=filtered[+b.dataset.i],on=b.classList.contains('on'),next=on?saved.filter(y=>key(y)!==key(x)):[x,...saved];
+ const x=filtered[+b.dataset.i];if(!x)return;
+ const on=saved.some(y=>key(y)===key(x)),next=on?saved.filter(y=>key(y)!==key(x)):[x,...saved];
  try{localStorage.setItem('radarSaved',JSON.stringify(next));saved=next}catch{$('#notice').textContent='设备无法保存收藏，请检查浏览器存储空间。';return}
  if(tab===6){items=savedItems();draw()}else{b.classList.toggle('on');b.setAttribute('aria-pressed',String(!on));b.setAttribute('aria-label',on?'收藏':'取消收藏')}
  }
@@ -274,7 +346,12 @@ $('#query').oninput=()=>{limit=15;draw()};$('#more').onclick=()=>{limit+=15;draw
 $('#refresh').onclick=()=>load(tab,false);$('#help').onclick=()=>$('dialog').showModal();$('.close').onclick=()=>$('dialog').close();
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent=e;$('#install').hidden=false});
 $('#install').onclick=async()=>{await promptEvent.prompt();$('#install').hidden=true};
-if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{$('#notice').textContent='离线功能暂不可用。'});
+RadarSaved.setup();
+const shellReady='serviceWorker'in navigator
+ ? navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(()=>navigator.serviceWorker.ready).then(()=>true).catch(()=>false)
+ : Promise.resolve(false);
+window.addEventListener('online',()=>scheduleRecovery());
+window.addEventListener('focus',()=>{if(cachedView&&navigator.onLine)scheduleRecovery()});
 let hiddenAt=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)hiddenAt=Date.now();else if(Date.now()-hiddenAt>1800000)load(tab,false)});
 window.addEventListener('popstate',openRoute);
 openRoute();

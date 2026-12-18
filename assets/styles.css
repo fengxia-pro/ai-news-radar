@@ -3105,3 +3105,23 @@ input, select {
 @media (max-width: 760px) {
   .shell { padding-bottom: 40px; }
 }
+/* Chinese reading view. Keep original headlines accessible without doubling card height. */
+.radar-note { margin: 12px 0; padding: 11px 15px; border-left: 3px solid var(--gold); background:var(--warn-surface); color:var(--warn); line-height:1.7; font-size:var(--body); }
+.radar-note[hidden], .source-group-head[hidden],
+.radar-wait :is(.list-wrap,.grant-policy-wrap,.waytoagi-wrap,.bole-picks-wrap) {display:none !important;}
+.retry-data {border:1px solid currentColor; border-radius:6px; background:var(--surface); color:var(--accent); padding:.45em .85em; font:inherit; cursor:pointer}
+body[data-section="news"] .news-card { padding-block:16px; position:relative }
+body[data-section="news"] .news-card .title { font-size:1.05rem; font-weight:600; line-height:1.65; }
+.news-original { margin:5px 0 0; font-size:.84rem; line-height:1.6; color:var(--news); }
+.news-original summary { width:fit-content; padding:3px 4px 3px 0; cursor:pointer; }
+.news-original summary:hover { text-decoration:underline; }
+.news-original p {margin:2px 0 8px; font-size:.94rem; line-height:1.56; overflow-wrap:anywhere; }
+.source-recovery {font-size:.9rem; color:var(--muted); line-height:1.65; margin-block:8px;}
+.source-recovery a {display:block; color:var(--accent); margin-top:4px; overflow-wrap:anywhere;}
+body[data-section="news"] .site-group-head h3 {color:var(--news);}
+body[data-section="news"] .meta-row {margin-top:6px;}
+body[data-section="news"] .meta-row .signal-tag {display:none;}
+@media (min-width:820px){
+  body[data-section="news"] .news-card:has(.news-original) .title { max-width:calc(100% - 8em); }
+  .news-original:not([open]) { position:absolute; right:14px; top:14px; margin:0; }
+}

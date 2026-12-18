@@ -2,6 +2,8 @@
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; worker-src 'self'">
+    <meta name="referrer" content="no-referrer">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>AI+科研雷达（慢老师，微信公号：慢教授的科研江湖）</title>
     <meta
@@ -35,7 +37,7 @@
     <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" sizes="180x180" />
     <link rel="manifest" href="./site.webmanifest" />
     <link rel="stylesheet" href="./assets/theme.css?v=journal-20261216" />
-    <link rel="stylesheet" href="./assets/styles.css?v=brief-20261216" />
+    <link rel="stylesheet" href="./assets/styles.css?v=reader-20261218b" />
     <link rel="stylesheet" href="./assets/research-practice.css?v=meetings-20261216" />
     <link rel="stylesheet" href="./assets/teacher-shelf.css?v=craft-20261216" />
     <link rel="stylesheet" href="./assets/research-craft.css?v=reading-20261216b" />
@@ -82,6 +84,8 @@
         </section>
       </header>
 
+      <div id="radarNotice" class="radar-note" role="status" hidden></div>
+      <div id="radarLoad" class="radar-note" role="status" hidden></div>
       <div class="reader-tools">
         <div class="section-summary" id="sectionSummary" aria-live="polite">正在整理栏目...</div>
         <label class="primary-controls">
@@ -177,7 +181,7 @@
         <div id="bolePicksList" class="bole-board"></div>
       </section>
 
-      <section class="waytoagi-wrap">
+      <section class="waytoagi-wrap" hidden>
         <div class="waytoagi-head">
           <h2>社区更新 · WaytoAGI</h2>
           <div class="waytoagi-tools">
@@ -252,13 +256,13 @@
       </article>
     </template>
 
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" integrity="sha384-HOvlOYPIs/zjoIkWUGXkVmXsjr8GuZLV+Q+rcPwmJOVZVpvTSXQChiN4t9Euv9Vc" crossorigin="anonymous" defer></script>
-    <script src="./assets/motion.js?v=ui-loading-compact-0701a" defer></script>
-    <script src="./assets/research-practice.js?v=brief-20261216" defer></script>
-    <script src="./assets/teacher-shelf.js?v=craft-20261216" defer></script>
+    <script src="./assets/reader-utils.js?v=reader-20261218b" defer></script>
+    <script src="./assets/motion.js?v=reader-20261218b" defer></script>
+    <script src="./assets/research-practice.js?v=reader-20261218b" defer></script>
+    <script src="./assets/teacher-shelf.js?v=reader-20261218b" defer></script>
     <script src="./assets/research-craft.js?v=reading-20261216b" defer></script>
     <script src="./assets/funding-meetings.js?v=meetings-20261216" defer></script>
     <script src="./assets/bestblogs.js?v=weekly-20261217" defer></script>
-    <script src="./assets/app.js?v=weekly-20261217" defer></script>
+    <script src="./assets/app.js?v=reader-20261218b" defer></script>
   </body>
 </html>

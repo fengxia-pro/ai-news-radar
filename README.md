@@ -2,6 +2,8 @@
 
 # AI News Radar
 
+本仓库的[公开站](https://fengxia-pro.github.io/ai-news-radar/)采用独立的免费更新流程。关于中文标题、每日采集、隐私、断网阅读和恢复，请先看[本站维护说明](docs/RELIABILITY.md)。下文保留上游项目的通用功能和配置介绍。
+
 ## 24小时AI更新雷达｜伯乐Skill
 
 **伯乐Skill（Scout Skill）帮你从一堆信源里选出千里马，并把分散消息合并成可追踪的AI故事线。**

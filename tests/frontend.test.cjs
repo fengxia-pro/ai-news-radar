@@ -15,7 +15,7 @@ function element() {
 function context(extra = {}) {
   return vm.createContext({state: {query: '', activeSection: 'hot', creatorItemsAll: []},
     document: {createElement: element, dispatchEvent() {}}, CustomEvent: class {},
-    signalPart: element, AbortSignal, fetch: async () => ({ok: false}),
+    signalPart: element, AbortSignal, setTimeout, clearTimeout, fetch: async () => ({ok: false}),
     resultCountEl: element(), newsListEl: element(), fmtNumber: String,
     renderSectionSummary() {}, renderListSortTools() {}, ...extra});
 }
@@ -46,6 +46,8 @@ test('model search filters charts by model or benchmark and handles no match', (
     {id: 'gpqa', label: 'GPQA', items: [{model: 'Model A'}]},
     {id: 'aime', label: 'AIME 2025', items: [{model: 'Model B'}]},
   ]};
+  ctx.URL = URL;
+  vm.runInContext(fs.readFileSync(path.join(__dirname, '../assets/reader-utils.js'), 'utf8'), ctx);
   vm.runInContext(extract('function renderModelScoreEmbed()', 'function renderModelScoreChart('), ctx);
   for (const [query, expected] of [['model a', ['gpqa']], ['aime', ['aime']], ['missing', []], ['', ['gpqa', 'aime']]]) {
     charts.length = 0;
@@ -65,11 +67,16 @@ test('failed main news request still initializes independent topic views', async
     'loadStoriesData', 'loadGrantPolicyData', 'loadGrantBookData', 'loadSlowProfessorData',
     'loadGithubProjectData', 'loadModelScoreData']) ctx[name] = async () => ({items: [{id: 'available'}]});
   ctx.loadNewsData = async () => {throw new Error('HTTP 503');};
-  vm.runInContext(extract('async function init()', 'searchInputEl.addEventListener'), ctx);
+  ctx.deskFor = id => ({id: id === 'grant_policy' ? 'funding' : 'library'});
+  ctx.displayFreshness = () => {};
+  ctx.state.activeSection = 'grant_policy';
+  vm.runInContext(extract('const sectionLoads =', 'searchInputEl.addEventListener'), ctx);
   await vm.runInContext('init()', ctx);
   assert.equal(rendered, true);
   assert.equal(ctx.state.newsLoadError, true);
   assert.equal(ctx.state.grantPolicyItems[0].id, 'available');
+  assert.equal(ctx.state.slowProfessorItems, undefined);
+  await vm.runInContext('Promise.all(sectionParts("slow_professor").map(loadPart))', ctx);
   assert.equal(ctx.state.slowProfessorItems[0].id, 'available');
 });
 
