@@ -42,6 +42,8 @@
     <link rel="stylesheet" href="./assets/teacher-shelf.css?v=craft-20261216" />
     <link rel="stylesheet" href="./assets/research-craft.css?v=reading-20261216b" />
     <link rel="stylesheet" href="./assets/bestblogs.css?v=weekly-20261217" />
+    <link rel="stylesheet" href="./assets/wechat-header.css?v=follow-20261219a" />
+    <script src="./assets/wechat-header.js?v=follow-20261219a" defer></script>
   </head>
   <body>
     <main class="shell" aria-busy="true">
@@ -51,8 +53,13 @@
             <img class="hero-logo" src="./assets/logo.jpg" alt="" />
             <div>
               <h1>AI+科研雷达<span>（慢老师，微信公号：<strong>慢教授的科研江湖</strong>）</span></h1>
+              <a class="wechat-appeal" href="./assets/images/manslow-wechat-258.jpg" aria-haspopup="dialog" aria-controls="wechatDialog">国自然、顶刊 SCI 辅导，找慢老师</a>
             </div>
           </div>
+          <a class="wechat-code" id="wechatOpen" href="./assets/images/manslow-wechat-258.jpg" aria-haspopup="dialog" aria-controls="wechatDialog" aria-label="放大慢教授的科研江湖公众号二维码" title="点击放大公众号二维码">
+            <img src="./assets/images/manslow-wechat-258.jpg" alt="慢教授的科研江湖微信公众号二维码" width="258" height="258" fetchpriority="high" />
+            <span>扫码关注</span>
+          </a>
         </div>
         <section class="stats" id="stats" aria-label="近 24 小时数据"></section>
         <div class="hero-meta">
@@ -264,5 +271,18 @@
     <script src="./assets/funding-meetings.js?v=meetings-20261216" defer></script>
     <script src="./assets/bestblogs.js?v=weekly-20261217" defer></script>
     <script src="./assets/app.js?v=essays-20261219a" defer></script>
+    <dialog id="wechatDialog" aria-labelledby="wechatName" aria-describedby="wechatHow">
+      <button type="button" id="wechatClose" aria-label="关闭公众号二维码" autofocus><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      <p class="wechat-kicker">微信公众号</p>
+      <h2 id="wechatName">慢教授的科研江湖</h2>
+      <p class="wechat-service">国自然、顶刊 SCI 辅导，找慢老师</p>
+      <img class="wechat-full" src="./assets/images/manslow-wechat-258.jpg" alt="慢教授的科研江湖微信公众号二维码，长按图片可保存" width="258" height="258" />
+      <p id="wechatHow">用微信扫一扫。在手机上，可长按识别或保存图片，再用微信扫一扫从相册选取。</p>
+      <div class="wechat-tools">
+        <a href="./assets/images/manslow-wechat-258.jpg" download="慢教授的科研江湖-公众号二维码.jpg">保存二维码</a>
+        <button type="button" id="wechatCopy">复制公众号名</button>
+      </div>
+      <p id="wechatFeedback" role="status" aria-live="polite"></p>
+    </dialog>
   </body>
 </html>
