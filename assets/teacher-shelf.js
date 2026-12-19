@@ -219,17 +219,24 @@ window.TeacherShelf = (() => {
     for(const t of themes) chips.append(pick(t,t));
     controls.append(head,chips); wrap.append(controls);
   }
+  function groups(ratings,notes,query) {
+    const q=query.trim().toLowerCase();
+    const name=id=>notes?.groups?.find(g=>g.id===id)?.title||"其他";
+    const all={...ratedEditions(ratings),notes:(notes?.items||[]).map(x=>({...x,topic:name(x.group)}))};
+    for(const [id] of tabs){
+      all[id]=all[id].map(x=>({...x,guide:matchedGuide(ratings,x)})).filter(x=>!q||q.split(/\s+/).every(word=>clean(searchable(x)).includes(clean(word))));
+    }
+    return all;
+  }
   function draw(container,counter,ratings,notes,view,topic,query,noteCard,change) {
     container.replaceChildren();
     const q=query.trim().toLowerCase();
-    const name=id=>notes?.groups?.find(g=>g.id===id)?.title||"其他";
     const sources=ratings?.topics||[];
-    const all={...ratedEditions(ratings),notes:(notes?.items||[]).map(x=>({...x,topic:name(x.group)}))};
+    const all=groups(ratings,notes,q);
     const nav=el("div","reader-switch shelf-tabs");
     nav.setAttribute("role","group"); nav.setAttribute("aria-label","书架分类");
     const hasData=id=>id==="notes"?!!notes:sources.some(s=>s.platform===id&&s.checked_at);
     for(const [id,label] of tabs) {
-      all[id]=all[id].map(x=>({...x,guide:matchedGuide(ratings,x)})).filter(x=>!q||q.split(/\s+/).every(word=>clean(searchable(x)).includes(clean(word))));
       nav.append(button(label,hasData(id)?all[id].length:"—",id===view,()=>change(id,id==="douban"&&!q?"featured":"",".shelf-tabs [aria-pressed=true]"),"shelf",id));
     }
     const wrap=el("div","shelf-wrap");
@@ -277,5 +284,5 @@ window.TeacherShelf = (() => {
       if(book) wrap.append(related("grant_books/book-"+extra,"同题书目 · "+book.title+"（已收录于"+book.topic+"）"));
     }
   }
-  return {draw,load,counts,route,facet,featured};
+  return {draw,load,counts,route,facet,featured,groups,tabs};
 })();

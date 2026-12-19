@@ -38,6 +38,7 @@
     <link rel="manifest" href="./site.webmanifest" />
     <link rel="stylesheet" href="./assets/theme.css?v=journal-20261216" />
     <link rel="stylesheet" href="./assets/styles.css?v=paths-20261219a" />
+    <link rel="stylesheet" href="./assets/related-search.css?v=search-20261219a" />
     <link rel="stylesheet" href="./assets/research-practice.css?v=meetings-20261216" />
     <link rel="stylesheet" href="./assets/teacher-shelf.css?v=craft-20261216" />
     <link rel="stylesheet" href="./assets/research-craft.css?v=reading-20261216b" />
@@ -100,7 +101,7 @@
         <div class="section-summary" id="sectionSummary" aria-live="polite">正在整理栏目...</div>
         <label class="primary-controls">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
-          <input id="searchInput" type="search" aria-label="搜索当前栏目" placeholder="搜索标题、来源" />
+          <input id="searchInput" type="search" aria-label="搜索当前栏目" placeholder="搜索标题、来源" autocomplete="off" />
         </label>
         <details class="advanced-panel">
         <summary>
@@ -175,6 +176,7 @@
         </details>
       </div>
 
+      <div id="relatedSearch" role="region" aria-label="其他科研栏目" hidden></div>
       <section class="bole-picks-wrap" aria-labelledby="topStoriesTitle" id="bolePicksWrap">
         <div class="bole-picks-head">
           <div class="signal-heading">
@@ -270,12 +272,13 @@
     <script src="./assets/reader-utils.js?v=reader-20261218b" defer></script>
     <script src="./assets/motion.js?v=reader-20261218b" defer></script>
     <script src="./assets/research-practice.js?v=reader-20261218b" defer></script>
-    <script src="./assets/teacher-shelf.js?v=reader-20261218b" defer></script>
-    <script src="./assets/research-craft.js?v=reading-20261216b" defer></script>
+    <script src="./assets/teacher-shelf.js?v=search-20261219a" defer></script>
+    <script src="./assets/research-craft.js?v=search-20261219a" defer></script>
     <script src="./assets/funding-meetings.js?v=meetings-20261216" defer></script>
     <script src="./assets/bestblogs.js?v=weekly-20261217" defer></script>
-    <script src="./assets/funding-browser.js?v=paths-20261219a" defer></script>
-    <script src="./assets/app.js?v=resources-20261219c" defer></script>
+    <script src="./assets/funding-browser.js?v=search-20261219a" defer></script>
+    <script src="./assets/related-search.js?v=search-20261219a" defer></script>
+    <script src="./assets/app.js?v=search-20261219a" defer></script>
     <dialog id="wechatDialog" aria-labelledby="wechatName" aria-describedby="wechatHow">
       <button type="button" id="wechatClose" aria-label="关闭公众号二维码" autofocus><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
       <p class="wechat-kicker">微信公众号</p>

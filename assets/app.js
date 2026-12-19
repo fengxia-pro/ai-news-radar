@@ -71,6 +71,29 @@ const updatedAtEl = document.getElementById("updatedAt");
 const sourceStatusPillEl = document.getElementById("sourceStatusPill");
 const stickySummaryTextEl = document.getElementById("stickySummaryText");
 const searchInputEl = document.getElementById("searchInput");
+let relatedJump=false,projectQuery;
+const relatedSearch=globalThis.RadarRelated?.create({
+  async load(key,retry){
+    if(retry&&failedSections.has(key)){
+      sectionLoads.delete(key);failedSections.delete(key);settledSections.delete(key);
+    }
+    await loadPart(key);
+    return ({craft:state.craftData,essays:state.slowProfessorData,grants:state.grantPolicyData,
+      practice:state.researchAiData,archive:state.practiceArchive,shelf:state.shelfData,books:state.grantBookData})[key];
+  },
+  open(section,facet,q){
+    const hash="#"+section+(facet?"/"+facet:"");
+    relatedSearch.remember(hash,q);
+    history.pushState(null,"",hash);
+    relatedJump=true;
+    restoreReader();
+  },
+  clear(){
+    searchInputEl.value="";
+    searchInputEl.dispatchEvent(new Event("input"));
+    searchInputEl.focus();
+  }
+});
 const resultCountEl = document.getElementById("resultCount");
 const listTitleEl = document.getElementById("listTitle");
 const itemTpl = document.getElementById("itemTpl");
@@ -760,9 +783,11 @@ function selectReadingSection(sectionId, group = "", channel = "") {
   const desk = deskFor(sectionId);
   if (!desk) return;
   if (desk !== deskFor(state.activeSection) || (desk.id === "funding" && sectionId !== state.activeSection)) {
-    searchInputEl.value = state.query = "";
     document.querySelector(".advanced-panel").open = false;
   }
+  relatedSearch?.remember(location.hash,state.query);
+  relatedJump=false;
+  projectQuery=sectionId==="projects"?state.query:undefined;
   if (state.activeSection !== sectionId || group !== state.grantGroup || channel !== state.newsChannel) {
     state.siteFilter = state.authorFilter = state.sourceTypeFilter = state.signalLevelFilter = "";
     sourceTypeSelectEl.value = signalLevelSelectEl.value = "";
@@ -775,9 +800,10 @@ function selectReadingSection(sectionId, group = "", channel = "") {
   state.grantGroup = group;
   state.projectPath = "";
   state.newsChannel = channel;
-  rerenderCurrentView();
   const hash = "#" + sectionId + (group || channel ? "/" + (group || channel) : "");
   if (location.hash !== hash) history.pushState(null, "", hash);
+  relatedSearch?.remember(location.hash,state.query);
+  rerenderCurrentView();
 }
 
 function readLocation() {
@@ -794,13 +820,16 @@ function readLocation() {
   state.newsChannel = desk?.id === "news" && ["hn","community","other"].includes(facet) ? facet : "";
 }
 
-window.addEventListener("popstate", () => {
+function restoreReader(){
   readLocation();
-  searchInputEl.value = state.query = state.siteFilter = state.authorFilter = "";
+  searchInputEl.value = state.query = relatedSearch?.recall(location.hash)||"";
+  projectQuery=state.activeSection==="projects"&&state.query?state.query:undefined;
+  state.siteFilter = state.authorFilter = "";
   state.sourceTypeFilter = state.signalLevelFilter = sourceTypeSelectEl.value = signalLevelSelectEl.value = "";
   rerenderCurrentView();
-  if (["craft","grant_books"].includes(state.activeSection)) globalThis.RadarCraft?.reveal(newsListEl);
-});
+  if (!state.query&&["craft","grant_books"].includes(state.activeSection)) globalThis.RadarCraft?.reveal(newsListEl);
+}
+window.addEventListener("popstate",()=>{relatedJump=false;restoreReader()});
 
 function syncStudyRoute() {
   const reader = document.querySelector(".app-entry");
@@ -964,7 +993,8 @@ function renderSectionSummary(filteredItems = null) {
     const entryCount = state.grantGroup === "conference"
       ? fmtNumber(new Set(items.map(RadarMeetings.kind).filter(Boolean)).size) + " 个会议系列"
       : fmtNumber(sources.size) + " 个信息入口";
-    sectionSummaryEl.textContent = `共 ${fmtNumber(items.length)} 条 · ${entryCount}${unknownDateCount ? " · " + fmtNumber(unknownDateCount) + " 条日期待核" : ""}`;
+    sectionSummaryEl.textContent = state.query.trim()&&!items.length?"选题与政策在当前范围内没有匹配结果。":
+      `共 ${fmtNumber(items.length)} 条 · ${entryCount}${unknownDateCount ? " · " + fmtNumber(unknownDateCount) + " 条日期待核" : ""}`;
     renderStickySummary();
     return;
   }
@@ -2868,7 +2898,7 @@ function renderBolePicks() {
     empty.className = "bole-empty";
     empty.textContent = state.activeSection === "slow_professor"
       ? "没有匹配的公众号文章，请调整搜索或筛选条件。"
-      : "没有找到匹配的内容。请切换分类、清空搜索或调整筛选条件。";
+      : "当前栏目没有匹配内容。可以换个关键词或调整筛选条件。";
     bolePicksListEl.appendChild(empty);
   } else {
     top.forEach((row, index) => {
@@ -3820,6 +3850,12 @@ function renderList() {
     }
     RadarFunding.draw(target, state.grantPolicyData, {
       route: state.projectPath,
+      query:projectQuery,
+      onQuery(q,count){
+        state.query=searchInputEl.value=q;
+        relatedSearch?.remember(location.hash,q);
+        relatedSearch?.run("projects",q,relatedJump||count>5);
+      },
       navigate(path) {
         state.projectPath = path;
         const hash = "#projects" + (path ? "/" + path : "");
@@ -3827,6 +3863,7 @@ function renderList() {
         syncStudyRoute();
       }
     });
+    projectQuery=undefined;
     return;
   }
   if (state.waytoagiData) renderWaytoagi(state.waytoagiData);
@@ -3887,7 +3924,7 @@ function renderList() {
 }
 
 function rerenderCurrentView() {
-  if (!prepareSection()) return;
+  if (!prepareSection()){relatedSearch?.stop();return}
   const advanced = document.querySelector(".advanced-panel");
   if (advanced) advanced.hidden = ["research_ai","grant_books","model_scores","craft","projects"].includes(state.activeSection);
   state.boleExpanded = false;
@@ -3898,6 +3935,14 @@ function rerenderCurrentView() {
   renderBolePicks();
   renderGrantPolicy();
   renderList();
+  const projects=state.activeSection==="projects";
+  if(!projects)relatedSearch?.run(state.activeSection,state.query,relatedJump);
+  if(relatedJump){
+    const target=projects?document.getElementById("projectHub"):searchInputEl;
+    target.scrollIntoView({block:"start"});
+    (projects?target.shadowRoot?.getElementById("q"):target)?.focus({preventScroll:true});
+    relatedJump=false;
+  }
 }
 
 function waytoagiViews(waytoagi) {
@@ -4558,7 +4603,7 @@ function prepareSection() {
       const focused = document.activeElement?.closest("#sectionTabs, #deskTabs, #fundingSections");
       rerenderCurrentView();
       if (focused) focused.querySelector('[aria-selected="true"],.active')?.focus({preventScroll:true});
-      if (["grant_books","craft"].includes(state.activeSection)) globalThis.RadarCraft?.reveal(newsListEl);
+      if (!state.query&&["grant_books","craft"].includes(state.activeSection)) globalThis.RadarCraft?.reveal(newsListEl);
     });
     return false;
   }
@@ -4637,6 +4682,8 @@ async function init() {
 
 searchInputEl.addEventListener("input", (e) => {
   state.query = e.target.value;
+  relatedSearch?.remember(location.hash,state.query);
+  relatedSearch?.run(state.activeSection,state.query);
   state.boleExpanded = false;
   renderBolePicks();
   renderList();

@@ -586,6 +586,40 @@ def build_index(goods, previous, factory, now, *, results=None, clock_fetch=wind
     return payload
 
 
+def verify_schools(row):
+    """Only reviewed, dated university notices may set an earlier deadline."""
+    def boundary(step):
+        day = date.fromisoformat(step["due"])
+        time = step.get("time", "")
+        if time and not re.fullmatch(r"(?:[01]\d|2[0-3]):[0-5]\d", time):
+            raise ValueError("Invalid campus time")
+        if not isinstance(step.get("exclusive", False), bool) or (step.get("exclusive") and time):
+            raise ValueError("Use an exclusive date or an exact time")
+        return day, time or ("00:00" if step.get("exclusive") else "23:59")
+
+    for key, school in row.get("schools", {}).items():
+        link = urlsplit(school["url"])
+        if (not re.fullmatch(r"[a-z]{2,16}", key) or key == "other" or not school.get("title")
+                or not school.get("desc") or link.scheme != "https" or not link.netloc.endswith(".edu.cn")
+                or link.username is not None or link.query or link.fragment or not link.path.strip("/")):
+            raise ValueError("Invalid campus reference")
+        issued = date.fromisoformat(school["date"])
+        # A school may publish only an intent or access form. Never create a campus
+        # closing date from the system deadline; use it only as an upper bound.
+        if not school.get("due") and (not school.get("registration") or school.get("time")
+                                      or school.get("exclusive") or not row.get("due")):
+            raise ValueError("Missing campus deadline or registration")
+        close = boundary(school if school.get("due") else row)
+        if close[0] < issued or (row.get("due") and close > boundary(row)):
+            raise ValueError("Campus deadline outside the submission period")
+        if "registration" in school:
+            form = school["registration"]
+            if (form.get("kind") not in {"brief", "intent", "access"} or not form.get("desc")
+                    or school.get("earlier") or boundary(form)[0] < issued
+                    or boundary(form) >= close):
+                raise ValueError("Invalid early campus registration")
+
+
 def verify(payload):
     """Verify editorial rows against the checked-in version and restrict automated rows to official data."""
     if not isinstance(payload, dict) or payload.get("version") != 1:
@@ -602,6 +636,7 @@ def verify(payload):
         urls.add(ref)
         ids.add(x["id"])
         if x["id"] in reviewed:
+            verify_schools(x)
             if (not x.get("fields") or not set(x["fields"]) <= DISCIPLINES
                     or len(x["fields"]) != len(set(x["fields"]))):
                 raise ValueError("Invalid funding disciplines")

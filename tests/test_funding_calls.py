@@ -290,3 +290,47 @@ def test_new_call_must_still_be_valid_if_it_falls_off_the_first_page():
     faulty["sources"].append(deepcopy(faulty["sources"][0]))
     with pytest.raises(ValueError):
         f.verify(faulty)
+
+
+def test_reviewed_school_notices_in_reader_and_source_match():
+    data = Path(__file__).resolve().parents[1] / "data/latest-grants-24h.json"
+    payload = json.loads(data.read_text(encoding="utf-8"))["calls"]
+    assert f.verify(payload)
+    rows = [r for r in payload["items"] if r.get("schools")]
+    assert {r["id"] for r in rows} >= {"renew", "rdobs", "cycle"}
+    assert all(r.get("reviewed") for r in rows)
+    row = next(r for r in rows if r["id"] == "renew")
+    row["schools"]["ustb"]["registration"]["due"] = "2026-12-22"
+    with pytest.raises(ValueError, match="changed during collection"):
+        f.verify(payload)
+
+
+@pytest.mark.parametrize("bad", [
+    {"url": "https://example.org/notice"}, {"url": "https://x.edu.cn/a?private=1"},
+    {"time": "25:00"}, {"due": "2027-01-25", "time": "17:00"},
+    {"registration": {"kind": "brief", "due": "2026-12-15", "desc": "登记"}},
+    {"registration": {"kind": "brief", "due": "2027-01-24", "desc": "登记"}},
+    {"registration": {"kind": "brief", "due": "2026-12-23", "exclusive": True, "time": "16:00", "desc": "登记"}},
+    {"registration": {"kind": "intent", "due": "2026-12-23", "desc": ""}},
+    {"registration": {"kind": "other", "due": "2026-12-23", "desc": "登记"}},
+])
+def test_campus_notice_requires_official_link_and_ordered_real_dates(bad):
+    row = next(r for r in f.read_guides()["items"] if r["id"] == "renew")
+    f.verify_schools(row)
+    row["schools"]["ustb"].update(bad)
+    with pytest.raises(ValueError):
+        f.verify_schools(row)
+
+
+def test_early_only_form_must_have_its_own_date_and_no_invented_campus_clock():
+    row = next(r for r in f.read_guides()["items"] if r["id"] == "renew")
+    school = row["schools"]["ecnu"]
+    assert not school.get("due")
+    assert school["registration"]["time"] == "12:00"
+    f.verify_schools(row)
+    school["time"] = "16:00"
+    with pytest.raises(ValueError):
+        f.verify_schools(row)
+    del school["time"], school["registration"]
+    with pytest.raises(ValueError):
+        f.verify_schools(row)

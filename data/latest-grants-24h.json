@@ -4866,7 +4866,32 @@
             "desc": "校内申报截止",
             "date": "2026-12-08",
             "url": "https://research.ustb.edu.cn/kyxm/kjbxm/kjbtzgg/7b556c772b3841369e237d113f8a9f9e.htm",
-            "earlier": "学院应在 2026 年 12 月 16 日前报送简表，该节点已过。请先咨询本校科研院。"
+            "registration": {
+              "kind": "brief",
+              "due": "2026-12-16",
+              "exclusive": true,
+              "desc": "学院汇总报送项目申报简表"
+            }
+          },
+          "tjpu": {
+            "title": "天津工业大学",
+            "due": "2027-01-06",
+            "time": "16:00",
+            "desc": "公开竞争项目，校内申请人系统提交截止",
+            "date": "2026-12-14",
+            "url": "https://www.tiangong.edu.cn/2026/1214/c8679a120257/page.htm"
+          },
+          "ecnu": {
+            "title": "华东师范大学",
+            "desc": "校内正式收件时间待查，请向院系确认",
+            "date": "2026-12-10",
+            "url": "https://kjc.ecnu.edu.cn/34/7f/c43779a799871/page.htm",
+            "registration": {
+              "kind": "intent",
+              "due": "2026-12-14",
+              "time": "12:00",
+              "desc": "院系科研秘书发邮件汇总申报意向，不接受口头申报"
+            }
           }
         },
         "branch": "rd",
@@ -4934,7 +4959,50 @@
           "chemistry",
           "engineering"
         ],
-        "reviewed": "2026-12-19"
+        "reviewed": "2026-12-19",
+        "schools": {
+          "nwu": {
+            "title": "西北大学",
+            "due": "2026-12-31",
+            "time": "16:00",
+            "desc": "校内申报截止",
+            "date": "2026-12-07",
+            "url": "https://www.nwu.edu.cn/info/1094/23179.htm"
+          },
+          "tjpu": {
+            "title": "天津工业大学",
+            "due": "2027-01-01",
+            "time": "16:00",
+            "desc": "本校申请人系统提交截止",
+            "date": "2026-12-07",
+            "url": "https://www.tiangong.edu.cn/2026/1207/c8679a120085/page.htm"
+          },
+          "ustb": {
+            "title": "北京科技大学",
+            "due": "2027-01-04",
+            "desc": "校内申报截止",
+            "date": "2026-12-07",
+            "url": "https://research.ustb.edu.cn/kyxm/kjbxm/kjbtzgg/937ddcd73c5440a2b87abd35813dfb2b.htm",
+            "registration": {
+              "kind": "brief",
+              "due": "2026-12-18",
+              "exclusive": true,
+              "desc": "学院汇总报送项目申报简表"
+            }
+          },
+          "ecnu": {
+            "title": "华东师范大学",
+            "desc": "校内正式收件时间待查，请向院系确认",
+            "date": "2026-12-04",
+            "url": "https://kjc.ecnu.edu.cn/30/48/c45445a798792/page.htm",
+            "registration": {
+              "kind": "intent",
+              "due": "2026-12-18",
+              "time": "12:00",
+              "desc": "院系科研秘书发邮件汇总申报意向，不接受口头申报"
+            }
+          }
+        }
       },
       {
         "id": "renew",
@@ -4979,7 +5047,70 @@
         "fields": [
           "engineering"
         ],
-        "reviewed": "2026-12-19"
+        "reviewed": "2026-12-19",
+        "schools": {
+          "nwu": {
+            "title": "西北大学",
+            "due": "2027-01-21",
+            "time": "16:00",
+            "desc": "校内申报截止",
+            "date": "2026-12-16",
+            "url": "https://www.nwu.edu.cn/info/1094/23292.htm"
+          },
+          "ustb": {
+            "title": "北京科技大学",
+            "due": "2027-01-24",
+            "desc": "校内申报截止",
+            "date": "2026-12-16",
+            "url": "https://research.ustb.edu.cn/kyxm/kjbxm/kjbtzgg/9161b502a03b4b7abb8b54e433b9c9b2.htm",
+            "registration": {
+              "kind": "brief",
+              "due": "2026-12-23",
+              "exclusive": true,
+              "desc": "学院汇总报送项目申报简表"
+            }
+          },
+          "scau": {
+            "title": "华南农业大学",
+            "due": "2027-01-20",
+            "exclusive": true,
+            "desc": "申请人须在此日期前提交申报书给学校管理员预审",
+            "date": "2026-12-16",
+            "url": "https://kyy.scau.edu.cn/2026/1216/c11669a454117/page.htm",
+            "registration": {
+              "kind": "intent",
+              "due": "2026-12-21",
+              "time": "17:00",
+              "desc": "学院统一报送牵头或参与申报意向表，不受理个人报送"
+            }
+          },
+          "ecnu": {
+            "title": "华东师范大学",
+            "desc": "校内正式收件时间待查，请向院系确认",
+            "date": "2026-12-16",
+            "url": "https://kjc.ecnu.edu.cn/3a/1a/c50319a801306/page.htm",
+            "registration": {
+              "kind": "intent",
+              "due": "2026-12-21",
+              "time": "12:00",
+              "desc": "院系科研秘书发邮件汇总申报意向，不接受口头申报"
+            }
+          },
+          "bnu": {
+            "title": "北京师范大学",
+            "due": "2027-01-20",
+            "exclusive": true,
+            "desc": "申报书提交至单位管理员",
+            "date": "2026-12-16",
+            "url": "https://keyanyuan.bnu.edu.cn/tzgg/sbtz/5981c00bf7e94e62bfd1eb5408acf5c4.html",
+            "registration": {
+              "kind": "access",
+              "due": "2026-12-24",
+              "exclusive": true,
+              "desc": "申请人向科研院提交附件 2 的附表 1，申请开通申报权限"
+            }
+          }
+        }
       },
       {
         "id": "nsfc",
@@ -5618,7 +5749,30 @@
           "resources",
           "earth"
         ],
-        "reviewed": "2026-12-19"
+        "reviewed": "2026-12-19",
+        "schools": {
+          "nwu": {
+            "title": "西北大学",
+            "due": "2027-01-15",
+            "time": "16:00",
+            "desc": "校内申报截止",
+            "date": "2026-12-18",
+            "url": "https://www.nwu.edu.cn/info/1094/23321.htm"
+          },
+          "ustb": {
+            "title": "北京科技大学",
+            "due": "2027-01-19",
+            "desc": "校内申报截止",
+            "date": "2026-12-17",
+            "url": "https://research.ustb.edu.cn/kyxm/kjbxm/kjbtzgg/fb4589712e2e465194bdf991f933613d.htm",
+            "registration": {
+              "kind": "brief",
+              "due": "2026-12-24",
+              "exclusive": true,
+              "desc": "学院汇总报送项目申报简表"
+            }
+          }
+        }
       },
       {
         "id": "rdimage",
@@ -5658,7 +5812,17 @@
           "engineering",
           "bio"
         ],
-        "reviewed": "2026-12-19"
+        "reviewed": "2026-12-19",
+        "schools": {
+          "nwu": {
+            "title": "西北大学",
+            "due": "2027-01-14",
+            "time": "16:00",
+            "desc": "公开项目校内申报截止",
+            "date": "2026-12-16",
+            "url": "https://www.nwu.edu.cn/info/1094/23291.htm"
+          }
+        }
       },
       {
         "id": "rdsat",
@@ -5698,7 +5862,30 @@
           "engineering",
           "information"
         ],
-        "reviewed": "2026-12-19"
+        "reviewed": "2026-12-19",
+        "schools": {
+          "nwu": {
+            "title": "西北大学",
+            "due": "2027-01-08",
+            "time": "16:00",
+            "desc": "公开竞争、定向择优项目校内申报截止",
+            "date": "2026-12-16",
+            "url": "https://www.nwu.edu.cn/info/1094/23289.htm"
+          },
+          "ustb": {
+            "title": "北京科技大学",
+            "due": "2027-01-11",
+            "desc": "校内申报截止",
+            "date": "2026-12-14",
+            "url": "https://research.ustb.edu.cn/kyxm/kjbxm/kjbtzgg/692b81187f0f4752bf49067125650569.htm",
+            "registration": {
+              "kind": "brief",
+              "due": "2026-12-21",
+              "exclusive": true,
+              "desc": "学院汇总报送项目申报简表"
+            }
+          }
+        }
       },
       {
         "id": "rdtcm",
@@ -5908,7 +6095,30 @@
         "fields": [
           "engineering"
         ],
-        "reviewed": "2026-12-19"
+        "reviewed": "2026-12-19",
+        "schools": {
+          "nwu": {
+            "title": "西北大学",
+            "due": "2027-01-18",
+            "time": "16:00",
+            "desc": "校内申报截止",
+            "date": "2026-12-03",
+            "url": "https://www.nwu.edu.cn/info/1094/23157.htm"
+          },
+          "ustb": {
+            "title": "北京科技大学",
+            "due": "2027-01-20",
+            "desc": "校内申报截止",
+            "date": "2026-12-04",
+            "url": "https://research.ustb.edu.cn/kyxm/kjbxm/kjbtzgg/b41f3b034e9c4d84acf8d084a0bb5700.htm",
+            "registration": {
+              "kind": "brief",
+              "due": "2026-12-11",
+              "exclusive": true,
+              "desc": "学院汇总报送项目申报简表"
+            }
+          }
+        }
       },
       {
         "id": "space",
@@ -5948,7 +6158,17 @@
           "engineering",
           "earth"
         ],
-        "reviewed": "2026-12-19"
+        "reviewed": "2026-12-19",
+        "schools": {
+          "tjpu": {
+            "title": "天津工业大学",
+            "due": "2027-01-02",
+            "time": "16:00",
+            "desc": "本校申请人系统提交截止",
+            "date": "2026-12-14",
+            "url": "https://www.tiangong.edu.cn/2026/1214/c8679a120255/pagem.htm"
+          }
+        }
       },
       {
         "id": "advt",
@@ -5987,7 +6207,17 @@
         "fields": [
           "bio"
         ],
-        "reviewed": "2026-12-19"
+        "reviewed": "2026-12-19",
+        "schools": {
+          "tjpu": {
+            "title": "天津工业大学",
+            "due": "2026-12-24",
+            "time": "16:00",
+            "desc": "本校申请人系统提交截止",
+            "date": "2026-12-01",
+            "url": "https://www.tiangong.edu.cn/2026/1201/c8679a119965/pagem.htm"
+          }
+        }
       },
       {
         "id": "social-year",

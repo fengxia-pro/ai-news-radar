@@ -138,6 +138,12 @@ window.RadarCraft = (() => {
     paper.append(foot);
     return paper;
   }
+  function search(data,query,current=day("America/New_York")){
+    const prompts=data.reading_prompts||{};
+    const recent=(data.discovery?.items||[]).filter(a=>a.date<=current && Date.parse(current)-Date.parse(a.date)<28*86400000)
+      .map(a=>({...a,recent:true,question:prompts[a.doi]?.title===a.title?prompts[a.doi].question:""}));
+    return [...data.items,...recent].filter(a=>find(a,query));
+  }
   function draw(container,counter,data,ratings,facet,query,change,saveButton) {
     const wrap=el("div","craft-wrap");
     container.replaceChildren(wrap);
@@ -147,15 +153,13 @@ window.RadarCraft = (() => {
       return [];
     }
     const current=day("America/New_York"), year=current.slice(0,4);
-    const all=data.items, prompts=data.reading_prompts||{};
-    const recent=(data.discovery?.items||[]).filter(a=>a.date<=current && Date.parse(current)-Date.parse(a.date)<28*86400000)
-      .map(a=>({...a,recent:true,question:prompts[a.doi]?.title===a.title?prompts[a.doi].question:""}));
+    const all=data.items;
     const [value,range]=(facet||"").split(".");
     const single=!query.trim()&&all.find(a=>a.id===value);
     const key=categories.some(c=>c[0]===value)?value:"all";
     const category=categories.find(c=>c[0]===key)[1];
     const section=value==="latest"?"latest":["year","classic","latest"].includes(range)?range:"all";
-    const pool=[...all,...recent].filter(a=>find(a,query));
+    const pool=search(data,query,current);
     const matches=pool.filter(a=>key==="all"||a.group===category);
     const belongs=(a,s)=>s==="latest"?a.recent:!a.recent&&(s==="all"||a.date.startsWith(year)===(s==="year"));
     // Search titles and questions from both sources without mislabelling a metadata hit as a guide.
@@ -200,5 +204,5 @@ window.RadarCraft = (() => {
     focus?.focus({preventScroll:true});
     n.scrollIntoView({block:"start"});
   }
-  return {draw,focus,reveal};
+  return {draw,focus,reveal,search};
 })();

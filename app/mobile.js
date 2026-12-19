@@ -54,6 +54,30 @@ const cats={'':'全部',research_paper:'研究',model_release:'模型',agent_wor
 let projectPath='';
 let meetingsOnly=false,meetingSources=[];
 let practiceId='weekly',shelfId='douban',shelfTopic='featured',craftFacet='',craftData,week,archive,ratings,notes,scores,pending=false;
+const relatedFiles={craft:"research-craft",essays:files[4],grants:files[9],practice:files[1],
+ archive:"research-ai-practice",shelf:"book-ratings",books:"grant-books"};
+const relatedFeeds=new Map();
+let compactResults=false;
+const relatedSearch=globalThis.RadarRelated?.create({
+ load(key,retry){
+  if(retry)relatedFeeds.delete(key);
+  if(!relatedFeeds.has(key)){
+   const url="../data/"+relatedFiles[key]+".json";
+   const request=key==="shelf"?TeacherShelf.load(url):RadarPractice.fetchData(url);
+   relatedFeeds.set(key,request);
+   request.catch(()=>{if(relatedFeeds.get(key)===request)relatedFeeds.delete(key)});
+  }
+  return relatedFeeds.get(key);
+ },
+ open(section,facet,q){
+  const hash="#"+section+(facet?"/"+facet:"");
+  relatedSearch.remember(hash,q);history.pushState(null,"",hash);
+  openRoute(true);
+ },
+ clear(){
+  $("#query").value="";$("#query").dispatchEvent(new Event("input"));$("#query").focus();
+ }
+});
 function currentRoute(push=false) {
  const facet=tab===9?projectPath:tab===2&&meetingsOnly?'conference':tab===1&&practiceId!=='weekly'?practiceId:tab===7?TeacherShelf.facet(shelfId,shelfTopic):tab===8?craftFacet:'';
  const hash='#'+routes[tab]+(facet?'/'+facet:'');
@@ -65,7 +89,7 @@ function desktopLink(){
  const section=[7,8,9].includes(tab)||tab===2&&meetingsOnly?location.hash:'';
  if(link)link.setAttribute('href','../?desktop=1'+section);
 }
-function openRoute(){
+function openRoute(jump=false){
  const [section,facet]=location.hash.slice(1).split('/');
  const selected=routes.indexOf(section);
  const t=selected<0?startTab:selected;
@@ -75,7 +99,14 @@ function openRoute(){
  const shelf=globalThis.TeacherShelf?.route?.(t===7?facet:'');
  shelfId=shelf?.view||'douban';shelfTopic=shelf?.topic||'';
  craftFacet=t===8&&/^[a-z.]+$/.test(facet||'')?facet:'';
- load(t);
+ compactResults=jump;
+ const query=relatedSearch?.recall(location.hash);
+ load(t,true,null,0,query||undefined).then(()=>{
+  if(jump&&tab===t){
+   const node=t===9?$("#projectHub"):$(".tools");
+   node.scrollIntoView({block:"start"});
+  }
+ });
  if(selected<0)currentRoute();else desktopLink();
 }
 function saveButton(x,i){
@@ -190,10 +221,11 @@ function drawReader(q) {
 function draw(){
  const q=$('#query').value.trim().toLowerCase();
  if(pending||tab===9)return;
+ relatedSearch?.run(routes[tab],$('#query').value,compactResults);
  if(tab===6)RadarSaved.display(true);
  if([1,3,7,8].includes(tab)){drawReader(q);return}
  const hero=$('.hero');if(hero){hero.hidden=!!(q||category);const on=saved.some(y=>key(y)===key(items[0]));hero.querySelector('.save').classList.toggle('on',on);hero.querySelector('.save').setAttribute('aria-pressed',String(on));hero.querySelector('.save').setAttribute('aria-label',on?'取消收藏':'收藏')}
- filtered=items.filter(x=>(tab!==2||!meetingsOnly||RadarMeetings.isMeeting(x))&&(!category||category===x.ai_label)&&(globalThis.RadarWeekly?.isIssue(x)?RadarWeekly.matches(x,q):[x.title,x.title_en,x.source,title(x),source(x),x.summary,x.task,...(tab===4?[x.article_theme,x.article_type]:[]),RadarMeetings.kind(x)==='grant_xssc'?'香山会议':'',...(x.reader?[x.reader,x.scene,x.application]:[])].join(' ').toLowerCase().includes(q)));
+ filtered=items.filter(x=>(tab!==2||!meetingsOnly||RadarMeetings.isMeeting(x))&&(!category||category===x.ai_label)&&(globalThis.RadarWeekly?.isIssue(x)?RadarWeekly.matches(x,q):[x.title,x.title_en,x.source,x.site_name,title(x),source(x),x.summary,x.task,...(tab===4?[x.article_theme,x.article_type]:[]),RadarMeetings.kind(x)==='grant_xssc'?'香山会议':'',...(x.reader?[x.reader,x.scene,x.application]:[])].join(' ').toLowerCase().includes(q)));
  const issues=!tab&&!category?periodicals.items.filter(x=>RadarWeekly.matches(x,q)):[];
  if(!tab)$('#heading').textContent=q?'搜索结果':titles[0];
  $('#count').textContent=filtered.length||!issues.length?filtered.length+(tab===4?' 篇':' 条'):'';
@@ -210,7 +242,7 @@ function draw(){
  $('#more').hidden=filtered.length<=limit;$('#empty').hidden=!!(filtered.length||issues.length);
  // Keep issue buttons out of daily pagination. A saved issue holds only its short reading note.
  if(issues.length)$('#list').append(RadarWeekly.panel(issues,periodicals,x=>saveButton(x,filtered.push(x)-1)));
- $('#empty').textContent=q?'没有匹配内容，试试其他关键词':tab===6?'点文章右上角的书签，就能在这里找到它。':'暂无可显示的内容';
+ $('#empty').textContent=q?'当前栏目没有匹配内容，可以换个关键词。':tab===6?'点文章右上角的书签，就能在这里找到它。':'暂无可显示的内容';
 }
 // Publish the current visual context without changing routes, sourcing or saved data.
 function reflectSelection(){
@@ -264,8 +296,10 @@ function scheduleRecovery(attempt=0){
   finally{recovering=false}
  },waits[attempt]);
 }
-async function load(t,reset=true,recovered=null,attempt=0){
+async function load(t,reset=true,recovered=null,attempt=0,query){
  clearTimeout(retryTimer);
+ relatedSearch?.stop();
+ if(!reset)relatedFeeds.clear();
  document.body.dataset.section=['news','practice','funding','practice','library','practice','saved','library','funding','funding'][t];
  document.body.classList.toggle('projects-mode',t===9);
  $('#projectHub').hidden=true;
@@ -278,7 +312,7 @@ async function load(t,reset=true,recovered=null,attempt=0){
  $('#list').setAttribute('aria-busy','true');
  $('#empty').classList.remove('load-error');
  if(reset||t!==tab){category='';limit=15}
- const v=++version;tab=t;if(reset){$('#query').value='';scrollTo(0,0)}
+ const v=++version;tab=t;if(reset){$('#query').value=query||'';scrollTo(0,0)}
  $('nav').innerHTML=['今日','AI 科研实践','基金与科研','更多','收藏'].map((n,i)=>'<button data-t="'+[0,1,9,3,6][i]+'" class="'+((t===6?4:t===8||t===9?2:Math.min(t,3))===i?'on':'')+'">'+icon(['home','book','grant','grid','save'][i])+n+'</button>').join('');
  $('#chips').innerHTML=(t>=3&&t<=5||t===7)?[3,4,5,8,7].map((j,i)=>'<button data-t="'+j+'" class="'+(t===j?'on':'')+'">'+['模型评分','公号文章','GitHub','科研基本功','教师书架'][i]+'</button>').join(''):'';
  if(!t)$('#chips').innerHTML=Object.entries(cats).map(([k,n])=>'<button data-cat="'+k+'" class="'+(k===category?'on':'')+'">'+n+'</button>').join('');
@@ -323,6 +357,8 @@ async function load(t,reset=true,recovered=null,attempt=0){
    [TeacherShelf.load('../data/book-ratings.json'),RadarPractice.fetchData('../data/grant-books.json')]);
   if(v!==version)return;
   if(t===1){week=a.value;archive=b.value}else if(t===8){craftData=a.value;ratings=b.value}else{ratings=a.value;notes=b.value}
+  const keys=t===1?["practice","archive"]:t===8?["craft","shelf"]:["shelf","books"];
+  [a,b].forEach((r,i)=>{if(r.value)relatedFeeds.set(keys[i],r.value)});
   const missing=a.status==='rejected'||b.status==='rejected'||ratings?.mainError&&t===7;
   cachedView=!!(a.value?.cached||b.value?.cached||missing);
   if(cachedView)$('#notice').textContent=missing?'部分内容暂时无法读取，请联网后刷新。':'当前使用了离线保存的内容，请留意各栏核验日期。';
@@ -337,6 +373,7 @@ async function load(t,reset=true,recovered=null,attempt=0){
  ]);
  if(!r.ok)throw Error();const d=await r.json();if(v!==version)return;
  items=d.items;if(!Array.isArray(items))throw Error();
+ if(t===2||t===9||t===4)relatedFeeds.set(t===4?"essays":"grants",{...d,cached:r.headers.has("X-Radar-Cache")});
  if(!t){
   generatedAt=d.generated_at;
   resolveNewsTitle=RadarSaved.headlines(items);
@@ -348,7 +385,11 @@ async function load(t,reset=true,recovered=null,attempt=0){
   if(cachedView)$('#notice').textContent='当前显示上次保存的项目目录，请联网核实最新通知。';
   if(!globalThis.RadarFunding)throw Error('Missing project reader');
   $('#projectHub').hidden=false;
-  RadarFunding.draw($('#projectHub'),d,{route:projectPath,navigate(path){projectPath=path;currentRoute(true)}});
+  RadarFunding.draw($('#projectHub'),d,{route:projectPath,query,navigate(path){projectPath=path;currentRoute(true)},
+    onQuery(q,count){
+     $('#query').value=q;relatedSearch?.remember(location.hash,q);
+     relatedSearch?.run('projects',q,compactResults||count>5);compactResults=false;
+    }});
   $('#empty').hidden=true;$('#readingVisual').hidden=true;pending=false;return;
  }
  if(t===2){items=globalThis.RadarFunding?.policyItems(d)||items;$('#query').placeholder='搜索香山会议、双清论坛或政策';const known=new Set();items=items.filter(x=>{if(!x.url)return true;if(known.has(x.url))return false;known.add(x.url);return true});meetingSources=d.sources||[];meetingFilters()}
@@ -380,9 +421,13 @@ document.addEventListener('click',e=>{
  if(tab===2&&b.dataset.meetings!==undefined){limit=15;selectMeetings(b.dataset.meetings==='conference');currentRoute(true);draw();return}
  if(b.dataset.cat!==undefined){category=b.dataset.cat;document.querySelectorAll('[data-cat]').forEach(el=>el.classList.toggle('on',el===b));reflectSelection();limit=15;draw()}
  if(b.dataset.t!==undefined){
+  const term=tab===6||+b.dataset.t===6?"":$('#query').value;
+  if(tab!==6)relatedSearch?.remember(location.hash,$('#query').value);
+  compactResults=false;
   if(+b.dataset.t!==tab){practiceId='weekly';shelfId='douban';shelfTopic='featured';craftFacet=''}
   if(+b.dataset.t===9)projectPath='';
-   load(+b.dataset.t);currentRoute(true);
+   load(+b.dataset.t,true,null,0,term);currentRoute(true);
+   if(tab!==6)relatedSearch?.remember(location.hash,term);
  }
  if(b.dataset.i!==undefined){
  const x=filtered[+b.dataset.i];if(!x)return;
@@ -391,7 +436,11 @@ document.addEventListener('click',e=>{
  if(tab===6){items=savedItems();draw()}else{b.classList.toggle('on');b.setAttribute('aria-pressed',String(!on));b.setAttribute('aria-label',on?'收藏':'取消收藏')}
  }
 });
-$('#query').oninput=()=>{limit=15;draw()};$('#more').onclick=()=>{limit+=15;draw()};
+$('#query').oninput=()=>{
+ compactResults=false;
+ if(tab!==6)relatedSearch?.remember(location.hash,$('#query').value);
+ limit=15;draw();
+};$('#more').onclick=()=>{limit+=15;draw()};
 $('#refresh').onclick=()=>load(tab,false);$('#help').onclick=()=>$('dialog').showModal();$('.close').onclick=()=>$('dialog').close();
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent=e;$('#install').hidden=false});
 $('#install').onclick=async()=>{await promptEvent.prompt();$('#install').hidden=true};
@@ -402,5 +451,5 @@ const shellReady='serviceWorker'in navigator
 window.addEventListener('online',()=>scheduleRecovery());
 window.addEventListener('focus',()=>{if(cachedView&&navigator.onLine)scheduleRecovery()});
 let hiddenAt=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)hiddenAt=Date.now();else if(Date.now()-hiddenAt>1800000)load(tab,false)});
-window.addEventListener('popstate',openRoute);
+window.addEventListener('popstate',()=>openRoute());
 openRoute();

@@ -160,6 +160,99 @@ test("All 31 regions and each discipline appear in the verified register",()=>{
   assert.ok(matches(view("polar"),"法学"));
 });
 
+test("Approved terms match together, retain literal hits and show why, without partial guesses",()=>{
+  const pool=["cycle","water","battery","renew"].map(id=>view(id));
+  const ids=(q,literal=false)=>api.searchRows(pool,q,literal).map(r=>r.id);
+  for(const q of ["环境电化学","环境　电化学","电化学 环境","环境，电化学","环境、电化学"]){
+    assert.deepEqual(ids(q),["cycle","water","battery"]);
+  }
+  assert.deepEqual(ids("环境电化学",true),[]);
+  assert.deepEqual(ids("环境电化学 北京科技大学"),["cycle"]);
+  assert.deepEqual(ids("电化学水处理"),["water"]);
+  assert.deepEqual(ids("电池储能"),["battery"]);
+  assert.deepEqual(ids("环境电化学未知"),[]);
+  assert.deepEqual(ids("；"),[]);
+  const candidates=api.searchRows([...pool,{title:"环境电化学",branch:"rd"}],"环境电化学");
+  assert.deepEqual(candidates.map(x=>x.hit.exact),[false,false,false,true]);
+  assert.match(candidates[0].hit.reason,/本站标签.*环境.*电化学/);
+  assert.match(candidates[3].hit.reason,/题名/);
+  assert.equal(pool.some(r=>r.hit),false);
+  assert.equal(candidates.filter(r=>r.phase==="open").length,2);
+  assert.equal(candidates.filter(r=>r.phase==="past").length,1);
+});
+
+test("An early form is actionable even before national online filing, and becomes a consultation",()=>{
+  const early=view("rdobs","ustb");
+  assert.equal(early.status,"先交简表");
+  assert.equal(early.cutoff,"2026-12-24");
+  assert.equal(early.cutoffBefore,true);
+  assert.equal(early.soon,true);
+  assert.equal(stageOf(early),"register");
+  assert.equal(stageOf(view("rdobs")),"upcoming");
+  assert.equal(view("renew","ustb","2026-12-22 23:59").status,"先交简表");
+  const missed=view("renew","ustb","2026-12-23 00:00");
+  assert.equal(missed.status,"先问校内");
+  assert.equal(missed.bucket,"pending");
+  assert.equal(missed.soon,false);
+  assert.equal(missed.cutoff,"2027-01-24");
+  assert.equal(view("renew","ustb","2027-01-24 17:00").status,"先问校内");
+  assert.equal(view("renew","ustb","2027-01-25 00:00").status,"校内已截止");
+  assert.equal(view("renew","other","2027-01-25 00:00").status,"申报中");
+  assert.equal(view("renew","nwu").cutoff,"2027-01-21");
+  assert.equal(view("renew","tjpu").cutoff,"2027-01-25");
+  assert.equal(view("renew","scau","2026-12-21 16:59").status,"先报意向");
+  assert.equal(view("renew","scau","2026-12-21 17:00").status,"先问校内");
+  assert.equal(view("renew","scau","2027-01-20 00:00").status,"校内已截止");
+  assert.equal(classify({...byId("renew"),needs_check:true},"ustb",NOW).status,"时间待核");
+  const old={...byId("cycle"),schools:{ustb:{due:"2027-01-10",earlier:"原校内节点已过"}}};
+  assert.equal(classify(old,"ustb",NOW).status,"先问校内");
+});
+
+test("Calendar retains early registration, school, system and recommending unit as four separate deadlines",()=>{
+  const events=monthEvents([view("renew","scau")]);
+  assert.deepEqual(events.map(e=>[e.type,e.day,e.time,e.exclusive]),[
+    ["start","2026-12-17","08:00",false],["registration","2026-12-21","17:00",false],
+    ["campus","2027-01-20","",true],["apply","2027-01-25","16:00",false],
+    ["recommend","2027-01-29","16:00",false]
+  ]);
+  assert.match(events[1].action,/华南农业大学.*意向表/);
+  assert.match(events[2].action,/不含当日/);
+  assert.equal(monthEvents([view("renew","other")]).some(x=>x.type==="campus"||x.type==="registration"),false);
+  assert.equal(monthEvents([view("renew","ustb")]).filter(x=>x.type==="registration")[0].exclusive,true);
+  assert.ok(sample.every(r=>Object.values(r.schools||{}).every(s=>approved(s.url))));
+});
+
+test("The campus panel stays with the selected date and the currently opened project",()=>{
+  const rows=["rdsat","renew","cycle","battery"].map(id=>view(id,"ustb"));
+  const on=(list,day)=>api.campusForPanel(list,{agenda:monthEvents(list).filter(e=>e.day===day)});
+  assert.equal(on(rows,"2026-12-21").id,"rdsat");
+  assert.equal(on(rows,"2026-12-23").id,"renew");
+  assert.equal(on(rows,"2027-01-24").id,"renew");
+  assert.equal(on(rows,"2027-01-25"),null); // system deadline only
+  assert.equal(on([view("renew","ecnu")],"2026-12-23"),null);
+  assert.equal(api.campusForPanel(rows,{opened:rows[2]}).id,"cycle");
+  assert.equal(api.campusForPanel(rows,{opened:rows[3]}),null);
+});
+
+test("Permission forms and intent-only notices keep unknown formal dates out of the campus calendar",()=>{
+  const ecnu=view("renew","ecnu");
+  assert.equal(ecnu.status,"先报意向");
+  assert.equal(ecnu.clock,"12:00");
+  assert.equal(ecnu.campus.due,undefined);
+  assert.equal(ecnu.before,false);
+  const steps=monthEvents([ecnu]);
+  assert.deepEqual(steps.map(s=>s.type),["start","registration","apply","recommend"]);
+  assert.match(steps[1].action,/院系科研秘书/);
+  const closed=view("renew","ecnu","2026-12-21 12:00");
+  assert.equal(closed.status,"先问校内");
+  assert.equal(closed.cutoff,closed.due);
+  assert.equal(closed.bucket,"pending");
+  assert.equal(view("renew","bnu").status,"先开权限");
+  assert.equal(view("renew","bnu","2026-12-24 00:00").status,"先问校内");
+  assert.equal(view("renew","bnu","2027-01-20 00:00").status,"校内已截止");
+  assert.equal(view("rdsat","ustb","2026-12-21 00:00").status,"先问校内");
+});
+
 test("Details retain the receiver, date precision and the relevant submission stage",()=>{
   const evt=(id)=>monthEvents([view(id)]);
   assert.equal(evt("polar").at(-1).action,"申请书送达截止");
