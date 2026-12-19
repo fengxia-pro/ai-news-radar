@@ -1,0 +1,69 @@
+/* Journal-only additions. Keep the teaching view and shared navigation unchanged. */
+.filters{grid-template-columns:minmax(200px,1.55fr) minmax(147px,1.08fr) minmax(112px,1fr) minmax(155px,1fr) minmax(114px,.9fr) auto;gap:14px;padding:17px 20px 20px}
+.itemtop .family{color:#895020;font-weight:600}
+.record .metric{margin:8px 0 7px;display:block;width:fit-content;max-width:100%;border-radius:4px}
+.record .metric[open]{width:100%;background:#f3f7f3}
+.record .metric>summary,.record .metric[open]>summary{min-height:34px;border-radius:4px;color:var(--dark);background:#e9f3ec;padding:5px 10px;display:flex;gap:4px 10px;align-items:baseline;flex-wrap:wrap;font-size:14px;line-height:1.5;font-variant-numeric:tabular-nums}
+.record .metric summary strong{font-size:inherit;font-weight:700;white-space:nowrap}
+.record .metric summary b{font-size:15px;font-weight:700}
+.record .metric summary span{white-space:nowrap}
+.record .metric summary:after{margin-left:auto}
+.record .metric.no-data summary{color:var(--muted);background:#f2f4f1;font-weight:400}
+.record .metric summary:hover{background:#d9ebe0}
+.record .metrics-body{padding:10px 13px 12px;font-size:14px}
+.record .metrics-body small{font-size:13px;display:block;margin-bottom:5px;color:var(--muted)}
+.metrics-body ul{list-style:none;padding:0;margin:0 0 6px}
+.metrics-body li,.metric-links{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 14px}
+.metrics-body li{padding:5px 0;border-top:1px solid #dbe5de;justify-content:space-between}
+.metric-links{padding-top:6px}
+.metrics-body a{font-size:13px;font-weight:500}
+.metrics-body b{color:var(--accent)}
+.record .conflict{color:#8c471b;background:#fff4e7;padding:8px 11px;margin:10px 0;font-size:14px}
+.record[data-review] .phase{color:#8c471b;font-weight:600}
+.statusbar label{min-height:36px}
+.statusbar label input{width:17px;height:17px;accent-color:var(--accent)}
+.info.strong a{font-size:14px}
+.record .refs{gap:6px 18px}
+.record .refs small{overflow-wrap:anywhere}
+.record .refs a.alt-call,.record .metric .note-index{font-size:13px;color:var(--muted);font-weight:500}
+@media (max-width:1020px) and (min-width:761px){
+ .filters{grid-template-columns:1.2fr 1fr 1fr;gap:8px 16px}
+}
+@media (max-width:760px){
+ .filters{grid-template-columns:repeat(2,minmax(0,1fr));padding:10px;gap:8px}
+ .filters label{font-size:0}
+ .filters input,.filters select{margin-top:0;font-size:16px;line-height:1.35}
+ body[data-kind=jobs] .pills{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .statusbar{gap:3px 8px}
+ .statusbar label{font-size:14px;gap:5px}
+ .statusbar button{padding:4px 9px}
+ .record .metric>summary,.record .metric[open]>summary{font-size:13px;gap:3px 7px;padding:6px 9px;min-height:35px}
+ .record .metric summary b{font-size:14px}
+ .record .metrics-body{padding:9px 10px}
+ .record .metrics-body a{line-height:2.1}
+ .itemtop{font-size:13px}
+ .record .refs{gap:2px 12px}
+ .record .refs small{font-size:12px}
+ .record .refs a{font-size:15px}
+ .filters label:first-child{margin-right:70px}
+ .titlebox p{font-size:14px}
+}
+@media(max-width:410px){
+ .statusbar button span{display:none}
+ .statusbar label{font-size:13.5px}
+ .record .metric summary:after{margin-left:0}
+ .record .metric>summary,.record .metric[open]>summary{gap:3px 6px;padding:6px 7px}
+}
+@media(max-width:355px){
+ .statusbar{gap:3px 5px}
+ .statusbar button{font-size:13px;padding:4px 7px}
+ .statusbar label{font-size:13px;gap:4px}
+ .filters select{padding-inline:3px;font-size:15px}
+ .titlebox p{font-size:13px}
+ .record .metric summary strong{white-space:normal}
+ .itemtop span:last-child{font-size:12px}
+}
+@media print{
+ .record .metric summary{color:var(--ink)}
+ .record .metric summary:after{content:''}
+}

@@ -4,6 +4,40 @@ const $=(s,r=document)=>r.querySelector(s);
 const all=(s,r=document)=>[...r.querySelectorAll(s)];
 const isJob=document.body.dataset.kind==='jobs';
 const allRows=all('.record');
+const metrics=isJob&&!!$('#journal-fields');
+const fields=metrics?JSON.parse($('#journal-fields').textContent):null;
+const metricInputs=metrics?['sciOnly','quartile','family']:[];
+function setFilter(id,key){
+  const input=$('#'+id);
+  if([...input.options].some(o=>o.value===key)) input.value=key;
+}
+function readSelection(){
+  const args=new URLSearchParams(location.search);
+  setFilter('family',args.get('family'));
+  setFilter('quartile',args.get('quartile'));
+  $('#sciOnly').checked=args.get('sci')==='1';
+  if(modes.some(b=>b.dataset.mode===args.get('mode')))mode=args.get('mode');
+}
+function rememberSelection(){
+  if(!/^https?:$/.test(location.protocol))return;
+  const url=new URL(location.href);
+  for(const [name,value] of Object.entries({mode:mode==='active'?'':mode,family:$('#family').value,quartile:$('#quartile').value,sci:$('#sciOnly').checked?'1':''})){
+    if(value)url.searchParams.set(name,value);else url.searchParams.delete(name);
+  }
+  if(url.href!==location.href)history.replaceState(history.state,'',url.href);
+}
+function jobTerm(term,c,words){
+  if(/^(nature|science)(系列|旗下)?$/.test(term))return term.startsWith(c.family.toLowerCase())&&Boolean(c.family);
+  if(term==='系列')return Boolean(c.family);
+  if(term==='自然系列')return c.family==='Nature';
+  if(term==='科学系列')return c.family==='Science';
+  if(['sci','scie','esci','ssci','ahci'].includes(term)){
+    return c.indexes.split(' ').includes(term==='sci'?'SCIE':term.toUpperCase());
+  }
+  if(/^q[1-4]$/.test(term))return c.quartiles.split(' ').includes(term.toUpperCase());
+  if(/^\d{4}-?\d{3}[0-9x]$/.test(term))return c.issns.split(' ').includes(term.toUpperCase().replace('-',''));
+  return words.includes(term);
+}
 const modes=all('button[data-mode]');
 let mode=modes[0].dataset.mode;
 const normalized=s=>s.toLowerCase().replace(/\s+/g,'');
@@ -13,6 +47,7 @@ function changeMode(tag,clear=false) {
  mode=tag;
  for(const button of modes) button.setAttribute('aria-pressed',String(button.dataset.mode===tag));
  if(clear){$('#field').value='';$('#role').value='';$('#kw').value='';$('#kept').checked=false;}
+ if(clear&&metrics){$('#family').value='';$('#quartile').value='';$('#sciOnly').checked=false;}
  if(!isJob&&['ministry','cooperation'].includes(tag)){$('#field').value='';$('#reg').value='';regions();}
  if(!isJob&&tag==='cooperation')$('#role').value='';
  if(!isJob){
@@ -26,6 +61,10 @@ function changeMode(tag,clear=false) {
 }
 const kept=r=>$('.keep',r).getAttribute('aria-pressed')==='true';
 function phase(el,now,archive=false){
+ if(metrics&&el.dataset.review==='true'){
+   $('.phase',el).textContent='日期冲突，需复核';
+   return false;
+ }
  const diff=Date.parse(el.dataset.cut)-now;
  const live=diff>0&&!archive;
  const day=new Date(now+28800000).toISOString().slice(0,10);
@@ -44,6 +83,9 @@ function draw(){
  const q=$('#kw').value.toLowerCase().trim().split(/\s+/).filter(Boolean);
  const field=$('#field').value,role=$('#role').value,selected=$('#kept').checked;
  const now=Date.now();
+ const sciOnly=metrics&&$('#sciOnly').checked;
+ const quartile=metrics&&$('#quartile').value;
+ const family=metrics&&$('#family').value;
  const groups=new Set();
  let amount=0;
  visible=[];
@@ -51,9 +93,18 @@ function draw(){
    const c=r.dataset;
    let base=(!field||c.field===field)&&(!role||(isJob?c.role===role:c.role.includes(role)))&&(!selected||kept(r));
    if(isJob&&q.includes('主编')&&c.role!=='主编')base=false;
+   if(metrics){
+     if(sciOnly&&!c.indexes.split(' ').includes('SCIE'))base=false;
+     if(quartile&&!c.quartiles.split(' ').includes(quartile))base=false;
+     if(family&&c.family!==family)base=false;
+   }
    const schools=all('.school',r);
    const headings=normalized([$('h2',r).textContent,c.alias||'',c.role,c.field,$('.itemtop',r).textContent].join(' '));
-   const fits=el=>q.every(s=>normalized(headings+el.textContent).includes(s));
+   const fits=el=>{
+     if(!q.length)return true;
+     const words=normalized(headings+el.textContent);
+     return q.every(s=>metrics?jobTerm(s,c,words):words.includes(s));
+   };
    let ok=false;
    if(isJob){
      const live=phase(r,now);
@@ -81,7 +132,11 @@ function draw(){
    if(ok){visible.push(r);groups.add(c.group);}
  }
  const total=visible.length;
- $('#status').textContent=isJob?total+' 条'+(mode==='past'?'待复核或往期公告':'公告期内机会'):mode==='cooperation'?total+' 个合作入口':groups.size+' 个项目 · '+amount+' 条通知或节点';
+ $('#status').textContent=isJob?total+' 条'+(mode==='past'?'待复核或往期公告':'尚未到截止日的公告'):mode==='cooperation'?total+' 个合作入口':groups.size+' 个项目 · '+amount+' 条通知或节点';
+ if(metrics){
+  rememberSelection();
+  $('#hint').textContent=mode==='past'?'这里单列日期冲突、到期或已过期的岗位，请先向招聘方确认。':'点击分区可查各学科和来源。只标日期的岗位于北京时间当天零时转入“截止复核”，请以招聘原文为准。';
+ }
  display($('#empty'),!total);
  $('#export').disabled=total===0;
  const activeTab=modes.find(x=>x.dataset.mode===mode);
@@ -107,7 +162,7 @@ for(const b of all('.keep'))b.addEventListener('click',()=>{
  draw();
 });
 for(const b of [$('#clear'),$('#unfilter')])b.addEventListener('click',()=>{changeMode(modes[0].dataset.mode,true);if(!isJob){$('#reg').value='';regions();}$('#kw').focus();});
-for(const id of ['kw','field','role','kept'])$('#'+id).addEventListener('input',()=>{
+for(const id of ['kw','field','role','kept',...metricInputs])$('#'+id).addEventListener('input',()=>{
  if(isJob&&id==='role'&&['staff','academic'].includes(mode)&&$('#role').value&&!allRows.some(x=>x.dataset.kind===mode&&x.dataset.role===$('#role').value)){
    changeMode('active');return;
  }
@@ -136,6 +191,7 @@ if(!isJob){
 function download(){
  draw();
  const rows=[['名称','类型与年度','地区或适用对象','标注截止','时点状态','条件和事项','来源','原文核对日']];
+ if(metrics)rows[0]=['期刊或单位','岗位与领域','方向或地点','公告截止','时点状态','条件和职责','招募原文','原文核对日',...fields.head];
  for(const r of visible){
    const main=$('h2',r).textContent;
    const title=all('.itemtop b,.itemtop span',r).map(e=>e.textContent).join(' · ');
@@ -145,6 +201,7 @@ function download(){
      const place=item.dataset.school||$('.location',item)?.textContent||'按具体合作指南';
      const url=$('a.ext',item).href;
      rows.push([main,title,place,$('time',item)?.textContent||'逐项核对',$('.phase',item)?.textContent||'仅作查找入口',all('p',item).map(p=>p.textContent).join(' '),url,'2026-12-19']);
+     if(metrics)rows[rows.length-1].push(...fields.rows[r.dataset.uid]);
    }
  }
  const csv=rows.map(row=>row.map(v=>'"'+String(v).replace(/^[=+@-]/,"'$&").replace(/"/g,'""')+'"').join(',')).join('\r\n');
@@ -152,6 +209,7 @@ function download(){
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(isJob?'期刊任职':'教改项目')+'_筛选结果.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1200);
 }
 $('#export').addEventListener('click',download);
+if(metrics)readSelection();
 changeMode(mode);
 window.addEventListener('pageshow',draw);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});

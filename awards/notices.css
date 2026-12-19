@@ -1,0 +1,96 @@
+/* Award calls reuse the Radar typography and masthead. */
+.notice-page{max-width:1140px;width:92%;margin:30px auto 24px}
+.notice-heading,.notice-count,.headnote,.entry-links,.more-refs{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px}
+.notice-heading,.notice-count{justify-content:space-between;color:var(--muted);font-size:14px}
+.notice-heading .rubric{margin:0}
+.notice-page h1{font-size:clamp(29px,3.4vw,43px);line-height:1.32;letter-spacing:-.025em;margin:7px 0}
+.lede{color:#405e56;font-size:16px;margin:6px 0 20px}
+.notice-modes{display:grid;grid-template-columns:repeat(4,max-content);gap:5px}
+.notice-modes button{padding:11px 18px;font-size:16px;border:none;border-radius:4px 4px 0 0;background:#f0f4ef;min-height:44px}
+.notice-modes [aria-pressed=true]{color:#fff;background:var(--dark)}
+.notice-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) auto;align-items:end;gap:14px;padding:16px 21px 19px;border-top:3px solid var(--dark);background:#e6efe9}
+.notice-controls label{font-weight:600;font-size:14px;min-width:0}
+.notice-controls input,.notice-controls select,.notice-controls button{display:block;width:100%;min-height:45px;font-weight:400;font-size:16px;background:#fff}
+.notice-controls label span{display:block;margin-bottom:4px}
+.notice-controls select:disabled{color:var(--muted);background:#eef1ec}
+.notice-controls button{border:1px solid var(--accent);font-size:15px;font-weight:600}
+.notice-count{margin:17px 0 10px}
+.notice-count strong{font-size:17px;color:var(--dark)}
+.notice-grid{display:grid;grid-template-columns:minmax(0,1fr) 264px;gap:30px}
+#notices{border-top:2px solid var(--dark);min-width:0}
+.notice{padding:22px 23px 15px;border-bottom:1px solid var(--line);background:#fff}
+.headnote{font-size:14px;color:var(--muted)}
+.headnote strong{font-size:16px;color:var(--accent)}
+.headnote span:first-of-type{border-left:1px solid var(--line);padding-left:13px;line-height:1.15}
+.headnote .phase-label{margin-left:auto;color:var(--ochre);font-weight:600}
+.notice h2,.notice-side h2,#archive-label{font:650 20px/1.52 var(--sans);letter-spacing:-.016em;margin:7px 0 4px}
+.notice .office{color:var(--muted);line-height:1.6;font-size:14px}
+.due-now{display:flex;gap:10px 20px;align-items:baseline;background:#f0f6f2;margin-top:13px;padding:11px 14px;border-left:3px solid var(--accent);font-size:15px;line-height:1.58}
+.due-now time,.all-dates time{font-variant-numeric:tabular-nums;white-space:nowrap}
+.due-now time{font-weight:700;color:var(--dark);font-size:16px}
+.due-now small,.all-dates small{display:block;font-size:14px;color:var(--muted);line-height:1.55;margin-top:2px}
+.entry-links{margin-top:6px}
+.notice a,.notice-side a,.national-state a{font-size:14px;font-weight:600;text-decoration-thickness:1px;text-underline-offset:3px}
+.notice-link{display:inline-flex;align-items:center;min-height:41px;gap:5px}
+.notice details.all-dates{border-top:1px dashed var(--line)}
+.notice summary,.notice details[open] summary{justify-content:flex-start;color:var(--accent);font-size:14px;gap:5px;min-height:39px;padding:9px 0 4px;background:transparent}
+.notice summary:after{margin-left:3px}
+.all-dates ol{list-style:none;margin:6px 0;padding:0}
+.all-dates li{display:flex;align-items:baseline;gap:5px 18px;padding:8px 0;line-height:1.6;font-size:14px}
+.all-dates li.current{display:none}
+.all-dates .done time{color:var(--muted)}
+.all-dates .done time:after{content:" · 已过";font-size:12px}
+.all-dates [data-phase="start"].done time:after{content:""}
+.due-now time:before{content:"截止 ";font-size:13px;font-weight:500;color:var(--muted)}
+.notice.archive .due-now time:before{content:""}
+.more-refs{margin:9px 0;display:grid;gap:9px;font-size:14px;border-top:1px solid var(--line);padding-top:10px}
+.more-refs strong{font-weight:600;color:var(--dark)}
+.ref-date{color:var(--muted);line-height:1.6;margin-top:4px}
+.ref-date time{margin-right:5px}
+.ref-date.done time:after{content:" · 已过";font-size:12px}
+.more-refs a{font-weight:500}
+.notice.archive .phase-label,.notice.archive .due-now time{color:var(--muted)}
+.notice.archive .due-now{background:#f5f6f3;border-color:#becac5}
+#archive-label{font-size:17px;margin:17px 0 10px}
+.notice-side section{font-size:14px;padding:16px 0;border-top:1px solid var(--line)}
+.notice-side section.national-card,.national-state{background:#e6efe9;padding:18px 20px;border:none;margin:0 0 17px}
+.national-state{display:flex;gap:8px 24px;justify-content:space-between;flex-wrap:wrap;font-size:15px}
+.notice-side h2{margin:0 0 6px;font-size:17px}
+.notice-side p{margin:5px 0 10px;line-height:1.75}
+#no-match{padding:24px;background:white}
+#no-match span{display:block;margin:6px 0 12px}
+@media(max-width:980px){
+  .notice-grid{grid-template-columns:minmax(0,1fr);gap:20px}
+  .notice-side{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+}
+@media(max-width:720px){
+  .notice-page{width:92%;margin:13px auto 18px}
+  .notice-heading{font-size:12px;gap:4px}
+  .notice-heading .rubric{font-size:13px;letter-spacing:0}
+  .notice-page h1{font-size:clamp(24px,7vw,30px);margin:7px 0 4px}
+  .lede{font-size:14px;line-height:1.65;margin:5px 0 12px}
+  .notice-modes{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+  .notice-modes button{font-size:clamp(12px,3.55vw,15px);padding:7px 0;line-height:1.4}
+  .notice-controls{grid-template-columns:minmax(91px,1fr) minmax(0,1.5fr) 52px;gap:6px;padding:10px 8px}
+  .notice-controls label span{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%)}
+  .notice-controls input,.notice-controls button,.notice-controls select{padding:7px;min-height:43px;font-size:16px}
+  .notice-controls button{font-size:14px}
+  .notice-controls input::placeholder{font-size:13px}
+  .notice-count{gap:2px 10px;font-size:12px;margin:11px 0 8px}
+  .notice-count strong{font-size:15px}
+  .notice{padding:13px 13px 10px}
+  .headnote{gap:5px 9px;font-size:13px}
+  .headnote strong{font-size:15px}
+  .headnote span:first-of-type{padding-left:9px}
+  .notice h2{font-size:18px;margin:6px 0 5px}
+  .due-now,.all-dates li{display:block}
+  .due-now{padding:9px 12px;margin-top:11px;font-size:14px}
+  .due-now time{font-size:17px}
+  .due-now small,.all-dates small,.notice .office{font-size:13px}
+  .notice-side{display:block}
+  .notice-side section.national-card,.national-state{padding:12px 14px}
+  .entry-links{margin-top:1px}
+  .notice summary,.notice details[open] summary{min-height:42px;padding:8px 0}
+}
+@media(max-width:365px){.notice-controls{grid-template-columns:1fr 53px}.notice-controls label:first-child{grid-row:2;grid-column:1/3}.notice-heading span{font-size:11px}.notice-count strong{font-size:14px}}
+@media print{.notice-query,.notice-side{display:none}.notice-grid{display:block}.notice{break-inside:avoid}}

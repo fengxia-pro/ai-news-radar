@@ -1,134 +1,132 @@
 'use strict';
 (() => {
-const $=(s,root=document)=>root.querySelector(s);
-const all=(s,root=document)=>Array.from(root.querySelectorAll(s));
-const show=(el,v)=>{el.hidden=!v};
-const chapters=all('.chapter');
-function change(focus=false) {
- const key=location.hash.slice(1);
- const page=chapters.find(c=>c.id===key)||(['regions','across'].includes(key)?$('#rules'):$('#start'));
- for(const el of chapters)show(el,el===page);
- for (const link of all('.rail nav a')){
-   if(link.hash==='#'+page.id) {
-     link.setAttribute('aria-current','page');
-     const bar=link.closest('nav');
-     if (bar.scrollWidth>bar.clientWidth && (link.offsetLeft<bar.scrollLeft||link.offsetLeft+link.offsetWidth>bar.scrollLeft+bar.clientWidth))bar.scrollLeft=link.offsetLeft;
-   } else link.removeAttribute('aria-current');
- }
- document.title=page.getAttribute('aria-label')+' · 科技进步奖实操指南 · AI+科研雷达';
- const to=['regions','across'].includes(key)?document.getElementById(key):$('h1',page);
- if(focus)to.focus({preventScroll:true});
- if(['regions','across'].includes(key))to.scrollIntoView({block:'start'});else window.scrollTo(0,0);
-}
-for(const g of all('.switch')){
- const toggle=b=>{
-   for(const e of all('button',g))e.setAttribute('aria-pressed',String(b===e));
-   for(const el of all('.panel',g))show(el,el.id===b.dataset.panel);
- };
- for(const b of all('button',g))b.addEventListener('click',()=>toggle(b));
- toggle($('button',g));
-}
-const sum=(arr)=>arr.reduce((a,b)=>a+b,0);
-const n=(v)=>Number(v.toFixed(4)).toLocaleString('zh-CN',{maximumFractionDigits:4});
-const calc=$('#calc');
-function calculate(){
- const d=Object.fromEntries(Array.from(new FormData(calc),([k,v])=>[k,Number(v)]));
- const ok=calc.checkValidity()&&Object.values(d).every(Number.isFinite);
- show($('#results'),ok);show($('#err'),!ok);
- $('#err').textContent=ok?'':'请填完整。对照电耗和水量须大于零，其余数值不能为负。请检查输入范围。';
- if(!ok)return;
- const da=(d.A0-d.A1)*d.A2, db=(d.B0-d.B1)*d.B2, diff=sum([da,db]), ref=d.A0*d.A2+d.B0*d.B2, cost=diff*d.price;
- $('#energy').textContent=n(diff)+' 万千瓦时';
- $('#rate').textContent=(100*diff/ref).toFixed(1)+'%';
- $('#line1').textContent='A点电量差为'+n(da)+'万千瓦时，B点为'+n(db)+'万千瓦时。';
- $('#line2').textContent='以新线的可比水量折算，对照用电量为'+n(ref)+'万千瓦时。'+(diff<0?'负节电率表示本次用电增加。':'');
- const fee=cost-d.added;
- $('#line3').textContent='电费差额为'+n(cost)+'万元。计入新增运行费用后，所列费用'+(Math.abs(fee)<1e-7?'持平。':(fee>0?'减少':'增加')+n(Math.abs(fee))+'万元。');
-}
-calc.addEventListener('submit',ev=>ev.preventDefault());
-calc.addEventListener('input',calculate);
-calc.addEventListener('reset',()=>requestAnimationFrame(calculate));
-calculate();
-const left=$('#left'),right=$('#right'),data=all('.comparedata'),contrast=$('#contrast');
-function compare(){
- contrast.replaceChildren();
- const pair=[data[left.selectedIndex],data[right.selectedIndex]];
- const names=pair.map(el=>$('h3',el).textContent);
- for(let i=0;i<4;i++){
-    const row=document.createElement('div');row.className='compareline';
-    const title=$('h4',pair[0].children[i+1]).cloneNode(true); row.append(title);
-    for(let j=0;j<2;j++){
-     const x=document.createElement('div'),b=document.createElement('b');b.textContent=names[j];
-     x.append(b,$('p',pair[j].children[i+1]).cloneNode(true));
-     if(i===3)x.append($('.refs',pair[j]).cloneNode(true));
-     row.append(x);
+  const $ = s => document.querySelector(s);
+  // A cached guide may load this script after the notice page is deployed.
+  if (!$('.notice-page')) {
+    if ($('.rail') && $('#pack') && /^https?:$/.test(location.protocol)) {
+      const url=new URL(location.href);
+      const version='notices-20261219a';
+      const retry=url.searchParams.get('v')!==version;
+      url.hash='';
+      url.searchParams.set('v',version);
+      document.title='科技进步奖申报通知 · AI+科研雷达';
+      const prompt=document.createElement('main');
+      prompt.className='wrap';
+      const a=document.createElement('a');
+      a.href=url.href;
+      a.textContent='查看科技进步奖申报通知';
+      prompt.append(a);
+      document.body.replaceChildren(prompt);
+      if(retry)location.replace(url.href);
     }
-    contrast.append(row);
- }
-}
-$('.allProvs').hidden=true;
-for(const x of [left,right])x.addEventListener('change',()=>{
- if(left.value===right.value){(x===left?right:left).selectedIndex=left.selectedIndex===0?1:0;}
- compare();
-});
-$('#flip').addEventListener('click',()=>{const a=left.selectedIndex;left.selectedIndex=right.selectedIndex;right.selectedIndex=a;compare()});
-compare();
-$('#provinceFilter').addEventListener('input',e=>{
- const s=e.target.value.trim().replace(/省|市|自治区|年度/g,'');
- let hits=0;
- for(const el of all('.province')){
-   const on=el.textContent.includes(s);show(el,on);if(on)hits++;
- }
- $('#provinceCount').textContent=hits?'共'+hits+'个地区':'没找到相符地区。可以试试省名简称，如“湖北”。';
-});
-for(const b of all('[data-open-all]')){
- const group=document.getElementById(b.dataset.openAll);
- b.addEventListener('click',()=>{const ds=all('details',group);const state=!ds.every(el=>el.open);ds.forEach(el=>el.open=state);b.textContent=state?'收起全部栏目':'展开全部栏目'});
-}
-const qs=all('[data-qa]');
-function redraw(draw){
- const pool=qs.filter(q=>!$('#qfilter').value||q.dataset.qa===$('#qfilter').value);
- const choices=pool.length>1?pool.filter(x=>!x.classList.contains('chosen')):pool;
- const selected=draw?choices[Math.floor(Math.random()*choices.length)]:null;
- for(const el of qs){
-   el.classList.toggle('chosen',el===selected);el.open=false;
-   show(el,pool.includes(el));
- }
- $('#qtotal').textContent=draw?'已抽题。试着先讲，再展开答案。':pool.length+'题';
- if(selected){const link=$('summary',selected);link.focus({preventScroll:true});selected.scrollIntoView({block:'center'});}
-}
-$('#qfilter').addEventListener('change',()=>redraw(false));
-$('#draw').addEventListener('click',()=>redraw(true));
-const todo=all('#todo input');
-const undone=()=>todo.filter(item=>!item.checked).map(box=>{const row=box.closest('label');return [$('small',row).textContent,$('b',row).textContent,$('em',row).textContent]});
-function progress(){
- const checked=todo.filter(i=>i.checked).length;
- $('progress').value=checked;
- $('#progressText').textContent='已核对 '+checked+' / '+todo.length+' 项';
- $('#unchecked').disabled=checked===todo.length;
- $('#next').textContent=checked===todo.length?'这份准备清单已核完。正式提交仍须复核当年通知。':'建议先做　'+undone()[0][2];
-}
-todo.forEach(i=>i.addEventListener('change',progress));progress();
-$('#unchecked').addEventListener('click',()=>{
- const rows=[['阶段与建议责任人','准备事项','具体行动'],...undone()];
- const csv=rows.map(r=>r.map(v=>'"'+v.replace(/"/g,'""')+'"').join(',')).join('\r\n');
- const file=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'});
- const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download='科技进步奖_待核事项.csv';
- document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
-});
-let closed=[];
-addEventListener('beforeprint',()=>{closed=all('.chapter:not([hidden]) details:not([open]):not([hidden])');closed.forEach(el=>el.open=true)});
-addEventListener('afterprint',()=>{closed.forEach(el=>el.open=false);closed=[]});
-$('#print').addEventListener('click',()=>window.print());
-window.addEventListener('hashchange',()=>change(true));
-change();
-})();
-
-;(function(){
- const mobile=(new URLSearchParams(location.search).get('view')==='mobile'||window.matchMedia('(max-width:720px)').matches);
- const target=location.protocol==='file:'?'../index.html':mobile?'../app/#projects':'../#projects';
- for(const el of document.querySelectorAll('#radar, .mast .quiet, .awardback'))el.setAttribute('href',target);
- if(mobile&&location.protocol!=='file:')for(const a of document.querySelectorAll('a[href^="../"]')){
-    if(/^\.\.\/(awards|careers|teaching)\/index\.html$/.test(a.getAttribute('href')))a.setAttribute('href',a.getAttribute('href')+'?view=mobile');
- }
+    return;
+  }
+  const rows = Array.from(document.querySelectorAll('.notice'));
+  const tabs = Array.from(document.querySelectorAll('[data-tab]'));
+  const area = $('#area'), search = $('#search'), results = $('#notices');
+  const phaseNames = {project: '项目提交', nomination: '提名提交', material: '后续报送'};
+  const norm = value => value.toLowerCase().replace(/\s+/g, '');
+  const phrases = new Map();
+  const rowId = new Map(rows.map((row,i)=>[row,i]));
+  for (const row of rows) {
+    const tag = row.dataset.place === '国家' ? '国家级国家奖' : '省级省奖';
+    phrases.set(row, norm(tag + ' 科学技术进步奖 科技进步奖 ' + row.textContent));
+    if (row.querySelectorAll('.all-dates li').length === 1 && !row.querySelector('.more-refs')) row.querySelector('.all-dates').hidden = true;
+  }
+  let active = 'recent', orderKey = '';
+  function draw(){
+    const now = Date.now();
+    const terms = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    let latest = [], past = [];
+    for (const row of rows) {
+      const steps = [...row.querySelectorAll('.all-dates li')];
+      for (const step of steps) {
+        step.classList.toggle('done', Date.parse(step.querySelector('time').dateTime) <= now);
+      }
+      for (const d of row.querySelectorAll('.ref-date')) d.classList.toggle('done', Date.parse(d.querySelector('time').dateTime) <= now);
+      const next = steps.find(s => !s.classList.contains('done') && !['start','past'].includes(s.dataset.phase));
+      const entry = next || steps.at(-1);
+      const time = entry.querySelector('time');
+      const isNat = row.dataset.place === '国家';
+      const matches = (!area.value || row.dataset.place === area.value)
+         && terms.every(t => phrases.get(row).includes(t))
+         && (active !== 'national' || isNat) && (active !== 'province' || !isNat)
+         && (active !== 'past' || !next) && (active !== 'recent' || Boolean(next));
+      row.hidden = !matches;
+      row.classList.toggle('archive', !next);
+      if (!matches) continue;
+      const caption = row.querySelector('.phase-label');
+      caption.textContent = next ? phaseNames[next.dataset.phase] : '已截止';
+      const current = row.querySelector('.due-now');
+      if (current.dataset.time !== time.dateTime) {
+        current.replaceChildren(time.cloneNode(true), entry.querySelector('div').cloneNode(true));
+        current.dataset.time = time.dateTime;
+      }
+      for (const step of steps) step.classList.toggle('current', step === entry);
+      (next ? latest : past).push({row, at: Date.parse(time.dateTime)});
+    }
+    latest.sort((a,b) => a.at - b.at);
+    past.sort((a,b) => b.at - a.at);
+    const count = latest.length + past.length;
+    const key = latest.map(x=>rowId.get(x.row)).join(',')+'|'+past.map(x=>rowId.get(x.row)).join(',');
+    if (orderKey !== key) {
+      for (const x of latest) results.append(x.row);
+      results.append($('#archive-label'));
+      for (const x of past) results.append(x.row);
+      orderKey = key;
+    }
+    $('#archive-label').hidden = !past.length || active === 'past';
+    $('#count').textContent = active === 'recent' ? latest.length+' 条近期通知'
+        : !latest.length ? past.length+' 条往期通知' : !past.length ? latest.length+' 条近期通知' : latest.length+' 条近期通知，'+past.length+' 条往期通知';
+    $('#order').textContent = latest.length ? '按下一截止时间排序' : (past.length ? '按最后截止时间倒序' : '');
+    $('#no-match').hidden = count !== 0;
+    $('#show-past').hidden = active !== 'recent';
+    $('#no-match strong').textContent=active==='recent'?'暂无符合条件的近期通知':'当前条件下没有收录的通知';
+    const hasNational=rows.some(row=>row.dataset.place==='国家'&&!row.classList.contains('archive'));
+    $('#national-state').hidden = active !== 'national' || hasNational;
+    document.querySelector('.national-card p').hidden=hasNational;
+    document.querySelector('.national-card').hidden = active!=='recent' || Boolean(area.value);
+    for (const b of tabs) b.setAttribute('aria-pressed',String(b.dataset.tab===active));
+    area.disabled = active==='national';
+    if (/^https?:$/.test(location.protocol)) {
+      const url = new URL(location.href);
+      if(active==='recent')url.searchParams.delete('tab');else url.searchParams.set('tab',active);
+      if(area.value)url.searchParams.set('area',area.value);else url.searchParams.delete('area');
+      if(url.href!==location.href)history.replaceState(history.state,'',url.href);
+    }
+  }
+  function switchTo(tab) {
+    active=tab;
+    if (active==='national') area.value='';
+    draw();
+  }
+  tabs.forEach(b=>b.addEventListener('click',()=>switchTo(b.dataset.tab)));
+  area.addEventListener('change',()=>{
+    if (area.value && active==='recent') active='province';
+    draw();
+  });
+  search.addEventListener('input',draw);
+  function reset() {
+    area.value=''; search.value='';
+    switchTo('recent');
+  }
+  $('#reset').addEventListener('click',reset);
+  $('#show-past').addEventListener('click',()=>switchTo('past'));
+  $('#all-regions').addEventListener('click',()=>{reset(); search.focus();});
+  const args=new URLSearchParams(location.search);
+  const mobile=args.get('view')==='mobile'||matchMedia('(max-width:720px)').matches;
+  const dest=location.protocol==='file:'?'../index.html':mobile?'../app/#projects':'../#projects';
+  for (const a of document.querySelectorAll('#radar,.mast .quiet')) a.setAttribute('href',dest);
+  if (mobile && location.protocol!=='file:') {
+    for (const a of document.querySelectorAll('footer a[href^="../"]')) a.search='?view=mobile';
+  }
+  if (tabs.some(t=>t.dataset.tab===args.get('tab'))) active=args.get('tab');
+  if (args.has('area') && [...area.options].some(o=>o.value===args.get('area')) && args.get('area')) {
+    if(active!=='past')active='province';
+    area.value=args.get('area');
+  }
+  draw();
+  window.addEventListener('pageshow',draw);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw();});
+  setInterval(draw,30000);
 })();
