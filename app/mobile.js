@@ -37,7 +37,9 @@ function showOfflineTime(response,v,rows){
    label.textContent=done?"本机保存于 "+date(when)+" · 离线可读":navigator.onLine?"离线保存暂不可用，请保持联网。":"正在阅读本机旧版。";
  });
 }
-let tab=0,limit=15,version=0,items=[],filtered=[],saved=[],promptEvent;
+const routes=['hot','research_ai','grant_policy','model_scores','slow_professor','github_projects','saved','grant_books','craft','projects'];
+const startTab=routes.indexOf('projects');
+let tab=startTab,limit=15,version=0,items=[],filtered=[],saved=[],promptEvent;
 try{
  const rows=JSON.parse(localStorage.getItem('radarSaved')||'[]');
  if(Array.isArray(rows))saved=rows.filter(x=>x&&typeof x==="object"&&(x.title||x.title_zh||x.issue));
@@ -49,7 +51,6 @@ function key(x){
 }
 let category='';
 const cats={'':'全部',research_paper:'研究',model_release:'模型',agent_workflow:'智能体',developer_tool:'开发'};
-const routes=['hot','research_ai','grant_policy','model_scores','slow_professor','github_projects','saved','grant_books','craft','projects'];
 let projectPath='';
 let meetingsOnly=false,meetingSources=[];
 let practiceId='weekly',shelfId='douban',shelfTopic='featured',craftFacet='',craftData,week,archive,ratings,notes,scores,pending=false;
@@ -66,14 +67,16 @@ function desktopLink(){
 }
 function openRoute(){
  const [section,facet]=location.hash.slice(1).split('/');
- const t=Math.max(0,routes.indexOf(section));
+ const selected=routes.indexOf(section);
+ const t=selected<0?startTab:selected;
  projectPath=t===9&&/^[a-z.]+$/.test(facet||'')?facet:'';
  meetingsOnly=t===2&&facet==='conference';
  practiceId=['notes','reports'].includes(facet)?facet:'weekly';
  const shelf=globalThis.TeacherShelf?.route?.(t===7?facet:'');
  shelfId=shelf?.view||'douban';shelfTopic=shelf?.topic||'';
  craftFacet=t===8&&/^[a-z.]+$/.test(facet||'')?facet:'';
- load(t);desktopLink();
+ load(t);
+ if(selected<0)currentRoute();else desktopLink();
 }
 function saveButton(x,i){
  const btn=document.createElement('button'),on=saved.some(y=>key(y)===key(x));
@@ -279,6 +282,11 @@ async function load(t,reset=true,recovered=null,attempt=0){
  $('nav').innerHTML=['今日','AI 科研实践','基金与科研','更多','收藏'].map((n,i)=>'<button data-t="'+[0,1,9,3,6][i]+'" class="'+((t===6?4:t===8||t===9?2:Math.min(t,3))===i?'on':'')+'">'+icon(['home','book','grant','grid','save'][i])+n+'</button>').join('');
  $('#chips').innerHTML=(t>=3&&t<=5||t===7)?[3,4,5,8,7].map((j,i)=>'<button data-t="'+j+'" class="'+(t===j?'on':'')+'">'+['模型评分','公号文章','GitHub','科研基本功','教师书架'][i]+'</button>').join(''):'';
  if(!t)$('#chips').innerHTML=Object.entries(cats).map(([k,n])=>'<button data-cat="'+k+'" class="'+(k===category?'on':'')+'">'+n+'</button>').join('');
+ const jobLink=document.createElement('a');
+ jobLink.href='../careers/index.html?view=mobile';jobLink.className='careerHome';
+ jobLink.setAttribute('aria-label','科研职业，期刊任职与招聘');
+ jobLink.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18v13H3zM8 7V4h8v3M3 12h18M11 12v2h2v-2"/></svg>科研职业';
+ $('nav [data-t="9"]').after(jobLink);
  reflectSelection();
  if(focusGroup)focusGroup.querySelector('.on')?.focus({preventScroll:true});
  $('#heading').textContent=titles[t];$('#notice').textContent='';$('#feature').innerHTML='';$('#readingVisual').replaceChildren();$('#readingVisual').hidden=false;items=[];filtered=[];pending=true;$('#list').replaceChildren();$('#count').textContent='';$('#more').hidden=true;$('#empty').hidden=false;$('#empty').textContent='正在加载…';

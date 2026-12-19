@@ -865,6 +865,11 @@ function renderSectionTabs() {
       button.dataset.section = id;
       branches.append(button);
     }
+    const awards = document.createElement("a");
+    awards.className = "section-tab awardHome";
+    awards.href = "./awards/index.html";
+    awards.textContent = "科技奖励";
+    branches.append(awards);
     sectionTabsEl.setAttribute("aria-label","选题与政策来源");
     const records = uniqueGrantLinks(state.grantPolicyItems);
     RadarMeetings.render(meetingsBar,state.activeSection === "grant_policy" && state.grantGroup === "conference",records,state.grantPolicySources);

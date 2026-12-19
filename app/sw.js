@@ -1,7 +1,7 @@
 importScripts("./reader-cache.js?v=reader-20261218b");
 const name=RadarCache.cacheName;
 const root = new URL("./",self.location);
-const shared=['../assets/images/manslow-wechat-258.jpg','../assets/wechat-header.css?v=follow-20261219b','../assets/wechat-header.js?v=follow-20261219a',
+const shared=['../assets/resource-nav.css?v=resources-20261219c','../assets/images/manslow-wechat-258.jpg','../assets/wechat-header.css?v=follow-20261219b','../assets/wechat-header.js?v=follow-20261219a',
  '../assets/funding-browser.js?v=paths-20261219a','../assets/funding-browser.css?v=paths-20261219a',"./reader-cache.js?v=reader-20261218b","./bookmarks.js?v=reader-20261218c","../assets/reader-utils.js?v=reader-20261218b",
 '../assets/bestblogs.js?v=weekly-20261217','../assets/bestblogs.css?v=weekly-20261217',
  '../assets/funding-meetings.js?v=meetings-20261216','../assets/research-craft.css?v=reading-20261216b','../assets/research-craft.js?v=reading-20261216b',
@@ -10,7 +10,7 @@ const shared=['../assets/images/manslow-wechat-258.jpg','../assets/wechat-header
  '../assets/research-practice.js?v=reader-20261218b','../assets/teacher-shelf.js?v=reader-20261218b',
  '../assets/research-practice.css?v=meetings-20261216','../assets/teacher-shelf.css?v=craft-20261216'];
 const visuals=['../assets/images/grant-policy-research-path-pine-20261216.png','../assets/images/grant-policy-research-path-light-20260701.png','../assets/screenshots/research-first-principles-20260701.png'];
-self.addEventListener('install',e=>e.waitUntil(caches.open(name).then(c=>c.addAll(['./','./mobile.js?v=paths-20261219a','./mobile.webmanifest',...shared])).then(()=>self.skipWaiting())));
+self.addEventListener('install',e=>e.waitUntil(caches.open(name).then(c=>c.addAll(['./','./mobile.js?v=resources-20261219c','./mobile.webmanifest',...shared])).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch",e=>{
  if(e.request.method!=="GET")return;
