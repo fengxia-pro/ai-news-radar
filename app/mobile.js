@@ -14,6 +14,9 @@ function original(x){
  return '<details class="original-title"><summary>英文原题</summary><p lang="en">'+esc(text)+'</p></details>';
 }
 function mobileTime(x){
+ if(x.site_id==='wechat_slow_professor'&&x.published_at&&Number.isFinite(Date.parse(x.published_at))){
+  return new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(x.published_at))
+ }
  if(x.retained_at)return "上次收录 "+date(x.retained_at);
  if(tab===2&&RadarMeetings.isMeeting(x))return RadarMeetings.localDate(x);
  if(tab===0)return RadarReader.when(x,generatedAt,date);
@@ -185,10 +188,10 @@ function draw(){
  if(tab===6)RadarSaved.display(true);
  if([1,3,7,8].includes(tab)){drawReader(q);return}
  const hero=$('.hero');if(hero){hero.hidden=!!(q||category);const on=saved.some(y=>key(y)===key(items[0]));hero.querySelector('.save').classList.toggle('on',on);hero.querySelector('.save').setAttribute('aria-pressed',String(on));hero.querySelector('.save').setAttribute('aria-label',on?'取消收藏':'收藏')}
- filtered=items.filter(x=>(tab!==2||!meetingsOnly||RadarMeetings.isMeeting(x))&&(!category||category===x.ai_label)&&(globalThis.RadarWeekly?.isIssue(x)?RadarWeekly.matches(x,q):[x.title,x.title_en,x.source,title(x),source(x),x.summary,x.task,RadarMeetings.kind(x)==='grant_xssc'?'香山会议':'',...(x.reader?[x.reader,x.scene,x.application]:[])].join(' ').toLowerCase().includes(q)));
+ filtered=items.filter(x=>(tab!==2||!meetingsOnly||RadarMeetings.isMeeting(x))&&(!category||category===x.ai_label)&&(globalThis.RadarWeekly?.isIssue(x)?RadarWeekly.matches(x,q):[x.title,x.title_en,x.source,title(x),source(x),x.summary,x.task,...(tab===4?[x.article_theme,x.article_type]:[]),RadarMeetings.kind(x)==='grant_xssc'?'香山会议':'',...(x.reader?[x.reader,x.scene,x.application]:[])].join(' ').toLowerCase().includes(q)));
  const issues=!tab&&!category?periodicals.items.filter(x=>RadarWeekly.matches(x,q)):[];
  if(!tab)$('#heading').textContent=q?'搜索结果':titles[0];
- $('#count').textContent=filtered.length||!issues.length?filtered.length+' 条':'';
+ $('#count').textContent=filtered.length||!issues.length?filtered.length+(tab===4?' 篇':' 条'):'';
  if(issues.length&&filtered.length)$('#count').append(' · ',RadarWeekly.jump(issues.length));
  $('#more').textContent=!tab?'加载更多资讯':'加载更多';
  $('#list').innerHTML=filtered.slice(0,limit).map((x,i)=>{
@@ -327,7 +330,11 @@ async function load(t,reset=true,recovered=null,attempt=0){
  if(t===2){$('#query').placeholder='搜索香山会议、双清论坛或政策';const known=new Set();items=items.filter(x=>{if(!x.url)return true;if(known.has(x.url))return false;known.add(x.url);return true});meetingSources=d.sources||[];meetingFilters()}
  let stamp=(t===2?'国自然栏目更新于 ':'更新于 ')+date(d.generated_at)+' · 本地时间';
  if(t===3){scores=d;stamp='原榜标注 '+(d.updated_label||'暂无日期')+' · 同版比较 · 历史成绩单独标明'}
- if(t===4)stamp='慢老师文章存档';
+ if(t===4){
+  $('#query').placeholder='搜索标题、主题、导语';
+  const latest=items.find(x=>x.published_at&&!/标题待核实/.test(title(x)));
+  stamp=latest?'最新发布 '+mobileTime(latest)+'（北京时间）':'慢老师文章存档';
+ }
  cachedView=r.headers.has('X-Radar-Cache');
  const alerts=[];
  if(cachedView)alerts.push("暂时无法获取新数据，正在显示本机上次保存的内容。");

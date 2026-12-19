@@ -241,11 +241,12 @@ function fmtNumber(n) {
   return new Intl.NumberFormat("zh-CN").format(n || 0);
 }
 
-function fmtTime(iso) {
+function fmtTime(iso, timeZone) {
   if (!iso) return "时间未知";
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return "时间未知";
   return new Intl.DateTimeFormat("zh-CN", {
+    timeZone,
     month: "2-digit",
     day: "2-digit",
     hour: "2-digit",
@@ -377,9 +378,8 @@ function renderStickySummary() {
     return;
   }
   if (state.activeSection === "slow_professor") {
-    const confirmedCount = state.slowProfessorConfirmedEntries.length;
     const recentCount = slowProfessorRecent7dCount();
-    stickySummaryTextEl.textContent = `${fmtNumber(filteredCount)} 篇 · 慢教授的科研江湖文章 · 近一周 ${fmtNumber(recentCount)} 篇 · 已确认入口 ${fmtNumber(confirmedCount)} 条${filters.length ? ` · ${filters.join(" · ")}` : ""}`;
+    stickySummaryTextEl.textContent = `${fmtNumber(filteredCount)} 篇 · 慢教授的科研江湖文章 · 近一周 ${fmtNumber(recentCount)} 篇${filters.length ? ` · ${filters.join(" · ")}` : ""}`;
     return;
   }
   if (state.activeSection === "github_projects") {
@@ -510,7 +510,7 @@ function slowProfessorSourceModeLabel(mode, short = false) {
   if (value === "needs_public_feed_url") return short ? "待公网RSS" : "待配置公网 RSS/WeWe";
   if (value === "feed_configured_no_recent_items") return short ? "RSS无新文" : "RSS已配置，暂无近一周新文";
   if (value.includes("wechat_rss") || value.includes("opml_wechat_rss")) return short ? "RSS已接入" : "RSS/Atom 可用";
-  if (value.includes("manual_wechat_link")) return "手动确认入口";
+  if (value.includes("manual_wechat_link")) return "公众号原文归档";
   return short ? "来源已接入" : "来源已接入";
 }
 
@@ -563,7 +563,7 @@ function renderCoverageStrip(errorMessage = "") {
     ? `${fmtNumber(slowProfessorItemCount)} 篇`
     : "专题待生成";
   const slowProfessorMeta = slowProfessor.enabled
-    ? `累计收录 · 近一周 ${fmtNumber(slowProfessorRecent7dCount())} 篇 · 已确认入口 ${fmtNumber(slowProfessor.confirmed_entry_count || state.slowProfessorConfirmedEntries.length)} · ${slowProfessorSourceModeLabel(slowProfessor.source_mode, true)}`
+    ? `累计收录 · 近一周 ${fmtNumber(slowProfessorRecent7dCount())} 篇 · ${slowProfessorSourceModeLabel(slowProfessor.source_mode, true)}`
     : "慢教授的科研江湖文章";
   const githubValue = githubProjects.enabled
     ? `${fmtNumber(githubProjects.item_count || state.githubProjectItems.length)} 个`
@@ -815,6 +815,7 @@ function renderSectionTabs() {
   const news = desk.id === "news";
   syncStudyRoute();
   searchInputEl.placeholder = state.activeSection === "craft" ? "搜索科研问题、文章或期刊" : state.activeSection === "research_ai" ? "搜索作者、任务、出处" :
+    state.activeSection === "slow_professor" ? "搜索标题、主题、导语" :
     state.activeSection === "grant_books" ? "搜索书名、作者、导读" : state.activeSection === "model_scores" ? "搜索模型或测试指标" : "搜索标题、来源";
   document.querySelector(".advanced-panel").hidden = ["research_ai","grant_books","model_scores","craft"].includes(state.activeSection);
   document.getElementById("newsMode").hidden = !news;
@@ -960,8 +961,13 @@ function renderSectionSummary(filteredItems = null) {
     return;
   }
   if (state.activeSection === "slow_professor") {
-    const pending = items.filter(pendingArticle).length;
-    sectionSummaryEl.textContent = `收录 ${fmtNumber(items.length)} 个入口 · 已有标题 ${fmtNumber(items.length-pending)} 篇 · 待核实 ${fmtNumber(pending)} 条`;
+    const articles = items.filter(item => !pendingArticle(item));
+    const pending = items.length - articles.length;
+    const latest = articles.filter(item => item.published_at).sort((a,b) => timelineMs(b) - timelineMs(a))[0];
+    const details = [`${state.query.trim() ? "找到" : "共"} ${fmtNumber(articles.length)} 篇`];
+    if (latest) details.push(`最新发布 ${timeLabelText(latest)}（北京时间）`);
+    if (pending) details.push(`待核实 ${fmtNumber(pending)} 条`);
+    sectionSummaryEl.textContent = details.join(" · ");
     renderStickySummary();
     return;
   }
@@ -1328,6 +1334,10 @@ function getFilteredItems() {
     if (state.authorFilter && (item.site_id !== "socialdata_x" || item.source !== state.authorFilter)) return false;
     if (state.sourceTypeFilter && itemSourceType(item) !== state.sourceTypeFilter) return false;
     if (!q) return true;
+    if (state.activeSection === "slow_professor") {
+      return [item.title, item.title_zh, item.site_name, item.source, item.article_theme, item.summary, item.article_type]
+        .join(" ").toLowerCase().includes(q);
+    }
     const hay = state.activeSection === "grant_books"
       ? grantBookSearchText(item).toLowerCase()
       : `${item.title || ""} ${item.title_zh || ""} ${item.title_en || ""} ${item.site_name || ""} ${item.source || ""} ${RadarMeetings.kind(item)==="grant_xssc"?"香山会议":""}`.toLowerCase();
@@ -1453,6 +1463,9 @@ function itemPriorityScore(item) {
 }
 
 function labelText(item) {
+  if (item.site_id === "wechat_slow_professor") {
+    return item.article_type || "文章";
+  }
   const labels = {
     ai_general: "AI信号",
     model_release: "模型发布",
@@ -1650,6 +1663,8 @@ function timelineIso(item) {
   if (itemSections(item).has("grant_policy") && !published && item.grant_date_status === "unknown") {
     return "";
   }
+  // The public-account archive has its own update time, independent of the AI news snapshot.
+  if (published && item.site_id === "wechat_slow_professor") return published;
   if (published && generated) {
     const publishedMs = new Date(published).getTime();
     const generatedMs = new Date(generated).getTime();
@@ -1674,6 +1689,7 @@ function timeLabelText(item, fallbackIso = "") {
   if (itemSections(item).has("slow_professor")) {
     if (item.date_status === "confirmed_entry") return item.date_label || "已确认入口";
     if (!item.published_at) return item.date_label || "日期待核";
+    return fmtTime(item.published_at, "Asia/Shanghai");
   }
   if (itemSections(item).has("github_projects")) {
     return item.github_project_date_label || "本次收录";
@@ -2245,6 +2261,14 @@ function buildBoleTimelineRow(row, rank) {
   const time = document.createElement("time");
   time.className = "bole-row-time";
   time.textContent = timeLabelText(item);
+  if (state.activeSection === "slow_professor") {
+    const body = signalPart("div", "bole-row-body", "");
+    body.append(signalPart("div", "bole-row-meta", labelText(item)),
+      signalPart("div", "bole-row-title", itemTitleText(item)),
+      signalPart("div", "bole-row-reason", item.summary || ""));
+    link.append(time, body);
+    return link;
+  }
 
   const body = document.createElement("div");
   body.className = "bole-row-body";
@@ -2715,6 +2739,11 @@ function rankedBriefRows(stories) {
 }
 
 function rankedFallbackRows(items) {
+  if (state.activeSection === "slow_professor") {
+    // Different posts on the same subject are separate works, not competing news reports.
+    return [...items].sort((a,b) => timelineMs(b) - timelineMs(a))
+      .map((item,index) => ({item, index, score: scorePercent(item), sourceCount: 1}));
+  }
   const rows = rankedClustersForItems(items);
   if (state.activeSection === "grant_policy" || state.activeSection === "github_projects") {
     return rows.sort((a, b) => itemPriorityScore(b.item) - itemPriorityScore(a.item) || timelineMs(b.item) - timelineMs(a.item));
@@ -3086,7 +3115,8 @@ function renderItemNode(item, context = {}) {
   const creatorScore = creatorHotScore(item);
   const tagEl = document.createElement("span");
   tagEl.className = `ai-tag tone-${itemLabelTone(item)}`;
-  tagEl.textContent = itemSections(item).has("grant_policy")
+  tagEl.textContent = item.site_id === "wechat_slow_professor" ? labelText(item)
+    : itemSections(item).has("grant_policy")
     ? `${labelText(item)} · ${item.grant_topic || "专题"}`
     : itemSections(item).has("github_projects")
     ? `GitHub推荐 · ${normalizedPercent(item.github_project_score || item.ai_score) || "?"}分`
