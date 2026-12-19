@@ -29,7 +29,7 @@ JD = {
     "统计分析": ("1713dacdda53eab72ae4", r"统计分析|科研数据|回归分析|统计学|统计建模|多元分析"),
 }
 UNRELATED = re.compile(r"高考|小学|初中|中考|中学|公务员|雅思|教资|套装|英语考试|吉他|办公软件|高效办公|二手|考试真题|全[0-9一二三四五六七八九]+册")
-HEADERS = {"User-Agent": "AIResearchRadar/1.0 (+https://fengxia-pro.github.io/ai-news-radar/)"}
+HEADERS = {"User-Agent": "AIResearchRadar/1.0 (+https://ai.manslow.com/)"}
 
 
 def normalize(text):

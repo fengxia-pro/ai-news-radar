@@ -11,7 +11,7 @@ if __package__:
 else:
     from public_snapshot import stamp, require, http_url
 
-ROOT = "https://fengxia-pro.github.io/ai-news-radar/"
+ROOT = "https://ai.manslow.com/"
 CHECKS = ("", "app/", "assets/app.js", "app/mobile.js", "assets/reader-utils.js",
           "app/reader-cache.js", "app/bookmarks.js", "app/sw.js", "data/latest-24h.json", "data/source-status.json")
 

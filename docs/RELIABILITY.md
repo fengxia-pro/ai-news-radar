@@ -14,8 +14,8 @@
 ## 怎样判断已经更新
 
 1. 打开 [更新记录](https://github.com/fengxia-pro/ai-news-radar/actions/workflows/update-news.yml)，区分计划运行和补跑。不要在一次采集仍在执行时再触发一次。GitHub 可能延迟计划任务，详情见[定时事件说明](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)。
-2. 对比 [新闻](https://fengxia-pro.github.io/ai-news-radar/data/latest-24h.json) 和 [来源](https://fengxia-pro.github.io/ai-news-radar/data/source-status.json) 的 generated_at、条数和上次记录。批次必须向前走。超过 24 小时、来源大面积失败、重要来源缺失、部分栏目沿用旧版或中文未补齐都要单独说明。
-3. 检查[桌面站](https://fengxia-pro.github.io/ai-news-radar/?desktop=1#hot)与[手机版](https://fengxia-pro.github.io/ai-news-radar/app/)。网页应能读出标题、相同的更新时间及总数。云端只检查交付的网页、脚本和数据，真实浏览器另行验收。
+2. 对比 [新闻](https://ai.manslow.com/data/latest-24h.json) 和 [来源](https://ai.manslow.com/data/source-status.json) 的 generated_at、条数和上次记录。批次必须向前走。超过 24 小时、来源大面积失败、重要来源缺失、部分栏目沿用旧版或中文未补齐都要单独说明。
+3. 检查[桌面站](https://ai.manslow.com/?desktop=1#hot)与[手机版](https://ai.manslow.com/app/)。网页应能读出标题、相同的更新时间及总数。云端只检查交付的网页、脚本和数据，真实浏览器另行验收。
 4. 采集已完成而原网址仍旧时，先看 [Pages 构建](https://github.com/fengxia-pro/ai-news-radar/actions)。自动提交并不保证带动分支式 Pages 部署。验证任务会在缺少对应构建时尝试请求一次构建，再核实读者能否访问。见 [Pages 发布方式](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) 与 [请求 Pages 构建](https://docs.github.com/en/rest/pages/pages#request-a-github-pages-build)。
 5. 页面代码有误时，先另存最新版本，在独立副本只恢复网页入口、assets 和 app，保留最新数据和安全检查。验收电脑、手机、平板、搜索和收藏，确认后普通提交恢复，不能直接用整包旧数据覆盖主分支。安全策略改变后还需再次检查旧界面能否读取新格式。
 

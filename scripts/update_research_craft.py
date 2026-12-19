@@ -15,7 +15,7 @@ import requests
 DATA = Path(__file__).resolve().parents[1] / "data"
 ZONE = ZoneInfo("America/New_York")
 WINDOW = 28
-HEADERS = {"User-Agent": "AIResearchRadar/1.0 (+https://fengxia-pro.github.io/ai-news-radar/)"}
+HEADERS = {"User-Agent": "AIResearchRadar/1.0 (+https://ai.manslow.com/)"}
 # Check the actual container title, DOI family and publication date of each record.
 JOURNALS = {
     "Nature": ("1476-4687", r"10\.1038/(?:d41586|s41586)-", "nature"),
