@@ -3125,3 +3125,15 @@ body[data-section="news"] .meta-row .signal-tag {display:none;}
   body[data-section="news"] .news-card:has(.news-original) .title { max-width:calc(100% - 8em); }
   .news-original:not([open]) { position:absolute; right:14px; top:14px; margin:0; }
 }
+
+/* The projects reader supplies its own filters, calendar and saved notices. */
+#projectHub[hidden], .projects-mode .list-wrap, .projects-mode .waytoagi-wrap,
+.projects-mode .bole-picks-wrap, .projects-mode:not(.radar-wait) .reader-tools {
+  display: none !important;
+}
+#projectHub { min-width: 0; width: 100%; }
+#fundingSections[hidden], #sectionTabs[hidden] { display: none !important; }
+@media (max-width: 580px) {
+  #fundingSections:not([hidden]) {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; padding-inline:5px;}
+  #fundingSections button {padding:5px; min-width:0; font-size:14px; min-height:42px;}
+}

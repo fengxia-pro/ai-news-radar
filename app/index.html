@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#F5F6F3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="科研雷达">
 <link rel="manifest" href="mobile.webmanifest"><link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/theme.css?v=journal-20261216">
-<link rel="stylesheet" href="mobile.css?v=reader-20261218b">
+<link rel="stylesheet" href="mobile.css?v=paths-20261219a">
 <link rel="stylesheet" href="../assets/research-practice.css?v=meetings-20261216">
 <link rel="stylesheet" href="../assets/teacher-shelf.css?v=craft-20261216">
 <link rel="stylesheet" href="../assets/research-craft.css?v=reading-20261216b">
@@ -32,6 +32,10 @@
 <p>收藏只保存在这台设备上。换手机前先导出，再到新手机导入。重复的条目会自动跳过。</p>
 <div><button type="button" id="saveExport">导出收藏</button><button type="button" id="saveImport">导入收藏</button></div>
 <input id="savedFile" type="file" accept=".json,application/json" hidden></div><div id="feature"></div>
+<div id="fundingNav" role="group" aria-label="基金与科研" hidden>
+<button type="button" data-t="9">项目申报</button><button type="button" data-t="2">选题与政策</button><button type="button" data-t="8">科研基本功</button>
+</div>
+<section id="projectHub" aria-label="项目申报" hidden></section>
 <div class="tools"><span id="glass"></span><input id="query" type="search" placeholder="搜索当前栏目" aria-label="搜索当前栏目"></div>
 <div class="chips" id="chips"></div><div class="row section"><h2 id="heading">正在读取雷达</h2><small id="count"></small></div>
 <div id="meetingMobile" class="meeting-sources" hidden></div><div id="readingVisual"></div><div id="list"></div><p id="empty" role="status" hidden></p><button id="more" hidden>加载更多</button></main>
@@ -62,4 +66,5 @@
 <script src="../assets/reader-utils.js?v=reader-20261218b"></script>
 <script src="reader-cache.js?v=reader-20261218b"></script>
 <script src="bookmarks.js?v=reader-20261218c"></script>
-<script src="mobile.js?v=essays-20261219a"></script></body></html>
+<script src="../assets/funding-browser.js?v=paths-20261219a"></script>
+<script src="mobile.js?v=paths-20261219a"></script></body></html>

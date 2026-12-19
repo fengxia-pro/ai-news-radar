@@ -34,6 +34,11 @@ try:
 except ModuleNotFoundError:  # pragma: no cover - direct `python scripts/update_news.py`
     from ai_relevance import add_ai_relevance_fields, score_ai_relevance
 
+if __package__:
+    from . import funding_calls
+else:
+    import funding_calls
+
 try:
     import feedparser
 except ModuleNotFoundError:
@@ -1878,6 +1883,7 @@ GRANT_POLICY_SOURCES: tuple[dict[str, Any], ...] = (
     },
     {
         "site_id": "grant_most_service",
+        "kind": "national_calls",
         "site_name": "国家科技管理信息系统",
         "source": "国家科技管理信息",
         "url": "https://service.most.gov.cn/",
@@ -3401,7 +3407,15 @@ def fetch_grant_policy_source(
         else:
             resp = session.get(str(source["url"]), timeout=25)
             resp.raise_for_status()
-        if source.get("kind") == "rss":
+        if source.get("kind") == "national_calls":
+            items = [
+                RawItem(site_id=source["site_id"], site_name=source["site_name"], source=source["source"],
+                        title=row["title"], url=row["url"],
+                        published_at=datetime.fromisoformat(row["date"]).replace(tzinfo=SH_TZ).astimezone(UTC),
+                        meta=grant_policy_meta(source, "国家项目通知"))
+                for row in funding_calls.most_rows(resp.content, now)[:source["max_items"]]
+            ]
+        elif source.get("kind") == "rss":
             items = parse_grant_policy_feed_items(resp.content, source, now)
         elif source.get("kind") not in {"qstheory_policy", "sciengine_current_issue", "sciencedirect_latest_issue", "xssc_sections", "xssc_news", "nsfc_shuangqing"}:
             resp.encoding = resp.encoding or resp.apparent_encoding
@@ -9838,7 +9852,18 @@ def main() -> int:
         title_cache=title_cache,
         max_new_translations=max(0, args.translate_max_new),
     )
-    retain_meeting_history(grant_policy_payload, load_json_payload(grant_policy_path), generated_at)
+    prior_grants = load_json_payload(grant_policy_path)
+    retain_meeting_history(grant_policy_payload, prior_grants, generated_at)
+    if args.public_site:
+        try:
+            grant_policy_payload["calls"] = funding_calls.build_index(
+                grant_policy_payload, prior_grants, create_session, now)
+        except Exception:
+            # A failed project subfeed must not stop the other columns or change its last-success date.
+            print("::warning::Project notice check failed. Retaining the prior project register.")
+            if prior_grants.get("calls"):
+                grant_policy_payload["calls"] = prior_grants["calls"]
+            grant_policy_payload["calls_held"] = True
     github_projects_payload = build_github_projects_payload(
         github_project_candidates,
         github_project_statuses,

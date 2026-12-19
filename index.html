@@ -37,7 +37,7 @@
     <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" sizes="180x180" />
     <link rel="manifest" href="./site.webmanifest" />
     <link rel="stylesheet" href="./assets/theme.css?v=journal-20261216" />
-    <link rel="stylesheet" href="./assets/styles.css?v=reader-20261218b" />
+    <link rel="stylesheet" href="./assets/styles.css?v=paths-20261219a" />
     <link rel="stylesheet" href="./assets/research-practice.css?v=meetings-20261216" />
     <link rel="stylesheet" href="./assets/teacher-shelf.css?v=craft-20261216" />
     <link rel="stylesheet" href="./assets/research-craft.css?v=reading-20261216b" />
@@ -93,6 +93,7 @@
 
       <div id="radarNotice" class="radar-note" role="status" hidden></div>
       <div id="radarLoad" class="radar-note" role="status" hidden></div>
+      <section id="projectHub" aria-label="项目申报" hidden></section>
       <div class="reader-tools">
         <div class="section-summary" id="sectionSummary" aria-live="polite">正在整理栏目...</div>
         <label class="primary-controls">
@@ -116,7 +117,8 @@
               <select id="sourceTypeSelect">
                 <option value="">全部来源</option>
                 <option value="official">官方 / 一手</option>
-                <option value="grant_policy">国自然 / 科研政策</option>
+                <option value="projects">项目申报</option>
+                <option value="grant_policy">选题与政策</option>
                 <option value="grant_books">高校教师书架</option>
                 <option value="github_projects">GitHub项目</option>
                 <option value="media">精选媒体 / 日报</option>
@@ -205,7 +207,7 @@
 
       <section class="grant-policy-wrap" id="grantPolicyWrap" aria-labelledby="fundingTitle" hidden>
         <div class="grant-policy-head funding-visual-title">
-          <div><small>RESEARCH FUNDING RADAR</small><h2 id="fundingTitle">国自然 / 科研政策</h2></div>
+          <div><small>RESEARCH FUNDING RADAR</small><h2 id="fundingTitle">选题与政策</h2></div>
           <span id="grantPolicyUpdatedAt">专题数据待生成</span>
         </div>
         <figure class="grant-policy-visual">
@@ -270,7 +272,8 @@
     <script src="./assets/research-craft.js?v=reading-20261216b" defer></script>
     <script src="./assets/funding-meetings.js?v=meetings-20261216" defer></script>
     <script src="./assets/bestblogs.js?v=weekly-20261217" defer></script>
-    <script src="./assets/app.js?v=essays-20261219a" defer></script>
+    <script src="./assets/funding-browser.js?v=paths-20261219a" defer></script>
+    <script src="./assets/app.js?v=paths-20261219a" defer></script>
     <dialog id="wechatDialog" aria-labelledby="wechatName" aria-describedby="wechatHow">
       <button type="button" id="wechatClose" aria-label="关闭公众号二维码" autofocus><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
       <p class="wechat-kicker">微信公众号</p>

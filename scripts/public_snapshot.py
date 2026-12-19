@@ -214,6 +214,12 @@ def report_news(news, status):
 
 
 def valid_section(key, obj):
+    if key == "latest-grants-24h" and "calls" in obj:
+        if __package__:
+            from .funding_calls import verify
+        else:
+            from funding_calls import verify
+        verify(obj["calls"])
     if key in ("book-ratings", "book-themes"):
         return bool(obj["topics"]) and any(x.get("books") for x in obj["topics"])
     if key == "waytoagi-7d":
@@ -410,6 +416,8 @@ def export(raw, previous, folder):
             if k in {"github-projects", "latest-grants-24h"}:
                 require(stamp(obj["generated_at"]) >= stamp(last["generated_at"]))
                 preserve_sources(k, obj, last, status)
+            if k == "latest-grants-24h" and last.get("calls"):
+                require(obj.get("calls") and stamp(obj["calls"]["checked"]) >= stamp(last["calls"]["checked"]))
             if k == "research-craft":
                 require({x["id"] for x in last["items"]} <= {x["id"] for x in obj["items"]})
             compress_errors(obj)
