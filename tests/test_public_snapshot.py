@@ -144,7 +144,19 @@ def test_default_workflow_is_free_and_uses_distinct_roles():
     jobs=workflow["jobs"]
     assert jobs["publish"]["permissions"]=={"contents":"write"}
     assert jobs["verify"]["permissions"]["contents"]=="read"
-    assert re.findall(r"secrets\.(\w+)",raw)==["FOLLOW_OPML_B64"]
+    assert re.findall(r"secrets\.(\w+)",raw)==["FOLLOW_OPML_B64","RADAR_INBOX_ORIGIN","RADAR_INBOX_READER"]
+    steps=jobs["collect"]["steps"]
+    checks=[step for step in steps if "RADAR_INBOX_READER" in step.get("env",{})]
+    assert len(checks)==1
+    read=checks[0]
+    assert set(read["env"])=={"RADAR_INBOX_READER","RADAR_INBOX_ORIGIN"}
+    assert read["if"]=="github.repository == 'fengxia-pro/ai-news-radar' && github.event_name == 'schedule'"
+    assert read["run"]=='python -I -S -B scripts/approved_inbox.py "$RUNNER_TEMP/approved-inbox.json"'
+    assert read["continue-on-error"]=="true"
+    assert "github.ref == 'refs/heads/master'" in jobs["collect"]["if"]
+    assert raw.index(read["run"]) < raw.index("pip install")
+    assert raw.index("approved_inbox.py check") < raw.index("public_snapshot.py export")
+    assert "RADAR_INBOX" not in raw.split("  publish:",1)[1]
     assert "git add data/" not in raw and "git add -f" not in raw and "git push --force" not in raw
     assert "TIKHUB_API_KEY" not in raw and "AGENTMAIL" not in raw
     for action in re.findall(r"uses: (\S+)", raw):

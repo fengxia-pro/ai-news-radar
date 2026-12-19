@@ -35,6 +35,14 @@ jobs:
         env:
           FOLLOW_OPML_B64: ${{ secrets.FOLLOW_OPML_B64 }}
         run: python -I scripts/public_feeds.py "$RUNNER_TEMP/public.opml"
+      - name: Read only confirmed free articles
+        if: github.repository == 'fengxia-pro/ai-news-radar' && github.event_name == 'schedule'
+        timeout-minutes: 1
+        continue-on-error: true
+        env:
+          RADAR_INBOX_ORIGIN: ${{ secrets.RADAR_INBOX_ORIGIN }}
+          RADAR_INBOX_READER: ${{ secrets.RADAR_INBOX_READER }}
+        run: python -I -S -B scripts/approved_inbox.py "$RUNNER_TEMP/approved-inbox.json"
       - name: Restore optional public deduplication state
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         continue-on-error: true
@@ -52,6 +60,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           RSS_MAX_FEEDS: ${{ vars.RSS_MAX_FEEDS || 13 }}
+          RADAR_APPROVED_PATH: ${{ runner.temp }}/approved-inbox.json
         run: |
           set -euo pipefail
           feeds=()
@@ -79,6 +88,8 @@ jobs:
         timeout-minutes: 4
         continue-on-error: true
         run: python -B scripts/update_research_craft.py >"$RUNNER_TEMP/craft.log" 2>&1
+      - name: Verify approval and continuity for both article editions
+        run: python -I -S -B scripts/approved_inbox.py check "$RUNNER_TEMP/prior" data "$RUNNER_TEMP/approved-inbox.json"
       - name: Check freshness, source failures, completeness and privacy
         run: python -B scripts/public_snapshot.py export data "$RUNNER_TEMP/prior" "$RUNNER_TEMP/public-data"
       - name: Hand off verified public JSON only

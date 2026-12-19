@@ -5323,6 +5323,44 @@ def dedupe_slow_professor_records_by_url(records: list[dict[str, Any]]) -> list[
     return [*out_without_url, *by_url.values()]
 
 
+def append_approved_articles(records: list[dict[str, Any]], path: Path, now: datetime) -> None:
+    """Accept only validated additions and keep the original edition of existing links."""
+    if __package__:
+        from .approved_inbox import read_approved
+    else:
+        from approved_inbox import read_approved
+
+    known = {normalize_url(row["url"]) for row in records if row.get("url")}
+    for item in read_approved(path, now):
+        url = item["url"]
+        if url in known:
+            continue
+        meta = {
+            "summary": item["summary"],
+            "article_theme": item["topic"],
+            "article_type": item["kind"],
+            "date_status": "user_confirmed_article",
+            "date_label": "作者核对",
+            "source_mode": "manual_wechat_link",
+        }
+        if item["kind"] == "短文":
+            meta["title_source"] = "opening_sentence"
+        raw = RawItem(
+            site_id=SLOW_PROFESSOR_WECHAT_SITE_ID,
+            site_name="慢教授的科研江湖",
+            source=SLOW_PROFESSOR_WECHAT_SOURCE,
+            title=item["title"],
+            url=url,
+            published_at=parse_iso(item["published_at"]),
+            meta=meta,
+        )
+        record = slow_professor_record_from_raw(raw, now)
+        # This is reviewed plain text, not an HTML feed. Preserve punctuation and literal entities.
+        record.update(title=item["title"], title_zh=item["title"], summary=item["summary"], article_theme=item["topic"])
+        records.append(sanitize_public_payload(record))
+        known.add(url)
+
+
 def build_slow_professor_payload(
     items: list[RawItem],
     statuses: list[dict[str, Any]],
@@ -5330,7 +5368,12 @@ def build_slow_professor_payload(
     generated_at: str,
     now: datetime,
     existing_payload: dict[str, Any] | None = None,
+    approved_path: Path | None = None,
 ) -> dict[str, Any]:
+    # In the public workflow, the checked-in archive and the owner's approvals are
+    # authoritative. A potentially rediscovered RSS entry cannot bypass review.
+    if approved_path is not None:
+        items = []
     recent_start = now - timedelta(hours=SLOW_PROFESSOR_WECHAT_WINDOW_HOURS)
     recent_feed_records = [
         slow_professor_record_from_raw(item, now)
@@ -5391,6 +5434,9 @@ def build_slow_professor_payload(
                 previous = first_seen.get(record.get("url"))
                 if previous and (parse_iso(previous) or now) < (parse_iso(record.get("first_seen_at")) or now):
                     record["first_seen_at"] = previous
+
+    if approved_path is not None:
+        append_approved_articles(records, approved_path, now)
 
     records = [refresh_slow_professor_recency(record, now) for record in records]
     records.sort(key=lambda item: parse_iso(item.get("published_at")) or datetime.min.replace(tzinfo=UTC), reverse=True)
@@ -9414,7 +9460,8 @@ def main() -> int:
         # Enforce the public profile even when a runner has unrelated local settings.
         for name in tuple(os.environ):
             if name.startswith(("X_API_", "AGENTMAIL_", "SOCIALDATA_", "TIKHUB_", "EMAIL_DIGEST_")) or name in (
-                "X_BEARER_TOKEN", "SLOW_PROFESSOR_WECHAT_FEED_URL", "FOLLOW_OPML_B64"
+                "X_BEARER_TOKEN", "SLOW_PROFESSOR_WECHAT_FEED_URL", "FOLLOW_OPML_B64",
+                "RADAR_INBOX_ORIGIN", "RADAR_INBOX_READER",
             ):
                 os.environ.pop(name, None)
         for name in ("X_API_ENABLED", "SOCIALDATA_ENABLED", "TIKHUB_ENABLED", "EMAIL_DIGEST_ENABLED"):
@@ -9629,7 +9676,11 @@ def main() -> int:
     if args.public_site:
         for candidate in raw_items:
             candidate.url = public_article_url(candidate.url)
-        safe_rows = [x for x in raw_items if allowed_public_item(x.site_id, x.url, x.title, x.source)]
+        safe_rows = [
+            x for x in raw_items
+            if x.site_id != SLOW_PROFESSOR_WECHAT_SITE_ID
+            and allowed_public_item(x.site_id, x.url, x.title, x.source)
+        ]
         omitted = len(raw_items) - len(safe_rows)
         raw_items = safe_rows
         print(f"[privacy] omitted {omitted} entries before deduplication", flush=True)
@@ -9775,6 +9826,7 @@ def main() -> int:
         generated_at=generated_at,
         now=now,
         existing_payload=load_json_payload(slow_professor_path),
+        approved_path=Path(os.environ["RADAR_APPROVED_PATH"]) if args.public_site and os.environ.get("RADAR_APPROVED_PATH") else None,
     )
     grant_policy_payload = build_grant_policy_payload(
         grant_policy_items,
