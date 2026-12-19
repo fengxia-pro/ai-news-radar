@@ -118,7 +118,11 @@
   const dest=location.protocol==='file:'?'../index.html':mobile?'../app/#projects':'../#projects';
   for (const a of document.querySelectorAll('#radar,.mast .quiet')) a.setAttribute('href',dest);
   if (mobile && location.protocol!=='file:') {
-    for (const a of document.querySelectorAll('footer a[href^="../"]')) a.search='?view=mobile';
+    for (const a of document.querySelectorAll('footer a[href^="../"]')) {
+      const target = new URL(a.href);
+      target.searchParams.set('view','mobile');
+      a.href = target.href;
+    }
   }
   if (tabs.some(t=>t.dataset.tab===args.get('tab'))) active=args.get('tab');
   if (args.has('area') && [...area.options].some(o=>o.value===args.get('area')) && args.get('area')) {

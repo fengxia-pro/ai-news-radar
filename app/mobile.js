@@ -283,7 +283,7 @@ async function load(t,reset=true,recovered=null,attempt=0){
  $('#chips').innerHTML=(t>=3&&t<=5||t===7)?[3,4,5,8,7].map((j,i)=>'<button data-t="'+j+'" class="'+(t===j?'on':'')+'">'+['模型评分','公号文章','GitHub','科研基本功','教师书架'][i]+'</button>').join(''):'';
  if(!t)$('#chips').innerHTML=Object.entries(cats).map(([k,n])=>'<button data-cat="'+k+'" class="'+(k===category?'on':'')+'">'+n+'</button>').join('');
  const jobLink=document.createElement('a');
- jobLink.href='../careers/index.html?view=mobile';jobLink.className='careerHome';
+ jobLink.href='../careers/index.html?v=dbf1baf&view=mobile';jobLink.className='careerHome';
  jobLink.setAttribute('aria-label','科研职业，期刊任职与招聘');
  jobLink.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18v13H3zM8 7V4h8v3M3 12h18M11 12v2h2v-2"/></svg>科研职业';
  $('nav [data-t="9"]').after(jobLink);

@@ -5,6 +5,21 @@ const all=(s,r=document)=>[...r.querySelectorAll(s)];
 const isJob=document.body.dataset.kind==='jobs';
 const allRows=all('.record');
 const metrics=isJob&&!!$('#journal-fields');
+// An earlier job page can still be in the browser cache when this shared script refreshes.
+if(isJob && !metrics && !$('#family') && $('#records .record') && /^https?:$/.test(location.protocol)){
+  const next=new URL(location.href);
+  const edition='dbf1baf';
+  if(next.searchParams.get('v')!==edition){
+    next.searchParams.set('v',edition);
+    location.replace(next.href);
+    return;
+  }
+  // Never loop or discard the readable list if a proxy still serves old HTML.
+  const hint=document.createElement('p');
+  hint.setAttribute('role','status');
+  hint.textContent='当前仍是旧版。请刷新本页，查看期刊分区和影响因子。';
+  $('#records').before(hint);
+}
 const fields=metrics?JSON.parse($('#journal-fields').textContent):null;
 const metricInputs=metrics?['sciOnly','quartile','family']:[];
 function setFilter(id,key){
@@ -221,6 +236,9 @@ window.setInterval(draw,60000);
  const target=location.protocol==='file:'?'../index.html':mobile?'../app/#projects':'../#projects';
  for(const el of document.querySelectorAll('#radar, .mast .quiet, .awardback'))el.setAttribute('href',target);
  if(mobile&&location.protocol!=='file:')for(const a of document.querySelectorAll('a[href^="../"]')){
-    if(/^\.\.\/(awards|careers|teaching)\/index\.html$/.test(a.getAttribute('href')))a.setAttribute('href',a.getAttribute('href')+'?view=mobile');
+    if(!/^\.\.\/(awards|careers|teaching)\/index\.html(?:[?#]|$)/.test(a.getAttribute('href')))continue;
+    const url=new URL(a.href);
+    url.searchParams.set('view','mobile');
+    a.href=url.href;
  }
 })();

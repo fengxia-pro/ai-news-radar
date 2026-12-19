@@ -10,7 +10,7 @@ const shared=['../assets/resource-nav.css?v=resources-20261219c','../assets/imag
  '../assets/research-practice.js?v=reader-20261218b','../assets/teacher-shelf.js?v=reader-20261218b',
  '../assets/research-practice.css?v=meetings-20261216','../assets/teacher-shelf.css?v=craft-20261216'];
 const visuals=['../assets/images/grant-policy-research-path-pine-20261216.png','../assets/images/grant-policy-research-path-light-20260701.png','../assets/screenshots/research-first-principles-20260701.png'];
-self.addEventListener('install',e=>e.waitUntil(caches.open(name).then(c=>c.addAll(['./','./mobile.js?v=resources-20261219c','./mobile.webmanifest',...shared])).then(()=>self.skipWaiting())));
+self.addEventListener('install',e=>e.waitUntil(caches.open(name).then(c=>c.addAll(['./','./mobile.js?v=resources-20261219d','./mobile.webmanifest',...shared])).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch",e=>{
  if(e.request.method!=="GET")return;
