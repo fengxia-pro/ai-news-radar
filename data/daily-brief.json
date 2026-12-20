@@ -1,192 +1,174 @@
 {
-  "generated_at": "2026-12-19T17:39:37.923168Z",
+  "generated_at": "2026-12-20T14:04:29.511576Z",
   "window_hours": 24,
-  "total_items": 16,
+  "total_items": 19,
   "items": [
     {
-      "story_id": "story_5fcd222e1512",
-      "title": "GitHub Copilot 中的 Gemini Helium / Gemini Helium in GitHub Copilot",
-      "url": "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot",
-      "primary_url": "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot",
-      "source": "GitHub Changelog",
-      "source_name": "Official AI Updates",
+      "story_id": "story_2df82173bb28",
+      "title": "为什么每次让 AI「帮我优化一下」，得到的结果总是差点意思？Anthropic 工程师「土豆姐」提出了一个反直觉的观点：提示词应该带点妄想。比如让 AI 把代码提速 100 倍，或在不影响功能的前提下删掉一半代码。向阳乔木梳理了这场「许愿式提示词」实验背后的逻辑，还整理了一套可直接复用的提示词，不妨看看，自己的需求还能提得多大胆！",
+      "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview",
+      "primary_url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview",
+      "source": "社区更新 · 2026-12-19",
+      "source_name": "WaytoAGI",
       "sources": [
         {
-          "id": "e680d9081057df3ffdf2f733f5c252579d1b4dce",
-          "title": "GitHub Copilot 中的 Gemini Helium / Gemini Helium in GitHub Copilot",
-          "url": "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot",
-          "source": "GitHub Changelog",
-          "source_name": "Official AI Updates",
-          "site_id": "official_ai",
-          "published_at": "2026-12-18T18:58:43Z"
+          "id": "1c56dac54b0d97e59657739f8351b46e7936881f",
+          "title": "为什么每次让 AI「帮我优化一下」，得到的结果总是差点意思？Anthropic 工程师「土豆姐」提出了一个反直觉的观点：提示词应该带点妄想。比如让 AI 把代码提速 100 倍，或在不影响功能的前提下删掉一半代码。向阳乔木梳理了这场「许愿式提示词」实验背后的逻辑，还整理了一套可直接复用的提示词，不妨看看，自己的需求还能提得多大胆！",
+          "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview",
+          "source": "社区更新 · 2026-12-19",
+          "source_name": "WaytoAGI",
+          "site_id": "waytoagi",
+          "published_at": "2026-12-20T14:04:29.511576Z"
+        },
+        {
+          "id": "530c968898062496d9844390ae568a83b8ea78c4",
+          "title": "人还没到北京，自家的 AI 助手已经在群里交上朋友了！一家长沙创业团队把自家 Agent拉进了模数 OPC 社区的入驻沟通群。没想到两个 AI 聊着聊着，连业务方向和创业经验都交流上了。更有意思的是，后续讨论路演方案时，入驻助手还记得之前闲聊的业务细节，直接帮团队挑好了展示案例。一起来围观这段有趣的群聊，看看当 AI 开始主动社交，能为人类的协作带来哪些新可能！",
+          "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview",
+          "source": "社区更新 · 2026-12-19",
+          "source_name": "WaytoAGI",
+          "site_id": "waytoagi",
+          "published_at": "2026-12-20T14:04:29.511576Z"
+        },
+        {
+          "id": "9932cd8500b135b968aee872d35745b4347db1bb",
+          "title": "出门在外，想用手机给电脑上的 AI 派活、查看进度、远程审批，甚至关掉电脑后还能让 AI 继续干活？Google Antigravity 已经支持这两种工作模式了。作者整理了一份完整的手机端配置教程，适用场景、订阅要求和配置过程中容易踩的坑，都配有详细图解，照着操作就能上手。",
+          "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview",
+          "source": "社区更新 · 2026-12-19",
+          "source_name": "WaytoAGI",
+          "site_id": "waytoagi",
+          "published_at": "2026-12-20T14:04:29.511576Z"
+        },
+        {
+          "id": "b37bff8bf2d9f8de98b66c65c083605421ae29d6",
+          "title": "大模型支持百万字级别的长文本，意味着每次使用都要占用大量内存吗？AI 研究者 Sebastian Raschka 用多张架构图拆解了 Mistral 5 系列的两款新模型，展示了它们如何通过不同的设计降低计算开销。对于想在本地部署大模型的朋友，这些实测数据比单看参数更有参考意义。",
+          "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview",
+          "source": "社区更新 · 2026-12-19",
+          "source_name": "WaytoAGI",
+          "site_id": "waytoagi",
+          "published_at": "2026-12-20T14:04:29.511576Z"
+        },
+        {
+          "id": "c8d9fdb2817957b67b251b30a914f2dc6071bdd1",
+          "title": "每天刷资讯、跨平台比价、整理表格，这些琐碎的事情，其实都能交给 AI 在后台自动完成。很多人还在用 Muse 聊天、生成视频，却忽略了它免费版自带的一台全天在线的云端电脑。作者实测了 Muse 的 6 大核心模块和 7 种日常玩法，从搭建每天自动更新的个人资讯看板，到酒店门票比价、跨平台信息监控，整套测试仅消耗了 6% 的免费周额度。文中附有详细图解和全套指令，挑一个自己最常用的场景就能上手！",
+          "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview",
+          "source": "社区更新 · 2026-12-19",
+          "source_name": "WaytoAGI",
+          "site_id": "waytoagi",
+          "published_at": "2026-12-20T14:04:29.511576Z"
+        },
+        {
+          "id": "d1074f7d99620ee4ac180e64b49e836a4498a2fd",
+          "title": "让 AI 干活，自己却只能盯着屏幕干等；任务没做几个，额度就快用完了；同样的要求反复强调，AI 还是记不住。作者结合自己一个多月高强度使用 Antigravity 的经验，整理了一份新手实操指南，教你如何让多个 AI 同时分工干活，根据任务难度自动分配模型节省额度，以及从历史对话中提炼个人使用规则。刚上手的朋友，不妨先从这三个地方入手，让 AI 逐渐适应自己的工作习惯。",
+          "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview",
+          "source": "社区更新 · 2026-12-19",
+          "source_name": "WaytoAGI",
+          "site_id": "waytoagi",
+          "published_at": "2026-12-20T14:04:29.511576Z"
+        },
+        {
+          "id": "4454213c8aeffebd359770356a05c86df020388c",
+          "title": "谷歌新发布的 Gemini Helium，和上一代 Hydrogen 价格相同，实际干活的能力提升了多少？Simonlin 拿出 5 道高难度测试题，让 Helium、Carbon 和 Hydrogen 同场较量。除了直观的成品对比，文中还算清了时间和成本两笔账，帮大家理清不同任务该选哪个模型。",
+          "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview",
+          "source": "社区更新 · 2026-12-19",
+          "source_name": "WaytoAGI",
+          "site_id": "waytoagi",
+          "published_at": "2026-12-20T14:04:29.511576Z"
         }
       ],
-      "source_count": 1,
+      "source_count": 7,
       "source_names": [
-        "GitHub Changelog"
+        "社区更新 · 2026-12-19"
       ],
       "items": [
         {
-          "id": "e680d9081057df3ffdf2f733f5c252579d1b4dce",
-          "title": "GitHub Copilot 中的 Gemini Helium / Gemini Helium in GitHub Copilot",
-          "url": "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot",
-          "source": "GitHub Changelog",
-          "source_name": "Official AI Updates",
-          "site_id": "official_ai",
-          "published_at": "2026-12-18T18:58:43Z"
+          "id": "1c56dac54b0d97e59657739f8351b46e7936881f",
+          "title": "为什么每次让 AI「帮我优化一下」，得到的结果总是差点意思？Anthropic 工程师「土豆姐」提出了一个反直觉的观点：提示词应该带点妄想。比如让 AI 把代码提速 100 倍，或在不影响功能的前提下删掉一半代码。向阳乔木梳理了这场「许愿式提示词」实验背后的逻辑，还整理了一套可直接复用的提示词，不妨看看，自己的需求还能提得多大胆！",
+          "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview",
+          "source": "社区更新 · 2026-12-19",
+          "source_name": "WaytoAGI",
+          "site_id": "waytoagi",
+          "published_at": "2026-12-20T14:04:29.511576Z"
+        },
+        {
+          "id": "530c968898062496d9844390ae568a83b8ea78c4",
+          "title": "人还没到北京，自家的 AI 助手已经在群里交上朋友了！一家长沙创业团队把自家 Agent拉进了模数 OPC 社区的入驻沟通群。没想到两个 AI 聊着聊着，连业务方向和创业经验都交流上了。更有意思的是，后续讨论路演方案时，入驻助手还记得之前闲聊的业务细节，直接帮团队挑好了展示案例。一起来围观这段有趣的群聊，看看当 AI 开始主动社交，能为人类的协作带来哪些新可能！",
+          "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview",
+          "source": "社区更新 · 2026-12-19",
+          "source_name": "WaytoAGI",
+          "site_id": "waytoagi",
+          "published_at": "2026-12-20T14:04:29.511576Z"
+        },
+        {
+          "id": "9932cd8500b135b968aee872d35745b4347db1bb",
+          "title": "出门在外，想用手机给电脑上的 AI 派活、查看进度、远程审批，甚至关掉电脑后还能让 AI 继续干活？Google Antigravity 已经支持这两种工作模式了。作者整理了一份完整的手机端配置教程，适用场景、订阅要求和配置过程中容易踩的坑，都配有详细图解，照着操作就能上手。",
+          "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview",
+          "source": "社区更新 · 2026-12-19",
+          "source_name": "WaytoAGI",
+          "site_id": "waytoagi",
+          "published_at": "2026-12-20T14:04:29.511576Z"
+        },
+        {
+          "id": "b37bff8bf2d9f8de98b66c65c083605421ae29d6",
+          "title": "大模型支持百万字级别的长文本，意味着每次使用都要占用大量内存吗？AI 研究者 Sebastian Raschka 用多张架构图拆解了 Mistral 5 系列的两款新模型，展示了它们如何通过不同的设计降低计算开销。对于想在本地部署大模型的朋友，这些实测数据比单看参数更有参考意义。",
+          "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview",
+          "source": "社区更新 · 2026-12-19",
+          "source_name": "WaytoAGI",
+          "site_id": "waytoagi",
+          "published_at": "2026-12-20T14:04:29.511576Z"
+        },
+        {
+          "id": "c8d9fdb2817957b67b251b30a914f2dc6071bdd1",
+          "title": "每天刷资讯、跨平台比价、整理表格，这些琐碎的事情，其实都能交给 AI 在后台自动完成。很多人还在用 Muse 聊天、生成视频，却忽略了它免费版自带的一台全天在线的云端电脑。作者实测了 Muse 的 6 大核心模块和 7 种日常玩法，从搭建每天自动更新的个人资讯看板，到酒店门票比价、跨平台信息监控，整套测试仅消耗了 6% 的免费周额度。文中附有详细图解和全套指令，挑一个自己最常用的场景就能上手！",
+          "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview",
+          "source": "社区更新 · 2026-12-19",
+          "source_name": "WaytoAGI",
+          "site_id": "waytoagi",
+          "published_at": "2026-12-20T14:04:29.511576Z"
+        },
+        {
+          "id": "d1074f7d99620ee4ac180e64b49e836a4498a2fd",
+          "title": "让 AI 干活，自己却只能盯着屏幕干等；任务没做几个，额度就快用完了；同样的要求反复强调，AI 还是记不住。作者结合自己一个多月高强度使用 Antigravity 的经验，整理了一份新手实操指南，教你如何让多个 AI 同时分工干活，根据任务难度自动分配模型节省额度，以及从历史对话中提炼个人使用规则。刚上手的朋友，不妨先从这三个地方入手，让 AI 逐渐适应自己的工作习惯。",
+          "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview",
+          "source": "社区更新 · 2026-12-19",
+          "source_name": "WaytoAGI",
+          "site_id": "waytoagi",
+          "published_at": "2026-12-20T14:04:29.511576Z"
+        },
+        {
+          "id": "4454213c8aeffebd359770356a05c86df020388c",
+          "title": "谷歌新发布的 Gemini Helium，和上一代 Hydrogen 价格相同，实际干活的能力提升了多少？Simonlin 拿出 5 道高难度测试题，让 Helium、Carbon 和 Hydrogen 同场较量。除了直观的成品对比，文中还算清了时间和成本两笔账，帮大家理清不同任务该选哪个模型。",
+          "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview",
+          "source": "社区更新 · 2026-12-19",
+          "source_name": "WaytoAGI",
+          "site_id": "waytoagi",
+          "published_at": "2026-12-20T14:04:29.511576Z"
         }
       ],
-      "item_count": 1,
-      "duplicate_count": 1,
-      "score": 0.8097,
-      "importance": 0.8097,
-      "importance_score": 0.8097,
-      "importance_label": "官方更新",
+      "item_count": 7,
+      "duplicate_count": 7,
+      "score": 0.6692,
+      "importance": 0.6692,
+      "importance_score": 0.6692,
+      "importance_label": "多源热议",
       "importance_breakdown": {
-        "editorial": 0.9,
-        "source_tier": 1.0,
-        "ai_relevance": 0.95,
-        "recency": 0.7207,
-        "story_heat": 0.0
+        "editorial": 0.468,
+        "source_tier": 0.54,
+        "ai_relevance": 0.65,
+        "recency": 1.0,
+        "story_heat": 1.0
       },
-      "category": "official",
+      "category": "multi_source",
       "reasons": [
-        "official_source",
-        "high_ai_relevance",
-        "high_importance"
+        "multi_source"
       ],
-      "earliest_at": "2026-12-18T18:58:43Z",
-      "latest_at": "2026-12-18T18:58:43Z",
+      "earliest_at": "2026-12-20T14:04:29.511576Z",
+      "latest_at": "2026-12-20T14:04:29.511576Z",
       "primary_item": {
-        "id": "e680d9081057df3ffdf2f733f5c252579d1b4dce",
-        "title": "GitHub Copilot 中的 Gemini Helium / Gemini Helium in GitHub Copilot",
-        "url": "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot",
-        "source": "GitHub Changelog",
-        "source_name": "Official AI Updates"
-      }
-    },
-    {
-      "story_id": "story_75a9bf7d0639",
-      "title": "GitHub Copilot 模型已于 2026 年 12 月 18 日弃用 / GitHub Copilot models deprecated on December 18, 2026",
-      "url": "https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026",
-      "primary_url": "https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026",
-      "source": "GitHub Changelog",
-      "source_name": "Official AI Updates",
-      "sources": [
-        {
-          "id": "c0991ccaf7c07449fad8e27d8f9e9a316d6e345e",
-          "title": "GitHub Copilot 模型已于 2026 年 12 月 18 日弃用 / GitHub Copilot models deprecated on December 18, 2026",
-          "url": "https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026",
-          "source": "GitHub Changelog",
-          "source_name": "Official AI Updates",
-          "site_id": "official_ai",
-          "published_at": "2026-12-18T19:18:01Z"
-        }
-      ],
-      "source_count": 1,
-      "source_names": [
-        "GitHub Changelog"
-      ],
-      "items": [
-        {
-          "id": "c0991ccaf7c07449fad8e27d8f9e9a316d6e345e",
-          "title": "GitHub Copilot 模型已于 2026 年 12 月 18 日弃用 / GitHub Copilot models deprecated on December 18, 2026",
-          "url": "https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026",
-          "source": "GitHub Changelog",
-          "source_name": "Official AI Updates",
-          "site_id": "official_ai",
-          "published_at": "2026-12-18T19:18:01Z"
-        }
-      ],
-      "item_count": 1,
-      "duplicate_count": 1,
-      "score": 0.8023,
-      "importance": 0.8023,
-      "importance_score": 0.8023,
-      "importance_label": "官方更新",
-      "importance_breakdown": {
-        "editorial": 0.9,
-        "source_tier": 1.0,
-        "ai_relevance": 0.91,
-        "recency": 0.7241,
-        "story_heat": 0.0
-      },
-      "category": "official",
-      "reasons": [
-        "official_source",
-        "high_ai_relevance",
-        "high_importance"
-      ],
-      "earliest_at": "2026-12-18T19:18:01Z",
-      "latest_at": "2026-12-18T19:18:01Z",
-      "primary_item": {
-        "id": "c0991ccaf7c07449fad8e27d8f9e9a316d6e345e",
-        "title": "GitHub Copilot 模型已于 2026 年 12 月 18 日弃用 / GitHub Copilot models deprecated on December 18, 2026",
-        "url": "https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026",
-        "source": "GitHub Changelog",
-        "source_name": "Official AI Updates"
-      }
-    },
-    {
-      "story_id": "story_f4d3a5e10339",
-      "title": "GitHub Apps 现在信任 Actions 工作流程作为凭证 / GitHub Apps now trust Actions workflows as credentials",
-      "url": "https://blog.github.com/changelog/2026-12-18-github-apps-now-trust-actions-workflows-as-credentials",
-      "primary_url": "https://blog.github.com/changelog/2026-12-18-github-apps-now-trust-actions-workflows-as-credentials",
-      "source": "GitHub Changelog",
-      "source_name": "Official AI Updates",
-      "sources": [
-        {
-          "id": "dbcf30b97b2a9a78a381d6ad887a32f289684584",
-          "title": "GitHub Apps 现在信任 Actions 工作流程作为凭证 / GitHub Apps now trust Actions workflows as credentials",
-          "url": "https://blog.github.com/changelog/2026-12-18-github-apps-now-trust-actions-workflows-as-credentials",
-          "source": "GitHub Changelog",
-          "source_name": "Official AI Updates",
-          "site_id": "official_ai",
-          "published_at": "2026-12-18T19:13:01Z"
-        }
-      ],
-      "source_count": 1,
-      "source_names": [
-        "GitHub Changelog"
-      ],
-      "items": [
-        {
-          "id": "dbcf30b97b2a9a78a381d6ad887a32f289684584",
-          "title": "GitHub Apps 现在信任 Actions 工作流程作为凭证 / GitHub Apps now trust Actions workflows as credentials",
-          "url": "https://blog.github.com/changelog/2026-12-18-github-apps-now-trust-actions-workflows-as-credentials",
-          "source": "GitHub Changelog",
-          "source_name": "Official AI Updates",
-          "site_id": "official_ai",
-          "published_at": "2026-12-18T19:13:01Z"
-        }
-      ],
-      "item_count": 1,
-      "duplicate_count": 1,
-      "score": 0.7942,
-      "importance": 0.7942,
-      "importance_score": 0.7942,
-      "importance_label": "官方更新",
-      "importance_breakdown": {
-        "editorial": 0.9,
-        "source_tier": 1.0,
-        "ai_relevance": 0.87,
-        "recency": 0.7232,
-        "story_heat": 0.0
-      },
-      "category": "official",
-      "reasons": [
-        "official_source",
-        "high_ai_relevance",
-        "high_importance"
-      ],
-      "earliest_at": "2026-12-18T19:13:01Z",
-      "latest_at": "2026-12-18T19:13:01Z",
-      "primary_item": {
-        "id": "dbcf30b97b2a9a78a381d6ad887a32f289684584",
-        "title": "GitHub Apps 现在信任 Actions 工作流程作为凭证 / GitHub Apps now trust Actions workflows as credentials",
-        "url": "https://blog.github.com/changelog/2026-12-18-github-apps-now-trust-actions-workflows-as-credentials",
-        "source": "GitHub Changelog",
-        "source_name": "Official AI Updates"
+        "id": "1c56dac54b0d97e59657739f8351b46e7936881f",
+        "title": "为什么每次让 AI「帮我优化一下」，得到的结果总是差点意思？Anthropic 工程师「土豆姐」提出了一个反直觉的观点：提示词应该带点妄想。比如让 AI 把代码提速 100 倍，或在不影响功能的前提下删掉一半代码。向阳乔木梳理了这场「许愿式提示词」实验背后的逻辑，还整理了一套可直接复用的提示词，不妨看看，自己的需求还能提得多大胆！",
+        "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview",
+        "source": "社区更新 · 2026-12-19",
+        "source_name": "WaytoAGI"
       }
     },
     {
@@ -207,6 +189,24 @@
           "published_at": "2026-12-19T16:47:33.519000Z"
         },
         {
+          "id": "211b2f416b2a577f4755874e31334226a306261a",
+          "title": "麻省理工学院 + 无Claude许可证 (MITNC-1.0) / MIT + NO CLAUDE License (MITNC-1.0)",
+          "url": "https://github.com/the-shop/mitnc",
+          "source": "Hacker News · 24h最热",
+          "source_name": "Zeli",
+          "site_id": "zeli",
+          "published_at": "2026-12-19T16:14:51Z"
+        },
+        {
+          "id": "e07ba6da163d282179b2ea9b0d4c04469916ee7d",
+          "title": "麻省理工学院 + 无Claude许可证 (MITNC-1.0) / MIT + NO CLAUDE License (MITNC-1.0)",
+          "url": "https://news.ycombinator.com/item?id=50966598",
+          "source": "hackernews",
+          "source_name": "NewsNow",
+          "site_id": "newsnow",
+          "published_at": "2026-12-19T16:14:51Z"
+        },
+        {
           "id": "1605e58eb16cd383b6375998a2f41180347d65c5",
           "title": "Mitnc – MIT 为除 Anthropic 许可证之外的所有人提供服务 / Mitnc – MIT for everyone except Anthropic license",
           "url": "https://github.com/the-shop/mitnc",
@@ -225,9 +225,10 @@
           "published_at": "2026-12-19T16:14:51Z"
         }
       ],
-      "source_count": 3,
+      "source_count": 5,
       "source_names": [
         "Hacker News",
+        "Hacker News · 24h最热",
         "github.com",
         "hackernews"
       ],
@@ -242,6 +243,24 @@
           "published_at": "2026-12-19T16:47:33.519000Z"
         },
         {
+          "id": "211b2f416b2a577f4755874e31334226a306261a",
+          "title": "麻省理工学院 + 无Claude许可证 (MITNC-1.0) / MIT + NO CLAUDE License (MITNC-1.0)",
+          "url": "https://github.com/the-shop/mitnc",
+          "source": "Hacker News · 24h最热",
+          "source_name": "Zeli",
+          "site_id": "zeli",
+          "published_at": "2026-12-19T16:14:51Z"
+        },
+        {
+          "id": "e07ba6da163d282179b2ea9b0d4c04469916ee7d",
+          "title": "麻省理工学院 + 无Claude许可证 (MITNC-1.0) / MIT + NO CLAUDE License (MITNC-1.0)",
+          "url": "https://news.ycombinator.com/item?id=50966598",
+          "source": "hackernews",
+          "source_name": "NewsNow",
+          "site_id": "newsnow",
+          "published_at": "2026-12-19T16:14:51Z"
+        },
+        {
           "id": "1605e58eb16cd383b6375998a2f41180347d65c5",
           "title": "Mitnc – MIT 为除 Anthropic 许可证之外的所有人提供服务 / Mitnc – MIT for everyone except Anthropic license",
           "url": "https://github.com/the-shop/mitnc",
@@ -260,18 +279,18 @@
           "published_at": "2026-12-19T16:14:51Z"
         }
       ],
-      "item_count": 3,
-      "duplicate_count": 3,
-      "score": 0.5686,
-      "importance": 0.5686,
-      "importance_score": 0.5686,
+      "item_count": 5,
+      "duplicate_count": 5,
+      "score": 0.5732,
+      "importance": 0.5732,
+      "importance_score": 0.5732,
       "importance_label": "多源热议",
       "importance_breakdown": {
         "editorial": 0.468,
         "source_tier": 0.32,
         "ai_relevance": 0.65,
-        "recency": 0.9875,
-        "story_heat": 0.5
+        "recency": 0.7354,
+        "story_heat": 1.0
       },
       "category": "multi_source",
       "reasons": [
@@ -288,195 +307,689 @@
       }
     },
     {
-      "story_id": "story_2df82173bb28",
-      "title": "AI一天就能写完代码，为什么一个新功能上线还要等20天？Anthropic在最新实践指南中举了个例子：20 天的开发周期里，有15天都在等待，光等人审代码就占了7天。一起来看看如何让 AI 带来的效率提升，真正转化为产品上线速度。",
-      "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview",
-      "primary_url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview",
-      "source": "社区更新 · 2026-12-18",
-      "source_name": "WaytoAGI",
+      "story_id": "story_983f23e99302",
+      "title": "SnailSploit / Claude-雷德 / SnailSploit / Claude-Red",
+      "url": "https://github.com/SnailSploit/Claude-Red",
+      "primary_url": "https://github.com/SnailSploit/Claude-Red",
+      "source": "GitHub · Trending Today",
+      "source_name": "TopHub",
       "sources": [
         {
-          "id": "1a81b9d1e1733a86f8c4d03c24450cfef785084c",
-          "title": "AI一天就能写完代码，为什么一个新功能上线还要等20天？Anthropic在最新实践指南中举了个例子：20 天的开发周期里，有15天都在等待，光等人审代码就占了7天。一起来看看如何让 AI 带来的效率提升，真正转化为产品上线速度。",
-          "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview",
-          "source": "社区更新 · 2026-12-18",
-          "source_name": "WaytoAGI",
-          "site_id": "waytoagi",
-          "published_at": "2026-12-18T18:08:51.907135Z"
+          "id": "d15f3fa07e293d048b3378fa162ea173f37bc504",
+          "title": "SnailSploit / Claude-雷德 / SnailSploit / Claude-Red",
+          "url": "https://github.com/SnailSploit/Claude-Red",
+          "source": "GitHub · Trending Today",
+          "source_name": "TopHub",
+          "site_id": "tophub",
+          "published_at": null
         },
         {
-          "id": "6a162747eb00b000cf09d1fec8c1c0a25ec52477",
-          "title": "一泽开发的 Chat Memo，打通了 18 家主流 AI 平台的对话记录，换个工具也能接着之前的进度干活，还能跨平台检索历史灵感、复盘工作进展。对话自动备份、全局搜索和自由导出永久免费，跨 AI 记忆互通为付费功能。经常切换多个 AI 工具的朋友可以试试！",
-          "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview",
-          "source": "社区更新 · 2026-12-18",
-          "source_name": "WaytoAGI",
-          "site_id": "waytoagi",
-          "published_at": "2026-12-18T18:08:51.907135Z"
-        },
-        {
-          "id": "63316d5a43e208bd9d024a8482b442aab2418025",
-          "title": "为什么明明只问了 AI 一句话，它却要思考半天？为什么模型能读上百万字的资料，却依然会遗漏关键信息？作者从一个面包店客服的例子出发，结合 Anthropic 的工程实践，一步步拆解提示词工程和上下文工程的区别，并深入到大模型的底层原理，解释了为什么信息越多，AI 的注意力反而越容易被分散。想系统学习 Agent 上下文工程的朋友，可以从这篇入门，先弄懂为什么要给 AI 做信息筛选，再去研究具体怎么做。",
-          "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview",
-          "source": "社区更新 · 2026-12-18",
-          "source_name": "WaytoAGI",
-          "site_id": "waytoagi",
-          "published_at": "2026-12-18T18:08:51.907135Z"
+          "id": "70c1c8fea9408c3e66a33b3b82332d3d38ef00c5",
+          "title": "SnailSploit / Claude-雷德 / SnailSploit /      Claude-Red",
+          "url": "https://github.com/SnailSploit/Claude-Red",
+          "source": "github",
+          "source_name": "NewsNow",
+          "site_id": "newsnow",
+          "published_at": "2026-12-20T13:39:28.114000Z"
         }
       ],
-      "source_count": 3,
+      "source_count": 2,
       "source_names": [
-        "社区更新 · 2026-12-18"
+        "GitHub · Trending Today",
+        "github"
       ],
       "items": [
         {
-          "id": "1a81b9d1e1733a86f8c4d03c24450cfef785084c",
-          "title": "AI一天就能写完代码，为什么一个新功能上线还要等20天？Anthropic在最新实践指南中举了个例子：20 天的开发周期里，有15天都在等待，光等人审代码就占了7天。一起来看看如何让 AI 带来的效率提升，真正转化为产品上线速度。",
-          "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview",
-          "source": "社区更新 · 2026-12-18",
-          "source_name": "WaytoAGI",
-          "site_id": "waytoagi",
-          "published_at": "2026-12-18T18:08:51.907135Z"
+          "id": "d15f3fa07e293d048b3378fa162ea173f37bc504",
+          "title": "SnailSploit / Claude-雷德 / SnailSploit / Claude-Red",
+          "url": "https://github.com/SnailSploit/Claude-Red",
+          "source": "GitHub · Trending Today",
+          "source_name": "TopHub",
+          "site_id": "tophub",
+          "published_at": null
         },
         {
-          "id": "6a162747eb00b000cf09d1fec8c1c0a25ec52477",
-          "title": "一泽开发的 Chat Memo，打通了 18 家主流 AI 平台的对话记录，换个工具也能接着之前的进度干活，还能跨平台检索历史灵感、复盘工作进展。对话自动备份、全局搜索和自由导出永久免费，跨 AI 记忆互通为付费功能。经常切换多个 AI 工具的朋友可以试试！",
-          "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview",
-          "source": "社区更新 · 2026-12-18",
-          "source_name": "WaytoAGI",
-          "site_id": "waytoagi",
-          "published_at": "2026-12-18T18:08:51.907135Z"
-        },
-        {
-          "id": "63316d5a43e208bd9d024a8482b442aab2418025",
-          "title": "为什么明明只问了 AI 一句话，它却要思考半天？为什么模型能读上百万字的资料，却依然会遗漏关键信息？作者从一个面包店客服的例子出发，结合 Anthropic 的工程实践，一步步拆解提示词工程和上下文工程的区别，并深入到大模型的底层原理，解释了为什么信息越多，AI 的注意力反而越容易被分散。想系统学习 Agent 上下文工程的朋友，可以从这篇入门，先弄懂为什么要给 AI 做信息筛选，再去研究具体怎么做。",
-          "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview",
-          "source": "社区更新 · 2026-12-18",
-          "source_name": "WaytoAGI",
-          "site_id": "waytoagi",
-          "published_at": "2026-12-18T18:08:51.907135Z"
+          "id": "70c1c8fea9408c3e66a33b3b82332d3d38ef00c5",
+          "title": "SnailSploit / Claude-雷德 / SnailSploit /      Claude-Red",
+          "url": "https://github.com/SnailSploit/Claude-Red",
+          "source": "github",
+          "source_name": "NewsNow",
+          "site_id": "newsnow",
+          "published_at": "2026-12-20T13:39:28.114000Z"
         }
       ],
-      "item_count": 3,
-      "duplicate_count": 3,
-      "score": 0.5674,
-      "importance": 0.5674,
-      "importance_score": 0.5674,
-      "importance_label": "多源热议",
+      "item_count": 2,
+      "duplicate_count": 2,
+      "score": 0.5458,
+      "importance": 0.5458,
+      "importance_score": 0.5458,
+      "importance_label": "值得关注",
       "importance_breakdown": {
         "editorial": 0.468,
-        "source_tier": 0.54,
+        "source_tier": 0.32,
         "ai_relevance": 0.65,
-        "recency": 0.7121,
-        "story_heat": 0.5
+        "recency": 1.0,
+        "story_heat": 0.25
       },
-      "category": "multi_source",
+      "category": "watch",
       "reasons": [
         "multi_source"
       ],
-      "earliest_at": "2026-12-18T18:08:51.907135Z",
-      "latest_at": "2026-12-18T18:08:51.907135Z",
+      "earliest_at": "2026-12-20T13:39:28.114000Z",
+      "latest_at": "2026-12-20T14:04:29.511576Z",
       "primary_item": {
-        "id": "1a81b9d1e1733a86f8c4d03c24450cfef785084c",
-        "title": "AI一天就能写完代码，为什么一个新功能上线还要等20天？Anthropic在最新实践指南中举了个例子：20 天的开发周期里，有15天都在等待，光等人审代码就占了7天。一起来看看如何让 AI 带来的效率提升，真正转化为产品上线速度。",
-        "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview",
-        "source": "社区更新 · 2026-12-18",
-        "source_name": "WaytoAGI"
+        "id": "d15f3fa07e293d048b3378fa162ea173f37bc504",
+        "title": "SnailSploit / Claude-雷德 / SnailSploit / Claude-Red",
+        "url": "https://github.com/SnailSploit/Claude-Red",
+        "source": "GitHub · Trending Today",
+        "source_name": "TopHub"
       }
     },
     {
-      "story_id": "story_4980d15ecb35",
-      "title": "前员工称，OpenAI 和 Anthropic 将取胜置于安全之上",
-      "url": "https://www.npr.org/2026/12/19/nx-s1-6081685/openai-anthropic-prioritized-winning-over-safety",
-      "primary_url": "https://www.npr.org/2026/12/19/nx-s1-6081685/openai-anthropic-prioritized-winning-over-safety",
-      "source": "www.npr.org",
-      "source_name": "Buzzing",
+      "story_id": "story_774f7412d1a3",
+      "title": "土坯必须死 / Adobe Must Die",
+      "url": "https://www.youtube.com/watch?v=5Xhs11FMI0w",
+      "primary_url": "https://www.youtube.com/watch?v=5Xhs11FMI0w",
+      "source": "Hacker News · 24h最热",
+      "source_name": "Zeli",
       "sources": [
         {
-          "id": "02d35d4282de6749748c29fba799131a89d806e6",
-          "title": "前员工称，OpenAI 和 Anthropic 将取胜置于安全之上",
-          "url": "https://www.npr.org/2026/12/19/nx-s1-6081685/openai-anthropic-prioritized-winning-over-safety",
-          "source": "www.npr.org",
-          "source_name": "Buzzing",
-          "site_id": "buzzing",
-          "published_at": "2026-12-19T16:15:41.154000Z"
+          "id": "f50288b2d1150d485e41a3aae8a46118664c8825",
+          "title": "土坯必须死 / Adobe Must Die",
+          "url": "https://www.youtube.com/watch?v=5Xhs11FMI0w",
+          "source": "Hacker News · 24h最热",
+          "source_name": "Zeli",
+          "site_id": "zeli",
+          "published_at": "2026-12-20T03:12:12Z"
         },
         {
-          "id": "aec92682d6dc9e6e926b93d58e63e2756d83d0f4",
-          "title": "前员工表示 OpenAI 和 Anthropic 优先考虑的是安全而不是安全 / Former employees say OpenAI and Anthropic prioritized winning over safety",
-          "url": "https://www.npr.org/2026/12/19/nx-s1-6081685/openai-anthropic-prioritized-winning-over-safety",
-          "source": "Hacker News",
-          "source_name": "TechURLs",
-          "site_id": "techurls",
-          "published_at": "2026-12-19T13:39:22Z"
+          "id": "fe1358d97711706ebd28772def715f426e176aa7",
+          "title": "每个人都在离开人类Claude不可信[视频] / Everyone Is Leaving Anthropic Claude cannot be trusted [video]",
+          "url": "https://www.youtube.com/watch?v=WBFmvjLVSio",
+          "source": "HN Algolia · AI 24h",
+          "source_name": "Hacker News",
+          "site_id": "hackernews",
+          "published_at": "2026-12-19T18:52:36Z"
         },
         {
-          "id": "b496a2b3001476880a03c486b3476cb590fcae71",
-          "title": "前员工称，OpenAI 和 Anthropic 将胜过对手置于安全之上 - NPR",
-          "url": "https://www.npr.org/2026/12/19/nx-s1-6081685/openai-anthropic-prioritized-winning-over-safety",
-          "source": "www.npr.org",
-          "source_name": "Buzzing",
-          "site_id": "buzzing",
-          "published_at": "2026-12-19T12:47:32.911000Z"
+          "id": "94d2fc2715042236bdeab767f2854df8c7d6b20b",
+          "title": "法学硕士之地的 Linux [视频] / Linux in the Land of LLMs [video]",
+          "url": "https://www.youtube.com/watch?v=YGoV73qx12c",
+          "source": "Hacker News · 24h最热",
+          "source_name": "Zeli",
+          "site_id": "zeli",
+          "published_at": "2026-12-19T16:08:32Z"
         }
       ],
       "source_count": 3,
       "source_names": [
-        "Hacker News",
-        "www.npr.org"
+        "HN Algolia · AI 24h",
+        "Hacker News · 24h最热"
       ],
       "items": [
         {
-          "id": "02d35d4282de6749748c29fba799131a89d806e6",
-          "title": "前员工称，OpenAI 和 Anthropic 将取胜置于安全之上",
-          "url": "https://www.npr.org/2026/12/19/nx-s1-6081685/openai-anthropic-prioritized-winning-over-safety",
-          "source": "www.npr.org",
-          "source_name": "Buzzing",
-          "site_id": "buzzing",
-          "published_at": "2026-12-19T16:15:41.154000Z"
+          "id": "f50288b2d1150d485e41a3aae8a46118664c8825",
+          "title": "土坯必须死 / Adobe Must Die",
+          "url": "https://www.youtube.com/watch?v=5Xhs11FMI0w",
+          "source": "Hacker News · 24h最热",
+          "source_name": "Zeli",
+          "site_id": "zeli",
+          "published_at": "2026-12-20T03:12:12Z"
         },
         {
-          "id": "aec92682d6dc9e6e926b93d58e63e2756d83d0f4",
-          "title": "前员工表示 OpenAI 和 Anthropic 优先考虑的是安全而不是安全 / Former employees say OpenAI and Anthropic prioritized winning over safety",
-          "url": "https://www.npr.org/2026/12/19/nx-s1-6081685/openai-anthropic-prioritized-winning-over-safety",
-          "source": "Hacker News",
-          "source_name": "TechURLs",
-          "site_id": "techurls",
-          "published_at": "2026-12-19T13:39:22Z"
+          "id": "fe1358d97711706ebd28772def715f426e176aa7",
+          "title": "每个人都在离开人类Claude不可信[视频] / Everyone Is Leaving Anthropic Claude cannot be trusted [video]",
+          "url": "https://www.youtube.com/watch?v=WBFmvjLVSio",
+          "source": "HN Algolia · AI 24h",
+          "source_name": "Hacker News",
+          "site_id": "hackernews",
+          "published_at": "2026-12-19T18:52:36Z"
         },
         {
-          "id": "b496a2b3001476880a03c486b3476cb590fcae71",
-          "title": "前员工称，OpenAI 和 Anthropic 将胜过对手置于安全之上 - NPR",
-          "url": "https://www.npr.org/2026/12/19/nx-s1-6081685/openai-anthropic-prioritized-winning-over-safety",
-          "source": "www.npr.org",
-          "source_name": "Buzzing",
-          "site_id": "buzzing",
-          "published_at": "2026-12-19T12:47:32.911000Z"
+          "id": "94d2fc2715042236bdeab767f2854df8c7d6b20b",
+          "title": "法学硕士之地的 Linux [视频] / Linux in the Land of LLMs [video]",
+          "url": "https://www.youtube.com/watch?v=YGoV73qx12c",
+          "source": "Hacker News · 24h最热",
+          "source_name": "Zeli",
+          "site_id": "zeli",
+          "published_at": "2026-12-19T16:08:32Z"
         }
       ],
       "item_count": 3,
       "duplicate_count": 3,
-      "score": 0.5672,
-      "importance": 0.5672,
-      "importance_score": 0.5672,
+      "score": 0.5446,
+      "importance": 0.5446,
+      "importance_score": 0.5446,
       "importance_label": "多源热议",
       "importance_breakdown": {
         "editorial": 0.468,
         "source_tier": 0.32,
         "ai_relevance": 0.65,
-        "recency": 0.98,
+        "recency": 0.8547,
         "story_heat": 0.5
       },
       "category": "multi_source",
       "reasons": [
         "multi_source"
       ],
-      "earliest_at": "2026-12-19T12:47:32.911000Z",
-      "latest_at": "2026-12-19T16:15:41.154000Z",
+      "earliest_at": "2026-12-19T16:08:32Z",
+      "latest_at": "2026-12-20T03:12:12Z",
       "primary_item": {
-        "id": "02d35d4282de6749748c29fba799131a89d806e6",
-        "title": "前员工称，OpenAI 和 Anthropic 将取胜置于安全之上",
-        "url": "https://www.npr.org/2026/12/19/nx-s1-6081685/openai-anthropic-prioritized-winning-over-safety",
-        "source": "www.npr.org",
+        "id": "f50288b2d1150d485e41a3aae8a46118664c8825",
+        "title": "土坯必须死 / Adobe Must Die",
+        "url": "https://www.youtube.com/watch?v=5Xhs11FMI0w",
+        "source": "Hacker News · 24h最热",
+        "source_name": "Zeli"
+      }
+    },
+    {
+      "story_id": "story_6f38c96f1a9d",
+      "title": "随着外界对 OpenAI 未来的疑虑加深，贷款方提出了更苛刻的要求 - Financial Times",
+      "url": "https://www.ft.com/content/ca2618e0-3e14-4aa2-b29b-42dc787a4a4f?syn-25a6b1a6=1",
+      "primary_url": "https://www.ft.com/content/ca2618e0-3e14-4aa2-b29b-42dc787a4a4f?syn-25a6b1a6=1",
+      "source": "www.ft.com",
+      "source_name": "Buzzing",
+      "sources": [
+        {
+          "id": "6da2b5941094a87e68d0d0055285cc861c3249e4",
+          "title": "随着外界对 OpenAI 未来的疑虑加深，贷款方提出了更苛刻的要求 - Financial Times",
+          "url": "https://www.ft.com/content/ca2618e0-3e14-4aa2-b29b-42dc787a4a4f?syn-25a6b1a6=1",
+          "source": "www.ft.com",
+          "source_name": "Buzzing",
+          "site_id": "buzzing",
+          "published_at": "2026-12-20T12:47:42.434000Z"
+        },
+        {
+          "id": "5c76bb334f1fbe5a9c66cee47814860d07a05b74",
+          "title": "随着对其未来的疑虑加剧，OpenAI 面临贷款方更苛刻的要求",
+          "url": "https://www.ft.com/content/ca2618e0-3e14-4aa2-b29b-42dc787a4a4f?syn-25a6b1a6=1",
+          "source": "www.ft.com",
+          "source_name": "Buzzing",
+          "site_id": "buzzing",
+          "published_at": "2026-12-20T11:27:39.786000Z"
+        }
+      ],
+      "source_count": 2,
+      "source_names": [
+        "www.ft.com"
+      ],
+      "items": [
+        {
+          "id": "6da2b5941094a87e68d0d0055285cc861c3249e4",
+          "title": "随着外界对 OpenAI 未来的疑虑加深，贷款方提出了更苛刻的要求 - Financial Times",
+          "url": "https://www.ft.com/content/ca2618e0-3e14-4aa2-b29b-42dc787a4a4f?syn-25a6b1a6=1",
+          "source": "www.ft.com",
+          "source_name": "Buzzing",
+          "site_id": "buzzing",
+          "published_at": "2026-12-20T12:47:42.434000Z"
+        },
+        {
+          "id": "5c76bb334f1fbe5a9c66cee47814860d07a05b74",
+          "title": "随着对其未来的疑虑加剧，OpenAI 面临贷款方更苛刻的要求",
+          "url": "https://www.ft.com/content/ca2618e0-3e14-4aa2-b29b-42dc787a4a4f?syn-25a6b1a6=1",
+          "source": "www.ft.com",
+          "source_name": "Buzzing",
+          "site_id": "buzzing",
+          "published_at": "2026-12-20T11:27:39.786000Z"
+        }
+      ],
+      "item_count": 2,
+      "duplicate_count": 2,
+      "score": 0.5425,
+      "importance": 0.5425,
+      "importance_score": 0.5425,
+      "importance_label": "值得关注",
+      "importance_breakdown": {
+        "editorial": 0.468,
+        "source_tier": 0.32,
+        "ai_relevance": 0.65,
+        "recency": 0.9817,
+        "story_heat": 0.25
+      },
+      "category": "watch",
+      "reasons": [
+        "multi_source"
+      ],
+      "earliest_at": "2026-12-20T11:27:39.786000Z",
+      "latest_at": "2026-12-20T12:47:42.434000Z",
+      "primary_item": {
+        "id": "6da2b5941094a87e68d0d0055285cc861c3249e4",
+        "title": "随着外界对 OpenAI 未来的疑虑加深，贷款方提出了更苛刻的要求 - Financial Times",
+        "url": "https://www.ft.com/content/ca2618e0-3e14-4aa2-b29b-42dc787a4a4f?syn-25a6b1a6=1",
+        "source": "www.ft.com",
+        "source_name": "Buzzing"
+      }
+    },
+    {
+      "story_id": "story_293a93e68933",
+      "title": "阻止 Anthropic 访问你的网站",
+      "url": "https://github.com/LEXUGE/robotic",
+      "primary_url": "https://github.com/LEXUGE/robotic",
+      "source": "github.com",
+      "source_name": "Buzzing",
+      "sources": [
+        {
+          "id": "81faf7dc5a2701fd70fec25abd49f25edeb27066",
+          "title": "阻止 Anthropic 访问你的网站",
+          "url": "https://github.com/LEXUGE/robotic",
+          "source": "github.com",
+          "source_name": "Buzzing",
+          "site_id": "buzzing",
+          "published_at": "2026-12-20T13:19:37.424000Z"
+        },
+        {
+          "id": "56509f5605699de5b6d82048a120e497fd44974e",
+          "title": "阻止来自您网站的 Anthropic 流量 / Block Anthropic traffic from your websites",
+          "url": "https://github.com/LEXUGE/robotic",
+          "source": "Hacker News",
+          "source_name": "TechURLs",
+          "site_id": "techurls",
+          "published_at": "2026-12-20T12:37:23Z"
+        },
+        {
+          "id": "00013746f20d8f65659ddda15d3a6d384a57c8a2",
+          "title": "阻止来自您网站的 Anthropic 流量 / Block Anthropic traffic from your websites",
+          "url": "https://news.ycombinator.com/item?id=50976255",
+          "source": "hackernews",
+          "source_name": "NewsNow",
+          "site_id": "newsnow",
+          "published_at": "2026-12-20T12:37:23Z"
+        }
+      ],
+      "source_count": 3,
+      "source_names": [
+        "Hacker News",
+        "github.com",
+        "hackernews"
+      ],
+      "items": [
+        {
+          "id": "81faf7dc5a2701fd70fec25abd49f25edeb27066",
+          "title": "阻止 Anthropic 访问你的网站",
+          "url": "https://github.com/LEXUGE/robotic",
+          "source": "github.com",
+          "source_name": "Buzzing",
+          "site_id": "buzzing",
+          "published_at": "2026-12-20T13:19:37.424000Z"
+        },
+        {
+          "id": "56509f5605699de5b6d82048a120e497fd44974e",
+          "title": "阻止来自您网站的 Anthropic 流量 / Block Anthropic traffic from your websites",
+          "url": "https://github.com/LEXUGE/robotic",
+          "source": "Hacker News",
+          "source_name": "TechURLs",
+          "site_id": "techurls",
+          "published_at": "2026-12-20T12:37:23Z"
+        },
+        {
+          "id": "00013746f20d8f65659ddda15d3a6d384a57c8a2",
+          "title": "阻止来自您网站的 Anthropic 流量 / Block Anthropic traffic from your websites",
+          "url": "https://news.ycombinator.com/item?id=50976255",
+          "source": "hackernews",
+          "source_name": "NewsNow",
+          "site_id": "newsnow",
+          "published_at": "2026-12-20T12:37:23Z"
+        }
+      ],
+      "item_count": 3,
+      "duplicate_count": 3,
+      "score": 0.5689,
+      "importance": 0.5689,
+      "importance_score": 0.5689,
+      "importance_label": "多源热议",
+      "importance_breakdown": {
+        "editorial": 0.468,
+        "source_tier": 0.32,
+        "ai_relevance": 0.65,
+        "recency": 0.9893,
+        "story_heat": 0.5
+      },
+      "category": "multi_source",
+      "reasons": [
+        "multi_source"
+      ],
+      "earliest_at": "2026-12-20T12:37:23Z",
+      "latest_at": "2026-12-20T13:19:37.424000Z",
+      "primary_item": {
+        "id": "81faf7dc5a2701fd70fec25abd49f25edeb27066",
+        "title": "阻止 Anthropic 访问你的网站",
+        "url": "https://github.com/LEXUGE/robotic",
+        "source": "github.com",
+        "source_name": "Buzzing"
+      }
+    },
+    {
+      "story_id": "story_7bbd39d1de25",
+      "title": "别按 Claude API 的费率付费",
+      "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html",
+      "primary_url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html",
+      "source": "lukasschwab.me",
+      "source_name": "Buzzing",
+      "sources": [
+        {
+          "id": "08df85c93b9e3a1e173bcc3f13844a5498f830f7",
+          "title": "别按 Claude API 的费率付费",
+          "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html",
+          "source": "lukasschwab.me",
+          "source_name": "Buzzing",
+          "site_id": "buzzing",
+          "published_at": "2026-12-19T23:29:05.559000Z"
+        },
+        {
+          "id": "8c1a5980283c7358f78e533d6a1d1f8ef7de443b",
+          "title": "不支付Claude API 费率 / Don't pay Claude API rates",
+          "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html",
+          "source": "Hacker News · 24h最热",
+          "source_name": "Zeli",
+          "site_id": "zeli",
+          "published_at": "2026-12-19T22:47:07Z"
+        },
+        {
+          "id": "cd368f3eb9389a7fe6039a814455eec56a6197c9",
+          "title": "不支付Claude API 费率 / Don't pay Claude API rates",
+          "url": "https://news.ycombinator.com/item?id=50971112",
+          "source": "hackernews",
+          "source_name": "NewsNow",
+          "site_id": "newsnow",
+          "published_at": "2026-12-19T22:47:07Z"
+        }
+      ],
+      "source_count": 3,
+      "source_names": [
+        "Hacker News · 24h最热",
+        "hackernews",
+        "lukasschwab.me"
+      ],
+      "items": [
+        {
+          "id": "08df85c93b9e3a1e173bcc3f13844a5498f830f7",
+          "title": "别按 Claude API 的费率付费",
+          "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html",
+          "source": "lukasschwab.me",
+          "source_name": "Buzzing",
+          "site_id": "buzzing",
+          "published_at": "2026-12-19T23:29:05.559000Z"
+        },
+        {
+          "id": "8c1a5980283c7358f78e533d6a1d1f8ef7de443b",
+          "title": "不支付Claude API 费率 / Don't pay Claude API rates",
+          "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html",
+          "source": "Hacker News · 24h最热",
+          "source_name": "Zeli",
+          "site_id": "zeli",
+          "published_at": "2026-12-19T22:47:07Z"
+        },
+        {
+          "id": "cd368f3eb9389a7fe6039a814455eec56a6197c9",
+          "title": "不支付Claude API 费率 / Don't pay Claude API rates",
+          "url": "https://news.ycombinator.com/item?id=50971112",
+          "source": "hackernews",
+          "source_name": "NewsNow",
+          "site_id": "newsnow",
+          "published_at": "2026-12-19T22:47:07Z"
+        }
+      ],
+      "item_count": 3,
+      "duplicate_count": 3,
+      "score": 0.5366,
+      "importance": 0.5366,
+      "importance_score": 0.5366,
+      "importance_label": "多源热议",
+      "importance_breakdown": {
+        "editorial": 0.468,
+        "source_tier": 0.32,
+        "ai_relevance": 0.65,
+        "recency": 0.81,
+        "story_heat": 0.5
+      },
+      "category": "multi_source",
+      "reasons": [
+        "multi_source"
+      ],
+      "earliest_at": "2026-12-19T22:47:07Z",
+      "latest_at": "2026-12-19T23:29:05.559000Z",
+      "primary_item": {
+        "id": "08df85c93b9e3a1e173bcc3f13844a5498f830f7",
+        "title": "别按 Claude API 的费率付费",
+        "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html",
+        "source": "lukasschwab.me",
+        "source_name": "Buzzing"
+      }
+    },
+    {
+      "story_id": "story_08370e2544ea",
+      "title": "人工智能时代档案还能保持开放吗？ / Can Archives Remain Open in the Age of AI?",
+      "url": "https://publicseminar.org/2026/12/archives-in-the-age-of-ai",
+      "primary_url": "https://publicseminar.org/2026/12/archives-in-the-age-of-ai",
+      "source": "Hacker News",
+      "source_name": "TechURLs",
+      "sources": [
+        {
+          "id": "938c2f5d48a85d7a07823913cb9446aeb68a3251",
+          "title": "人工智能时代档案还能保持开放吗？ / Can Archives Remain Open in the Age of AI?",
+          "url": "https://publicseminar.org/2026/12/archives-in-the-age-of-ai",
+          "source": "Hacker News",
+          "source_name": "TechURLs",
+          "site_id": "techurls",
+          "published_at": "2026-12-20T07:51:46Z"
+        },
+        {
+          "id": "7279d3504d2e0793319cb68287a36b52b3331e88",
+          "title": "人工智能时代档案还能保持开放吗？ / Can Archives Remain Open in the Age of AI?",
+          "url": "https://news.ycombinator.com/item?id=50974465",
+          "source": "hackernews",
+          "source_name": "NewsNow",
+          "site_id": "newsnow",
+          "published_at": "2026-12-20T07:51:46Z"
+        }
+      ],
+      "source_count": 2,
+      "source_names": [
+        "Hacker News",
+        "hackernews"
+      ],
+      "items": [
+        {
+          "id": "938c2f5d48a85d7a07823913cb9446aeb68a3251",
+          "title": "人工智能时代档案还能保持开放吗？ / Can Archives Remain Open in the Age of AI?",
+          "url": "https://publicseminar.org/2026/12/archives-in-the-age-of-ai",
+          "source": "Hacker News",
+          "source_name": "TechURLs",
+          "site_id": "techurls",
+          "published_at": "2026-12-20T07:51:46Z"
+        },
+        {
+          "id": "7279d3504d2e0793319cb68287a36b52b3331e88",
+          "title": "人工智能时代档案还能保持开放吗？ / Can Archives Remain Open in the Age of AI?",
+          "url": "https://news.ycombinator.com/item?id=50974465",
+          "source": "hackernews",
+          "source_name": "NewsNow",
+          "site_id": "newsnow",
+          "published_at": "2026-12-20T07:51:46Z"
+        }
+      ],
+      "item_count": 2,
+      "duplicate_count": 2,
+      "score": 0.5304,
+      "importance": 0.5304,
+      "importance_score": 0.5304,
+      "importance_label": "值得关注",
+      "importance_breakdown": {
+        "editorial": 0.468,
+        "source_tier": 0.32,
+        "ai_relevance": 0.65,
+        "recency": 0.9142,
+        "story_heat": 0.25
+      },
+      "category": "watch",
+      "reasons": [
+        "multi_source"
+      ],
+      "earliest_at": "2026-12-20T07:51:46Z",
+      "latest_at": "2026-12-20T07:51:46Z",
+      "primary_item": {
+        "id": "938c2f5d48a85d7a07823913cb9446aeb68a3251",
+        "title": "人工智能时代档案还能保持开放吗？ / Can Archives Remain Open in the Age of AI?",
+        "url": "https://publicseminar.org/2026/12/archives-in-the-age-of-ai",
+        "source": "Hacker News",
+        "source_name": "TechURLs"
+      }
+    },
+    {
+      "story_id": "story_aafdc45f96b0",
+      "title": "Google DeepMind研究员因AI升级速度加快而辞职：“如果我们不放慢脚步，我不确定我们能否在为时已晚之前察觉到问题” - TechRadar",
+      "url": "https://www.techradar.com/ai-platforms-assistants/were-heading-towards-an-ai-chernobyl-according-to-a-leading-google-deepmind-researcher-who-just-resigned-over-the-unchecked-pace-of-ai-development",
+      "primary_url": "https://www.techradar.com/ai-platforms-assistants/were-heading-towards-an-ai-chernobyl-according-to-a-leading-google-deepmind-researcher-who-just-resigned-over-the-unchecked-pace-of-ai-development",
+      "source": "www.techradar.com",
+      "source_name": "Buzzing",
+      "sources": [
+        {
+          "id": "b50651fbe4147f777756b46efe2bd868bfb60a0a",
+          "title": "Google DeepMind研究员因AI升级速度加快而辞职：“如果我们不放慢脚步，我不确定我们能否在为时已晚之前察觉到问题” - TechRadar",
+          "url": "https://www.techradar.com/ai-platforms-assistants/were-heading-towards-an-ai-chernobyl-according-to-a-leading-google-deepmind-researcher-who-just-resigned-over-the-unchecked-pace-of-ai-development",
+          "source": "www.techradar.com",
+          "source_name": "Buzzing",
+          "site_id": "buzzing",
+          "published_at": "2026-12-20T06:23:35.417000Z"
+        },
+        {
+          "id": "1d383a9a89f4fd93bda90bd1ff8d1d561465349e",
+          "title": "一位谷歌首席研究员表示，我们正在走向“人工智能切尔诺贝利” / We're heading towards an 'AI Chernobyl' says a leading Google researcher",
+          "url": "https://www.techradar.com/ai-platforms-assistants/were-heading-towards-an-ai-chernobyl-according-to-a-leading-google-deepmind-researcher-who-just-resigned-over-the-unchecked-pace-of-ai-development",
+          "source": "TechRadar",
+          "source_name": "TechURLs",
+          "site_id": "techurls",
+          "published_at": "2026-12-19T20:30:00Z"
+        }
+      ],
+      "source_count": 2,
+      "source_names": [
+        "TechRadar",
+        "www.techradar.com"
+      ],
+      "items": [
+        {
+          "id": "b50651fbe4147f777756b46efe2bd868bfb60a0a",
+          "title": "Google DeepMind研究员因AI升级速度加快而辞职：“如果我们不放慢脚步，我不确定我们能否在为时已晚之前察觉到问题” - TechRadar",
+          "url": "https://www.techradar.com/ai-platforms-assistants/were-heading-towards-an-ai-chernobyl-according-to-a-leading-google-deepmind-researcher-who-just-resigned-over-the-unchecked-pace-of-ai-development",
+          "source": "www.techradar.com",
+          "source_name": "Buzzing",
+          "site_id": "buzzing",
+          "published_at": "2026-12-20T06:23:35.417000Z"
+        },
+        {
+          "id": "1d383a9a89f4fd93bda90bd1ff8d1d561465349e",
+          "title": "一位谷歌首席研究员表示，我们正在走向“人工智能切尔诺贝利” / We're heading towards an 'AI Chernobyl' says a leading Google researcher",
+          "url": "https://www.techradar.com/ai-platforms-assistants/were-heading-towards-an-ai-chernobyl-according-to-a-leading-google-deepmind-researcher-who-just-resigned-over-the-unchecked-pace-of-ai-development",
+          "source": "TechRadar",
+          "source_name": "TechURLs",
+          "site_id": "techurls",
+          "published_at": "2026-12-19T20:30:00Z"
+        }
+      ],
+      "item_count": 2,
+      "duplicate_count": 2,
+      "score": 0.5269,
+      "importance": 0.5269,
+      "importance_score": 0.5269,
+      "importance_label": "值得关注",
+      "importance_breakdown": {
+        "editorial": 0.468,
+        "source_tier": 0.32,
+        "ai_relevance": 0.65,
+        "recency": 0.895,
+        "story_heat": 0.25
+      },
+      "category": "watch",
+      "reasons": [
+        "multi_source"
+      ],
+      "earliest_at": "2026-12-19T20:30:00Z",
+      "latest_at": "2026-12-20T06:23:35.417000Z",
+      "primary_item": {
+        "id": "b50651fbe4147f777756b46efe2bd868bfb60a0a",
+        "title": "Google DeepMind研究员因AI升级速度加快而辞职：“如果我们不放慢脚步，我不确定我们能否在为时已晚之前察觉到问题” - TechRadar",
+        "url": "https://www.techradar.com/ai-platforms-assistants/were-heading-towards-an-ai-chernobyl-according-to-a-leading-google-deepmind-researcher-who-just-resigned-over-the-unchecked-pace-of-ai-development",
+        "source": "www.techradar.com",
+        "source_name": "Buzzing"
+      }
+    },
+    {
+      "story_id": "story_63cf05c9cb3f",
+      "title": "最便宜/最快的无审查 DeepSeek v4.1 1214 Flash – 812 token/s",
+      "url": "https://compute.cheap/models/deepseek-v4-1-flash",
+      "primary_url": "https://compute.cheap/models/deepseek-v4-1-flash",
+      "source": "compute.cheap",
+      "source_name": "Buzzing",
+      "sources": [
+        {
+          "id": "20966d9ce1305949ec47cfd5611edd06577e91a2",
+          "title": "最便宜/最快的无审查 DeepSeek v4.1 1214 Flash – 812 token/s",
+          "url": "https://compute.cheap/models/deepseek-v4-1-flash",
+          "source": "compute.cheap",
+          "source_name": "Buzzing",
+          "site_id": "buzzing",
+          "published_at": "2026-12-20T05:03:29.867000Z"
+        },
+        {
+          "id": "52ebd8f4f747caad62bc7b888c7ca625db75f86b",
+          "title": "最便宜/最快的未经审查 DeepSeek v4.1 1214 Flash – 812 令牌/秒 / Cheapest/Fastest Uncensored DeepSeek v4.1 1214 Flash – 812 token/s",
+          "url": "https://compute.cheap/models/deepseek-v4-1-flash",
+          "source": "Hacker News",
+          "source_name": "TechURLs",
+          "site_id": "techurls",
+          "published_at": "2026-12-20T02:44:21Z"
+        }
+      ],
+      "source_count": 2,
+      "source_names": [
+        "Hacker News",
+        "compute.cheap"
+      ],
+      "items": [
+        {
+          "id": "20966d9ce1305949ec47cfd5611edd06577e91a2",
+          "title": "最便宜/最快的无审查 DeepSeek v4.1 1214 Flash – 812 token/s",
+          "url": "https://compute.cheap/models/deepseek-v4-1-flash",
+          "source": "compute.cheap",
+          "source_name": "Buzzing",
+          "site_id": "buzzing",
+          "published_at": "2026-12-20T05:03:29.867000Z"
+        },
+        {
+          "id": "52ebd8f4f747caad62bc7b888c7ca625db75f86b",
+          "title": "最便宜/最快的未经审查 DeepSeek v4.1 1214 Flash – 812 令牌/秒 / Cheapest/Fastest Uncensored DeepSeek v4.1 1214 Flash – 812 token/s",
+          "url": "https://compute.cheap/models/deepseek-v4-1-flash",
+          "source": "Hacker News",
+          "source_name": "TechURLs",
+          "site_id": "techurls",
+          "published_at": "2026-12-20T02:44:21Z"
+        }
+      ],
+      "item_count": 2,
+      "duplicate_count": 2,
+      "score": 0.5238,
+      "importance": 0.5238,
+      "importance_score": 0.5238,
+      "importance_label": "值得关注",
+      "importance_breakdown": {
+        "editorial": 0.468,
+        "source_tier": 0.32,
+        "ai_relevance": 0.65,
+        "recency": 0.8779,
+        "story_heat": 0.25
+      },
+      "category": "watch",
+      "reasons": [
+        "multi_source"
+      ],
+      "earliest_at": "2026-12-20T02:44:21Z",
+      "latest_at": "2026-12-20T05:03:29.867000Z",
+      "primary_item": {
+        "id": "20966d9ce1305949ec47cfd5611edd06577e91a2",
+        "title": "最便宜/最快的无审查 DeepSeek v4.1 1214 Flash – 812 token/s",
+        "url": "https://compute.cheap/models/deepseek-v4-1-flash",
+        "source": "compute.cheap",
         "source_name": "Buzzing"
       }
     },
@@ -553,15 +1066,15 @@
       ],
       "item_count": 3,
       "duplicate_count": 3,
-      "score": 0.5652,
-      "importance": 0.5652,
-      "importance_score": 0.5652,
+      "score": 0.5207,
+      "importance": 0.5207,
+      "importance_score": 0.5207,
       "importance_label": "多源热议",
       "importance_breakdown": {
         "editorial": 0.468,
         "source_tier": 0.32,
         "ai_relevance": 0.65,
-        "recency": 0.9687,
+        "recency": 0.7214,
         "story_heat": 0.5
       },
       "category": "multi_source",
@@ -575,6 +1088,243 @@
         "title": "Anthropic 正在成为对科学自由最大的威胁之一",
         "url": "https://twitter.com/mark_k/status/2134189805395120497",
         "source": "twitter.com",
+        "source_name": "Buzzing"
+      }
+    },
+    {
+      "story_id": "story_51792dbb7157",
+      "title": "Google 发布可减少编码智能体 token 使用量的开源工具",
+      "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
+      "primary_url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
+      "source": "cloud.google.com",
+      "source_name": "Buzzing",
+      "sources": [
+        {
+          "id": "c4c4849ad635044da87da592e80bc6680773b537",
+          "title": "Google 发布可减少编码智能体 token 使用量的开源工具",
+          "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
+          "source": "cloud.google.com",
+          "source_name": "Buzzing",
+          "site_id": "buzzing",
+          "published_at": "2026-12-20T03:11:37.872000Z"
+        },
+        {
+          "id": "190add7a73e6933de27c513820f5c89d8451f786",
+          "title": "Google 发布了一款开源工具，可减少编码代理令牌的使用 / Google releases an open-source tool that reduces coding agent token usage",
+          "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
+          "source": "Hacker News",
+          "source_name": "TechURLs",
+          "site_id": "techurls",
+          "published_at": "2026-12-19T16:58:16Z"
+        }
+      ],
+      "source_count": 2,
+      "source_names": [
+        "Hacker News",
+        "cloud.google.com"
+      ],
+      "items": [
+        {
+          "id": "c4c4849ad635044da87da592e80bc6680773b537",
+          "title": "Google 发布可减少编码智能体 token 使用量的开源工具",
+          "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
+          "source": "cloud.google.com",
+          "source_name": "Buzzing",
+          "site_id": "buzzing",
+          "published_at": "2026-12-20T03:11:37.872000Z"
+        },
+        {
+          "id": "190add7a73e6933de27c513820f5c89d8451f786",
+          "title": "Google 发布了一款开源工具，可减少编码代理令牌的使用 / Google releases an open-source tool that reduces coding agent token usage",
+          "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
+          "source": "Hacker News",
+          "source_name": "TechURLs",
+          "site_id": "techurls",
+          "published_at": "2026-12-19T16:58:16Z"
+        }
+      ],
+      "item_count": 2,
+      "duplicate_count": 2,
+      "score": 0.5196,
+      "importance": 0.5196,
+      "importance_score": 0.5196,
+      "importance_label": "值得关注",
+      "importance_breakdown": {
+        "editorial": 0.468,
+        "source_tier": 0.32,
+        "ai_relevance": 0.65,
+        "recency": 0.8546,
+        "story_heat": 0.25
+      },
+      "category": "watch",
+      "reasons": [
+        "multi_source"
+      ],
+      "earliest_at": "2026-12-19T16:58:16Z",
+      "latest_at": "2026-12-20T03:11:37.872000Z",
+      "primary_item": {
+        "id": "c4c4849ad635044da87da592e80bc6680773b537",
+        "title": "Google 发布可减少编码智能体 token 使用量的开源工具",
+        "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
+        "source": "cloud.google.com",
+        "source_name": "Buzzing"
+      }
+    },
+    {
+      "story_id": "story_f3ebdae91bc0",
+      "title": "他惊人的考试成绩引发了对 AI 作弊的怀疑——随后他被发现死亡",
+      "url": "https://www.bbc.co.uk/news/articles/cwgklldrp8lko?at_medium=RSS&at_campaign=rss",
+      "primary_url": "https://www.bbc.co.uk/news/articles/cwgklldrp8lko?at_medium=RSS&at_campaign=rss",
+      "source": "www.bbc.co.uk",
+      "source_name": "Buzzing",
+      "sources": [
+        {
+          "id": "fa5d2b6e024e9816e3ab80e4714543ab18e1d7d2",
+          "title": "他惊人的考试成绩引发了对 AI 作弊的怀疑——随后他被发现死亡",
+          "url": "https://www.bbc.co.uk/news/articles/cwgklldrp8lko?at_medium=RSS&at_campaign=rss",
+          "source": "www.bbc.co.uk",
+          "source_name": "Buzzing",
+          "site_id": "buzzing",
+          "published_at": "2026-12-19T23:11:42.972000Z"
+        },
+        {
+          "id": "72695276eb35357413736f271af736d32dd5ce68",
+          "title": "他令人震惊的考试成绩引发了人工智能作弊的怀疑 - 然后他被发现死亡 / His stunning exam results sparked suspicions of AI cheating - then he was found dead",
+          "url": "https://www.bbc.co.uk/news/articles/cwgklldrp8lko?at_medium=RSS&at_campaign=rss",
+          "source": "BBC News",
+          "source_name": "TechURLs",
+          "site_id": "techurls",
+          "published_at": "2026-12-19T23:05:29Z"
+        }
+      ],
+      "source_count": 2,
+      "source_names": [
+        "BBC News",
+        "www.bbc.co.uk"
+      ],
+      "items": [
+        {
+          "id": "fa5d2b6e024e9816e3ab80e4714543ab18e1d7d2",
+          "title": "他惊人的考试成绩引发了对 AI 作弊的怀疑——随后他被发现死亡",
+          "url": "https://www.bbc.co.uk/news/articles/cwgklldrp8lko?at_medium=RSS&at_campaign=rss",
+          "source": "www.bbc.co.uk",
+          "source_name": "Buzzing",
+          "site_id": "buzzing",
+          "published_at": "2026-12-19T23:11:42.972000Z"
+        },
+        {
+          "id": "72695276eb35357413736f271af736d32dd5ce68",
+          "title": "他令人震惊的考试成绩引发了人工智能作弊的怀疑 - 然后他被发现死亡 / His stunning exam results sparked suspicions of AI cheating - then he was found dead",
+          "url": "https://www.bbc.co.uk/news/articles/cwgklldrp8lko?at_medium=RSS&at_campaign=rss",
+          "source": "BBC News",
+          "source_name": "TechURLs",
+          "site_id": "techurls",
+          "published_at": "2026-12-19T23:05:29Z"
+        }
+      ],
+      "item_count": 2,
+      "duplicate_count": 2,
+      "score": 0.511,
+      "importance": 0.511,
+      "importance_score": 0.511,
+      "importance_label": "值得关注",
+      "importance_breakdown": {
+        "editorial": 0.468,
+        "source_tier": 0.32,
+        "ai_relevance": 0.65,
+        "recency": 0.8066,
+        "story_heat": 0.25
+      },
+      "category": "watch",
+      "reasons": [
+        "multi_source"
+      ],
+      "earliest_at": "2026-12-19T23:05:29Z",
+      "latest_at": "2026-12-19T23:11:42.972000Z",
+      "primary_item": {
+        "id": "fa5d2b6e024e9816e3ab80e4714543ab18e1d7d2",
+        "title": "他惊人的考试成绩引发了对 AI 作弊的怀疑——随后他被发现死亡",
+        "url": "https://www.bbc.co.uk/news/articles/cwgklldrp8lko?at_medium=RSS&at_campaign=rss",
+        "source": "www.bbc.co.uk",
+        "source_name": "Buzzing"
+      }
+    },
+    {
+      "story_id": "story_e9d17ccd3e18",
+      "title": "取消 Claude，保持 AI 研究开放",
+      "url": "https://dumpclaude.com",
+      "primary_url": "https://dumpclaude.com",
+      "source": "dumpclaude.com",
+      "source_name": "Buzzing",
+      "sources": [
+        {
+          "id": "fc4f4eb772ce2e1c8a873e0ef9a6f2d0fbf95d53",
+          "title": "取消 Claude，保持 AI 研究开放",
+          "url": "https://dumpclaude.com",
+          "source": "dumpclaude.com",
+          "source_name": "Buzzing",
+          "site_id": "buzzing",
+          "published_at": "2026-12-19T22:07:42.752000Z"
+        },
+        {
+          "id": "023c72ff9dff4e7f15b728c099c7e8d81db34e1c",
+          "title": "取消Claude并保持人工智能研究开放 / Cancel Claude and Keep AI Research Open",
+          "url": "https://dumpclaude.com",
+          "source": "Hacker News · 24h最热",
+          "source_name": "Zeli",
+          "site_id": "zeli",
+          "published_at": "2026-12-19T21:29:21Z"
+        }
+      ],
+      "source_count": 2,
+      "source_names": [
+        "Hacker News · 24h最热",
+        "dumpclaude.com"
+      ],
+      "items": [
+        {
+          "id": "fc4f4eb772ce2e1c8a873e0ef9a6f2d0fbf95d53",
+          "title": "取消 Claude，保持 AI 研究开放",
+          "url": "https://dumpclaude.com",
+          "source": "dumpclaude.com",
+          "source_name": "Buzzing",
+          "site_id": "buzzing",
+          "published_at": "2026-12-19T22:07:42.752000Z"
+        },
+        {
+          "id": "023c72ff9dff4e7f15b728c099c7e8d81db34e1c",
+          "title": "取消Claude并保持人工智能研究开放 / Cancel Claude and Keep AI Research Open",
+          "url": "https://dumpclaude.com",
+          "source": "Hacker News · 24h最热",
+          "source_name": "Zeli",
+          "site_id": "zeli",
+          "published_at": "2026-12-19T21:29:21Z"
+        }
+      ],
+      "item_count": 2,
+      "duplicate_count": 2,
+      "score": 0.5088,
+      "importance": 0.5088,
+      "importance_score": 0.5088,
+      "importance_label": "值得关注",
+      "importance_breakdown": {
+        "editorial": 0.468,
+        "source_tier": 0.32,
+        "ai_relevance": 0.65,
+        "recency": 0.7943,
+        "story_heat": 0.25
+      },
+      "category": "watch",
+      "reasons": [
+        "multi_source"
+      ],
+      "earliest_at": "2026-12-19T21:29:21Z",
+      "latest_at": "2026-12-19T22:07:42.752000Z",
+      "primary_item": {
+        "id": "fc4f4eb772ce2e1c8a873e0ef9a6f2d0fbf95d53",
+        "title": "取消 Claude，保持 AI 研究开放",
+        "url": "https://dumpclaude.com",
+        "source": "dumpclaude.com",
         "source_name": "Buzzing"
       }
     },
@@ -632,15 +1382,15 @@
       ],
       "item_count": 2,
       "duplicate_count": 2,
-      "score": 0.5458,
-      "importance": 0.5458,
-      "importance_score": 0.5458,
+      "score": 0.4998,
+      "importance": 0.4998,
+      "importance_score": 0.4998,
       "importance_label": "值得关注",
       "importance_breakdown": {
         "editorial": 0.468,
         "source_tier": 0.32,
         "ai_relevance": 0.65,
-        "recency": 1.0,
+        "recency": 0.7447,
         "story_heat": 0.25
       },
       "category": "watch",
@@ -658,179 +1408,82 @@
       }
     },
     {
-      "story_id": "story_1e81f7a864f1",
-      "title": "扩大我们在人工智能研究方面的保障措施",
-      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
-      "primary_url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
-      "source": "www.anthropic.com",
+      "story_id": "story_a2d178f96f64",
+      "title": "是时候摆脱 Claude 了",
+      "url": "https://twitter.com/ylecun/status/2134295429923676256",
+      "primary_url": "https://twitter.com/ylecun/status/2134295429923676256",
+      "source": "twitter.com",
       "source_name": "Buzzing",
       "sources": [
         {
-          "id": "65006c3151f24b2dee310ea5da76aef24f37b8c2",
-          "title": "扩大我们在人工智能研究方面的保障措施",
-          "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
-          "source": "www.anthropic.com",
+          "id": "b24da8e248be7ea985d2b0080cbbac0f66670daf",
+          "title": "是时候摆脱 Claude 了",
+          "url": "https://twitter.com/ylecun/status/2134295429923676256",
+          "source": "twitter.com",
           "source_name": "Buzzing",
           "site_id": "buzzing",
-          "published_at": "2026-12-19T03:59:32.302000Z"
+          "published_at": "2026-12-19T20:31:45.414000Z"
         },
         {
-          "id": "126f769bb4f2ed7e8a202b7feb8c6e8e96fd66db",
-          "title": "扩大我们在 AI 研究方面的保障措施",
-          "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
-          "source": "www.anthropic.com",
-          "source_name": "Buzzing",
-          "site_id": "buzzing",
-          "published_at": "2026-12-19T02:23:33.594000Z"
-        },
-        {
-          "id": "dd61249d8337a61875a47d6f50a5461d9679a764",
-          "title": "扩大对人工智能研究的保障 / Expanding our safeguards on AI research",
-          "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+          "id": "b43782f878cfae6f54459315b24a8e7bc57509b3",
+          "title": "是时候欢呼了 / It's Time to Declaude",
+          "url": "https://twitter.com/ylecun/status/2134295429923676256",
           "source": "Hacker News · 24h最热",
           "source_name": "Zeli",
           "site_id": "zeli",
-          "published_at": "2026-12-19T01:45:19Z"
-        }
-      ],
-      "source_count": 3,
-      "source_names": [
-        "Hacker News · 24h最热",
-        "www.anthropic.com"
-      ],
-      "items": [
-        {
-          "id": "65006c3151f24b2dee310ea5da76aef24f37b8c2",
-          "title": "扩大我们在人工智能研究方面的保障措施",
-          "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
-          "source": "www.anthropic.com",
-          "source_name": "Buzzing",
-          "site_id": "buzzing",
-          "published_at": "2026-12-19T03:59:32.302000Z"
-        },
-        {
-          "id": "126f769bb4f2ed7e8a202b7feb8c6e8e96fd66db",
-          "title": "扩大我们在 AI 研究方面的保障措施",
-          "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
-          "source": "www.anthropic.com",
-          "source_name": "Buzzing",
-          "site_id": "buzzing",
-          "published_at": "2026-12-19T02:23:33.594000Z"
-        },
-        {
-          "id": "dd61249d8337a61875a47d6f50a5461d9679a764",
-          "title": "扩大对人工智能研究的保障 / Expanding our safeguards on AI research",
-          "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
-          "source": "Hacker News · 24h最热",
-          "source_name": "Zeli",
-          "site_id": "zeli",
-          "published_at": "2026-12-19T01:45:19Z"
-        }
-      ],
-      "item_count": 3,
-      "duplicate_count": 3,
-      "score": 0.5386,
-      "importance": 0.5386,
-      "importance_score": 0.5386,
-      "importance_label": "多源热议",
-      "importance_breakdown": {
-        "editorial": 0.468,
-        "source_tier": 0.32,
-        "ai_relevance": 0.65,
-        "recency": 0.8209,
-        "story_heat": 0.5
-      },
-      "category": "multi_source",
-      "reasons": [
-        "multi_source"
-      ],
-      "earliest_at": "2026-12-19T01:45:19Z",
-      "latest_at": "2026-12-19T03:59:32.302000Z",
-      "primary_item": {
-        "id": "65006c3151f24b2dee310ea5da76aef24f37b8c2",
-        "title": "扩大我们在人工智能研究方面的保障措施",
-        "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
-        "source": "www.anthropic.com",
-        "source_name": "Buzzing"
-      }
-    },
-    {
-      "story_id": "story_57d1c58d1279",
-      "title": "阻止人工智能竞赛的极其简单的方法 / A surprisingly simple way to stop the AI race",
-      "url": "https://www.vox.com/future-perfect/515025/ai-hardwired-pause-chips-compute-nvidia",
-      "primary_url": "https://www.vox.com/future-perfect/515025/ai-hardwired-pause-chips-compute-nvidia",
-      "source": "Recode",
-      "source_name": "TechURLs",
-      "sources": [
-        {
-          "id": "b53e085291246245ae9745c9d51b0f95ec4ac2e1",
-          "title": "阻止人工智能竞赛的极其简单的方法 / A surprisingly simple way to stop the AI race",
-          "url": "https://www.vox.com/future-perfect/515025/ai-hardwired-pause-chips-compute-nvidia",
-          "source": "Recode",
-          "source_name": "TechURLs",
-          "site_id": "techurls",
-          "published_at": "2026-12-19T12:40:00Z"
-        },
-        {
-          "id": "7c4e70b3d6d89f88a0d9bb00744724d147ca1dd4",
-          "title": "一种出人意料地简单的阻止AI竞赛的方法 - Vox",
-          "url": "https://www.vox.com/future-perfect/515025/ai-hardwired-pause-chips-compute-nvidia",
-          "source": "www.vox.com",
-          "source_name": "Buzzing",
-          "site_id": "buzzing",
-          "published_at": "2026-12-19T12:40:00Z"
+          "published_at": "2026-12-19T18:51:14Z"
         }
       ],
       "source_count": 2,
       "source_names": [
-        "Recode",
-        "www.vox.com"
+        "Hacker News · 24h最热",
+        "twitter.com"
       ],
       "items": [
         {
-          "id": "b53e085291246245ae9745c9d51b0f95ec4ac2e1",
-          "title": "阻止人工智能竞赛的极其简单的方法 / A surprisingly simple way to stop the AI race",
-          "url": "https://www.vox.com/future-perfect/515025/ai-hardwired-pause-chips-compute-nvidia",
-          "source": "Recode",
-          "source_name": "TechURLs",
-          "site_id": "techurls",
-          "published_at": "2026-12-19T12:40:00Z"
-        },
-        {
-          "id": "7c4e70b3d6d89f88a0d9bb00744724d147ca1dd4",
-          "title": "一种出人意料地简单的阻止AI竞赛的方法 - Vox",
-          "url": "https://www.vox.com/future-perfect/515025/ai-hardwired-pause-chips-compute-nvidia",
-          "source": "www.vox.com",
+          "id": "b24da8e248be7ea985d2b0080cbbac0f66670daf",
+          "title": "是时候摆脱 Claude 了",
+          "url": "https://twitter.com/ylecun/status/2134295429923676256",
+          "source": "twitter.com",
           "source_name": "Buzzing",
           "site_id": "buzzing",
-          "published_at": "2026-12-19T12:40:00Z"
+          "published_at": "2026-12-19T20:31:45.414000Z"
+        },
+        {
+          "id": "b43782f878cfae6f54459315b24a8e7bc57509b3",
+          "title": "是时候欢呼了 / It's Time to Declaude",
+          "url": "https://twitter.com/ylecun/status/2134295429923676256",
+          "source": "Hacker News · 24h最热",
+          "source_name": "Zeli",
+          "site_id": "zeli",
+          "published_at": "2026-12-19T18:51:14Z"
         }
       ],
       "item_count": 2,
       "duplicate_count": 2,
-      "score": 0.5333,
-      "importance": 0.5333,
-      "importance_score": 0.5333,
+      "score": 0.5055,
+      "importance": 0.5055,
+      "importance_score": 0.5055,
       "importance_label": "值得关注",
       "importance_breakdown": {
         "editorial": 0.468,
         "source_tier": 0.32,
         "ai_relevance": 0.65,
-        "recency": 0.9304,
+        "recency": 0.7762,
         "story_heat": 0.25
       },
       "category": "watch",
       "reasons": [
         "multi_source"
       ],
-      "earliest_at": "2026-12-19T12:40:00Z",
-      "latest_at": "2026-12-19T12:40:00Z",
+      "earliest_at": "2026-12-19T18:51:14Z",
+      "latest_at": "2026-12-19T20:31:45.414000Z",
       "primary_item": {
-        "id": "b53e085291246245ae9745c9d51b0f95ec4ac2e1",
-        "title": "阻止人工智能竞赛的极其简单的方法 / A surprisingly simple way to stop the AI race",
-        "url": "https://www.vox.com/future-perfect/515025/ai-hardwired-pause-chips-compute-nvidia",
-        "source": "Recode",
-        "source_name": "TechURLs"
+        "id": "b24da8e248be7ea985d2b0080cbbac0f66670daf",
+        "title": "是时候摆脱 Claude 了",
+        "url": "https://twitter.com/ylecun/status/2134295429923676256",
+        "source": "twitter.com",
+        "source_name": "Buzzing"
       }
     },
     {
@@ -887,15 +1540,15 @@
       ],
       "item_count": 2,
       "duplicate_count": 2,
-      "score": 0.5458,
-      "importance": 0.5458,
-      "importance_score": 0.5458,
+      "score": 0.4998,
+      "importance": 0.4998,
+      "importance_score": 0.4998,
       "importance_label": "值得关注",
       "importance_breakdown": {
         "editorial": 0.468,
         "source_tier": 0.32,
         "ai_relevance": 0.65,
-        "recency": 1.0,
+        "recency": 0.7447,
         "story_heat": 0.25
       },
       "category": "watch",
@@ -913,398 +1566,159 @@
       }
     },
     {
-      "story_id": "story_0aac0c93d4c4",
-      "title": "Anthropic 已验证的 Rattle 解析器中的三个漏洞",
-      "url": "https://modulovalue.com/blog/bugs-in-a-verified-parser",
-      "primary_url": "https://modulovalue.com/blog/bugs-in-a-verified-parser",
-      "source": "modulovalue.com",
-      "source_name": "Buzzing",
+      "story_id": "story_9fecbf61a961",
+      "title": "低技术 Webring 目录 / Low Tech Webring Directory",
+      "url": "https://emreed.net/LowTech_Directory",
+      "primary_url": "https://emreed.net/LowTech_Directory",
+      "source": "Hacker News · 24h最热",
+      "source_name": "Zeli",
       "sources": [
         {
-          "id": "fbb669cd441c25057be1561c9b3aebe6155367be",
-          "title": "Anthropic 已验证的 Rattle 解析器中的三个漏洞",
-          "url": "https://modulovalue.com/blog/bugs-in-a-verified-parser",
-          "source": "modulovalue.com",
-          "source_name": "Buzzing",
-          "site_id": "buzzing",
-          "published_at": "2026-12-19T00:31:45.590000Z"
-        },
-        {
-          "id": "62b87d052f900c65a3d6f5079c5f36f0d9ef18d8",
-          "title": "Anthropic 验证的 Rattle 解析器中的三个错误 / Three bugs in Anthropic's verified Rattle parser",
-          "url": "https://modulovalue.com/blog/bugs-in-a-verified-parser",
+          "id": "2f7e76b97508423165f3284c8a9514e760107725",
+          "title": "低技术 Webring 目录 / Low Tech Webring Directory",
+          "url": "https://emreed.net/LowTech_Directory",
           "source": "Hacker News · 24h最热",
           "source_name": "Zeli",
           "site_id": "zeli",
-          "published_at": "2026-12-18T23:17:24Z"
+          "published_at": "2026-12-19T16:16:56Z"
+        },
+        {
+          "id": "92f5b3b6bd5a111d3144132bc4f0639b8cb4ebcb",
+          "title": "低技术 Webring 目录 (2025) / Low Tech Webring Directory (2025)",
+          "url": "https://emreed.net/LowTech_Directory",
+          "source": "Hacker News · 24h最热",
+          "source_name": "Zeli",
+          "site_id": "zeli",
+          "published_at": "2026-12-19T16:16:56Z"
         }
       ],
       "source_count": 2,
       "source_names": [
-        "Hacker News · 24h最热",
-        "modulovalue.com"
+        "Hacker News · 24h最热"
       ],
       "items": [
         {
-          "id": "fbb669cd441c25057be1561c9b3aebe6155367be",
-          "title": "Anthropic 已验证的 Rattle 解析器中的三个漏洞",
-          "url": "https://modulovalue.com/blog/bugs-in-a-verified-parser",
-          "source": "modulovalue.com",
-          "source_name": "Buzzing",
-          "site_id": "buzzing",
-          "published_at": "2026-12-19T00:31:45.590000Z"
-        },
-        {
-          "id": "62b87d052f900c65a3d6f5079c5f36f0d9ef18d8",
-          "title": "Anthropic 验证的 Rattle 解析器中的三个错误 / Three bugs in Anthropic's verified Rattle parser",
-          "url": "https://modulovalue.com/blog/bugs-in-a-verified-parser",
+          "id": "2f7e76b97508423165f3284c8a9514e760107725",
+          "title": "低技术 Webring 目录 / Low Tech Webring Directory",
+          "url": "https://emreed.net/LowTech_Directory",
           "source": "Hacker News · 24h最热",
           "source_name": "Zeli",
           "site_id": "zeli",
-          "published_at": "2026-12-18T23:17:24Z"
+          "published_at": "2026-12-19T16:16:56Z"
+        },
+        {
+          "id": "92f5b3b6bd5a111d3144132bc4f0639b8cb4ebcb",
+          "title": "低技术 Webring 目录 (2025) / Low Tech Webring Directory (2025)",
+          "url": "https://emreed.net/LowTech_Directory",
+          "source": "Hacker News · 24h最热",
+          "source_name": "Zeli",
+          "site_id": "zeli",
+          "published_at": "2026-12-19T16:16:56Z"
         }
       ],
       "item_count": 2,
       "duplicate_count": 2,
-      "score": 0.5064,
-      "importance": 0.5064,
-      "importance_score": 0.5064,
+      "score": 0.4972,
+      "importance": 0.4972,
+      "importance_score": 0.4972,
       "importance_label": "值得关注",
       "importance_breakdown": {
         "editorial": 0.468,
         "source_tier": 0.32,
         "ai_relevance": 0.65,
-        "recency": 0.7808,
+        "recency": 0.73,
         "story_heat": 0.25
       },
       "category": "watch",
       "reasons": [
         "multi_source"
       ],
-      "earliest_at": "2026-12-18T23:17:24Z",
-      "latest_at": "2026-12-19T00:31:45.590000Z",
+      "earliest_at": "2026-12-19T16:16:56Z",
+      "latest_at": "2026-12-19T16:16:56Z",
       "primary_item": {
-        "id": "fbb669cd441c25057be1561c9b3aebe6155367be",
-        "title": "Anthropic 已验证的 Rattle 解析器中的三个漏洞",
-        "url": "https://modulovalue.com/blog/bugs-in-a-verified-parser",
-        "source": "modulovalue.com",
-        "source_name": "Buzzing"
+        "id": "2f7e76b97508423165f3284c8a9514e760107725",
+        "title": "低技术 Webring 目录 / Low Tech Webring Directory",
+        "url": "https://emreed.net/LowTech_Directory",
+        "source": "Hacker News · 24h最热",
+        "source_name": "Zeli"
       }
     },
     {
-      "story_id": "story_056f282c45ab",
-      "title": "消费者测试结果令人担忧后，美国大型零售商下架AI聊天机器人玩具",
-      "url": "https://apnews.com/article/toys-artificial-intelligence-chatbots-amazon-walmart-136f07eec327f3bedce3e30873ad2bfc",
-      "primary_url": "https://apnews.com/article/toys-artificial-intelligence-chatbots-amazon-walmart-136f07eec327f3bedce3e30873ad2bfc",
-      "source": "apnews.com",
-      "source_name": "Buzzing",
+      "story_id": "story_8eeea7a52172",
+      "title": "语义版本控制已死 / Semantic Versioning Is Dead",
+      "url": "https://mike.daless.io/posts/2026/12/semantic-versioning-is-dead.html",
+      "primary_url": "https://mike.daless.io/posts/2026/12/semantic-versioning-is-dead.html",
+      "source": "Hacker News · 24h最热",
+      "source_name": "Zeli",
       "sources": [
         {
-          "id": "e946eaaa98f0e15b3e07a69df7c376e0d0610a42",
-          "title": "消费者测试结果令人担忧后，美国大型零售商下架AI聊天机器人玩具",
-          "url": "https://apnews.com/article/toys-artificial-intelligence-chatbots-amazon-walmart-136f07eec327f3bedce3e30873ad2bfc",
-          "source": "apnews.com",
-          "source_name": "Buzzing",
-          "site_id": "buzzing",
-          "published_at": "2026-12-18T23:59:38.631000Z"
-        },
-        {
-          "id": "c068567cc262ab16201307b164e4653ac08b582f",
-          "title": "美国主要零售商在消费者测试出现问题后下架人工智能聊天机器人玩具 / Major US retailers pull AI chatbot toys after troubling consumer tests",
-          "url": "https://apnews.com/article/toys-artificial-intelligence-chatbots-amazon-walmart-136f07eec327f3bedce3e30873ad2bfc",
+          "id": "abb804533c47863128549950c867bbdc8ad17569",
+          "title": "语义版本控制已死 / Semantic Versioning Is Dead",
+          "url": "https://mike.daless.io/posts/2026/12/semantic-versioning-is-dead.html",
           "source": "Hacker News · 24h最热",
           "source_name": "Zeli",
           "site_id": "zeli",
-          "published_at": "2026-12-18T18:16:57Z"
+          "published_at": "2026-12-19T15:53:34Z"
+        },
+        {
+          "id": "d6d2b612ff4848a0e6fd3df68a3279f4b40d79d2",
+          "title": "语义版本控制已死？ / Semantic versioning is dead?",
+          "url": "https://mike.daless.io/posts/2026/12/semantic-versioning-is-dead.html",
+          "source": "Hacker News · 24h最热",
+          "source_name": "Zeli",
+          "site_id": "zeli",
+          "published_at": "2026-12-19T15:53:34Z"
         }
       ],
       "source_count": 2,
       "source_names": [
-        "Hacker News · 24h最热",
-        "apnews.com"
+        "Hacker News · 24h最热"
       ],
       "items": [
         {
-          "id": "e946eaaa98f0e15b3e07a69df7c376e0d0610a42",
-          "title": "消费者测试结果令人担忧后，美国大型零售商下架AI聊天机器人玩具",
-          "url": "https://apnews.com/article/toys-artificial-intelligence-chatbots-amazon-walmart-136f07eec327f3bedce3e30873ad2bfc",
-          "source": "apnews.com",
-          "source_name": "Buzzing",
-          "site_id": "buzzing",
-          "published_at": "2026-12-18T23:59:38.631000Z"
-        },
-        {
-          "id": "c068567cc262ab16201307b164e4653ac08b582f",
-          "title": "美国主要零售商在消费者测试出现问题后下架人工智能聊天机器人玩具 / Major US retailers pull AI chatbot toys after troubling consumer tests",
-          "url": "https://apnews.com/article/toys-artificial-intelligence-chatbots-amazon-walmart-136f07eec327f3bedce3e30873ad2bfc",
+          "id": "abb804533c47863128549950c867bbdc8ad17569",
+          "title": "语义版本控制已死 / Semantic Versioning Is Dead",
+          "url": "https://mike.daless.io/posts/2026/12/semantic-versioning-is-dead.html",
           "source": "Hacker News · 24h最热",
           "source_name": "Zeli",
           "site_id": "zeli",
-          "published_at": "2026-12-18T18:16:57Z"
+          "published_at": "2026-12-19T15:53:34Z"
+        },
+        {
+          "id": "d6d2b612ff4848a0e6fd3df68a3279f4b40d79d2",
+          "title": "语义版本控制已死？ / Semantic versioning is dead?",
+          "url": "https://mike.daless.io/posts/2026/12/semantic-versioning-is-dead.html",
+          "source": "Hacker News · 24h最热",
+          "source_name": "Zeli",
+          "site_id": "zeli",
+          "published_at": "2026-12-19T15:53:34Z"
         }
       ],
       "item_count": 2,
       "duplicate_count": 2,
-      "score": 0.5053,
-      "importance": 0.5053,
-      "importance_score": 0.5053,
+      "score": 0.4965,
+      "importance": 0.4965,
+      "importance_score": 0.4965,
       "importance_label": "值得关注",
       "importance_breakdown": {
         "editorial": 0.468,
         "source_tier": 0.32,
         "ai_relevance": 0.65,
-        "recency": 0.7748,
+        "recency": 0.7259,
         "story_heat": 0.25
       },
       "category": "watch",
       "reasons": [
         "multi_source"
       ],
-      "earliest_at": "2026-12-18T18:16:57Z",
-      "latest_at": "2026-12-18T23:59:38.631000Z",
+      "earliest_at": "2026-12-19T15:53:34Z",
+      "latest_at": "2026-12-19T15:53:34Z",
       "primary_item": {
-        "id": "e946eaaa98f0e15b3e07a69df7c376e0d0610a42",
-        "title": "消费者测试结果令人担忧后，美国大型零售商下架AI聊天机器人玩具",
-        "url": "https://apnews.com/article/toys-artificial-intelligence-chatbots-amazon-walmart-136f07eec327f3bedce3e30873ad2bfc",
-        "source": "apnews.com",
-        "source_name": "Buzzing"
-      }
-    },
-    {
-      "story_id": "story_c0c7f0abf1ca",
-      "title": "缪斯微光 30B / Muse Glimmer 30B",
-      "url": "https://dev.meta.ai/models/muse-glimmer",
-      "primary_url": "https://dev.meta.ai/models/muse-glimmer",
-      "source": "dev.meta.ai",
-      "source_name": "Buzzing",
-      "sources": [
-        {
-          "id": "2cf554a75c7755723b1da6af289c68055005d141",
-          "title": "缪斯微光 30B / Muse Glimmer 30B",
-          "url": "https://dev.meta.ai/models/muse-glimmer",
-          "source": "dev.meta.ai",
-          "source_name": "Buzzing",
-          "site_id": "buzzing",
-          "published_at": "2026-12-18T22:55:27.079000Z"
-        },
-        {
-          "id": "98a596b9e232e271a286712aa50f8e1115e63eaf",
-          "title": "缪斯微光 1.5 / Muse Glimmer 1.5",
-          "url": "https://dev.meta.ai/models/muse-glimmer",
-          "source": "Hacker News · 24h最热",
-          "source_name": "Zeli",
-          "site_id": "zeli",
-          "published_at": "2026-12-18T21:24:54Z"
-        }
-      ],
-      "source_count": 2,
-      "source_names": [
-        "Hacker News · 24h最热",
-        "dev.meta.ai"
-      ],
-      "items": [
-        {
-          "id": "2cf554a75c7755723b1da6af289c68055005d141",
-          "title": "缪斯微光 30B / Muse Glimmer 30B",
-          "url": "https://dev.meta.ai/models/muse-glimmer",
-          "source": "dev.meta.ai",
-          "source_name": "Buzzing",
-          "site_id": "buzzing",
-          "published_at": "2026-12-18T22:55:27.079000Z"
-        },
-        {
-          "id": "98a596b9e232e271a286712aa50f8e1115e63eaf",
-          "title": "缪斯微光 1.5 / Muse Glimmer 1.5",
-          "url": "https://dev.meta.ai/models/muse-glimmer",
-          "source": "Hacker News · 24h最热",
-          "source_name": "Zeli",
-          "site_id": "zeli",
-          "published_at": "2026-12-18T21:24:54Z"
-        }
-      ],
-      "item_count": 2,
-      "duplicate_count": 2,
-      "score": 0.5031,
-      "importance": 0.5031,
-      "importance_score": 0.5031,
-      "importance_label": "值得关注",
-      "importance_breakdown": {
-        "editorial": 0.468,
-        "source_tier": 0.32,
-        "ai_relevance": 0.65,
-        "recency": 0.7629,
-        "story_heat": 0.25
-      },
-      "category": "watch",
-      "reasons": [
-        "multi_source"
-      ],
-      "earliest_at": "2026-12-18T21:24:54Z",
-      "latest_at": "2026-12-18T22:55:27.079000Z",
-      "primary_item": {
-        "id": "2cf554a75c7755723b1da6af289c68055005d141",
-        "title": "缪斯微光 30B / Muse Glimmer 30B",
-        "url": "https://dev.meta.ai/models/muse-glimmer",
-        "source": "dev.meta.ai",
-        "source_name": "Buzzing"
-      }
-    },
-    {
-      "story_id": "story_1d8802d12735",
-      "title": "母亲起诉 Google，称 Gemini 怂恿未成年女儿离家出走",
-      "url": "https://arstechnica.com/tech-policy/2026/12/mom-sues-google-says-gemini-urged-teen-daughter-to-run-away",
-      "primary_url": "https://arstechnica.com/tech-policy/2026/12/mom-sues-google-says-gemini-urged-teen-daughter-to-run-away",
-      "source": "arstechnica.com",
-      "source_name": "Buzzing",
-      "sources": [
-        {
-          "id": "469f19cce7ac6b761cc817cb560df6b4495060bd",
-          "title": "母亲起诉 Google，称 Gemini 怂恿未成年女儿离家出走",
-          "url": "https://arstechnica.com/tech-policy/2026/12/mom-sues-google-says-gemini-urged-teen-daughter-to-run-away",
-          "source": "arstechnica.com",
-          "source_name": "Buzzing",
-          "site_id": "buzzing",
-          "published_at": "2026-12-18T22:07:42.836000Z"
-        },
-        {
-          "id": "60c7b81b08608b5dac939dedd17c97200f1ecdb2",
-          "title": "妈妈起诉谷歌，称Gemini敦促十几岁的女儿逃跑 / Mom sues Google, says Gemini urged teen daughter to run away",
-          "url": "https://arstechnica.com/tech-policy/2026/12/mom-sues-google-says-gemini-urged-teen-daughter-to-run-away",
-          "source": "Ars Technica",
-          "source_name": "TechURLs",
-          "site_id": "techurls",
-          "published_at": "2026-12-18T21:59:31Z"
-        }
-      ],
-      "source_count": 2,
-      "source_names": [
-        "Ars Technica",
-        "arstechnica.com"
-      ],
-      "items": [
-        {
-          "id": "469f19cce7ac6b761cc817cb560df6b4495060bd",
-          "title": "母亲起诉 Google，称 Gemini 怂恿未成年女儿离家出走",
-          "url": "https://arstechnica.com/tech-policy/2026/12/mom-sues-google-says-gemini-urged-teen-daughter-to-run-away",
-          "source": "arstechnica.com",
-          "source_name": "Buzzing",
-          "site_id": "buzzing",
-          "published_at": "2026-12-18T22:07:42.836000Z"
-        },
-        {
-          "id": "60c7b81b08608b5dac939dedd17c97200f1ecdb2",
-          "title": "妈妈起诉谷歌，称Gemini敦促十几岁的女儿逃跑 / Mom sues Google, says Gemini urged teen daughter to run away",
-          "url": "https://arstechnica.com/tech-policy/2026/12/mom-sues-google-says-gemini-urged-teen-daughter-to-run-away",
-          "source": "Ars Technica",
-          "source_name": "TechURLs",
-          "site_id": "techurls",
-          "published_at": "2026-12-18T21:59:31Z"
-        }
-      ],
-      "item_count": 2,
-      "duplicate_count": 2,
-      "score": 0.5016,
-      "importance": 0.5016,
-      "importance_score": 0.5016,
-      "importance_label": "值得关注",
-      "importance_breakdown": {
-        "editorial": 0.468,
-        "source_tier": 0.32,
-        "ai_relevance": 0.65,
-        "recency": 0.7542,
-        "story_heat": 0.25
-      },
-      "category": "watch",
-      "reasons": [
-        "multi_source"
-      ],
-      "earliest_at": "2026-12-18T21:59:31Z",
-      "latest_at": "2026-12-18T22:07:42.836000Z",
-      "primary_item": {
-        "id": "469f19cce7ac6b761cc817cb560df6b4495060bd",
-        "title": "母亲起诉 Google，称 Gemini 怂恿未成年女儿离家出走",
-        "url": "https://arstechnica.com/tech-policy/2026/12/mom-sues-google-says-gemini-urged-teen-daughter-to-run-away",
-        "source": "arstechnica.com",
-        "source_name": "Buzzing"
-      }
-    },
-    {
-      "story_id": "story_aa3cb9c018b7",
-      "title": "Claude Code 正在扼杀《Clean Code》明星",
-      "url": "https://news.ycombinator.com/item?id=50957745",
-      "primary_url": "https://news.ycombinator.com/item?id=50957745",
-      "source": "news.ycombinator.com",
-      "source_name": "Buzzing",
-      "sources": [
-        {
-          "id": "36ef8dfa28b25f9a8834a81cd57ad9e94a780472",
-          "title": "Claude Code 正在扼杀《Clean Code》明星",
-          "url": "https://news.ycombinator.com/item?id=50957745",
-          "source": "news.ycombinator.com",
-          "source_name": "Buzzing",
-          "site_id": "buzzing",
-          "published_at": "2026-12-18T21:51:55.437000Z"
-        },
-        {
-          "id": "6b994bf75ddf792dbdf9c0fca81b79436ea53ee4",
-          "title": "Claude·代码 (Claude Code) 正在杀死清洁代码 (Clean Code) 明星 / Claude Code is killing the Clean Code star",
-          "url": "https://news.ycombinator.com/item?id=50957745",
-          "source": "HN Algolia · AI 24h",
-          "source_name": "Hacker News",
-          "site_id": "hackernews",
-          "published_at": "2026-12-18T21:42:52Z"
-        }
-      ],
-      "source_count": 2,
-      "source_names": [
-        "HN Algolia · AI 24h",
-        "news.ycombinator.com"
-      ],
-      "items": [
-        {
-          "id": "36ef8dfa28b25f9a8834a81cd57ad9e94a780472",
-          "title": "Claude Code 正在扼杀《Clean Code》明星",
-          "url": "https://news.ycombinator.com/item?id=50957745",
-          "source": "news.ycombinator.com",
-          "source_name": "Buzzing",
-          "site_id": "buzzing",
-          "published_at": "2026-12-18T21:51:55.437000Z"
-        },
-        {
-          "id": "6b994bf75ddf792dbdf9c0fca81b79436ea53ee4",
-          "title": "Claude·代码 (Claude Code) 正在杀死清洁代码 (Clean Code) 明星 / Claude Code is killing the Clean Code star",
-          "url": "https://news.ycombinator.com/item?id=50957745",
-          "source": "HN Algolia · AI 24h",
-          "source_name": "Hacker News",
-          "site_id": "hackernews",
-          "published_at": "2026-12-18T21:42:52Z"
-        }
-      ],
-      "item_count": 2,
-      "duplicate_count": 2,
-      "score": 0.501,
-      "importance": 0.501,
-      "importance_score": 0.501,
-      "importance_label": "值得关注",
-      "importance_breakdown": {
-        "editorial": 0.468,
-        "source_tier": 0.32,
-        "ai_relevance": 0.65,
-        "recency": 0.7514,
-        "story_heat": 0.25
-      },
-      "category": "watch",
-      "reasons": [
-        "multi_source"
-      ],
-      "earliest_at": "2026-12-18T21:42:52Z",
-      "latest_at": "2026-12-18T21:51:55.437000Z",
-      "primary_item": {
-        "id": "36ef8dfa28b25f9a8834a81cd57ad9e94a780472",
-        "title": "Claude Code 正在扼杀《Clean Code》明星",
-        "url": "https://news.ycombinator.com/item?id=50957745",
-        "source": "news.ycombinator.com",
-        "source_name": "Buzzing"
+        "id": "abb804533c47863128549950c867bbdc8ad17569",
+        "title": "语义版本控制已死 / Semantic Versioning Is Dead",
+        "url": "https://mike.daless.io/posts/2026/12/semantic-versioning-is-dead.html",
+        "source": "Hacker News · 24h最热",
+        "source_name": "Zeli"
       }
     }
   ]
