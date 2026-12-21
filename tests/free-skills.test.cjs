@@ -8,14 +8,14 @@ const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const page = read('free-skills/index.html');
 const catalog = JSON.parse(page.match(/<script id="catalog" type="application\/json">([\s\S]*?)<\/script>/)[1]);
 
-test('both readers lead to 科研技能 with matching styles and cache versions', () => {
+test('both readers lead to 科研技能（skills） with matching styles and cache versions', () => {
   const desktop = read('index.html'), reader = read('app/index.html');
   const version = page.match(/skills\.css\?v=([\w-]+)/)[1];
   assert.ok(page.includes('skills.js?v=' + version));
   for (const [shell, url] of [[desktop, './free-skills/index.html?'], [reader, '../free-skills/index.html?view=mobile&amp;']]) {
     assert.equal((shell.match(/class="skillsHome"/g) || []).length, 1);
     assert.ok(shell.includes('href="' + url + 'v=' + version + '"'));
-    assert.match(shell, /class="skillsHome"[^<]*<svg\b[^]*?<\/svg>科研技能<\/a>/);
+    assert.match(shell, /class="skillsHome"[^<]*<svg\b[^]*?<\/svg>科研技能（skills）<\/a>/);
   }
   const style = desktop.match(/assets\/resource-nav\.css\?v=[\w-]+/)[0];
   assert.ok(reader.includes(style) && read('app/sw.js').includes(style));
@@ -30,7 +30,7 @@ const section = id => page.split('<section id="' + id + '"')[1].split('</section
 const links = html => Array.from(html.matchAll(/<a [^>]*href="([^"]+)"/g), m => new URL(m[1]));
 test('paid skills only reference public WeChat pages and explain article access', () => {
   const paid = section('paidList');
-  for (const name of ['顶刊 SCI 论文构思与写作','硕博学位论文修改','SCI 大综述','教改项目申报与结题','国自然手册配套技能']) {
+  for (const name of ['顶刊 SCI 论文构思与写作','硕博学位论文修改','SCI 大综述','教改项目申报与结题','国自然手册配套技能','教改论文技能','慢老师中文专利技能']) {
     assert.ok(paid.includes('<h3>' + name + '</h3>'));
   }
   assert.ok(paid.includes('原文含付费内容') && paid.includes('看相关资料'));
@@ -39,6 +39,24 @@ test('paid skills only reference public WeChat pages and explain article access'
     assert.match(url.href, /^https:\/\/mp\.weixin\.qq\.com\/s\/[\w-]+$/);
   }
   assert.equal((paid.match(/class="action"/g) || []).length, (paid.match(/<article /g) || []).length);
+});
+
+test('teaching project, paper and patent entries point to three distinct public WeChat article URLs', () => {
+  const entries = section('paidList').split('<article ').slice(1).map(s => s.split('</article>')[0]);
+  const confirmed = [
+    ['教改项目申报与结题', 'XgadaOQ2fVVc1wExZQnLfg'],
+    ['教改论文技能', '-3j3aRsS1k4NBHqp0AvOng'],
+    ['慢老师中文专利技能', 'qV_eeSjv21WWgGz8r5RYXw']
+  ];
+  for (const [name, slug] of confirmed) {
+    const match = entries.filter(s => s.includes('<h3>' + name + '</h3>'));
+    assert.equal(match.length, 1);
+    assert.deepEqual(links(match[0]).map(u => u.href), ['https://mp.weixin.qq.com/s/' + slug]);
+    assert.doesNotMatch(match[0], /购买|付款|下载|授权率/);
+    assert.ok(!section('openList').includes(name));
+  }
+  assert.doesNotMatch(page, /tempkey=|[?&]token=|\/merchant\//i);
+  assert.ok(entries.find(s => s.includes('慢老师中文专利技能')).includes('原文含付费内容'));
 });
 
 test('open skills distinguish usage from repository stars and only link to source sites', () => {
