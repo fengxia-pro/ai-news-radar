@@ -66,11 +66,13 @@
 
   // The card, search result and detailed view all share one source entry.
   function preview(card) {
-    const {node, kind, name} = card;
+    const {node, kind} = card;
     // A review belongs to the research group without being a project's paired paper.
     const partner = node.dataset.counterpart;
     const counterpart = partner && paid.find(item => item.node.dataset.skill === partner);
-    $("detailTitle").textContent = name;
+    // Keep the optional word break from the card without changing its searchable name.
+    const title = node.querySelector("h3").cloneNode(true);
+    $("detailTitle").replaceChildren(...title.childNodes);
     $("detailKind").textContent = "慢老师的付费技能 · " + kind;
     const info = $("detailInfo");
     const example = node.querySelector(".info details");

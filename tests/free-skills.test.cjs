@@ -30,9 +30,11 @@ const section = id => page.split('<section id="' + id + '"')[1].split('</section
 const links = html => Array.from(html.matchAll(/<a [^>]*href="([^"]+)"/g), m => new URL(m[1]));
 test('paid skills only reference public WeChat pages and explain article access', () => {
   const paid = section('paidList');
-  for (const name of ['顶刊 SCI 论文构思与写作','硕博学位论文修改','顶刊 SCI 大综述','教改项目申报与结题','国自然手册配套技能','教改论文技能','慢老师中文专利技能']) {
-    assert.ok(paid.includes('<h3>' + name + '</h3>'));
-  }
+  const names = [...paid.matchAll(/<h3>(.*?)<\/h3>/g)].map(m => m[1].replace(/<[^>]+>/g, ''));
+  assert.deepEqual(names, [
+    '国自然手册配套技能', '顶刊 SCI 论文构思与写作', '顶刊SCI大综述构思、写作和精修技能',
+    '教改项目申报与结题', '教改论文技能', '硕博学位论文修改', '慢老师中文专利技能'
+  ]);
   assert.ok(paid.includes('原文含付费内容') && paid.includes('看相关资料'));
   assert.doesNotMatch(paid, /[￥¥]|\bdownload\b|files\/|\.(zip|skill)\b/);
   for (const url of links(paid)) {
@@ -139,7 +141,8 @@ test('research review keeps its own source and only the two designated project-p
   const related = Object.fromEntries([...paid.matchAll(/<article data-skill="([^"]+)"[^>]* data-counterpart="([^"]+)"/g)].map(m => m.slice(1)));
   assert.deepEqual(related, {nsfc:'sci', sci:'nsfc', 'edu-project':'edu-paper', 'edu-paper':'edu-project'});
   const review = paid.split('data-skill="review"')[1].split('</article>')[0];
-  assert.ok(review.includes('<h3>顶刊 SCI 大综述</h3>'));
+  assert.ok(review.includes('<h3>顶刊SCI大综述<span class="title-phrase">构思、写作和精修技能</span></h3>'));
+  assert.ok(review.includes('aria-label="看技能介绍，顶刊SCI大综述构思、写作和精修技能，新窗口打开"'));
   assert.deepEqual(links(review).map(url => url.href), ['https://mp.weixin.qq.com/s/ZD7otioWqTj5gCr-FyuABQ']);
   assert.equal((paid.match(/data-task="paper"/g) || []).length, 4);
 });

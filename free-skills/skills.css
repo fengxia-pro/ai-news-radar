@@ -111,6 +111,7 @@ summary:hover { text-decoration:underline; text-underline-offset:4px; }
 .filtered .group-label { display:none; }
 article { border-radius:12px; border:1px solid var(--line); background:var(--surface); padding:var(--inset); box-shadow:0 2px 3px rgb(19 50 46 / .025); min-width:0; }
 article h3 { font-size:1.2rem; letter-spacing:.01em; line-height:1.45; }
+.title-phrase { display:inline-block; max-width:100%; }
 #map article { position:relative; display:flex; flex-direction:column; align-items:start; gap:10px; transition:box-shadow .18s, border-color .18s, transform .18s; padding-block:19px 21px; }
 .task-tag { display:flex; align-items:center; gap:8px; color:var(--tone); font-weight:600; font-size:.875rem; line-height:1.5; }
 .task-tag .mark { width:21px; height:21px; stroke-width:1.75; }
