@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "attempted_at": "2026-12-20T17:51:14Z",
+  "attempted_at": "2026-12-21T14:13:40Z",
   "thresholds": {
     "douban": 8.5,
     "jd": 98
@@ -14,7 +14,7 @@
         "https://book.douban.com/tag/%E5%AD%A6%E6%9C%AF%E5%86%99%E4%BD%9C?type=S"
       ],
       "ok": true,
-      "checked_at": "2026-12-20T17:50:57Z",
+      "checked_at": "2026-12-21T14:13:27Z",
       "books": [
         {
           "id": "douban-10567201",
@@ -75,7 +75,7 @@
         "https://book.douban.com/tag/%E7%A7%91%E7%A0%94?type=S"
       ],
       "ok": true,
-      "checked_at": "2026-12-20T17:51:00Z",
+      "checked_at": "2026-12-21T14:13:30Z",
       "books": [
         {
           "id": "douban-2265256",
@@ -135,8 +135,8 @@
       "sources": [
         "https://book.douban.com/tag/%E7%A0%94%E7%A9%B6%E6%96%B9%E6%B3%95?type=S"
       ],
-      "ok": false,
-      "checked_at": "2026-12-20T14:07:27Z",
+      "ok": true,
+      "checked_at": "2026-12-21T14:13:33Z",
       "books": [
         {
           "id": "douban-26789650",
@@ -197,7 +197,7 @@
         "https://book.douban.com/tag/%E7%BB%9F%E8%AE%A1%E5%AD%A6?type=S"
       ],
       "ok": true,
-      "checked_at": "2026-12-20T17:51:08Z",
+      "checked_at": "2026-12-21T14:13:35Z",
       "books": [
         {
           "id": "douban-20536852",
@@ -224,8 +224,8 @@
           "title": "行为科学统计 · 原书第9版",
           "edition": "[美] Frederick J Gravetter、[美] Larry B. Wallnau · 机械工业出版社 · 2023-1",
           "score": 9.6,
-          "count": 113,
-          "count_display": "113 人评价",
+          "count": 114,
+          "count_display": "114 人评价",
           "url": "https://book.douban.com/subject/36140702/",
           "source": "https://book.douban.com/tag/%E7%BB%9F%E8%AE%A1%E5%AD%A6?type=S"
         },
@@ -257,8 +257,8 @@
       "sources": [
         "https://book.douban.com/tag/%E6%95%99%E5%AD%A6?type=S"
       ],
-      "ok": false,
-      "checked_at": "2026-12-20T14:07:34Z",
+      "ok": true,
+      "checked_at": "2026-12-21T14:13:40Z",
       "books": [
         {
           "id": "douban-30199746",
@@ -310,7 +310,7 @@
         "https://www.jd.com/hotitem/1713f9f950dbea6fb800.html"
       ],
       "ok": true,
-      "checked_at": "2026-12-20T17:51:02Z",
+      "checked_at": "2026-12-21T14:13:30Z",
       "books": [
         {
           "id": "jd-12403870",
@@ -378,7 +378,7 @@
         "https://www.jd.com/hotitem/1713dacdda53eab72ae4.html"
       ],
       "ok": true,
-      "checked_at": "2026-12-20T17:51:08Z",
+      "checked_at": "2026-12-21T14:13:36Z",
       "books": [
         {
           "id": "jd-12747626",
@@ -388,17 +388,6 @@
           "count_display": "50,000+ 条评论",
           "score": 99.0,
           "url": "https://item.jd.com/12747626.html",
-          "source": "https://yp.jd.com/1713dacdda53eab72ae4.html",
-          "count_source": "https://www.jd.com/hotitem/1713dacdda53eab72ae4.html"
-        },
-        {
-          "id": "jd-13376661",
-          "title": "Python统计分析基础及实践 比SPSS更简单比R语言更好学 案例丰富赠送全部源代码 利用python进行数据分析入门书数据处理大数据时代机器学习深度学习基础技能workbuddy",
-          "edition": "京东商品编号 13376661",
-          "count": 20000,
-          "count_display": "20,000+ 条评论",
-          "score": 99.0,
-          "url": "https://item.jd.com/13376661.html",
           "source": "https://yp.jd.com/1713dacdda53eab72ae4.html",
           "count_source": "https://www.jd.com/hotitem/1713dacdda53eab72ae4.html"
         },
@@ -423,6 +412,18 @@
           "url": "https://item.jd.com/14204910.html",
           "source": "https://yp.jd.com/1713dacdda53eab72ae4.html",
           "count_source": "https://www.jd.com/hotitem/1713dacdda53eab72ae4.html"
+        },
+        {
+          "id": "jd-14506337",
+          "title": "GraphPad Prism统计分析与科技绘图",
+          "edition": "京东商品编号 14506337",
+          "count": 20000,
+          "count_display": "20,000+ 条评论",
+          "score": 99.0,
+          "url": "https://item.jd.com/14506337.html",
+          "source": "https://yp.jd.com/1713dacdda53eab72ae4.html",
+          "count_source": "https://www.jd.com/hotitem/1713dacdda53eab72ae4.html",
+          "added_at": "2026-12-21T14:13:36Z"
         }
       ]
     }
