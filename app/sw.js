@@ -1,7 +1,7 @@
 importScripts("./reader-cache.js?v=reader-20261218b");
 const name=RadarCache.cacheName;
 const root = new URL("./",self.location);
-const shared=['../assets/resource-nav.css?v=resources-20261219c','../assets/images/manslow-wechat-258.jpg','../assets/wechat-header.css?v=follow-20261219b','../assets/wechat-header.js?v=follow-20261219a',
+const shared=['../assets/resource-nav.css?v=skills-20261221a','../assets/images/manslow-wechat-258.jpg','../assets/wechat-header.css?v=follow-20261219b','../assets/wechat-header.js?v=follow-20261219a',
  '../assets/funding-browser.js?v=search-20261219a','../assets/funding-browser.css?v=search-20261219a',"./reader-cache.js?v=reader-20261218b","./bookmarks.js?v=reader-20261218c","../assets/reader-utils.js?v=reader-20261218b",
  '../assets/related-search.js?v=search-20261219a','../assets/related-search.css?v=search-20261219a',
 '../assets/bestblogs.js?v=weekly-20261217','../assets/bestblogs.css?v=weekly-20261217',
