@@ -108,3 +108,35 @@ test('every free download has instructions, a local package and a unique filenam
   const present = fs.existsSync(files) ? fs.readdirSync(files) : [];
   assert.deepEqual(present.sort(), catalog.map(item => item.file).sort());
 });
+
+test('the research library names both tracks, pairs each project with its paper, and keeps specialist work separate', () => {
+  const paid = section('paidList');
+  assert.equal(page.match(/<h1 id="title">(.*?)<\/h1>/)[1].replace(/<[^>]+>/g, ''), '科研技能库（实时更新）');
+  const entries = [...paid.matchAll(/<article data-skill="([^"]+)" data-task="([^"]+)"/g)];
+  assert.equal(new Set(entries.map(m => m[1])).size, entries.length);
+  assert.equal(entries.length, (paid.match(/<article\b/g) || []).length);
+  for (const [, id, task] of entries) assert.ok(['project', 'paper', 'patent'].includes(task), id);
+  for (const [track, project, paper] of [['research', 'nsfc', 'sci'], ['teaching', 'edu-project', 'edu-paper']]) {
+    const pair = paid.split('data-track="' + track + '"')[1].split('<div class="track')[0];
+    assert.deepEqual([...pair.matchAll(/<article data-skill="([^"]+)" data-task="([^"]+)"/g)].map(m => m.slice(1)),
+      [[project, 'project'], [paper, 'paper']]);
+  }
+  const specialist = paid.split('class="track specialties"')[1];
+  for (const [id, type] of [['review','paper'],['thesis','paper'],['patent','patent']]) {
+    assert.ok(specialist.includes('data-skill="' + id + '" data-task="' + type + '"'));
+  }
+  for (const hash of ['paid','projects','papers','patents','free','open','github','clawhub']) {
+    assert.ok(page.includes('href="#' + hash + '"'));
+  }
+  assert.equal((paid.match(/class="pitch"/g) || []).length, entries.length);
+  assert.match(page, /<dialog id="skillDetail" aria-labelledby="detailTitle">/);
+  assert.ok(page.includes('付费阅读文章不代表已获得技能'));
+});
+
+test('the decorative library picture is local and has a reserved aspect ratio', () => {
+  const art = page.match(/<img class="art" src="([a-z0-9.-]+)" width="(\d+)" height="(\d+)"[^>]*alt="">/);
+  assert.ok(art && !art[1].includes('..'));
+  assert.ok(fs.statSync(path.join(root, 'free-skills', art[1])).size > 0);
+  assert.ok(Number(art[2]) > Number(art[3]) && Number(art[3]) > 0);
+  assert.doesNotMatch(page, /<(?:script|img|link)\b[^>]+(?:src|href)="https?:/);
+});
