@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "attempted_at": "2026-12-21T14:13:40Z",
+  "attempted_at": "2026-12-21T21:45:22Z",
   "thresholds": {
     "douban": 8.5,
     "jd": 98
@@ -14,7 +14,7 @@
         "https://book.douban.com/tag/%E5%AD%A6%E6%9C%AF%E5%86%99%E4%BD%9C?type=S"
       ],
       "ok": true,
-      "checked_at": "2026-12-21T14:13:27Z",
+      "checked_at": "2026-12-21T21:45:11Z",
       "books": [
         {
           "id": "douban-10567201",
@@ -75,7 +75,7 @@
         "https://book.douban.com/tag/%E7%A7%91%E7%A0%94?type=S"
       ],
       "ok": true,
-      "checked_at": "2026-12-21T14:13:30Z",
+      "checked_at": "2026-12-21T21:45:14Z",
       "books": [
         {
           "id": "douban-2265256",
@@ -136,7 +136,7 @@
         "https://book.douban.com/tag/%E7%A0%94%E7%A9%B6%E6%96%B9%E6%B3%95?type=S"
       ],
       "ok": true,
-      "checked_at": "2026-12-21T14:13:33Z",
+      "checked_at": "2026-12-21T21:45:17Z",
       "books": [
         {
           "id": "douban-26789650",
@@ -197,7 +197,7 @@
         "https://book.douban.com/tag/%E7%BB%9F%E8%AE%A1%E5%AD%A6?type=S"
       ],
       "ok": true,
-      "checked_at": "2026-12-21T14:13:35Z",
+      "checked_at": "2026-12-21T21:45:19Z",
       "books": [
         {
           "id": "douban-20536852",
@@ -244,8 +244,8 @@
           "title": "概率论与数理统计",
           "edition": "陈希孺 · 中国科学技术大学出版社 · 2009-2",
           "score": 9.4,
-          "count": 1300,
-          "count_display": "1,300 人评价",
+          "count": 1301,
+          "count_display": "1,301 人评价",
           "url": "https://book.douban.com/subject/2201479/",
           "source": "https://book.douban.com/tag/%E7%BB%9F%E8%AE%A1%E5%AD%A6?type=S"
         }
@@ -258,7 +258,7 @@
         "https://book.douban.com/tag/%E6%95%99%E5%AD%A6?type=S"
       ],
       "ok": true,
-      "checked_at": "2026-12-21T14:13:40Z",
+      "checked_at": "2026-12-21T21:45:22Z",
       "books": [
         {
           "id": "douban-30199746",
@@ -310,7 +310,7 @@
         "https://www.jd.com/hotitem/1713f9f950dbea6fb800.html"
       ],
       "ok": true,
-      "checked_at": "2026-12-21T14:13:30Z",
+      "checked_at": "2026-12-21T21:45:15Z",
       "books": [
         {
           "id": "jd-12403870",
@@ -378,7 +378,7 @@
         "https://www.jd.com/hotitem/1713dacdda53eab72ae4.html"
       ],
       "ok": true,
-      "checked_at": "2026-12-21T14:13:36Z",
+      "checked_at": "2026-12-21T21:45:21Z",
       "books": [
         {
           "id": "jd-12747626",
@@ -388,17 +388,6 @@
           "count_display": "50,000+ 条评论",
           "score": 99.0,
           "url": "https://item.jd.com/12747626.html",
-          "source": "https://yp.jd.com/1713dacdda53eab72ae4.html",
-          "count_source": "https://www.jd.com/hotitem/1713dacdda53eab72ae4.html"
-        },
-        {
-          "id": "jd-13870550",
-          "title": "R速成：统计分析和科研数据分析快速上手(博文视点出品)",
-          "edition": "京东商品编号 13870550",
-          "count": 20000,
-          "count_display": "20,000+ 条评论",
-          "score": 99.0,
-          "url": "https://item.jd.com/13870550.html",
           "source": "https://yp.jd.com/1713dacdda53eab72ae4.html",
           "count_source": "https://www.jd.com/hotitem/1713dacdda53eab72ae4.html"
         },
@@ -424,6 +413,18 @@
           "source": "https://yp.jd.com/1713dacdda53eab72ae4.html",
           "count_source": "https://www.jd.com/hotitem/1713dacdda53eab72ae4.html",
           "added_at": "2026-12-21T14:13:36Z"
+        },
+        {
+          "id": "jd-14572958",
+          "title": "基础统计学（第14版）（双色）统计学是人工智能 大数据 数据分析 因果推断 机器学习 贝叶斯方法 鲁棒统计等领域的重要基础 国际版教材 连续美国25年排名前列（博文视点出品）",
+          "edition": "京东商品编号 14572958",
+          "count": 10000,
+          "count_display": "10,000+ 条评论",
+          "score": 99.0,
+          "url": "https://item.jd.com/14572958.html",
+          "source": "https://yp.jd.com/1713dacdda53eab72ae4.html",
+          "count_source": "https://www.jd.com/hotitem/1713dacdda53eab72ae4.html",
+          "added_at": "2026-12-21T21:45:21Z"
         }
       ]
     }
