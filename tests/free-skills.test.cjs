@@ -8,14 +8,68 @@ const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const page = read('free-skills/index.html');
 const catalog = JSON.parse(page.match(/<script id="catalog" type="application\/json">([\s\S]*?)<\/script>/)[1]);
 
-test('desktop and reader link to the same free skills page and share the navigation stylesheet', () => {
+test('both readers lead to 科研技能 with matching styles and cache versions', () => {
   const desktop = read('index.html'), reader = read('app/index.html');
-  assert.match(desktop, /href="\.\/free-skills\/index\.html"/);
-  assert.match(reader, /href="\.\.\/free-skills\/index\.html\?view=mobile"/);
+  const version = page.match(/skills\.css\?v=([\w-]+)/)[1];
+  assert.ok(page.includes('skills.js?v=' + version));
+  for (const [shell, url] of [[desktop, './free-skills/index.html?'], [reader, '../free-skills/index.html?view=mobile&amp;']]) {
+    assert.equal((shell.match(/class="skillsHome"/g) || []).length, 1);
+    assert.ok(shell.includes('href="' + url + 'v=' + version + '"'));
+    assert.match(shell, /class="skillsHome"[^<]*<svg\b[^]*?<\/svg>科研技能<\/a>/);
+  }
   const style = desktop.match(/assets\/resource-nav\.css\?v=[\w-]+/)[0];
   assert.ok(reader.includes(style) && read('app/sw.js').includes(style));
-  assert.doesNotMatch(page, /<form\b|<input\b|\sdownload\b/);
+  assert.doesNotMatch(page, /<form\b|<input[^>]*type="file"|\sdownload\b/);
   assert.match(page, /id="downloads"[^>]*hidden/);
+  assert.match(page, /<input id="query" type="search"/);
+  assert.match(page, /<script id="catalog" type="application\/json">/);
+  assert.doesNotMatch(read('free-skills/skills.js'), /\bfetch\(|\.innerHTML|localStorage|sendBeacon/);
+});
+
+const section = id => page.split('<section id="' + id + '"')[1].split('</section>')[0];
+const links = html => Array.from(html.matchAll(/<a [^>]*href="([^"]+)"/g), m => new URL(m[1]));
+test('paid skills only reference public WeChat pages and explain article access', () => {
+  const paid = section('paidList');
+  for (const name of ['顶刊 SCI 论文构思与写作','硕博学位论文修改','SCI 大综述','教改项目申报与结题','国自然手册配套技能']) {
+    assert.ok(paid.includes('<h3>' + name + '</h3>'));
+  }
+  assert.ok(paid.includes('原文含付费内容') && paid.includes('看相关资料'));
+  assert.doesNotMatch(paid, /[￥¥]|\bdownload\b|files\/|\.(zip|skill)\b/);
+  for (const url of links(paid)) {
+    assert.match(url.href, /^https:\/\/mp\.weixin\.qq\.com\/s\/[\w-]+$/);
+  }
+  assert.equal((paid.match(/class="action"/g) || []).length, (paid.match(/<article /g) || []).length);
+});
+
+test('open skills distinguish usage from repository stars and only link to source sites', () => {
+  const open = section('openList');
+  assert.ok(open.includes('公开评分样本不足'));
+  for (const url of links(open)) {
+    assert.equal(url.protocol, 'https:');
+    assert.ok(['github.com', 'clawhub.ai', 'www.skills.sh'].includes(url.host));
+  }
+  const entries = [...open.matchAll(/<article data-platform="(\w+)"[^>]*>([\s\S]*?)<\/article>/g)];
+  assert.ok(entries.some(([,type]) => type === 'github') && entries.some(([,type]) => type === 'clawhub'));
+  for (const [,type,body] of entries) {
+    assert.match(body, /<h3>[^<]+<\/h3>/);
+    assert.match(body, /<details>[\s\S]*<small>[^<]+<\/small>/);
+    assert.match(body, /<span>MIT(?:-0)?<\/span>/);
+    assert.doesNotMatch(body, /[★☆]|\bdownload\b|files\/|\.(zip|skill)\b/);
+    if (type === 'github') {
+      assert.match(body, /单项安装约[\s\S]*仓库收藏/);
+      assert.match(body, /https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/tree\/[0-9a-f]{40}\//);
+      assert.match(body, /https:\/\/www\.skills\.sh\//);
+      assert.doesNotMatch(body, /单项下载/);
+    } else {
+      assert.equal(type, 'clawhub');
+      assert.match(body, /单项下载[\s\S]*单项收藏/);
+      assert.match(body, /https:\/\/clawhub\.ai\/[\w.-]+\/skills\//);
+      assert.doesNotMatch(body, /仓库收藏/);
+    }
+  }
+  for (const link of page.matchAll(/<a [^>]*href="https:\/\/[^>]*>/g)) {
+    assert.ok(link[0].includes('target="_blank" rel="noopener noreferrer"'));
+  }
 });
 
 test('every free download has instructions, a local package and a unique filename', () => {

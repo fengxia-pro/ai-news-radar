@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
-  <title>慢老师的免费技能 · AI+科研雷达</title>
-  <meta name="description" content="慢老师分享的 AI 科研技能下载专栏。查看技能用途、适用工具和使用方法。">
+  <title>科研技能库 · AI+科研雷达</title>
+  <meta name="description" content="浏览慢老师的付费与免费科研技能，以及 GitHub 和 ClawHub 开源精选。按任务查找技能、使用举例和获取方式。">
   <link rel="icon" href="../assets/icons/favicon-32.png" type="image/png">
   <link rel="stylesheet" href="../assets/theme.css?v=journal-20261216">
-  <link rel="stylesheet" href="skills.css?v=20261221a">
-  <script defer src="skills.js?v=20261221a"></script>
+  <link rel="stylesheet" href="skills.css?v=20261221b">
+  <script defer src="skills.js?v=20261221b"></script>
 </head>
 <body>
   <header>
@@ -24,15 +24,188 @@
   <main>
     <section class="intro" aria-labelledby="title">
       <div>
-        <h1 id="title">慢老师的免费技能</h1>
-        <p id="status">首批技能尚未上传</p>
-        <p id="guide">慢老师会在这里分享可免费下载的 AI 科研技能，附上每份技能的用途、适用工具和使用说明。</p>
+        <h1 id="title">科研技能库</h1>
+        <p>按科研任务找 AI 技能，从基金申请到论文答辩。</p>
+        <div id="searchBox" role="search" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input id="query" type="search" autocomplete="off" aria-label="搜索全部技能" placeholder="搜技能，如国自然、综述、Excel">
+          <button type="button" id="clear" hidden>清空</button>
+        </div>
       </div>
       <img class="folder" src="folder.svg" width="360" height="242" alt="">
     </section>
+    <div id="filters" hidden>
+      <nav class="sources" aria-label="技能来源">
+        <a id="mine" href="#paid">慢老师的技能 <span data-count="mine"></span></a>
+        <a id="external" href="#open">开源精选 <span data-count="open"></span></a>
+      </nav>
+      <div class="toolbar">
+        <nav id="prices" aria-label="获取方式">
+          <a href="#paid">付费技能 <span data-count="paid"></span></a>
+          <a href="#free">免费技能 <span data-count="free"></span></a>
+        </nav>
+        <nav id="platforms" aria-label="开源平台" hidden>
+          <a href="#open">全部 <span data-count="open"></span></a>
+          <a href="#github">GitHub <span data-count="github"></span></a>
+          <a href="#clawhub">ClawHub <span data-count="clawhub"></span></a>
+        </nav>
+        <span id="counter" role="status" aria-atomic="true"></span>
+      </div>
+    </div>
+    <noscript><p>开启 JavaScript 后可以搜索、筛选和查看免费下载列表。</p></noscript>
+    <section id="paidList" aria-label="慢老师的付费技能">
+      <h2 class="fallback">慢老师的付费技能</h2>
+      <details class="guide access">
+        <summary>如何获取付费技能？<span>查看公众号说明</span></summary>
+        <div>
+          <img width="124" height="124" loading="lazy" src="../assets/images/manslow-wechat-258.jpg" alt="慢教授的科研江湖公众号二维码">
+          <p>用微信搜索或扫码关注<strong>慢教授的科研江湖</strong>，按技能名查找最新的获取说明。购买前请核对版本、费用和交付方式。<br>这里的链接通往公众号文章。付费阅读文章和获取技能是两件事，具体以作者说明为准。</p>
+        </div>
+      </details>
+      <div class="rows">
+        <article data-keywords="写作手册 初稿 结果与讨论 实验 论证 文章 投稿">
+          <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4H5v16h14v-8M9 15l1-4L19 2l3 3-9 9zM16 5l3 3M8 8h3"/></svg>
+          <div class="info">
+            <h3>顶刊 SCI 论文构思与写作</h3>
+            <p>从一组实验结果里提炼论文主线，分清哪些结论有数据支持，哪些还需要补证据。</p>
+            <div class="meta"><span>写作手册配套</span><time datetime="2026-11-05">2026-11-05 发文</time></div>
+            <details><summary>使用举例</summary><p>三张图里，哪一张最能支持论文的核心结论？另外两张图各排除了什么解释？</p><a href="https://mp.weixin.qq.com/s/OLsdBnQ_BwGkBUFeRO-Cpg" target="_blank" rel="noopener noreferrer">查看写作手册配套技能说明</a></details>
+          </div>
+          <a class="action" href="https://mp.weixin.qq.com/s/agS6OD06DtzWeKiTHG9s0A" target="_blank" rel="noopener noreferrer" aria-label="看技能介绍，顶刊 SCI 论文构思与写作，新窗口打开">看技能介绍</a>
+        </article>
+        <article data-keywords="综述写作 文献阅读 综述论文 研究进展 review">
+          <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14M5 9l4 1m6 0 4-1M5 13l4 1m6 0 4-1"/></svg>
+          <div class="info">
+            <h3>SCI 大综述</h3>
+            <p>把文献按研究问题归类。遇到结论相反的论文，先找实验条件和比较方法的差异。</p>
+            <div class="meta"><span>文献综述</span><time datetime="2026-08-17">2026-08-17 发文</time></div>
+            <details><summary>使用举例</summary><p>两篇论文对同一种催化剂的评价相反。比较电流密度、电解液和归一化方法后，还能直接比较吗？</p></details>
+          </div>
+          <a class="action" href="https://mp.weixin.qq.com/s/ZD7otioWqTj5gCr-FyuABQ" target="_blank" rel="noopener noreferrer" aria-label="看技能介绍，SCI 大综述，新窗口打开">看技能介绍</a>
+        </article>
+        <article data-keywords="国家自然科学基金 基金申报 国自然申请书 基金本子 科学问题 基金申请书 立项依据 项目申报 NSFC">
+          <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 1-7-7M16 12a4 4 0 1 1-4-4m0 4 6-6m-1 1V4l4-2-1 3 3 1-4 2z"/></svg>
+          <div class="info">
+            <h3>国自然手册配套技能</h3>
+            <p>写申请书时，逐项核对立项依据、科学问题和研究内容能否相互支撑。</p>
+            <div class="meta"><span>基金申请</span><time datetime="2026-09-29">2026-09-29 发文</time><strong>资料汇总，含付费阅读链接</strong></div>
+            <details><summary>使用举例</summary><p>如果删去第二项研究内容，哪个科学问题就无法回答？如果都能回答，这一项为什么要保留？</p></details>
+          </div>
+          <a class="action" href="https://mp.weixin.qq.com/s/Dm_RMMNwFr3fvoCG6njj0g" target="_blank" rel="noopener noreferrer" aria-label="看相关资料，国自然手册配套技能，新窗口打开">看相关资料</a>
+        </article>
+        <article data-keywords="大论文 博士 硕士 论文章节 硕士论文 博士论文 毕业论文 学位论文 初稿 润色 论文修改">
+          <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11v6q6 4 12 0v-6m4-2v8"/></svg>
+          <div class="info">
+            <h3>硕博学位论文修改</h3>
+            <p>逐章检查研究问题、图表和小结，找出章节之间的断点，以及前后不一致的术语和单位。</p>
+            <div class="meta"><span>学位论文</span><time datetime="2026-07-25">2026-07-25 发文</time><strong>原文含付费内容</strong></div>
+            <details><summary>使用举例</summary><p>第三章说性能提高了，图中比较的是哪组数据？结论里的数字和单位与原图一致吗？</p></details>
+          </div>
+          <a class="action" href="https://mp.weixin.qq.com/s/d5JUCR6p5lll6Zc6Vxklvg" target="_blank" rel="noopener noreferrer" aria-label="看原文试读，硕博学位论文修改，新窗口打开">看原文试读</a>
+        </article>
+        <article data-keywords="教学改革 教改手册 项目申报书 教学创新 结题报告 教学成果">
+          <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H3zM12 17v4m-5 0h10M7 12l4-4 3 3 3-3"/></svg>
+          <div class="info">
+            <h3>教改项目申报与结题</h3>
+            <p>从课堂里反复出现的问题入手，把改革措施、实施步骤和结题时需要的证据逐一对上。</p>
+            <div class="meta"><span>教学改革</span><time datetime="2026-07-15">2026-07-15 发文</time></div>
+            <details><summary>使用举例</summary><p>学生会套公式却不会解释实验结果。课程改了以后，用什么作业或评分记录证明他们真的学会了？</p></details>
+          </div>
+          <a class="action" href="https://mp.weixin.qq.com/s/XgadaOQ2fVVc1wExZQnLfg" target="_blank" rel="noopener noreferrer" aria-label="看技能介绍，教改项目申报与结题，新窗口打开">看技能介绍</a>
+        </article>
+      </div>
+    </section>
     <script id="catalog" type="application/json">[]</script>
-    <section id="downloads" aria-label="技能下载" hidden></section>
-    <nav aria-labelledby="read">
+    <section id="freeList" aria-label="慢老师的免费技能" hidden>
+      <div id="downloads" class="rows" hidden></div>
+      <div id="emptyFree" class="empty" hidden>
+        <h2>慢老师的首批免费技能还未上传</h2>
+        <p>上传后，每项技能都会附上适用工具、使用说明和下载文件。</p>
+        <a href="#open">先看看开源精选</a>
+      </div>
+    </section>
+    <section id="openList" aria-label="开源精选">
+      <h2 class="fallback">开源精选</h2>
+      <details class="guide">
+        <summary>怎么选的？<span>数据核对于 2026 年 12 月 21 日</span></summary>
+        <p>ClawHub 收录单项下载超过 5 万次、收藏超过 100 次的科研常用工具。GitHub 按科研用途挑选，单项安装量来自 <a href="https://www.skills.sh/docs/faq" target="_blank" rel="noopener noreferrer">skills.sh</a>，仓库收藏数涵盖整个项目。</p>
+        <p>下载、安装和收藏反映使用热度。公开评分样本不足，暂不按好评率排名。不同平台统计方式不同，数字不宜直接比较。</p>
+        <p>本站只链接原作者页面，已查看对应版本的文件，未安装试用。使用前请核对许可、工具兼容性和联网权限。建议用公开材料或副本试用，所用 AI 服务可能另行收费。</p>
+      </details>
+      <div class="rows">
+        <article data-platform="github" data-keywords="Obsidian Markdown obsidianmd GitHub skills.sh">
+          <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4a3 3 0 1 1-6 0 3 3 0 0 1 6 0m12 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0M9 19a3 3 0 1 1-6 0 3 3 0 0 1 6 0M9 5l6 5m0 3-6 5M6 7v9"/></svg>
+          <div class="info">
+            <h3>Obsidian 文献笔记</h3>
+            <p>整理阅读笔记时，把论文、研究问题和方法连起来，回看一条结论就能找到它的出处。</p>
+            <div class="meta stats"><a href="https://www.skills.sh/obsidianmd/obsidian-skills/obsidian-markdown" target="_blank" rel="noopener noreferrer" aria-label="单项安装约 10.7 万 次，Obsidian Markdown，新窗口打开">单项安装约 10.7 万 次</a><span>仓库收藏 59,455</span><span>MIT</span></div>
+            <details><summary>使用举例与注意事项</summary>
+              <p>把同一催化体系的三篇文献连到一张笔记里，分别标出实验条件、主要发现和原文页码。</p><p>先在笔记库副本里试用，检查双向链接和外部图片。</p>
+              <small>Obsidian Markdown · obsidianmd · 提交 43d0e1fa</small>
+            </details>
+          </div>
+          <a class="action" href="https://github.com/obsidianmd/obsidian-skills/tree/43d0e1faa2c671b07264cfd5e2406d6f5745eba5/plugins/obsidian/skills/obsidian-markdown" target="_blank" rel="noopener noreferrer" aria-label="看 GitHub 源码，Obsidian 文献笔记，新窗口打开">看 GitHub 源码</a>
+        </article>
+        <article data-platform="github" data-keywords="Scientific Critical Thinking K-Dense-AI GitHub skills.sh">
+          <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0m-2 6 5 5M7 10l2 2 5-5"/></svg>
+          <div class="info">
+            <h3>科研论文证据审读</h3>
+            <p>读论文或审稿时，检查对照组、样本独立性和因果推断，判断作者的结论能走多远。</p>
+            <div class="meta stats"><a href="https://www.skills.sh/k-dense-ai/scientific-agent-skills/scientific-critical-thinking" target="_blank" rel="noopener noreferrer" aria-label="单项安装约 3,000 次，Scientific Critical Thinking，新窗口打开">单项安装约 3,000 次</a><span>仓库收藏 61,132</span><span>MIT</span></div>
+            <details><summary>使用举例与注意事项</summary>
+              <p>同一支电极连续测三次，能算三个独立样本吗？还要看哪些实验记录才能判断？</p><p>可先用公开论文做文字分析。配套绘图可能调用外部服务，请勿提交未公开的数据或审稿材料。</p>
+              <small>Scientific Critical Thinking · K-Dense-AI · v1.5</small>
+            </details>
+          </div>
+          <a class="action" href="https://github.com/K-Dense-AI/scientific-agent-skills/tree/157fc7be3a4b6784821be0b58fa19d69b26990e0/skills/scientific-critical-thinking" target="_blank" rel="noopener noreferrer" aria-label="看 GitHub 源码，科研论文证据审读，新窗口打开">看 GitHub 源码</a>
+        </article>
+        <article data-platform="clawhub" data-keywords="Word / DOCX ivangdavila ClawHub OpenClaw">
+          <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l5 5v15H5zM14 2v6h6M8 12l1.5 6 2.5-5 2.5 5 1.5-6"/></svg>
+          <div class="info">
+            <h3>Word 论文排版与修订</h3>
+            <p>按论文模板调整标题、图表编号和分节，检查修订记录与交叉引用是否保留。</p>
+            <div class="meta stats"><span>单项下载 98,886 次</span><span>单项收藏 355</span><span>MIT-0</span></div>
+            <details><summary>使用举例与注意事项</summary>
+              <p>调整第二章标题后，检查目录、图号和正文中的交叉引用有没有跟着变。</p><p>在文档副本上操作，最后用 Word 打开检查分页和修订记录。</p>
+              <small>Word / DOCX · ivangdavila · v1.0.2</small>
+            </details>
+          </div>
+          <a class="action" href="https://clawhub.ai/ivangdavila/skills/word-docx" target="_blank" rel="noopener noreferrer" aria-label="在 ClawHub 查看，Word 论文排版与修订，新窗口打开">在 ClawHub 查看</a>
+        </article>
+        <article data-platform="clawhub" data-keywords="Excel / XLSX ivangdavila ClawHub OpenClaw">
+          <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 9h18M3 14h18M9 9v11m6-11v11"/></svg>
+          <div class="info">
+            <h3>Excel 实验数据表</h3>
+            <p>整理样品编号、日期和公式，减少编号前面的零丢失、计算范围错位等问题。</p>
+            <div class="meta stats"><span>单项下载 86,240 次</span><span>单项收藏 299</span><span>MIT-0</span></div>
+            <details><summary>使用举例与注意事项</summary>
+              <p>把样品编号 001 到 010 保留为文本，并检查每组平均值公式是否包含了正确的单元格。</p><p>保留原始数据，在副本上操作。用 Excel 重新计算并抽查公式结果。</p>
+              <small>Excel / XLSX · ivangdavila · v1.0.2</small>
+            </details>
+          </div>
+          <a class="action" href="https://clawhub.ai/ivangdavila/skills/excel-xlsx" target="_blank" rel="noopener noreferrer" aria-label="在 ClawHub 查看，Excel 实验数据表，新窗口打开">在 ClawHub 查看</a>
+        </article>
+        <article data-platform="clawhub" data-keywords="PowerPoint / PPTX ivangdavila ClawHub OpenClaw">
+          <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h20M4 3v13h16V3M12 16v5m-4 0h8M8 12v-2m4 2V7m4 5V9"/></svg>
+          <div class="info">
+            <h3>PowerPoint 答辩演示</h3>
+            <p>沿用学校的幻灯片模板，整理答辩图表、页面布局和讲者备注。</p>
+            <div class="meta stats"><span>单项下载 59,151 次</span><span>单项收藏 146</span><span>MIT-0</span></div>
+            <details><summary>使用举例与注意事项</summary>
+              <p>把这一页拆成研究问题和关键证据两页。图例要能读清，补充解释放进讲者备注。</p><p>使用模板副本，放映前逐页核对中文字体、图例和备注。</p>
+              <small>PowerPoint / PPTX · ivangdavila · v1.0.1</small>
+            </details>
+          </div>
+          <a class="action" href="https://clawhub.ai/ivangdavila/skills/powerpoint-pptx" target="_blank" rel="noopener noreferrer" aria-label="在 ClawHub 查看，PowerPoint 答辩演示，新窗口打开">在 ClawHub 查看</a>
+        </article>
+      </div>
+    </section>
+    <div class="empty" id="noResults" hidden>
+      <h2>没有找到匹配的技能</h2>
+      <p>试试更短的关键词，或查看其他分类。</p>
+      <button type="button" id="reset">清空搜索</button>
+    </div>
+    <nav class="read" aria-labelledby="read">
       <h2 id="read">继续阅读</h2>
       <div class="links">
         <a href="../index.html#research_ai" data-radar>
