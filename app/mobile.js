@@ -85,10 +85,10 @@ const relatedFeeds=new Map();
 let compactResults=false;
 const relatedSearch=globalThis.RadarRelated?.create({
  journals:{
-  path:"../journals/index.html?view=mobile&v=journals-20261221a",
+  path:"../journals/index.html?view=mobile&v=journals-20261221b",
   async load(){
    // The independent journal shelf lives outside the offline reader's data allowlist.
-   const response=await fetch("../journals/articles.json?v=journals-20261221a",{cache:"no-cache",signal:AbortSignal.timeout?.(10000)});
+   const response=await fetch("../journals/articles.json?v=journals-20261221b",{cache:"no-cache",signal:AbortSignal.timeout?.(10000)});
    if(!response.ok)throw Error("Journal selection unavailable");
    const data=await response.json();
    if(!Array.isArray(data?.items))throw Error("Invalid journal selection");

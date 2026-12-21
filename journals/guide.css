@@ -41,7 +41,63 @@ article { background:white; border:1px solid var(--line); border-radius:14px; pa
 .byline { font-size:14px; line-height:1.5; color:var(--muted); font-variant-numeric:tabular-nums }
 .byline b { font:italic bold 23px Georgia,serif; color:var(--green) }
 .byline span { color:var(--green); font-weight:650; line-height:1.6; background:#e9f4ef; border-radius:4px; padding:1px 9px }
-.byline time { margin-left:auto }
+.byline small { margin-left:auto; font-size:inherit }
+[data-type="更正"] .byline span { color:#883f31; background:#fcf0ec }
+.limited { color:var(--muted); font-size:15px; padding:6px 0 20px; flex:1 }
+#issues { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin:0 0 16px }
+.issue-link { display:flex; align-items:center; justify-content:space-between; gap:6px 10px; flex-wrap:wrap;
+  color:var(--pine); border-block:1px solid #ccdad2; padding:9px 4px; font-size:15px; font-variant-numeric:tabular-nums }
+.issue-link b { font:italic 700 21px Georgia,serif }
+.issue-link strong { font-weight:600; color:var(--green); white-space:nowrap }
+.issue-link .when { color:var(--muted); font-size:14px }
+.issue-link:hover { text-decoration:none; border-color:var(--green); background:#e8f1eb }
+.scope { display:flex; align-items:center; gap:15px }
+#field { font:500 15px var(--sans); min-height:42px; padding:0 10px; min-width:135px; border:1px solid #a0b4ae;
+  color:var(--pine); background:white; border-radius:8px; cursor:pointer }
+#stamp:empty { display:none }
+#scope-note { font-size:inherit }
+#scope-note[open] { flex-basis:100%; padding:0 12px 10px; background:#eef2ee; border-radius:8px }
+#scope-note summary { font-size:inherit; line-height:36px }
+#mode { font-size:inherit; min-height:36px; padding:0 11px }
+.compact .brief,.compact aside { display:none }
+.compact h2 { font-size:19px; margin:7px 0 12px; flex:1 }
+.compact .card { padding-block:12px 8px }
+.compact .bottom { padding-top:4px }
+.compact .read { font-size:14px; min-height:38px; background:transparent; color:var(--green); padding-inline:3px }
+.compact .read:hover { text-decoration:underline }
+.compact .limited { padding:0 0 8px }
+@media(max-width:1050px) {
+  .filters button { padding-inline:12px }
+  .scope { gap:9px }
+  #field { min-width:122px }
+}
+@media(max-width:959px) {
+  .bar { gap:8px }
+  .filters,.scope { width:100% }
+  .filters button { flex:1; padding-inline:1px }
+  #issues { gap:14px }
+  .issue-link { display:grid; grid-template-columns:1fr auto; gap:3px 6px; padding-block:7px }
+  .issue-link strong { text-align:right }
+}
+@media(max-width:580px) {
+  #issues { gap:10px; margin-bottom:10px }
+  .issue-link { font-size:13px; grid-template-columns:1fr auto; padding-inline:2px }
+  .issue-link b { font-size:19px }
+  .issue-link strong { grid-row:1; grid-column:2 }
+  .issue-link span { grid-column:1/-1 }
+  .issue-link .when { font-size:13px; line-height:1.35 }
+  .scope { gap:6px }
+  #field { min-width:107px; min-height:40px; padding-inline:4px }
+  .filters button { font-size:14px; white-space:nowrap }
+  #mode { padding-inline:7px }
+}
+@media(max-width:380px) {
+  .byline small { font-size:12px }
+  .filters button,#field { font-size:13px }
+  #field { min-width:96px }
+  .issue-link { gap:3px; font-size:12px }
+  .issue-link b { font-size:18px }
+}
 [data-type="社论"] .byline span { color:#805718; background:#f9f1df }
 [data-type="评论"] .byline span { color:#625379; background:#f1eef8 }
 [data-type="新闻"] .byline span { color:#365e80; background:#edf3f9 }
@@ -111,7 +167,7 @@ footer a { padding:8px }
   .bottom { gap:3px }
 }
 @media(max-width:345px) {
-  .byline time { font-size:12px }
+  .byline small { font-size:11px }
   summary { font-size:12px }
   .read { gap:6px; padding-inline:7px }
   .read::after { width:8px; height:8px }

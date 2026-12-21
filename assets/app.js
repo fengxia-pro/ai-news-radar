@@ -73,7 +73,7 @@ const stickySummaryTextEl = document.getElementById("stickySummaryText");
 const searchInputEl = document.getElementById("searchInput");
 let relatedJump=false,projectQuery;
 const relatedSearch=globalThis.RadarRelated?.create({
-  journals: {path:"./journals/?v=journals-20261221a", load:()=>RadarPractice.fetchData("./journals/articles.json?v=journals-20261221a")},
+  journals: {path:"./journals/?v=journals-20261221b", load:()=>RadarPractice.fetchData("./journals/articles.json?v=journals-20261221b")},
   async load(key,retry){
     if(retry&&failedSections.has(key)){
       sectionLoads.delete(key);failedSections.delete(key);settledSections.delete(key);
@@ -902,7 +902,7 @@ function renderSectionTabs() {
     branches.append(awards);
     const journals = document.createElement("a");
     journals.className = "section-tab journalsHome";
-    journals.href = "./journals/?v=journals-20261221a";
+    journals.href = "./journals/?v=journals-20261221b";
     journals.textContent = "Nature · Science 正刊选读";
     branches.append(journals);
     sectionTabsEl.setAttribute("aria-label","选题与政策来源");

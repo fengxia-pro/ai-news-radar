@@ -6,13 +6,14 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <title>Nature · Science 正刊选读 | AI+科研雷达</title>
-  <meta name="description" content="用一段中文读懂 Nature 和 Science 正刊的论文、新闻、社论与评论，按期刊和类型选读，直达原文。">
+  <meta name="description" content="按学科、类型或期刊阅读 Nature 和 Science 正刊各自最新一期的目录与中文导读，直达原文。">
   <link rel="canonical" href="https://ai.manslow.com/journals/">
   <link rel="icon" href="../assets/icons/favicon-32.png">
-  <link rel="stylesheet" href="guide.css?v=journals-20261221a">
+  <link rel="stylesheet" href="guide.css?v=journals-20261221b">
   <script src="../assets/reader-utils.js?v=reader-20261218b" defer></script>
   <script src="../app/bookmarks.js?v=reader-20261218c" defer></script>
-  <script src="guide.js?v=journals-20261221a" defer></script>
+  <script src="../assets/related-search.js?v=journals-20261221b" defer></script>
+  <script src="guide.js?v=journals-20261221b" defer></script>
 </head>
 <body>
 <main>
@@ -24,6 +25,7 @@
     <h1>Nature <i>·</i> Science <span>正刊选读</span></h1>
     <input id="query" aria-label="搜索正刊选读" type="search" placeholder="搜索主题、作者或原题" autocomplete="off">
   </div>
+  <div id="issues" aria-label="本期官方目录"></div>
   <div class="bar">
 <div class="filters" role="group" aria-label="按文章类型筛选">
 <button type="button" aria-pressed="true" data-kind="">全部</button>
@@ -31,23 +33,34 @@
 <button type="button" aria-pressed="false" data-kind="新闻">新闻</button>
 <button type="button" aria-pressed="false" data-kind="社论">社论</button>
 <button type="button" aria-pressed="false" data-kind="评论">评论</button>
+<button type="button" aria-pressed="false" data-kind="其他">其他</button>
+<button type="button" aria-pressed="false" data-kind="更正">更正</button>
 </div>
+<div class="scope">
+<select id="field" aria-label="按学科筛选"><option value="">全部学科</option></select>
 <div class="filters j" role="group" aria-label="按期刊筛选">
 <button type="button" aria-pressed="true" data-kind="">两刊</button>
 <button type="button" aria-pressed="false" data-kind="Nature">Nature</button>
 <button type="button" aria-pressed="false" data-kind="Science">Science</button>
 </div>
 </div>
+  </div>
   <div class="line">
+    <details id="scope-note">
+      <summary>最新一期收录说明</summary>
+      <div id="coverage"></div>
+      <p>只收两刊各自的最新一期。论文可能提前在线发表，归期以正式目录为准。来信、书评等归入“其他”，撤稿与编辑说明归入“更正”。</p>
+    </details>
     <span id="stamp"></span>
     <button id="reset" type="button" hidden>查看全部文章</button>
     <span id="count" role="status"></span>
+    <button type="button" id="mode" aria-pressed="false">精简浏览</button>
   </div>
   <p id="notice" role="alert"></p>
   <noscript>请启用浏览器的 JavaScript 以读取选文。</noscript>
-  <section id="list" aria-label="按发表日期排列的文章" aria-busy="true"></section>
+  <section id="list" aria-label="两刊本期文章" aria-busy="true"></section>
   <footer>
-    <p>“适合谁读”是本站的阅读建议。日期优先采用在线发表日，缺少在线日期时采用刊期。</p>
+    <p>“适合谁读”是本站的阅读建议。展开卡片可核对原题、发表日期和导读依据。</p>
     <p>点击原文会打开期刊页面。阅读全文可能需要登录或订阅。</p>
     <a href="#top">返回顶部</a>
   </footer>

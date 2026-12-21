@@ -8,6 +8,39 @@
     research_ai:["practice","archive"],grant_books:["shelf","books"]};
   const titles=x=>x.question||x.title_zh||x.title||x.short;
   const includes=(list,q)=>list.join(" ").toLowerCase().includes(q.toLowerCase());
+  const reviewWindow=36*60*60*1000, journalTTL=10*60*1000;
+  const issueDirectories={
+    Nature:({volume,issue})=>"https://www.nature.com/nature/volumes/"+volume+"/issues/"+issue,
+    Science:({volume,issue})=>"https://www.science.org/toc/science/"+volume+"/"+issue
+  };
+  function calendarDate(value){
+    return typeof value==="string" && /^\d{4}-\d{2}-\d{2}$/.test(value) &&
+      Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0,10)===value;
+  }
+  function checkedTime(value){
+    if(typeof value!=="string" || !calendarDate(value.slice(0,10)) ||
+       !/^.{10}T(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z|[+-](?:0\d|1[0-4]):[0-5]\d)$/.test(value))return NaN;
+    return Date.parse(value);
+  }
+  // A print issue can contain much earlier online publications. Its directory,
+  // not the article's first publication date, determines membership.
+  function currentIssues(data,now=Date.now()){
+    const issues={},accepted=new Set();
+    if(!Number.isFinite(now)||!Array.isArray(data?.items))return {issues,items:[]};
+    for(const [name,directory] of Object.entries(issueDirectories)){
+      const issue=data.issues?.[name];
+      if(!issue || ![issue.volume,issue.issue].every(n=>typeof n==="string"&&/^[1-9]\d*$/.test(n)) ||
+         issue.url!==directory(issue) || !calendarDate(issue.date) ||
+         !Number.isSafeInteger(issue.count) || issue.count<1)continue;
+      const age=now-checkedTime(issue.checked_at);
+      if(!Number.isFinite(age)||age>reviewWindow||age< -10*60*1000)continue;
+      const rows=data.items.filter(x=>x?.journal===name&&x.volume===issue.volume&&x.issue===issue.issue);
+      if(rows.length!==issue.count || !rows.every(x=>calendarDate(x.published_date)))continue;
+      issues[name]=issue;
+      for(const row of rows)accepted.add(row);
+    }
+    return {issues,items:data.items.filter(x=>accepted.has(x))};
+  }
   // A title match wins over a passing mention. Show different sections before more facets.
   function ranked(rows,q){
     const seen=new Set(),first=[],remaining=[];
@@ -18,7 +51,7 @@
     }
     return [...first,...remaining];
   }
-  function groups(section,data,q){
+  function groups(section,data,q,now=Date.now()){
     const result=[];
     const add=(rows,facet="",sub="",units="篇")=>{
       if(!rows?.length)return;
@@ -26,7 +59,9 @@
         count:rows.length,title:titles(rows.find(x=>includes([titles(x)],q))||rows[0])});
     };
     if(section==="journals"){
-      const rows=data.journals.items.filter(x=>includes([x.title,x.title_zh,x.summary,x.journal,x.type,x.author,x.doi,x.reader_note],q));
+      const {items,issues}=currentIssues(data.journals,now);
+      const rows=items.filter(x=>includes([x.title,x.title_zh,x.summary,x.journal,x.type,x.author,x.doi,x.reader_note,
+        x.field,x.topic,x.pages,x.volume,x.issue,x.article_type,x.published_date,issues[x.journal].date],q));
       // The destination reproduces the public results without transmitting the search term.
       add(rows,rows.map(x=>x.id).join(","));
     }else if(section==="craft"){
@@ -69,7 +104,26 @@
     const box=document.getElementById("relatedSearch");
     if(!box||!document.getElementById("projectHub"))return null;
     const standard=box.parentNode, next=box.nextSibling, projects=document.getElementById("projectHub");
-    let serial=0,timer,previous="",folded=false,journalData;
+    let serial=0,timer,previous="",folded=false,journalData,journalUntil=0;
+    function loadJournals(retry){
+      const now=Date.now();
+      if(!retry&&journalData&&now<journalUntil)return journalData;
+      journalUntil=now+journalTTL;
+      const request=Promise.resolve().then(journals.load).then(data=>{
+        if(journalData===request){
+          // Never let the search memo outlive an otherwise eligible issue.
+          for(const issue of Object.values(currentIssues(data,now).issues)){
+            journalUntil=Math.min(journalUntil,checkedTime(issue.checked_at)+reviewWindow+1);
+          }
+        }
+        return data;
+      }).catch(error=>{
+        if(journalData===request){journalData=null;journalUntil=0}
+        throw error;
+      });
+      journalData=request;
+      return request;
+    }
     const remembered=new Map();
     function remember(key,q){
       if(q)remembered.set(key,q);else remembered.delete(key);
@@ -82,7 +136,7 @@
       const q=text.trim();
       if(!q||active==="saved"){stop();return}
       const key=JSON.stringify([active,q]);
-      if(previous===key&&!retry)return;
+      if(previous===key&&!retry&&(!journals||!journalData||Date.now()<journalUntil))return;
       stop();
       const ticket=serial;
       previous=key;folded=compact;
@@ -150,13 +204,7 @@
         for(const section of sections){
           const keys=section==="journals"?["journals"]:parts[section];
           const promises=keys.map(k=>{
-            if(k==="journals"){
-              if(retry||!journalData)journalData=Promise.resolve().then(journals.load).catch(error=>{
-                journalData=null;
-                throw error;
-              });
-              return journalData;
-            }
+            if(k==="journals")return loadJournals(retry);
             if(!requests.has(k))requests.set(k,Promise.resolve().then(()=>load(k,retry)));
             return requests.get(k);
           });
@@ -179,7 +227,7 @@
     }
     return {run,stop,remember,recall:key=>remembered.get(key)||""};
   }
-  const api={groups,ranked,create};
+  const api={currentIssues,groups,ranked,create};
   if(typeof module!=="undefined"&&module.exports)module.exports=api;
   else root.RadarRelated=api;
 })(globalThis);
