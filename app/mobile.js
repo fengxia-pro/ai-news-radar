@@ -40,10 +40,35 @@ function showOfflineTime(response,v,rows){
 const routes=['hot','research_ai','grant_policy','model_scores','slow_professor','github_projects','saved','grant_books','craft','projects'];
 const startTab=routes.indexOf('projects');
 let tab=startTab,limit=15,version=0,items=[],filtered=[],saved=[],promptEvent;
-try{
- const rows=JSON.parse(localStorage.getItem('radarSaved')||'[]');
- if(Array.isArray(rows))saved=rows.filter(x=>x&&typeof x==="object"&&(x.title||x.title_zh||x.issue));
-}catch{}
+// The reader may return from another section via the back/forward cache.
+// Always read current storage, not a potentially superseded storage event value.
+function syncSaved(redraw=true){
+ let rows;
+ try{rows=JSON.parse(localStorage.getItem('radarSaved')??'[]')}catch{return false}
+ if(!Array.isArray(rows))return false;
+ const valid=rows.filter(x=>x&&typeof x==="object"&&(x.title||x.title_zh||x.issue));
+ if(JSON.stringify(valid)!==JSON.stringify(saved)){
+  saved=valid;
+  if(redraw&&!pending){
+   if(tab===6){items=savedItems();draw()}
+   else for(const b of document.querySelectorAll('.save[data-i]')){
+    const x=filtered[+b.dataset.i];
+    if(x)setSavedState(b,saved.some(y=>key(y)===key(x)));
+   }
+  }
+ }
+ // Keep readable entries available, but never silently drop unrecognized records on write.
+ return valid.length===rows.length;
+}
+function setSavedState(b,on){
+ b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',on?'取消收藏':'收藏');
+}
+function savedReady(){
+ if(syncSaved())return true;
+ $('#notice').textContent='无法完整读取本机收藏，本次未改动。';
+ return false;
+}
+syncSaved(false);
 let periodicals={items:[]};
 function key(x){
  const n=globalThis.RadarWeekly?.isIssue(x)&&RadarWeekly.number(x);
@@ -59,6 +84,17 @@ const relatedFiles={craft:"research-craft",essays:files[4],grants:files[9],pract
 const relatedFeeds=new Map();
 let compactResults=false;
 const relatedSearch=globalThis.RadarRelated?.create({
+ journals:{
+  path:"../journals/index.html?view=mobile&v=journals-20261221a",
+  async load(){
+   // The independent journal shelf lives outside the offline reader's data allowlist.
+   const response=await fetch("../journals/articles.json?v=journals-20261221a",{cache:"no-cache",signal:AbortSignal.timeout?.(10000)});
+   if(!response.ok)throw Error("Journal selection unavailable");
+   const data=await response.json();
+   if(!Array.isArray(data?.items))throw Error("Invalid journal selection");
+   return data;
+  }
+ },
  load(key,retry){
   if(retry)relatedFeeds.delete(key);
   if(!relatedFeeds.has(key)){
@@ -329,6 +365,7 @@ async function load(t,reset=true,recovered=null,attempt=0,query){
  if(t===2)$('#readingVisual').append(fundingVisual());else meetingsOnly=false;
  if(t===3)$('#readingVisual').append(visual('../assets/screenshots/research-first-principles-20260701.png','研究生14大学科科研的第一性原理'));
  if(t===6){
+  syncSaved(false);
   items=savedItems();pending=false;draw();$('#list').setAttribute('aria-busy','false');
   void savedHeadlines(v);
   if(globalThis.RadarWeekly&&saved.some(RadarWeekly.isIssue)&&(!periodicals.items.length||!reset)){
@@ -431,9 +468,14 @@ document.addEventListener('click',e=>{
  }
  if(b.dataset.i!==undefined){
  const x=filtered[+b.dataset.i];if(!x)return;
- const on=saved.some(y=>key(y)===key(x)),next=on?saved.filter(y=>key(y)!==key(x)):[x,...saved];
+ const wasSaved=saved.some(y=>key(y)===key(x));
+ if(!savedReady())return;
+ const on=saved.some(y=>key(y)===key(x));
+ // A different tab may have completed this exact action before the event reached us.
+ if(on!==wasSaved)return;
+ const next=on?saved.filter(y=>key(y)!==key(x)):[x,...saved];
  try{localStorage.setItem('radarSaved',JSON.stringify(next));saved=next}catch{$('#notice').textContent='设备无法保存收藏，请检查浏览器存储空间。';return}
- if(tab===6){items=savedItems();draw()}else{b.classList.toggle('on');b.setAttribute('aria-pressed',String(!on));b.setAttribute('aria-label',on?'收藏':'取消收藏')}
+ if(tab===6){items=savedItems();draw()}else setSavedState(b,!on);
  }
 });
 $('#query').oninput=()=>{
@@ -445,6 +487,11 @@ $('#refresh').onclick=()=>load(tab,false);$('#help').onclick=()=>$('dialog').sho
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent=e;$('#install').hidden=false});
 $('#install').onclick=async()=>{await promptEvent.prompt();$('#install').hidden=true};
 RadarSaved.setup();
+// Recheck after the file picker closes, before the existing import handler merges.
+$('#savedFile').addEventListener('change',e=>{if(!savedReady()){e.target.value='';e.stopImmediatePropagation()}},true);
+$('#saveExport').addEventListener('click',e=>{if(!savedReady())e.stopImmediatePropagation()},true);
+window.addEventListener('storage',e=>{if(e.key===null||e.key==='radarSaved')syncSaved()});
+window.addEventListener('pageshow',()=>syncSaved());
 const shellReady='serviceWorker'in navigator
  ? navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(()=>navigator.serviceWorker.ready).then(()=>true).catch(()=>false)
  : Promise.resolve(false);

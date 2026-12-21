@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Nature · Science 正刊选读 | AI+科研雷达</title>
+  <meta name="description" content="用一段中文读懂 Nature 和 Science 正刊的论文、新闻、社论与评论，按期刊和类型选读，直达原文。">
+  <link rel="canonical" href="https://ai.manslow.com/journals/">
+  <link rel="icon" href="../assets/icons/favicon-32.png">
+  <link rel="stylesheet" href="guide.css?v=journals-20261221a">
+  <script src="../assets/reader-utils.js?v=reader-20261218b" defer></script>
+  <script src="../app/bookmarks.js?v=reader-20261218c" defer></script>
+  <script src="guide.js?v=journals-20261221a" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <a class="back" href="../#projects" aria-label="返回 AI+科研雷达首页">‹　AI+科研雷达</a>
+    <a class="saved" href="../app/#saved">我的收藏</a>
+  </header>
+  <div class="mast">
+    <h1>Nature <i>·</i> Science <span>正刊选读</span></h1>
+    <input id="query" aria-label="搜索正刊选读" type="search" placeholder="搜索主题、作者或原题" autocomplete="off">
+  </div>
+  <div class="bar">
+<div class="filters" role="group" aria-label="按文章类型筛选">
+<button type="button" aria-pressed="true" data-kind="">全部</button>
+<button type="button" aria-pressed="false" data-kind="论文">论文</button>
+<button type="button" aria-pressed="false" data-kind="新闻">新闻</button>
+<button type="button" aria-pressed="false" data-kind="社论">社论</button>
+<button type="button" aria-pressed="false" data-kind="评论">评论</button>
+</div>
+<div class="filters j" role="group" aria-label="按期刊筛选">
+<button type="button" aria-pressed="true" data-kind="">两刊</button>
+<button type="button" aria-pressed="false" data-kind="Nature">Nature</button>
+<button type="button" aria-pressed="false" data-kind="Science">Science</button>
+</div>
+</div>
+  <div class="line">
+    <span id="stamp"></span>
+    <button id="reset" type="button" hidden>查看全部文章</button>
+    <span id="count" role="status"></span>
+  </div>
+  <p id="notice" role="alert"></p>
+  <noscript>请启用浏览器的 JavaScript 以读取选文。</noscript>
+  <section id="list" aria-label="按发表日期排列的文章" aria-busy="true"></section>
+  <footer>
+    <p>“适合谁读”是本站的阅读建议。日期优先采用在线发表日，缺少在线日期时采用刊期。</p>
+    <p>点击原文会打开期刊页面。阅读全文可能需要登录或订阅。</p>
+    <a href="#top">返回顶部</a>
+  </footer>
+</main>
+</body>
+</html>

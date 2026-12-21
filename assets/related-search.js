@@ -1,8 +1,8 @@
-/* Search the same public records the six research sections actually display.
+/* Search the same public records the research sections actually display.
    Queries and campus choices stay in this document, including after Back. */
 ((root)=>{
   "use strict";
-  const labels={craft:"科研基本功",slow_professor:"慢老师文章",projects:"项目申报",grant_policy:"选题与政策",
+  const labels={journals:"正刊选读",craft:"科研基本功",slow_professor:"慢老师文章",projects:"项目申报",grant_policy:"选题与政策",
     research_ai:"科研用 AI",grant_books:"高校教师书架"};
   const parts={craft:["craft"],slow_professor:["essays"],projects:["grants"],grant_policy:["grants"],
     research_ai:["practice","archive"],grant_books:["shelf","books"]};
@@ -25,7 +25,11 @@
       result.push({section,facet,label:labels[section]+(sub?" · "+sub:""),units,
         count:rows.length,title:titles(rows.find(x=>includes([titles(x)],q))||rows[0])});
     };
-    if(section==="craft"){
+    if(section==="journals"){
+      const rows=data.journals.items.filter(x=>includes([x.title,x.title_zh,x.summary,x.journal,x.type,x.author,x.doi,x.reader_note],q));
+      // The destination reproduces the public results without transmitting the search term.
+      add(rows,rows.map(x=>x.id).join(","));
+    }else if(section==="craft"){
       const all=root.RadarCraft.search(data.craft,q);
       add(all.filter(a=>!a.recent),"","导读");
       add(all.filter(a=>a.recent),"latest","近期新文");
@@ -61,11 +65,11 @@
   function button(cls,text,action){
     const b=el("button",cls,text);b.type="button";b.onclick=action;return b;
   }
-  function create({load,open,clear}){
+  function create({load,open,clear,journals}){
     const box=document.getElementById("relatedSearch");
     if(!box||!document.getElementById("projectHub"))return null;
     const standard=box.parentNode, next=box.nextSibling, projects=document.getElementById("projectHub");
-    let serial=0,timer,previous="",folded=false;
+    let serial=0,timer,previous="",folded=false,journalData;
     const remembered=new Map();
     function remember(key,q){
       if(q)remembered.set(key,q);else remembered.delete(key);
@@ -85,6 +89,7 @@
       if(active==="projects"){box.slot="other-results";projects.append(box)}
       else{box.removeAttribute("slot");standard.insertBefore(box,next)}
       const sections=Object.keys(parts).filter(s=>s!==active);
+      if(journals)sections.push("journals");
       const hits=new Map(),failed=new Set(),waiting=new Set(sections);
       let cached=false,expanded=false;
       function show(){
@@ -110,6 +115,10 @@
           for(const row of rows.slice(0,expanded?rows.length:2)){
             const b=button("related-target","",()=>{
               remember(location.hash,q);
+              if(row.section==="journals"){
+                location.assign(journals.path+"#pick="+encodeURIComponent(row.facet));
+                return;
+              }
               open(row.section,row.facet,q);
             });
             b.append(el("span","related-name",row.label+" · "+row.count+" "+row.units),
@@ -139,8 +148,15 @@
         if(ticket!==serial)return;
         const requests=new Map();
         for(const section of sections){
-          const keys=parts[section];
+          const keys=section==="journals"?["journals"]:parts[section];
           const promises=keys.map(k=>{
+            if(k==="journals"){
+              if(retry||!journalData)journalData=Promise.resolve().then(journals.load).catch(error=>{
+                journalData=null;
+                throw error;
+              });
+              return journalData;
+            }
             if(!requests.has(k))requests.set(k,Promise.resolve().then(()=>load(k,retry)));
             return requests.get(k);
           });
