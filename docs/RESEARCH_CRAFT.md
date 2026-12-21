@@ -7,6 +7,7 @@
 | 栏目 | 完整网站 | 手机与平板 |
 | --- | --- | --- |
 | 科研基本功 | [逐篇导读](https://ai.manslow.com/#craft) | [逐篇导读](https://ai.manslow.com/app/#craft) |
+| 经典回读 | [按问题选读往年文章](https://ai.manslow.com/#craft/all.classic) | [按问题选读往年文章](https://ai.manslow.com/app/#craft/all.classic) |
 | 近期新文 | [近 28 天题录](https://ai.manslow.com/#craft/latest) | [近 28 天题录](https://ai.manslow.com/app/#craft/latest) |
 | 高校教师书架 | [专题选读](https://ai.manslow.com/#grant_books) | [专题选读](https://ai.manslow.com/app/#grant_books) |
 | 每日发现 | [新增选书线索](https://ai.manslow.com/#grant_books/daily) | [新增选书线索](https://ai.manslow.com/app/#grant_books/daily) |
@@ -34,3 +35,24 @@
 3. 原文内容写进 summary，阅读建议写进 reader。本站拟的回信、课堂和实验例子单独放在可展开的「举个例子」里。只在有资料可查时写明依据，查到导语或图注时如实注明。不得把题名推测写成文章结论。
 4. 只有确实能帮读者解决当前问题的书，才在例子下方另列为本站书架推荐。需要明确写出推荐理由，并核对书目、版本、双向关联。书名不跟期刊原文并列，也不当期刊的参考文献。缺书、评分失效或关系不一致时不显示。书架里仍可单向推荐相关导读。
 5. 每日查新只改 discovery。编辑修订时间、原文发表日期、最近查新日期分开保存。新文章只在已核对 DOI 和题名的情况下使用手写阅读问题。窄屏、收藏、历史缓存和搜索均需检查。
+
+## 回查往年文章
+
+最近 28 天的检索与往年选读分开维护。编辑选题时，在项目依赖环境中运行下面的命令。历史选文不需要增加定时任务，也不会改动网站数据。
+
+```shell
+python scripts/discover_craft_classics.py --output-dir ../craft-editor
+python scripts/discover_craft_classics.py --output-dir ../craft-editor --start-year 2010 --end-year 2015 --topic design --topic figures
+```
+
+- 默认从 1990 年查至纽约时间上一完整自然年。可向前指定起始年。分类为 reviewing（投稿与审稿）、figures（图表与数据）、design（实验设计）和 mentoring（组会与指导）。分年代查可以发现宽时间段排名靠后的文章。
+- 使用与每日查新相同的六本期刊和公开 Crossref 目录，支持历史期刊编号。每刊每个题名查询最多保留相关度前 60 条供筛选。标题和日期缺失、期刊或文章编号不符、勘误撤稿通知等不收录。与导读、近期题录和 AI 科研周选去重。题名检索可能漏选、误选，不能证明某文未撤稿。
+- 始终把输出目录放在仓库外。每次生成带时间的新目录，保存检索范围、失败项、待核读清单和历次首次检出的文章编号。使用同一个输出目录才能比较。某一来源失败时查看记录，保留先前清单。不要把未核读清单复制到公开库。
+
+## 将一篇经典文章编入导读
+
+1. 从老师、学生能复述的具体问题出发。打开期刊原文，核实题名、在线日期、期刊、DOI、更正与撤稿情况。站内例子要写清假设条件，数字与原论文报告值分开。只有导语或图注时，限定可归纳的内容，并明确标注核读范围。不能只读标题编导读。
+2. 在最新的 `data/research-craft.json` 上增补 `items`。保留原有文章、稳定的小写字母编号、书架关系和最近一次的 `discovery`。更新 `edited_at`，将这批新收录的经典导读编号和北京收录日写入 `classic_series.latest_batch`。仅改错字、换组或查新时不得改写收录批次。
+3. 每组指定两个不同的往年导读编号、一个共同问题和一个本站组会练习。将它们加入 `classic_series.rounds`。网页按北京时间从 `starts_on` 指定的周一起，每七天换一组，读完一轮从头开始。增删组数时复核本周和下周的排序，必要时从新的周一重新编排。读者可直接选题，搜索、单篇、分类和近期新文不插入本周推荐。
+4. 如果近期题录与经典导读有直接联系，可以在对应的 `reading_prompts` 条目上设置 `classic_id`。只在 DOI、英文原题完全匹配且经典导读可用时显示。链接表达本站选读关系，不代表原文相互引用。
+5. 运行 `python -m pytest -q` 和 `node --test tests/*.test.cjs`，核实选题、跨周、旧缓存、搜索、手机收藏回读和期刊链接。修改阅读组件后，同步更新两个入口和手机离线文件中的版本标识。正式发布前重新比对远端数据和部署结果。
