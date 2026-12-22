@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T14:13:22.985948Z",
+  "generated_at": "2026-12-22T14:16:49.679197Z",
   "updated_label": "Dec 21, 2026",
   "source_name": "Vellum LLM Leaderboard",
   "source_url": "https://www.vellum.ai/llm-leaderboard",
@@ -51,13 +51,13 @@
       ],
       "intro_label": "GPQA",
       "intro": "研究生级科学问题，最贴近物理、化学、生物等基础科研阅读与推理。",
-      "generated_at": "2026-12-21T14:13:22.985948Z",
+      "generated_at": "2026-12-22T14:16:49.679197Z",
       "source_url": "https://llmleaderboard.com/benchmarks/gpqa-diamond",
       "evaluation_version": "Diamond / Artificial Analysis",
       "evaluation_setup": "",
       "refresh_status": {
         "ok": true,
-        "checked_at": "2026-12-21T14:13:22.985948Z"
+        "checked_at": "2026-12-22T14:16:49.679197Z"
       },
       "available_models": 70
     },
@@ -94,7 +94,7 @@
       "generated_at": "2026-11-02T20:09:26.865168Z",
       "refresh_status": {
         "ok": false,
-        "checked_at": "2026-12-21T14:13:22.985948Z",
+        "checked_at": "2026-12-22T14:16:49.679197Z",
         "error": "原榜没有提供同版成绩"
       }
     },
@@ -131,7 +131,7 @@
       "generated_at": "2026-11-02T20:09:26.865168Z",
       "refresh_status": {
         "ok": false,
-        "checked_at": "2026-12-21T14:13:22.985948Z",
+        "checked_at": "2026-12-22T14:16:49.679197Z",
         "error": "原榜没有提供同版成绩"
       }
     },
@@ -151,12 +151,6 @@
           "settings": "Gemini 4 Carbon (High); private held-out 657 tasks; API mode; 50-step cap; strict completion"
         },
         {
-          "model": "Claude Fable 5.2",
-          "score": 51.4,
-          "source_url": "https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card",
-          "settings": "Anthropic · Zapier private held-out 657 tasks; API mode; default fallbacks; strict completion. System card attributes run to October 8, published November 9."
-        },
-        {
           "model": "Gemini 4 Argon",
           "score": 51.29,
           "source_url": "https://zapier.com/benchmarks",
@@ -173,17 +167,23 @@
           "score": 42.47,
           "source_url": "https://zapier.com/benchmarks",
           "settings": "Claude Opus 5.5 (default fallbacks, Max); private held-out 657 tasks; API mode; 50-step cap; strict completion"
+        },
+        {
+          "model": "GPT-6 Astra",
+          "score": 41.4,
+          "source_url": "https://zapier.com/benchmarks",
+          "settings": "GPT-6 Astra (Max); private held-out 657 tasks; API mode; 50-step cap; strict completion"
         }
       ],
-      "generated_at": "2026-12-21T14:13:22.985948Z",
+      "generated_at": "2026-12-22T14:16:49.679197Z",
       "source_url": "https://llmleaderboard.com/benchmarks/automationbench",
       "evaluation_version": "1.0.6 / Zapier held-out private set",
       "evaluation_setup": "",
       "refresh_status": {
         "ok": true,
-        "checked_at": "2026-12-21T14:13:22.985948Z"
+        "checked_at": "2026-12-22T14:16:49.679197Z"
       },
-      "available_models": 18
+      "available_models": 17
     },
     {
       "id": "computer-use",
@@ -213,13 +213,13 @@
           "settings": "xhigh; batch tool; v2.1; full set"
         }
       ],
-      "generated_at": "2026-12-21T14:13:22.985948Z",
+      "generated_at": "2026-12-22T14:16:49.679197Z",
       "source_url": "https://llmleaderboard.com/benchmarks/osworld",
       "evaluation_version": "2.1 / full set",
       "evaluation_setup": "",
       "refresh_status": {
         "ok": true,
-        "checked_at": "2026-12-21T14:13:22.985948Z"
+        "checked_at": "2026-12-22T14:16:49.679197Z"
       },
       "available_models": 3
     },
@@ -263,13 +263,13 @@
           "settings": "Claude Code; effort=max; 57.9% ± 3.8%"
         }
       ],
-      "generated_at": "2026-12-21T14:13:22.985948Z",
+      "generated_at": "2026-12-22T14:16:49.679197Z",
       "source_url": "https://llmleaderboard.com/benchmarks/terminal-bench",
       "evaluation_version": "4.0",
       "evaluation_setup": "",
       "refresh_status": {
         "ok": true,
-        "checked_at": "2026-12-21T14:13:22.985948Z"
+        "checked_at": "2026-12-22T14:16:49.679197Z"
       },
       "available_models": 14
     }
@@ -293,7 +293,7 @@
       "summary": "研究生级科学问题，覆盖物理、化学、生物等领域，适合判断模型是否能读懂高难度科研问题。",
       "url": "https://llmleaderboard.com/benchmarks/gpqa-diamond",
       "published_at": null,
-      "captured_at": "2026-12-21T14:13:22.985948Z",
+      "captured_at": "2026-12-22T14:16:49.679197Z",
       "historical": false
     },
     {
@@ -314,7 +314,7 @@
       "summary": "研究生级科学问题，覆盖物理、化学、生物等领域，适合判断模型是否能读懂高难度科研问题。",
       "url": "https://llmleaderboard.com/benchmarks/gpqa-diamond",
       "published_at": null,
-      "captured_at": "2026-12-21T14:13:22.985948Z",
+      "captured_at": "2026-12-22T14:16:49.679197Z",
       "historical": false
     },
     {
@@ -335,7 +335,7 @@
       "summary": "研究生级科学问题，覆盖物理、化学、生物等领域，适合判断模型是否能读懂高难度科研问题。",
       "url": "https://llmleaderboard.com/benchmarks/gpqa-diamond",
       "published_at": null,
-      "captured_at": "2026-12-21T14:13:22.985948Z",
+      "captured_at": "2026-12-22T14:16:49.679197Z",
       "historical": false
     },
     {
@@ -356,7 +356,7 @@
       "summary": "研究生级科学问题，覆盖物理、化学、生物等领域，适合判断模型是否能读懂高难度科研问题。",
       "url": "https://llmleaderboard.com/benchmarks/gpqa-diamond",
       "published_at": null,
-      "captured_at": "2026-12-21T14:13:22.985948Z",
+      "captured_at": "2026-12-22T14:16:49.679197Z",
       "historical": false
     },
     {
@@ -377,7 +377,7 @@
       "summary": "研究生级科学问题，覆盖物理、化学、生物等领域，适合判断模型是否能读懂高难度科研问题。",
       "url": "https://llmleaderboard.com/benchmarks/gpqa-diamond",
       "published_at": null,
-      "captured_at": "2026-12-21T14:13:22.985948Z",
+      "captured_at": "2026-12-22T14:16:49.679197Z",
       "historical": false
     },
     {
@@ -608,32 +608,11 @@
       "summary": "考察模型在多步办公流程、工具调用和状态跟踪中的完成率，适合看代理能否把任务真正跑完。",
       "url": "https://llmleaderboard.com/benchmarks/automationbench",
       "published_at": null,
-      "captured_at": "2026-12-21T14:13:22.985948Z",
+      "captured_at": "2026-12-22T14:16:49.679197Z",
       "historical": false
     },
     {
       "id": "vellum-work-automations-2",
-      "site_id": "model_scores",
-      "site_name": "Vellum LLM Leaderboard",
-      "source": "AutomationBench 1.0.6",
-      "source_tier": "model_scores",
-      "ai_label": "model_score",
-      "ai_score": 51.4,
-      "model_name": "Claude Fable 5.2",
-      "benchmark": "AutomationBench 1.0.6",
-      "score": 51.4,
-      "unit": "%",
-      "rank": 2,
-      "title": "Claude Fable 5.2 · AutomationBench 1.0.6 51.4%",
-      "title_zh": "Claude Fable 5.2 · 工作自动化第 2，51.4%",
-      "summary": "考察模型在多步办公流程、工具调用和状态跟踪中的完成率，适合看代理能否把任务真正跑完。",
-      "url": "https://llmleaderboard.com/benchmarks/automationbench",
-      "published_at": null,
-      "captured_at": "2026-12-21T14:13:22.985948Z",
-      "historical": false
-    },
-    {
-      "id": "vellum-work-automations-3",
       "site_id": "model_scores",
       "site_name": "Vellum LLM Leaderboard",
       "source": "AutomationBench 1.0.6",
@@ -644,17 +623,17 @@
       "benchmark": "AutomationBench 1.0.6",
       "score": 51.29,
       "unit": "%",
-      "rank": 3,
+      "rank": 2,
       "title": "Gemini 4 Argon · AutomationBench 1.0.6 51.29%",
-      "title_zh": "Gemini 4 Argon · 工作自动化第 3，51.29%",
+      "title_zh": "Gemini 4 Argon · 工作自动化第 2，51.29%",
       "summary": "考察模型在多步办公流程、工具调用和状态跟踪中的完成率，适合看代理能否把任务真正跑完。",
       "url": "https://llmleaderboard.com/benchmarks/automationbench",
       "published_at": null,
-      "captured_at": "2026-12-21T14:13:22.985948Z",
+      "captured_at": "2026-12-22T14:16:49.679197Z",
       "historical": false
     },
     {
-      "id": "vellum-work-automations-4",
+      "id": "vellum-work-automations-3",
       "site_id": "model_scores",
       "site_name": "Vellum LLM Leaderboard",
       "source": "AutomationBench 1.0.6",
@@ -665,17 +644,17 @@
       "benchmark": "AutomationBench 1.0.6",
       "score": 44.75,
       "unit": "%",
-      "rank": 4,
+      "rank": 3,
       "title": "Claude Sonnet 5.5 · AutomationBench 1.0.6 44.75%",
-      "title_zh": "Claude Sonnet 5.5 · 工作自动化第 4，44.75%",
+      "title_zh": "Claude Sonnet 5.5 · 工作自动化第 3，44.75%",
       "summary": "考察模型在多步办公流程、工具调用和状态跟踪中的完成率，适合看代理能否把任务真正跑完。",
       "url": "https://llmleaderboard.com/benchmarks/automationbench",
       "published_at": null,
-      "captured_at": "2026-12-21T14:13:22.985948Z",
+      "captured_at": "2026-12-22T14:16:49.679197Z",
       "historical": false
     },
     {
-      "id": "vellum-work-automations-5",
+      "id": "vellum-work-automations-4",
       "site_id": "model_scores",
       "site_name": "Vellum LLM Leaderboard",
       "source": "AutomationBench 1.0.6",
@@ -686,13 +665,34 @@
       "benchmark": "AutomationBench 1.0.6",
       "score": 42.47,
       "unit": "%",
-      "rank": 5,
+      "rank": 4,
       "title": "Claude Opus 5.5 · AutomationBench 1.0.6 42.47%",
-      "title_zh": "Claude Opus 5.5 · 工作自动化第 5，42.47%",
+      "title_zh": "Claude Opus 5.5 · 工作自动化第 4，42.47%",
       "summary": "考察模型在多步办公流程、工具调用和状态跟踪中的完成率，适合看代理能否把任务真正跑完。",
       "url": "https://llmleaderboard.com/benchmarks/automationbench",
       "published_at": null,
-      "captured_at": "2026-12-21T14:13:22.985948Z",
+      "captured_at": "2026-12-22T14:16:49.679197Z",
+      "historical": false
+    },
+    {
+      "id": "vellum-work-automations-5",
+      "site_id": "model_scores",
+      "site_name": "Vellum LLM Leaderboard",
+      "source": "AutomationBench 1.0.6",
+      "source_tier": "model_scores",
+      "ai_label": "model_score",
+      "ai_score": 41.4,
+      "model_name": "GPT-6 Astra",
+      "benchmark": "AutomationBench 1.0.6",
+      "score": 41.4,
+      "unit": "%",
+      "rank": 5,
+      "title": "GPT-6 Astra · AutomationBench 1.0.6 41.4%",
+      "title_zh": "GPT-6 Astra · 工作自动化第 5，41.4%",
+      "summary": "考察模型在多步办公流程、工具调用和状态跟踪中的完成率，适合看代理能否把任务真正跑完。",
+      "url": "https://llmleaderboard.com/benchmarks/automationbench",
+      "published_at": null,
+      "captured_at": "2026-12-22T14:16:49.679197Z",
       "historical": false
     },
     {
@@ -713,7 +713,7 @@
       "summary": "考察模型在真实操作系统界面中识别屏幕、点击、输入和跨应用完成任务的能力。",
       "url": "https://llmleaderboard.com/benchmarks/osworld",
       "published_at": null,
-      "captured_at": "2026-12-21T14:13:22.985948Z",
+      "captured_at": "2026-12-22T14:16:49.679197Z",
       "historical": false
     },
     {
@@ -734,7 +734,7 @@
       "summary": "考察模型在真实操作系统界面中识别屏幕、点击、输入和跨应用完成任务的能力。",
       "url": "https://llmleaderboard.com/benchmarks/osworld",
       "published_at": null,
-      "captured_at": "2026-12-21T14:13:22.985948Z",
+      "captured_at": "2026-12-22T14:16:49.679197Z",
       "historical": false
     },
     {
@@ -755,7 +755,7 @@
       "summary": "考察模型在真实操作系统界面中识别屏幕、点击、输入和跨应用完成任务的能力。",
       "url": "https://llmleaderboard.com/benchmarks/osworld",
       "published_at": null,
-      "captured_at": "2026-12-21T14:13:22.985948Z",
+      "captured_at": "2026-12-22T14:16:49.679197Z",
       "historical": false
     },
     {
@@ -776,7 +776,7 @@
       "summary": "考察模型在命令行/终端环境中理解任务、执行命令、读取反馈并完成多步开发或运维流程的能力。",
       "url": "https://llmleaderboard.com/benchmarks/terminal-bench",
       "published_at": null,
-      "captured_at": "2026-12-21T14:13:22.985948Z",
+      "captured_at": "2026-12-22T14:16:49.679197Z",
       "historical": false
     },
     {
@@ -797,7 +797,7 @@
       "summary": "考察模型在命令行/终端环境中理解任务、执行命令、读取反馈并完成多步开发或运维流程的能力。",
       "url": "https://llmleaderboard.com/benchmarks/terminal-bench",
       "published_at": null,
-      "captured_at": "2026-12-21T14:13:22.985948Z",
+      "captured_at": "2026-12-22T14:16:49.679197Z",
       "historical": false
     },
     {
@@ -818,7 +818,7 @@
       "summary": "考察模型在命令行/终端环境中理解任务、执行命令、读取反馈并完成多步开发或运维流程的能力。",
       "url": "https://llmleaderboard.com/benchmarks/terminal-bench",
       "published_at": null,
-      "captured_at": "2026-12-21T14:13:22.985948Z",
+      "captured_at": "2026-12-22T14:16:49.679197Z",
       "historical": false
     },
     {
@@ -839,7 +839,7 @@
       "summary": "考察模型在命令行/终端环境中理解任务、执行命令、读取反馈并完成多步开发或运维流程的能力。",
       "url": "https://llmleaderboard.com/benchmarks/terminal-bench",
       "published_at": null,
-      "captured_at": "2026-12-21T14:13:22.985948Z",
+      "captured_at": "2026-12-22T14:16:49.679197Z",
       "historical": false
     },
     {
@@ -860,7 +860,7 @@
       "summary": "考察模型在命令行/终端环境中理解任务、执行命令、读取反馈并完成多步开发或运维流程的能力。",
       "url": "https://llmleaderboard.com/benchmarks/terminal-bench",
       "published_at": null,
-      "captured_at": "2026-12-21T14:13:22.985948Z",
+      "captured_at": "2026-12-22T14:16:49.679197Z",
       "historical": false
     }
   ],
@@ -878,7 +878,7 @@
       "aime",
       "arc-agi"
     ],
-    "checked_at": "2026-12-21T14:13:22.985948Z"
+    "checked_at": "2026-12-22T14:16:49.679197Z"
   },
   "updated_metrics": [
     "gpqa",
