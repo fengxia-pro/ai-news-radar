@@ -1,11 +1,5 @@
 (() => {
   const $ = id => document.getElementById(id);
-  if (new URLSearchParams(location.search).get("view") === "mobile") {
-    for (const link of document.querySelectorAll("[data-radar]")) {
-      link.href = "../app/index.html" + link.hash;
-    }
-  }
-
   function append(parent, tag, text, className = "") {
     const node = document.createElement(tag);
     node.textContent = text;
@@ -32,20 +26,15 @@
   }
 
   const query = $("query");
+  if(new URLSearchParams(location.search).get("view")==="mobile"){
+    document.querySelectorAll("[data-radar]").forEach(link=>link.href="../app/index.html"+link.hash);
+  }
   const normalize = text => text.normalize("NFKC").toLowerCase().replace(/\s+/g, "");
-  const tasks = {projects: "project", papers: "paper", patents: "patent"};
-  const taskWords = new Map([
-    ["项目", "project"], ["项目申报", "project"], ["论文写作", "paper"], ["专利撰写", "patent"], ["项目类", "project"], ["论文", "paper"], ["文章", "paper"],
-    ["论文类", "paper"], ["文章类", "paper"], ["专利", "patent"], ["专利类", "patent"]
-  ]);
-  const categories = {
-    paid: "付费技能", free: "免费技能", open: "开源精选", github: "GitHub", clawhub: "ClawHub",
-    projects: "项目", papers: "论文", patents: "专利"
-  };
-  const current = () => {
-    const key = location.hash.slice(1);
-    return Object.prototype.hasOwnProperty.call(categories, key) ? key : "paid";
-  };
+
+  const tasks={projects:'project',papers:'paper',patents:'patent',degrees:'degree'};
+  const taskWords=new Map([["项目","project"],["项目申报","project"],["论文写作","paper"],["专利撰写","patent"],["项目类","project"],["专利","patent"],["学位论文","degree"]]);
+  const categories={all:"总览",courses:"系统课程",paid:"付费手册与技能",free:"免费技能",open:"开源精选",github:"GitHub",clawhub:"ClawHub",projects:"项目申报",papers:"论文发表",patents:"专利成果",degrees:"学位论文"};
+  const current=()=>Object.prototype.hasOwnProperty.call(categories,location.hash.slice(1))?location.hash.slice(1):"all";
   const isOpen = key => ["open", "github", "clawhub"].includes(key);
   let active = current();
   const cards = [...document.querySelectorAll("article")].map(node => {
@@ -60,7 +49,7 @@
   const paid = cards.filter(card => card.type === "paid");
   const dialog = $("skillDetail");
   const defaultNotice = $("detailNotice").textContent;
-  const guide = document.querySelector(".access");
+
   const forward = document.querySelector(".back svg").cloneNode(true);
   forward.classList.add("forward");
   const canPreview = typeof dialog.showModal === "function";
@@ -74,7 +63,7 @@
     // Keep the optional word break from the card without changing its searchable name.
     const title = node.querySelector("h3").cloneNode(true);
     $("detailTitle").replaceChildren(...title.childNodes);
-    $("detailKind").textContent = "慢老师的付费技能 · " + kind;
+    $("detailKind").textContent = "付费 · " + node.dataset.format + " · " + kind;
     $("detailNotice").textContent = node.dataset.readingNote || defaultNotice;
     const info = $("detailInfo");
     const example = node.querySelector(".info details");
@@ -105,26 +94,22 @@
     }
     const links = $("detailLinks");
     links.replaceChildren();
-    const access = $("detailAccess");
-    access.hidden = true;
-    const help = append(links, "button", "获取说明", "help");
-    help.type = "button";
-    help.setAttribute("aria-controls", "detailAccess");
-    help.setAttribute("aria-expanded", "false");
-    help.addEventListener("click", () => {
-      if (!access.firstChild) {
-        const content = guide.querySelector(".access-body").cloneNode(true);
-        content.querySelector("p:last-child").textContent = "购买前请核对技能版本、费用和交付方式。";
-        access.append(content);
-      }
-      access.hidden = !access.hidden;
-      help.setAttribute("aria-expanded", String(!access.hidden));
-      help.textContent = access.hidden ? "获取说明" : "收起说明";
-      if (!access.hidden) dialog.scrollTop = dialog.scrollHeight;
-    });
-    const action = node.querySelector(".action").cloneNode(true);
-    action.append(forward.cloneNode(true));
-    links.append(action);
+    const help=append(links,"button","微信咨询","help wechat-action");
+    help.type="button";
+    help.setAttribute("aria-haspopup","dialog");
+    help.setAttribute("aria-controls","wechatDialog");
+    help.onclick=()=>ask(card.name);
+    const primary = node.querySelector(".action");
+    if(primary){
+      const action = primary.cloneNode(true);
+      action.append(forward.cloneNode(true));
+      links.append(action);
+    }
+    if(node.dataset.module) {
+      const back=append(pair,"button","相关课程 · 智能体助力科研第"+node.dataset.module+"模块","lesson-back");
+      back.type="button";
+      back.onclick=()=>{dialog.close();query.value="";goLesson(node.dataset.module)};
+    }
     if (!dialog.open) dialog.showModal();
     dialog.scrollTop = 0;
     $("closeDetail").focus({preventScroll:true});
@@ -154,106 +139,142 @@
     return term === "sci" ? /(^|[^a-z])sci(?![a-z])/.test(card.words) : card.words.includes(term);
   }
 
-  function render(searching = false) {
-    const terms = query.value.trim().split(/\s+/).map(normalize).filter(Boolean);
-    const counts = {paid:0, free:0, github:0, clawhub:0, project:0, paper:0, patent:0};
-    for (const card of cards) {
-      card.found = terms.every(term => matches(card, term));
-      if (card.found) {
-        counts[card.type]++;
-        if (card.type === "paid") counts[card.task]++;
-      }
-    }
-    counts.open = counts.github + counts.clawhub;
-    const count = key => counts[tasks[key] || key];
-    if (!terms.length) active = current();
-    else if (searching && !count(active)) {
-      active = ["paid","free","open"].find(key => count(key)) || current();
-    }
-    const external = isOpen(active);
-    const ownPaid = !external && active !== "free";
-    const emptyFree = active === "free" && !terms.length && !counts.free;
-    for (const card of cards) {
-      const inGroup = card.type === active || (active === "open" && isOpen(card.type))
-        || (card.type === "paid" && card.task === tasks[active]);
-      card.node.hidden = !card.found || !inGroup;
-    }
-    for (const group of document.querySelectorAll(".open-group, .track")) {
-      group.hidden = !group.querySelector("article:not([hidden])");
-    }
-    for (const badge of document.querySelectorAll("[data-count]")) {
-      badge.textContent = counts[badge.dataset.count];
-    }
-
-    // Unfold the pairs into a continuous grid when the result set is filtered.
-    $("map").classList.toggle("filtered", active !== "paid" || !!terms.length);
-    $("paidTools").hidden = !ownPaid;
-    $("mobilePlatforms").hidden = !external;
-    $("external").classList.toggle("selected-source", external);
-    for (const a of document.querySelectorAll("#filters a, #tasks a, #mobilePlatforms a")) {
-      const selected = a.hash === "#" + active || (ownPaid && a.hash === "#paid" && a.closest("#prices"));
-      if (selected) a.setAttribute("aria-current","true");
-      else a.removeAttribute("aria-current");
-    }
-    $("paidList").hidden = !ownPaid || !count(active);
-    $("freeList").hidden = active !== "free" || !(counts.free || emptyFree);
-    $("downloads").hidden = !counts.free;
-    $("emptyFree").hidden = !emptyFree;
-    $("openList").hidden = !external || !count(active);
-    $("clear").hidden = !query.value;
-    $("searchBox").querySelector("kbd").hidden = !!query.value;
-    $("noResults").hidden = !!count(active) || emptyFree;
-    const counter = $("counter");
-    counter.replaceChildren();
-    if (terms.length) {
-      append(counter, "span", categories[active] + "中找到 " + count(active) + " 项");
-      for (const key of ["paid", "free", "open"]) {
-        if (!count(key) || key === active) continue;
-        if ((key === "paid" && ownPaid) || (key === "open" && external)) {
-          if (count(key) === count(active)) continue;
-        }
-        const more = append(counter, "a", categories[key] + " " + count(key) + " 项");
-        more.href = "#" + key;
-      }
-    }
+  const lesson=$("lesson");
+  const freeTab=document.querySelector('#filters a[href="#free"]');
+  const publishedFree=cards.some(c=>c.type==="free");
+  const unitLinks=[
+    /检索|模型|原理/,/设备|电脑|花费/,/搭建|建项目|项目记录|权限/,/制作技能|开源|挑选|试跑/,/综述|review/,/sci|论文|图表|对照/
+  ];
+  const meta=normalize([lesson.textContent, ...Array.from(lesson.querySelectorAll("a[title]"),a=>a.title),
+    "学习路径 智能体课程 科研课程 课件 课程介绍 视频 课时 课程表 报名 开课 学习指南 综述写作 文献综述 大综述 review 论文写作 SCI论文 图表 112节 录播 课程咨询"].join("|"));
+  function modules(on){
+    $("syllabus").hidden=!on;
+    $("unfold").setAttribute("aria-expanded",String(on));
+    $("unfold").firstChild.textContent=on?"收起六个模块":"看六个模块";
   }
-
-  const choose = () => {
-    if (dialog.open) dialog.close();
-    guide.open = false;
-    active = current();
-    render();
-    if ($("library").getBoundingClientRect().top < -30) $("library").scrollIntoView({block:"start"});
+  const chat=$("wechatDialog");
+  function ask(name,course=false){
+    $("wechatTitle").textContent="添加慢老师微信";
+    $("wechatTip").textContent=course?"申请好友时，请注明“"+name+"”。":"请备注“"+name+"”。";
+    $("wechatNote").textContent=course?"课程费用、学习方式和配套资料可直接向慢老师咨询。":"手册需单独购买，知识星球会员可向慢老师咨询专属优惠。";
+    chat.showModal();
+    chat.scrollTop=0;
+  }
+  $("unfold").onclick=()=>modules($("syllabus").hidden);
+  $("consult").onclick=()=>ask("智能体助力科研课程",true);
+  $("askSkills").onclick=()=>ask("手册与技能咨询");
+  $("closeWechat").onclick=()=>chat.close();
+  chat.onclick=e=>{
+    if(e.target!==chat)return;
+    const b=chat.getBoundingClientRect();
+    if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)chat.close();
   };
-  document.querySelector(".skip").addEventListener("click", event => {
-    event.preventDefault();
-    $("library").focus();
-    $("library").scrollIntoView({block:"start"});
-  });
-  window.addEventListener("hashchange", choose);
-  // A search may change the active source while the saved URL stays intact.
-  for (const nav of [$("filters"), $("tasks"), $("mobilePlatforms"), $("counter")]) {
-    nav.addEventListener("click", event => {
-      if (event.target.closest("a")?.hash === location.hash) choose();
-    });
+  for(const button of lesson.querySelectorAll("[data-preview]")){
+    button.onclick=()=>preview(paid.find(c=>c.node.dataset.skill===button.dataset.preview));
   }
-  query.addEventListener("input", () => render(true));
-  window.addEventListener("keydown", event => {
-    if (dialog.open || event.isComposing || event.altKey || event.metaKey || event.ctrlKey) return;
-    if (event.key === "/" && document.activeElement !== query) {
-      event.preventDefault();
-      query.focus();
-      query.select();
+  function goLesson(number){
+    const key="module"+number;
+    if(location.hash==="#"+key) choose();
+    else location.hash=key;
+  }
+  function render(){
+    freeTab.hidden=!publishedFree&&active!=="free";
+    const terms=query.value.trim().split(/\s+/).map(normalize).filter(Boolean);
+    const counts={course:Number(terms.every(t=>meta.includes(t))),paid:0,free:0,github:0,clawhub:0,project:0,paper:0,patent:0,degree:0};
+    for(const card of cards){
+      card.found=terms.every(term=>matches(card,term));
+      if(card.found){
+        counts[card.type]++;
+        if(card.task)counts[card.task]++;
+      }
     }
-  });
-  for (const button of [$("reset"), $("clear")]) {
-    button.addEventListener("click", () => {
-      query.value = "";
-      choose();
-      query.focus();
-    });
+    counts.open=counts.github+counts.clawhub;
+    const all=active==="all";
+    const scope=all||active==="courses";
+    const own=all||active==="paid"||!!tasks[active];
+    const open=isOpen(active)||(all&&terms.length>0);
+    const hasLesson=scope&&counts.course;
+    let shown=hasLesson?1:0;
+    lesson.hidden=!hasLesson;
+    for(const card of cards){
+      const show=card.found&&((own&&card.type==="paid"&&(!tasks[active]||card.task===tasks[active]))||
+       (open&&["github","clawhub"].includes(card.type)&&(all||active==="open"||card.type===active))||
+       (active==="free"&&card.type==="free"));
+      card.node.hidden=!show;
+      if(show)shown++;
+    }
+    for(const group of document.querySelectorAll(".open-group, .track"))group.hidden=!group.querySelector("article:not([hidden])");
+    for(const badge of document.querySelectorAll("[data-count]"))badge.textContent=counts[badge.dataset.count];
+    $("map").classList.toggle("filtered",!!terms.length||!!tasks[active]);
+    $("map").classList.toggle("one",!!tasks[active]&&counts[tasks[active]]===1);
+    $("paidTools").hidden=!own||(all&&!!terms.length&&!counts.paid);
+    $("paidList").hidden=!own||!document.querySelector("#paidList article:not([hidden])");
+    $("mobilePlatforms").hidden=!isOpen(active);
+    $("external").classList.toggle("selected-source",isOpen(active));
+    for(const a of document.querySelectorAll("#filters a,#tasks a,#mobilePlatforms a")){
+      const on=a.hash==="#"+active || (a.hash==="#paid"&&((a.closest("#tasks")&&all)||(a.closest("#prices")&&!!tasks[active])));
+      if(on)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current");
+    }
+    $("freeList").hidden=active!=="free"||!!terms.length&&!counts.free;
+    $("downloads").hidden=!counts.free;
+    $("emptyFree").hidden=!!counts.free||!!terms.length;
+    $("openList").hidden=!open||!document.querySelector("#openList article:not([hidden])");
+    $("openTitle").hidden=$("openList").hidden;
+    $("clear").hidden=!query.value;
+    $("searchBox").querySelector("kbd").hidden=!!query.value;
+    $("noResults").hidden=!!shown||(active==="free"&&!terms.length);
+    const counter=$("counter");
+    counter.replaceChildren();
+    if(terms.length){
+      append(counter,"span","找到 "+shown+" 项");
+      if(hasLesson){
+        const idx=unitLinks.findIndex(re=>terms.some(t=>re.test(t)));
+        if(idx!==-1){
+          const label=lesson.querySelectorAll("li b")[idx].textContent;
+          const link=append(counter,"a","第 "+(idx+1)+" 模块 · "+label);
+          link.href="#module"+(idx+1);
+        }
+      }
+      if(!all){
+        const more=append(counter,"a","查找全部分类");more.href="#all";
+      }
+    }
   }
-  render(true);
-  for (const title of document.querySelectorAll(".fallback")) title.hidden = true;
-  $("filters").hidden = $("tasks").hidden = $("searchBox").hidden = false;
+  function choose(){
+    if(chat.open)chat.close();
+    if(dialog.open)dialog.close();
+    const mod=location.hash.match(/^#module([1-6])$/);
+    if(mod)query.value="";
+    active=mod?"courses":current();
+    modules(active==="courses");
+    for(const li of lesson.querySelectorAll("li"))li.classList.remove("highlight");
+    render();
+    if(mod&&!lesson.hidden){
+      const li=lesson.querySelectorAll("li")[Number(mod[1])-1];
+      li.classList.add("highlight");
+      li.tabIndex=-1;li.focus({preventScroll:true});
+      li.scrollIntoView({block:"center"});
+    }else if($("library").getBoundingClientRect().top< -16)$("library").scrollIntoView({block:"start"});
+  }
+  window.addEventListener("hashchange",choose);
+  document.addEventListener("click",e=>{
+    const a=e.target.closest('a[href^="#"]');
+    if(!a||a.classList.contains("skip"))return;
+    if(a.closest("#filters")||a.closest("#syllabus"))query.value="";
+    if(a.hash===location.hash)choose();
+  });
+  document.querySelector(".skip").onclick=e=>{e.preventDefault();$("library").focus();$("library").scrollIntoView()};
+  query.oninput=()=>{
+    if(!query.value){choose();return;}
+    active="all";modules(false);render()
+  };
+  window.addEventListener("keydown",e=>{
+    if(chat.open||dialog.open||e.isComposing||e.altKey||e.metaKey||e.ctrlKey)return;
+    if(e.key==="/"&&document.activeElement!==query){e.preventDefault();query.focus();query.select()}
+  });
+  for(const b of [$("reset"),$("clear")])b.onclick=()=>{query.value="";choose();query.focus()};
+  for(const title of document.querySelectorAll(".fallback"))title.hidden=true;
+  $("filters").hidden=$("tasks").hidden=$("searchBox").hidden=false;
+  choose();
+
 })();

@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
-  <title>科研技能库（实时更新） · AI+科研雷达</title>
-  <meta name="description" content="浏览慢老师的付费与免费科研技能，以及 GitHub 和 ClawHub 开源精选。按任务查找技能、使用举例和获取方式。">
+  <title>科研技能与课程 · AI+科研雷达</title>
+  <meta name="description" content="慢老师的智能体助力科研课程、项目申报与论文写作手册、科研技能和开源精选。">
   <link rel="icon" href="../assets/icons/favicon-32.png" type="image/png">
   <link rel="stylesheet" href="../assets/theme.css?v=journal-20261216">
-  <link rel="stylesheet" href="skills.css?v=20261222a">
-  <script defer src="skills.js?v=20261222a"></script>
+  <link rel="stylesheet" href="skills.css?v=20261222b">
+  <script defer src="skills.js?v=20261222b"></script>
 </head>
 <body>
-  <a class="skip" href="#library">跳到技能列表</a>
+  <a class="skip" href="#library">跳到课程与技能列表</a>
   <header>
     <div class="mast wrap">
       <a class="brand" href="../index.html" data-radar><img src="../assets/logo.jpg" width="40" height="40" alt="">AI+科研雷达</a>
@@ -30,11 +30,11 @@
       <div class="hero wrap">
         <img class="art" src="research-library-v5.jpg" width="2172" height="724" fetchpriority="high" alt="">
         <div class="hero-copy">
-          <h1 id="title">科研技能库<span>（实时更新）</span></h1>
-          <p><span>慢老师在这里分享原创 AI 技能，也会随时收录好用的开源工具。</span><span>慢老师原创技能与开源精选</span></p>
+          <h1 id="title">科研技能与课程</h1>
+          <p><span>跟慢老师学用智能体，按科研任务找手册与技能。</span><span>慢老师的课程、手册与技能</span></p>
           <div id="searchBox" role="search" hidden>
             <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-            <input id="query" type="search" autocomplete="off" aria-label="搜索全部技能" aria-keyshortcuts="/" placeholder="搜索技能，如国自然、教改论文、Excel">
+            <input id="query" type="search" autocomplete="off" aria-label="搜索课程、手册和技能" aria-keyshortcuts="/" placeholder="搜索课程、国合、综述、学位论文…">
             <kbd aria-hidden="true">/</kbd>
             <button type="button" id="clear" hidden>清空</button>
           </div>
@@ -42,11 +42,13 @@
       </div>
     </section>
     <div class="library wrap" id="library" tabindex="-1">
-      <nav id="filters" aria-label="技能来源与获取方式" hidden>
-        <div class="origin" id="prices" role="group" aria-label="慢老师的技能">
-          <h2 id="mine"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/></svg>慢老师的技能</h2>
-          <a href="#paid">付费技能 <span data-count="paid"></span></a>
-          <a href="#free">免费技能 <span data-count="free"></span></a>
+      <nav id="filters" aria-label="课程与技能分类" hidden>
+        <div class="origin" id="prices" role="group" aria-label="慢老师原创">
+          <h2 id="mine"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"></path></svg>慢老师原创</h2>
+          <a href="#all">总览</a>
+          <a href="#courses"><b class="wide">系统课程</b><b class="narrow">课程</b><span data-count="course"></span></a>
+          <a href="#paid"><b class="wide">付费手册与技能</b><b class="narrow">手册与技能</b><span data-count="paid"></span></a>
+          <a href="#free">免费技能<span data-count="free"></span></a>
         </div>
         <div class="origin" id="platforms" role="group" aria-label="开源精选">
           <h2><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4a3 3 0 1 1-6 0 3 3 0 0 1 6 0m12 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0M9 19a3 3 0 1 1-6 0 3 3 0 0 1 6 0M9 5l6 5m0 3-6 5M6 7v9"/></svg>开源精选</h2>
@@ -57,89 +59,103 @@
       </nav>
       <div class="catalogue">
         <noscript><p>开启 JavaScript 后可以搜索、筛选和查看免费下载列表。</p></noscript>
+        <p id="counter" role="status" aria-atomic="true"></p>
+        <section id="lesson" aria-labelledby="lessonName">
+          <div class="course-top">
+            <div class="introduction">
+              <div class="edition"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM5 11v5q7 5 14 0v-5M22 9v7"/></svg>慢老师的课<span>2026 暑期录制</span></div>
+              <h2 id="lessonName">智能体助力科研</h2>
+              <p class="stats">6 个模块<span>约 18.5 小时</span><span>106 个学习单元</span></p>
+              <p class="lesson-intro">带着自己的一组文献或实验结果，从选模型、建项目开始，一步步练到构思综述和撰写 SCI 论文。</p>
+              <div class="options">
+                <button id="unfold" aria-controls="syllabus" aria-expanded="false">看六个模块<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+                <button type="button" id="consult" class="wechat-action" aria-haspopup="dialog" aria-controls="wechatDialog">课程咨询</button>
+              </div>
+            </div>
+            <div class="reading" aria-label="四篇微信文章">
+              <a target="_blank" rel="noopener noreferrer" href="https://mp.weixin.qq.com/s/NxMwFPWGczG2Paj-6xafMg" title="18.5小时112节，完整《暑期智能体助力科研》课程表放出来了"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4m8-4v4M3 10h18m-12 0v11m6-11v11m-12-6h18"/></svg><b>完整课表</b><small>按顺序看全部内容</small></a>
+              <a target="_blank" rel="noopener noreferrer" href="https://mp.weixin.qq.com/s/CFY_am3Fl0GaJizfDr60wg" title="智能体助力科研课程的卡片版本"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M6 5h12M9 2h6M7 13h10M7 16h6"/></svg><b>课程卡片</b><small>按问题快速查找</small></a>
+              <a target="_blank" rel="noopener noreferrer" href="https://mp.weixin.qq.com/s/0eUdK5RsvDAUrcc2q11-YQ" title="《暑期智能体助力科研》课程如何学习呢？"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14M5 10l2 2 2-3m6 1h4m-4 4h3"/></svg><b>学习方法</b><small>每学一段，动手练一次</small></a>
+              <a target="_blank" rel="noopener noreferrer" href="https://mp.weixin.qq.com/s/Ef-6FVsDsNJMxY76yQ8ClQ" title="这门在脑子里盘旋了三个月的智能体助力科研的课，终于录完了"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 16v-1a7 7 0 1 1 8 0v1M9 19h6m-5 3h4m-2-6v-6m-2-1 2 2 2-2"/></svg><b>开课缘起</b><small>慢老师为什么这样教</small></a>
+            </div>
+          </div>
+          <div id="syllabus" hidden>
+            <h3>带着自己的课题，分六步练习</h3>
+            <p>可以按 6 个完整模块连贯学习，也可以从 106 个片段里找具体问题。课表中的 112 个视频包含这两种版本，内容有重叠。</p>
+            <ol class="module-list">
+              <li><b>理解模型与智能体</b><p>用一次文献检索，画出模型、检索工具和项目记录怎样配合。</p></li>
+              <li><b>选设备和使用方式</b><p>用现有电脑跑一次小任务，比较耗时、花费和结果能否复核。</p></li>
+              <li><b>搭建科研项目</b><p>整理资料、写清规则和权限，隔天重开项目，看能否接着做。</p></li>
+              <li><b>挑选和制作技能</b><p>检查一个技能的来源和权限，用公开材料试跑，修改后再验证。</p><a href="#open">查看开源精选</a></li>
+              <li><b>构思和撰写综述</b><p>找两篇同题综述，比较各自的解释，写出你的综述还能回答什么问题。</p><button type="button" data-preview="review">查看大综述手册与技能</button></li>
+              <li><b>用图和证据组织 SCI 论文</b><p>选一张关键图，说清它回答了什么问题、支持哪条结论、还缺哪组对照。</p><button type="button" data-preview="sci">查看 SCI 论文手册与技能</button></li>
+            </ol>
+            <small>以上练习按学习指南整理。手册与技能的获取方式单独列出。</small>
+          </div>
+        </section>
         <div id="paidTools">
+          <div class="product-head"><h2>手册与技能</h2><span>付费</span>
+            <button type="button" id="askSkills" class="wechat-action" aria-haspopup="dialog" aria-controls="wechatDialog">技能咨询</button>
+          </div>
           <div class="bar">
             <nav id="tasks" aria-label="按任务筛选" hidden>
-              <a href="#paid">全部<span class="long">技能</span> <span data-count="paid"></span></a>
-              <a href="#projects">项目<span class="long">申报</span> <span data-count="project"></span></a>
-              <a href="#papers">论文<span class="long">写作</span> <span data-count="paper"></span></a>
-              <a href="#patents">专利<span class="long">撰写</span> <span data-count="patent"></span></a>
+              <a href="#paid">全部<span data-count="paid"></span></a>
+              <a href="#projects">项目申报<span data-count="project"></span></a>
+              <a href="#papers">论文发表<span data-count="paper"></span></a>
+              <a href="#patents">专利成果<span data-count="patent"></span></a>
+              <a href="#degrees">学位论文<span data-count="degree"></span></a>
             </nav>
           </div>
-            <details class="guide access">
-              <summary>如何获取<span class="long">付费技能</span>？</summary>
-              <div class="access-body">
-                <img width="124" height="124" loading="lazy" src="../assets/images/manslow-wechat-258.jpg" alt="慢教授的科研江湖公众号二维码">
-                <div>
-                  <p>在微信搜索或扫码关注公众号<strong>慢教授的科研江湖</strong>，按技能名查找获取说明。</p>
-                  <p>付费阅读文章不代表已获得技能。请在购买前核对技能版本、费用和交付方式。</p>
-                </div>
-              </div>
-            </details>
         </div>
-        <nav id="mobilePlatforms" class="bar" aria-label="按开源平台筛选" hidden>
-          <a href="#open">全部 <span data-count="open"></span></a>
-          <a href="#github">GitHub <span data-count="github"></span></a>
-          <a href="#clawhub">ClawHub <span data-count="clawhub"></span></a>
-        </nav>
-        <p id="counter" role="status" aria-atomic="true"></p>
-        <section id="paidList" aria-label="慢老师的付费技能">
-          <h2 class="fallback">慢老师的付费技能</h2>
+        <section id="paidList" aria-label="付费手册与技能">
           <div id="map">
-            <div class="track" data-track="research">
-              <h2 class="group-label">科学研究</h2>
+            <div class="track" data-track="projects">
+              <h3 class="group-label">项目申报</h3>
               <div class="cards">
-                <article data-skill="nsfc" data-task="project" data-counterpart="sci" data-kind="科研项目" data-keywords="国家自然科学基金 基金申报 国自然申请书 基金本子 科学问题 基金申请书 立项依据 项目申报 NSFC">
-                  <div class="task-tag"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 1-7-7M16 12a4 4 0 1 1-4-4m0 4 6-6m-1 1V4l4-2-1 3 3 1-4 2z"/></svg><span>项目申报</span></div>
+                <article data-skill="nsfc" data-task="project" data-counterpart="sci" data-format="手册与讲解视频" data-keywords="国家自然科学基金 基金申报 国自然申请书 基金本子 科学问题 基金申请书 立项依据 项目申报 NSFC 国自然面上项目 青年项目 地区项目 面上基金 青年基金 地区基金 面上青年地区 国自然面上青年地区 国家自然科学基金 国自然手册配套技能 手册与讲解视频" data-kind="科研项目">
+                  <div class="task-tag"><svg aria-hidden="true" class="mark" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 1-7-7M16 12a4 4 0 1 1-4-4m0 4 6-6m-1 1V4l4-2-1 3 3 1-4 2z"></path></svg><span>国自然</span></div>
                   <div class="info">
-                    <h3>国自然手册配套技能</h3>
+                    <h3>国自然面上、青年与地区项目</h3>
                     <p class="pitch">凝练科学问题，核对立项依据</p>
                     <p>写申请书时，逐项核对立项依据、科学问题和研究内容能否相互支撑。</p>
-                    <div class="meta"><span>基金申请</span><time datetime="2026-09-29">2026-09-29 发文</time><strong>资料汇总，含付费阅读链接</strong></div>
+                    <div class="meta"><span>国自然项目申报</span><time datetime="2026-09-29">2026-09-29 发文</time><strong>资料汇总，含付费阅读链接</strong></div>
                     <details><summary>使用举例</summary><p>如果删去第二项研究内容，哪个科学问题就无法回答？如果都能回答，这一项为什么要保留？</p></details>
                   </div>
-                  <a class="action" href="https://mp.weixin.qq.com/s/Dm_RMMNwFr3fvoCG6njj0g" target="_blank" rel="noopener noreferrer" aria-label="看相关资料，国自然手册配套技能，新窗口打开">看相关资料</a>
+                  <a aria-label="看相关资料，国自然手册配套技能，新窗口打开" class="action" href="https://mp.weixin.qq.com/s/Dm_RMMNwFr3fvoCG6njj0g" rel="noopener noreferrer" target="_blank">看相关资料</a>
                 </article>
-                <article data-skill="international" data-task="project" data-kind="科研项目" data-reading-note="微信指南可直接阅读。了解手册如何获取，请点“获取说明”。" data-keywords="国际合作项目申报通关指南 重点研发国合手册 国际科技合作 国合项目申报 国家重点研发计划 国际合作申报书 外方合作">
-                  <div class="task-tag"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18"/></svg><span>项目申报</span></div>
+                <article data-skill="talent" data-task="project" data-format="提示词手册" data-keywords="人才类申请 人才类项目提示词手册 优青 人才基金 提示词手册" data-kind="人才项目" data-reading-note="添加微信好友，咨询人才类项目手册的适用范围及获取方式。">
+                  <div class="task-tag"><svg aria-hidden="true" class="mark" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 1-7-7M16 12a4 4 0 1 1-4-4m0 4 6-6m-1 1V4l4-2-1 3 3 1-4 2z"></path></svg><span>人才项目</span></div>
+                  <div class="info">
+                    <h3>人才类项目申报手册</h3>
+                    <p class="pitch">从代表作中梳理自己的学术贡献</p>
+                    <p>准备人才类项目时，把团队完成的工作和自己提出的问题、作出的判断分别写清，再说明下一步研究怎样延续这条主线。</p>
+                    <div class="meta"><span>人才类项目</span><strong>付费手册</strong></div>
+                    <details><summary>使用举例</summary><p>三篇代表作都来自团队合作。哪一个关键设想是你提出的？哪项结果能支持这一点？</p></details>
+                  </div>
+                </article>
+                <article data-skill="international" data-task="project" data-format="申报手册" data-keywords="国际合作项目申报通关指南 重点研发国合手册 国际科技合作 国合项目申报 国家重点研发计划 国际合作申报书 外方合作 国家重点研发国际合作手册 重点研发国际合作 项目申报国际合作 申报手册" data-kind="科研项目" data-reading-note="微信指南可直接阅读。申报手册需单独购买，点“微信咨询”了解详情。">
+                  <div class="task-tag"><svg aria-hidden="true" class="mark" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18"></path></svg><span>国际合作</span></div>
                   <div class="info">
                     <h3>国合项目申报手册</h3>
-                    <p class="pitch">讲清为什么需要外方参与</p>
+                    <p class="pitch">重点研发计划中，外方为何不可替代？</p>
                     <p>申报国家重点研发计划国际合作项目时，先找出中方独立完成有困难的环节，再写清外方能提供什么条件、双方各自承担什么任务。</p>
                     <div class="meta"><span>国际合作</span><time datetime="2025-12-29">2025-12-29 发文</time><strong>国合项目手册需付费</strong></div>
                     <details><summary>使用举例</summary><p>做跨国流域水质研究，外方有上游连续十年的监测记录。缺了这组数据，哪项判断就做不了？双方准备怎样一起验证？</p></details>
                   </div>
-                  <a class="action" href="https://mp.weixin.qq.com/s/SAYHPf99h9QWMV7GpPO-jQ" target="_blank" rel="noopener noreferrer" aria-label="看申报指南，国际合作项目申报通关指南，新窗口打开">看申报指南</a>
+                  <a aria-label="看申报指南，国际合作项目申报通关指南，新窗口打开" class="action" href="https://mp.weixin.qq.com/s/SAYHPf99h9QWMV7GpPO-jQ" rel="noopener noreferrer" target="_blank">看申报指南</a>
                 </article>
-                <article data-skill="sci" data-task="paper" data-counterpart="nsfc" data-kind="科研论文" data-keywords="写作手册 初稿 结果与讨论 实验 论证 文章 投稿">
-                  <div class="task-tag"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4H5v16h14v-8M9 15l1-4L19 2l3 3-9 9zM16 5l3 3M8 8h3"/></svg><span>论文写作</span></div>
+                <article data-skill="domestic" data-task="project" data-format="手册与技能包" data-keywords="重点研发计划 国内重点研发 国家重点研发计划手册 国内科研团队 常规类 重点研发国内 重点专项 手册与技能包" data-kind="科研项目" data-reading-note="添加微信好友，咨询国内项目手册与技能包的获取方式。">
+                  <div class="task-tag"><svg aria-hidden="true" class="mark" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 1-7-7M16 12a4 4 0 1 1-4-4m0 4 6-6m-1 1V4l4-2-1 3 3 1-4 2z"></path></svg><span>国内项目</span></div>
                   <div class="info">
-                    <h3>顶刊 SCI 论文构思与写作</h3>
-                    <p class="pitch">从实验结果中提炼论文主线</p>
-                    <p>从一组实验结果里提炼论文主线，分清哪些结论有数据支持，哪些还需要补证据。</p>
-                    <div class="meta"><span>写作手册配套</span><time datetime="2026-11-05">2026-11-05 发文</time></div>
-                    <details><summary>使用举例</summary><p>三张图里，哪一张最能支持论文的核心结论？另外两张图各排除了什么解释？</p><a href="https://mp.weixin.qq.com/s/OLsdBnQ_BwGkBUFeRO-Cpg" target="_blank" rel="noopener noreferrer">查看写作手册配套技能说明</a></details>
+                    <h3>国家重点研发计划（国内）</h3>
+                    <p class="pitch">对照指南，明确课题分工与考核指标</p>
+                    <p>面向国内团队申报常规类项目。可以按指南目标核对各课题的分工、每阶段的成果和验收方法。</p>
+                    <div class="meta"><span>国内项目</span><strong>手册与智能体技能包</strong></div>
+                    <details><summary>使用举例</summary><p>两家单位一起做示范工程。哪一家提供样机，哪一家负责现场验证？用什么数据证明达到指标？</p></details>
                   </div>
-                  <a class="action" href="https://mp.weixin.qq.com/s/agS6OD06DtzWeKiTHG9s0A" target="_blank" rel="noopener noreferrer" aria-label="看技能介绍，顶刊 SCI 论文构思与写作，新窗口打开">看技能介绍</a>
                 </article>
-                <article data-skill="review" data-task="paper" data-kind="综述论文" data-keywords="综述写作 文献阅读 综述论文 研究进展 review">
-                  <div class="task-tag"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14M5 9l4 1m6 0 4-1M5 13l4 1m6 0 4-1"/></svg><span>综述论文</span></div>
-                  <div class="info">
-                    <h3>顶刊SCI大综述<span class="title-phrase">构思、写作和精修技能</span></h3>
-                    <p class="pitch">比较文献，搭建综述框架</p>
-                    <p>把文献按研究问题归类。遇到结论相反的论文，先找实验条件和比较方法的差异。</p>
-                    <div class="meta"><span>文献综述</span><time datetime="2026-08-17">2026-08-17 发文</time></div>
-                    <details><summary>使用举例</summary><p>两篇论文对同一种催化剂的评价相反。比较电流密度、电解液和归一化方法后，还能直接比较吗？</p></details>
-                  </div>
-                  <a class="action" href="https://mp.weixin.qq.com/s/ZD7otioWqTj5gCr-FyuABQ" target="_blank" rel="noopener noreferrer" aria-label="看技能介绍，顶刊SCI大综述构思、写作和精修技能，新窗口打开">看技能介绍</a>
-                </article>
-              </div>
-            </div>
-            <div class="track" data-track="teaching">
-              <h2 class="group-label">教学改革</h2>
-              <div class="cards">
-                <article data-skill="edu-project" data-task="project" data-counterpart="edu-paper" data-kind="教改项目" data-keywords="教学改革 教改手册 项目申报书 教学创新 结题报告 教学成果">
-                  <div class="task-tag"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H3zM12 17v4m-5 0h10M7 12l4-4 3 3 3-3"/></svg><span>项目申报</span></div>
+                <article data-skill="edu-project" data-task="project" data-counterpart="edu-paper" data-format="手册与技能包" data-keywords="教学改革 教改手册 项目申报书 教学创新 结题报告 教学成果 手册与技能包" data-kind="教改项目">
+                  <div class="task-tag"><svg aria-hidden="true" class="mark" viewBox="0 0 24 24"><path d="M3 4h18v13H3zM12 17v4m-5 0h10M7 12l4-4 3 3 3-3"></path></svg><span>教改项目</span></div>
                   <div class="info">
                     <h3>教改项目申报与结题</h3>
                     <p class="pitch">设计教改方案，梳理结题证据</p>
@@ -147,10 +163,37 @@
                     <div class="meta"><span>教学改革</span><time datetime="2026-07-15">2026-07-15 发文</time></div>
                     <details><summary>使用举例</summary><p>学生会套公式却不会解释实验结果。课程改了以后，用什么作业或评分记录证明他们真的学会了？</p></details>
                   </div>
-                  <a class="action" href="https://mp.weixin.qq.com/s/XgadaOQ2fVVc1wExZQnLfg" target="_blank" rel="noopener noreferrer" aria-label="看技能介绍，教改项目申报与结题，新窗口打开">看技能介绍</a>
+                  <a aria-label="看技能介绍，教改项目申报与结题，新窗口打开" class="action" href="https://mp.weixin.qq.com/s/XgadaOQ2fVVc1wExZQnLfg" rel="noopener noreferrer" target="_blank">看技能介绍</a>
                 </article>
-                <article data-skill="edu-paper" data-task="paper" data-counterpart="edu-project" data-kind="教改论文" data-keywords="教改论文 教学改革论文 教学研究 课程改革论文 课堂研究 教育研究 论文写作 教学证据 教学干预 项目转论文 行动研究 SoTL">
-                  <div class="task-tag"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h15v6M3 3v18h9M7 7h7m-7 4h4M7 15h2M20 15a4 4 0 1 1-8 0 4 4 0 0 1 8 0Zm-1 3 3 3"/></svg><span>论文写作</span></div>
+              </div>
+            </div>
+            <div class="track" data-track="papers">
+              <h3 class="group-label">论文发表</h3>
+              <div class="cards">
+                <article data-skill="sci" data-task="paper" data-counterpart="nsfc" data-format="手册、视频与技能包" data-keywords="写作手册 初稿 结果与讨论 实验 论证 文章 投稿 SCI论文手册 顶刊SCI论文手册 手册、视频与技能包" data-kind="科研论文" data-module="6">
+                  <div class="task-tag"><svg aria-hidden="true" class="mark" viewBox="0 0 24 24"><path d="M13 4H5v16h14v-8M9 15l1-4L19 2l3 3-9 9zM16 5l3 3M8 8h3"></path></svg><span>科研论文</span></div>
+                  <div class="info">
+                    <h3>顶刊 SCI 论文构思与写作</h3>
+                    <p class="pitch">从实验结果中提炼论文主线</p>
+                    <p>从一组实验结果里提炼论文主线，分清哪些结论有数据支持，哪些还需要补证据。</p>
+                    <div class="meta"><span>写作手册配套</span><time datetime="2026-11-05">2026-11-05 发文</time></div>
+                    <details><summary>使用举例</summary><p>三张图里，哪一张最能支持论文的核心结论？另外两张图各排除了什么解释？</p><a href="https://mp.weixin.qq.com/s/OLsdBnQ_BwGkBUFeRO-Cpg" rel="noopener noreferrer" target="_blank">查看写作手册配套技能说明</a></details>
+                  </div>
+                  <a aria-label="看技能介绍，顶刊 SCI 论文构思与写作，新窗口打开" class="action" href="https://mp.weixin.qq.com/s/agS6OD06DtzWeKiTHG9s0A" rel="noopener noreferrer" target="_blank">看技能介绍</a>
+                </article>
+                <article data-skill="review" data-task="paper" data-format="手册、视频与技能包" data-keywords="综述写作 文献阅读 综述论文 研究进展 review 顶刊SCI大综述提示词手册 文献综述 手册、视频与技能包" data-kind="综述论文" data-module="5">
+                  <div class="task-tag"><svg aria-hidden="true" class="mark" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14M5 9l4 1m6 0 4-1M5 13l4 1m6 0 4-1"></path></svg><span>综述论文</span></div>
+                  <div class="info">
+                    <h3>顶刊SCI大综述<span class="title-phrase">构思、写作和精修技能</span></h3>
+                    <p class="pitch">比较文献，搭建综述框架</p>
+                    <p>把文献按研究问题归类。遇到结论相反的论文，先找实验条件和比较方法的差异。</p>
+                    <div class="meta"><span>文献综述</span><time datetime="2026-08-17">2026-08-17 发文</time></div>
+                    <details><summary>使用举例</summary><p>两篇论文对同一种催化剂的评价相反。比较电流密度、电解液和归一化方法后，还能直接比较吗？</p></details>
+                  </div>
+                  <a aria-label="看技能介绍，顶刊SCI大综述构思、写作和精修技能，新窗口打开" class="action" href="https://mp.weixin.qq.com/s/ZD7otioWqTj5gCr-FyuABQ" rel="noopener noreferrer" target="_blank">看技能介绍</a>
+                </article>
+                <article data-skill="edu-paper" data-task="paper" data-counterpart="edu-project" data-format="智能体技能包" data-keywords="教改论文 教学改革论文 教学研究 课程改革论文 课堂研究 教育研究 论文写作 教学证据 教学干预 项目转论文 行动研究 SoTL 智能体技能包" data-kind="教改论文">
+                  <div class="task-tag"><svg aria-hidden="true" class="mark" viewBox="0 0 24 24"><path d="M3 3h15v6M3 3v18h9M7 7h7m-7 4h4M7 15h2M20 15a4 4 0 1 1-8 0 4 4 0 0 1 8 0Zm-1 3 3 3"></path></svg><span>教改论文</span></div>
                   <div class="info">
                     <h3>教改论文技能</h3>
                     <p class="pitch">用课堂证据分析教学成效</p>
@@ -158,15 +201,31 @@
                     <div class="meta"><span>教学研究与论文写作</span><span>付费技能</span></div>
                     <details><summary>使用举例</summary><p>改革后学生的实验报告得分提高了。怎样用前后两次作业，区分学生解释数据的能力提高了，还是评分标准变了？</p></details>
                   </div>
-                  <a class="action" href="https://mp.weixin.qq.com/s/-3j3aRsS1k4NBHqp0AvOng" target="_blank" rel="noopener noreferrer" aria-label="看技能介绍，教改论文技能，新窗口打开">看技能介绍</a>
+                  <a aria-label="看技能介绍，教改论文技能，新窗口打开" class="action" href="https://mp.weixin.qq.com/s/-3j3aRsS1k4NBHqp0AvOng" rel="noopener noreferrer" target="_blank">看技能介绍</a>
                 </article>
               </div>
             </div>
-            <div class="track specialties">
-              <h2 class="group-label">专项写作</h2>
+            <div class="track" data-track="patents">
+              <h3 class="group-label">专利成果</h3>
               <div class="cards">
-                <article data-skill="thesis" data-task="paper" data-kind="学位论文" data-keywords="大论文 博士 硕士 论文章节 硕士论文 博士论文 毕业论文 学位论文 初稿 润色 论文修改">
-                  <div class="task-tag"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11v6q6 4 12 0v-6m4-2v8"/></svg><span>学位论文</span></div>
+                <article data-skill="patent" data-task="patent" data-format="手册与技能包" data-keywords="发明专利 知识产权 专利申请 专利撰写 专利挖掘 论文转专利 专利检索 技术交底书 权利要求书 说明书 patent 专利提示词手册 中文专利手册 手册与技能包" data-kind="发明专利">
+                  <div class="task-tag"><svg aria-hidden="true" class="mark" viewBox="0 0 24 24"><path d="M11 21H4V3h16v8M8 7h8M8 11h4M8 15h2M20 15a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM14 18v4l2.5-1.5L19 22v-4"></path></svg><span>发明专利</span></div>
+                  <div class="info">
+                    <h3>慢老师中文专利技能</h3>
+                    <p class="pitch">提炼发明点，起草权利要求</p>
+                    <p>从论文和实验记录中梳理发明点，对照已有专利找出技术差异，起草权利要求书和说明书。</p>
+                    <div class="meta"><span>发明专利</span><span>付费技能</span><strong>原文含付费内容</strong></div>
+                    <details><summary>使用举例</summary><p>换了材料配方，也改了制备工艺，电极寿命延长了。哪一步与已有专利不同？哪些对照实验能说明这一步的作用？</p></details>
+                  </div>
+                  <a aria-label="看原文试读，慢老师中文专利技能，新窗口打开" class="action" href="https://mp.weixin.qq.com/s/qV_eeSjv21WWgGz8r5RYXw" rel="noopener noreferrer" target="_blank">看原文试读</a>
+                </article>
+              </div>
+            </div>
+            <div class="track" data-track="degrees">
+              <h3 class="group-label">学位论文</h3>
+              <div class="cards">
+                <article data-skill="thesis" data-task="degree" data-format="智能体技能包" data-keywords="大论文 博士 硕士 论文章节 硕士论文 博士论文 毕业论文 学位论文 初稿 润色 论文修改 硕士博士大论文修改 毕业论文 智能体技能包" data-kind="学位论文">
+                  <div class="task-tag"><svg aria-hidden="true" class="mark" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM5 11v5q7 5 14 0v-5M22 9v7"></path></svg><span>学位论文</span></div>
                   <div class="info">
                     <h3>硕博学位论文修改</h3>
                     <p class="pitch">逐章检查论证、图表与结论</p>
@@ -174,20 +233,7 @@
                     <div class="meta"><span>学位论文</span><time datetime="2026-07-25">2026-07-25 发文</time><strong>原文含付费内容</strong></div>
                     <details><summary>使用举例</summary><p>第三章说性能提高了，图中比较的是哪组数据？结论里的数字和单位与原图一致吗？</p></details>
                   </div>
-                  <a class="action" href="https://mp.weixin.qq.com/s/d5JUCR6p5lll6Zc6Vxklvg" target="_blank" rel="noopener noreferrer" aria-label="看原文试读，硕博学位论文修改，新窗口打开">看原文试读</a>
-                </article>
-                <article data-skill="patent" data-task="patent" data-kind="发明专利" data-keywords="发明专利 知识产权 专利申请 专利撰写 专利挖掘 论文转专利 专利检索 技术交底书 权利要求书 说明书 patent">
-                  <div class="task-tag"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 21H4V3h16v8M8 7h8M8 11h4M8 15h2M20 15a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM14 18v4l2.5-1.5L19 22v-4"/></svg><span>发明专利</span></div>
-                  <div class="info">
-                    <h3>慢老师中文专利技能</h3>
-                    <p class="pitch">提炼发明点，起草权利要求</p>
-                    <p>从论文和实验记录中梳理发明点，对照已有专利找出技术差异，起草权利要求书和说明书。</p>
-                    <div class="meta"><span>发明专利</span><span>付费技能</span><strong>原文含付费内容</strong></div>
-                    <details><summary>使用举例</summary>
-                      <p>换了材料配方，也改了制备工艺，电极寿命延长了。哪一步与已有专利不同？哪些对照实验能说明这一步的作用？</p>
-                    </details>
-                  </div>
-                  <a class="action" href="https://mp.weixin.qq.com/s/qV_eeSjv21WWgGz8r5RYXw" target="_blank" rel="noopener noreferrer" aria-label="看原文试读，慢老师中文专利技能，新窗口打开">看原文试读</a>
+                  <a aria-label="看原文试读，硕博学位论文修改，新窗口打开" class="action" href="https://mp.weixin.qq.com/s/d5JUCR6p5lll6Zc6Vxklvg" rel="noopener noreferrer" target="_blank">看原文试读</a>
                 </article>
               </div>
             </div>
@@ -202,9 +248,8 @@
           <div class="info" id="detailInfo"></div>
           <div id="detailPair"></div>
           <div class="detail-foot">
-            <p id="detailNotice">付费阅读文章不代表已获得技能。</p>
+            <p id="detailNotice">文章、手册和技能包的获取方式可能不同，请先核对交付内容。</p>
             <div id="detailLinks"></div>
-            <div id="detailAccess" hidden></div>
           </div>
         </dialog>
         <script id="catalog" type="application/json">[]</script>
@@ -216,6 +261,12 @@
             <a href="#open">先看看开源精选</a>
           </div>
         </section>
+        <h2 id="openTitle" hidden>开源精选</h2>
+        <nav id="mobilePlatforms" class="bar" aria-label="按开源平台筛选" hidden>
+          <a href="#open">全部 <span data-count="open"></span></a>
+          <a href="#github">GitHub <span data-count="github"></span></a>
+          <a href="#clawhub">ClawHub <span data-count="clawhub"></span></a>
+        </nav>
         <section id="openList" aria-label="开源精选">
           <h2 class="fallback">开源精选</h2>
           <details class="guide">
@@ -306,7 +357,7 @@
           </div>
         </section>
         <div class="empty" id="noResults" hidden>
-          <h2>没有找到匹配的技能</h2>
+          <h2>没有找到相符的课程或技能</h2>
           <p>可以试试更短的关键词，或换一个分类。</p>
           <button type="button" id="reset">清空搜索</button>
         </div>
@@ -330,5 +381,16 @@
       </div>
     </nav>
   </main>
+  <dialog id="wechatDialog" aria-labelledby="wechatTitle" aria-describedby="wechatTip wechatNote">
+    <div class="dialog-bar">
+      <h2 id="wechatTitle">添加慢老师微信</h2>
+      <button type="button" id="closeWechat" autofocus aria-label="关闭微信咨询"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </div>
+    <p id="wechatTip">用微信扫一扫添加好友，申请时请注明要咨询的内容。</p>
+    <img id="friendCode" src="../assets/images/manslow-wechat-contact-v08.jpg" width="592" height="754" alt="慢老师本人的微信好友二维码，昵称为慢教授的科研江湖">
+    <p class="scan-tip">微信扫码添加，或保存后用微信「扫一扫」从相册识别。</p>
+    <a id="saveWechat" href="../assets/images/manslow-wechat-contact-v08.jpg" download="慢教授的科研江湖-微信好友名片.jpg"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>保存微信二维码</a>
+    <p id="wechatNote"></p>
+  </dialog>
 </body>
 </html>

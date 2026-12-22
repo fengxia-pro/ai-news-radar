@@ -2,45 +2,116 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+const { createHash } = require('node:crypto');
 const path = require('node:path');
 const root = path.join(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const page = read('free-skills/index.html');
+const script = read('free-skills/skills.js');
 const catalog = JSON.parse(page.match(/<script id="catalog" type="application\/json">([\s\S]*?)<\/script>/)[1]);
 
-test('both readers lead to 科研技能（skills） with matching styles and cache versions', () => {
+test('both readers lead to 科研技能与课程 with matching styles and cache versions', () => {
   const desktop = read('index.html'), reader = read('app/index.html');
   const version = page.match(/skills\.css\?v=([\w-]+)/)[1];
   assert.ok(page.includes('skills.js?v=' + version));
   for (const [shell, url] of [[desktop, './free-skills/index.html?'], [reader, '../free-skills/index.html?view=mobile&amp;']]) {
     assert.equal((shell.match(/class="skillsHome"/g) || []).length, 1);
     assert.ok(shell.includes('href="' + url + 'v=' + version + '"'));
-    assert.match(shell, /class="skillsHome"[^<]*<svg\b[^]*?<\/svg>科研技能（skills）<\/a>/);
+    assert.match(shell, /class="skillsHome"[^<]*<svg\b[^]*?<\/svg>科研技能与课程<\/a>/);
   }
   const style = desktop.match(/assets\/resource-nav\.css\?v=[\w-]+/)[0];
   assert.ok(reader.includes(style) && read('app/sw.js').includes(style));
-  assert.doesNotMatch(page, /<form\b|<input[^>]*type="file"|\sdownload\b/);
+  assert.doesNotMatch(page, /<form\b|<input[^>]*type="file"|\bunsafe-inline\b|<style\b|\son\w+=/);
+  assert.match(page, /Content-Security-Policy/);
+  assert.match(page, /default-src 'self'/);
   assert.match(page, /id="downloads"[^>]*hidden/);
   assert.match(page, /<input id="query" type="search"/);
   assert.match(page, /<script id="catalog" type="application\/json">/);
-  assert.doesNotMatch(read('free-skills/skills.js'), /\bfetch\(|\.innerHTML|localStorage|sendBeacon/);
+  assert.doesNotMatch(script, /\bfetch\(|\.innerHTML|localStorage|sendBeacon/);
 });
 
 const section = id => page.split('<section id="' + id + '"')[1].split('</section>')[0];
 const links = html => Array.from(html.matchAll(/<a [^>]*href="([^"]+)"/g), m => new URL(m[1]));
+
+test('one six-module course links to four distinct articles and the matching paid resources', () => {
+  assert.equal((page.match(/<section id="lesson"/g) || []).length, 1);
+  const lesson = section('lesson');
+  assert.match(lesson, /<h2 id="lessonName">智能体助力科研<\/h2>/);
+  assert.match(lesson, /6\s*个模块[\s\S]*18\.5\s*小时[\s\S]*106\s*个学习单元/);
+  assert.match(lesson, /112\s*个视频/);
+  const expected = [
+    ['完整课表', 'NxMwFPWGczG2Paj-6xafMg'],
+    ['课程卡片', 'CFY_am3Fl0GaJizfDr60wg'],
+    ['学习方法', '0eUdK5RsvDAUrcc2q11-YQ'],
+    ['开课缘起', 'Ef-6FVsDsNJMxY76yQ8ClQ']
+  ];
+  const readings = [...lesson.matchAll(/<a [^>]*href="(https:[^"]+)"[^>]*>([\s\S]*?)<\/a>/g)];
+  assert.equal(readings.length, expected.length);
+  for (const [label, slug] of expected) {
+    const url = 'https://mp.weixin.qq.com/s/' + slug;
+    const matches = readings.filter(([, href]) => href === url);
+    assert.equal(matches.length, 1, label);
+    assert.ok(matches[0][2].includes(label));
+  }
+  const modules = [...lesson.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)];
+  assert.equal(modules.length, 6);
+  assert.match(modules[3][1], /href="#open"/);
+  const paired = {};
+  for (const [tag, id] of section('paidList').matchAll(/<article data-skill="([^"]+)"[^>]*>/g)) {
+    const number = tag.match(/data-module="(\d+)"/)?.[1];
+    if (number) paired[id] = Number(number);
+  }
+  assert.deepEqual(paired, {sci: 6, review: 5});
+  for (const [id, number] of Object.entries(paired)) {
+    assert.ok(modules[number - 1][1].includes('data-preview="' + id + '"'));
+  }
+});
+
+test('course and skills share the approved WeChat friend card as the only static download', () => {
+  for (const id of ['consult', 'askSkills']) {
+    const tag = page.match(new RegExp('<button [^>]*id="' + id + '"[^>]*>'))[0];
+    assert.match(tag, /aria-controls="wechatDialog"/);
+    assert.match(tag, /aria-haspopup="dialog"/);
+  }
+  assert.match(page, /<dialog id="wechatDialog"[^>]*aria-labelledby="wechatTitle"/);
+  assert.match(page, /添加慢老师微信/);
+  assert.match(script, /微信咨询/);
+  assert.match(script, /手册需单独购买/);
+  assert.doesNotMatch(page + script, /公众号咨询|关注公众号|公众号二维码|manslow-wechat-258\.jpg/);
+  const photo = '../assets/images/manslow-wechat-contact-v08.jpg';
+  const images = page.match(/<img [^>]*id="friendCode"[^>]*>/g);
+  assert.equal(images.length, 1);
+  assert.ok(images[0].includes('src="' + photo + '"'));
+  const downloads = page.match(/<[^>]*\sdownload\b[^>]*>/g);
+  assert.equal(downloads.length, 1);
+  assert.match(downloads[0], /^<a [^>]*id="saveWechat"/);
+  assert.ok(downloads[0].includes('href="' + photo + '"'));
+  // Guard against accidentally restoring the public-account QR or re-encoding the card.
+  const jpg = fs.readFileSync(path.join(root, 'free-skills', photo));
+  assert.equal(createHash('sha256').update(jpg).digest('hex'), 'ed57a24d1539b7637466b21a1d0e72ede583a20db2b0ae7570ccc67fd403b9e2');
+});
+
 test('paid skills only reference public WeChat pages and explain article access', () => {
   const paid = section('paidList');
   const names = [...paid.matchAll(/<h3>(.*?)<\/h3>/g)].map(m => m[1].replace(/<[^>]+>/g, ''));
   assert.deepEqual(names, [
-    '国自然手册配套技能', '国合项目申报手册', '顶刊 SCI 论文构思与写作', '顶刊SCI大综述构思、写作和精修技能',
-    '教改项目申报与结题', '教改论文技能', '硕博学位论文修改', '慢老师中文专利技能'
+    '国自然面上、青年与地区项目', '人才类项目申报手册', '国合项目申报手册', '国家重点研发计划（国内）',
+    '教改项目申报与结题', '顶刊 SCI 论文构思与写作', '顶刊SCI大综述构思、写作和精修技能',
+    '教改论文技能', '慢老师中文专利技能', '硕博学位论文修改'
   ]);
   assert.ok(paid.includes('原文含付费内容') && paid.includes('看相关资料'));
   assert.doesNotMatch(paid, /[￥¥]|\bdownload\b|files\/|\.(zip|skill)\b/);
   for (const url of links(paid)) {
     assert.match(url.href, /^https:\/\/mp\.weixin\.qq\.com\/s\/[\w-]+$/);
   }
-  assert.equal((paid.match(/class="action"/g) || []).length, (paid.match(/<article /g) || []).length);
+  for (const [card, id] of paid.matchAll(/<article data-skill="([^"]+)"[^>]*>[\s\S]*?<\/article>/g)) {
+    const contactOnly = ['talent', 'domestic'].includes(id);
+    assert.equal((card.match(/class="action"/g) || []).length, contactOnly ? 0 : 1, id);
+    if (contactOnly) {
+      assert.match(card, /微信/);
+      assert.deepEqual(links(card), []);
+    }
+  }
 });
 
 test('teaching project, paper and patent entries point to three distinct public WeChat article URLs', () => {
@@ -69,7 +140,9 @@ test('open skills distinguish usage from repository stars and only link to sourc
     assert.ok(['github.com', 'clawhub.ai', 'www.skills.sh'].includes(url.host));
   }
   const entries = [...open.matchAll(/<article data-platform="(\w+)"[^>]*>([\s\S]*?)<\/article>/g)];
-  assert.ok(entries.some(([,type]) => type === 'github') && entries.some(([,type]) => type === 'clawhub'));
+  assert.equal(entries.length, 5);
+  assert.equal(entries.filter(([,type]) => type === 'github').length, 2);
+  assert.equal(entries.filter(([,type]) => type === 'clawhub').length, 3);
   for (const [,type,body] of entries) {
     assert.match(body, /<h3>[^<]+<\/h3>/);
     assert.match(body, /<details>[\s\S]*<small>[^<]+<\/small>/);
@@ -88,7 +161,8 @@ test('open skills distinguish usage from repository stars and only link to sourc
     }
   }
   for (const link of page.matchAll(/<a [^>]*href="https:\/\/[^>]*>/g)) {
-    assert.ok(link[0].includes('target="_blank" rel="noopener noreferrer"'));
+    assert.match(link[0], /\btarget="_blank"/);
+    assert.match(link[0], /\brel="noopener noreferrer"/);
   }
 });
 
@@ -111,29 +185,31 @@ test('every free download has instructions, a local package and a unique filenam
   assert.deepEqual(present.sort(), catalog.map(item => item.file).sort());
 });
 
-test('the research library groups projects and papers by track and keeps specialist work separate', () => {
+test('the research library separates project, publication, patent and degree tasks', () => {
   const paid = section('paidList');
-  assert.equal(page.match(/<h1 id="title">(.*?)<\/h1>/)[1].replace(/<[^>]+>/g, ''), '科研技能库（实时更新）');
+  assert.equal(page.match(/<h1 id="title">(.*?)<\/h1>/)[1].replace(/<[^>]+>/g, ''), '科研技能与课程');
   const entries = [...paid.matchAll(/<article data-skill="([^"]+)" data-task="([^"]+)"/g)];
   assert.equal(new Set(entries.map(m => m[1])).size, entries.length);
   assert.equal(entries.length, (paid.match(/<article\b/g) || []).length);
-  for (const [, id, task] of entries) assert.ok(['project', 'paper', 'patent'].includes(task), id);
+  assert.equal(entries.length, 10);
+  for (const [, id, task] of entries) assert.ok(['project', 'paper', 'patent', 'degree'].includes(task), id);
   const groups = {
-    research: [['nsfc','project'],['international','project'],['sci','paper'],['review','paper']],
-    teaching: [['edu-project','project'],['edu-paper','paper']],
-    specialties: [['thesis','paper'],['patent','patent']]
+    projects: [['nsfc','project'],['talent','project'],['international','project'],['domestic','project'],['edu-project','project']],
+    papers: [['sci','paper'],['review','paper'],['edu-paper','paper']],
+    patents: [['patent','patent']],
+    degrees: [['thesis','degree']]
   };
   for (const [group, expected] of Object.entries(groups)) {
-    const marker = group === 'specialties' ? 'class="track specialties"' : 'data-track="' + group + '"';
+    const marker = 'data-track="' + group + '"';
     const html = paid.split(marker)[1].split('<div class="track')[0];
     assert.deepEqual([...html.matchAll(/<article data-skill="([^"]+)" data-task="([^"]+)"/g)].map(m => m.slice(1)), expected);
   }
-  for (const hash of ['paid','projects','papers','patents','free','open','github','clawhub']) {
+  for (const hash of ['all','courses','paid','projects','papers','patents','degrees','free','open','github','clawhub']) {
     assert.ok(page.includes('href="#' + hash + '"'));
   }
   assert.equal((paid.match(/class="pitch"/g) || []).length, entries.length);
   assert.match(page, /<dialog id="skillDetail" aria-labelledby="detailTitle">/);
-  assert.ok(page.includes('付费阅读文章不代表已获得技能'));
+  assert.match(page, /付费阅读文章不代表已获得技能|文章、手册和技能包的获取方式可能不同/);
 });
 
 test('the paid international project manual leads to its public guide without charging for the article', () => {
@@ -144,7 +220,7 @@ test('the paid international project manual leads to its public guide without ch
   assert.doesNotMatch(card, /原文含付费内容|付费阅读|下载|付款/);
   assert.deepEqual(links(card).map(link => link.href), [url]);
   assert.equal(page.split(url).length, 2);
-  assert.equal((section('paidList').match(/data-task="project"/g) || []).length, 3);
+  assert.equal((section('paidList').match(/data-task="project"/g) || []).length, 5);
 });
 
 test('research review keeps its own source and only the two designated project-paper pairs link to each other', () => {
@@ -155,7 +231,7 @@ test('research review keeps its own source and only the two designated project-p
   assert.ok(review.includes('<h3>顶刊SCI大综述<span class="title-phrase">构思、写作和精修技能</span></h3>'));
   assert.ok(review.includes('aria-label="看技能介绍，顶刊SCI大综述构思、写作和精修技能，新窗口打开"'));
   assert.deepEqual(links(review).map(url => url.href), ['https://mp.weixin.qq.com/s/ZD7otioWqTj5gCr-FyuABQ']);
-  assert.equal((paid.match(/data-task="paper"/g) || []).length, 4);
+  assert.equal((paid.match(/data-task="paper"/g) || []).length, 3);
 });
 
 test('the decorative library picture is local and has a reserved aspect ratio', () => {
