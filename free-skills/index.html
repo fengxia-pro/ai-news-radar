@@ -9,8 +9,8 @@
   <meta name="description" content="浏览慢老师的付费与免费科研技能，以及 GitHub 和 ClawHub 开源精选。按任务查找技能、使用举例和获取方式。">
   <link rel="icon" href="../assets/icons/favicon-32.png" type="image/png">
   <link rel="stylesheet" href="../assets/theme.css?v=journal-20261216">
-  <link rel="stylesheet" href="skills.css?v=20261221g">
-  <script defer src="skills.js?v=20261221g"></script>
+  <link rel="stylesheet" href="skills.css?v=20261222a">
+  <script defer src="skills.js?v=20261222a"></script>
 </head>
 <body>
   <a class="skip" href="#library">跳到技能列表</a>
@@ -99,6 +99,17 @@
                     <details><summary>使用举例</summary><p>如果删去第二项研究内容，哪个科学问题就无法回答？如果都能回答，这一项为什么要保留？</p></details>
                   </div>
                   <a class="action" href="https://mp.weixin.qq.com/s/Dm_RMMNwFr3fvoCG6njj0g" target="_blank" rel="noopener noreferrer" aria-label="看相关资料，国自然手册配套技能，新窗口打开">看相关资料</a>
+                </article>
+                <article data-skill="international" data-task="project" data-kind="科研项目" data-reading-note="微信指南可直接阅读。了解手册如何获取，请点“获取说明”。" data-keywords="国际合作项目申报通关指南 重点研发国合手册 国际科技合作 国合项目申报 国家重点研发计划 国际合作申报书 外方合作">
+                  <div class="task-tag"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18"/></svg><span>项目申报</span></div>
+                  <div class="info">
+                    <h3>国合项目申报手册</h3>
+                    <p class="pitch">讲清为什么需要外方参与</p>
+                    <p>申报国家重点研发计划国际合作项目时，先找出中方独立完成有困难的环节，再写清外方能提供什么条件、双方各自承担什么任务。</p>
+                    <div class="meta"><span>国际合作</span><time datetime="2025-12-29">2025-12-29 发文</time><strong>国合项目手册需付费</strong></div>
+                    <details><summary>使用举例</summary><p>做跨国流域水质研究，外方有上游连续十年的监测记录。缺了这组数据，哪项判断就做不了？双方准备怎样一起验证？</p></details>
+                  </div>
+                  <a class="action" href="https://mp.weixin.qq.com/s/SAYHPf99h9QWMV7GpPO-jQ" target="_blank" rel="noopener noreferrer" aria-label="看申报指南，国际合作项目申报通关指南，新窗口打开">看申报指南</a>
                 </article>
                 <article data-skill="sci" data-task="paper" data-counterpart="nsfc" data-kind="科研论文" data-keywords="写作手册 初稿 结果与讨论 实验 论证 文章 投稿">
                   <div class="task-tag"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4H5v16h14v-8M9 15l1-4L19 2l3 3-9 9zM16 5l3 3M8 8h3"/></svg><span>论文写作</span></div>
@@ -191,7 +202,7 @@
           <div class="info" id="detailInfo"></div>
           <div id="detailPair"></div>
           <div class="detail-foot">
-            <p>付费阅读文章不代表已获得技能。</p>
+            <p id="detailNotice">付费阅读文章不代表已获得技能。</p>
             <div id="detailLinks"></div>
             <div id="detailAccess" hidden></div>
           </div>

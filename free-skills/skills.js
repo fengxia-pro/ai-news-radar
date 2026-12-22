@@ -59,6 +59,7 @@
   });
   const paid = cards.filter(card => card.type === "paid");
   const dialog = $("skillDetail");
+  const defaultNotice = $("detailNotice").textContent;
   const guide = document.querySelector(".access");
   const forward = document.querySelector(".back svg").cloneNode(true);
   forward.classList.add("forward");
@@ -74,6 +75,7 @@
     const title = node.querySelector("h3").cloneNode(true);
     $("detailTitle").replaceChildren(...title.childNodes);
     $("detailKind").textContent = "慢老师的付费技能 · " + kind;
+    $("detailNotice").textContent = node.dataset.readingNote || defaultNotice;
     const info = $("detailInfo");
     const example = node.querySelector(".info details");
     info.replaceChildren(node.querySelector(".info > p:not(.pitch)").cloneNode(true));

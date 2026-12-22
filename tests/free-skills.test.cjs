@@ -32,7 +32,7 @@ test('paid skills only reference public WeChat pages and explain article access'
   const paid = section('paidList');
   const names = [...paid.matchAll(/<h3>(.*?)<\/h3>/g)].map(m => m[1].replace(/<[^>]+>/g, ''));
   assert.deepEqual(names, [
-    '国自然手册配套技能', '顶刊 SCI 论文构思与写作', '顶刊SCI大综述构思、写作和精修技能',
+    '国自然手册配套技能', '国合项目申报手册', '顶刊 SCI 论文构思与写作', '顶刊SCI大综述构思、写作和精修技能',
     '教改项目申报与结题', '教改论文技能', '硕博学位论文修改', '慢老师中文专利技能'
   ]);
   assert.ok(paid.includes('原文含付费内容') && paid.includes('看相关资料'));
@@ -111,7 +111,7 @@ test('every free download has instructions, a local package and a unique filenam
   assert.deepEqual(present.sort(), catalog.map(item => item.file).sort());
 });
 
-test('the research library names both tracks, pairs each project with its paper, and keeps specialist work separate', () => {
+test('the research library groups projects and papers by track and keeps specialist work separate', () => {
   const paid = section('paidList');
   assert.equal(page.match(/<h1 id="title">(.*?)<\/h1>/)[1].replace(/<[^>]+>/g, ''), '科研技能库（实时更新）');
   const entries = [...paid.matchAll(/<article data-skill="([^"]+)" data-task="([^"]+)"/g)];
@@ -119,7 +119,7 @@ test('the research library names both tracks, pairs each project with its paper,
   assert.equal(entries.length, (paid.match(/<article\b/g) || []).length);
   for (const [, id, task] of entries) assert.ok(['project', 'paper', 'patent'].includes(task), id);
   const groups = {
-    research: [['nsfc','project'],['sci','paper'],['review','paper']],
+    research: [['nsfc','project'],['international','project'],['sci','paper'],['review','paper']],
     teaching: [['edu-project','project'],['edu-paper','paper']],
     specialties: [['thesis','paper'],['patent','patent']]
   };
@@ -134,6 +134,17 @@ test('the research library names both tracks, pairs each project with its paper,
   assert.equal((paid.match(/class="pitch"/g) || []).length, entries.length);
   assert.match(page, /<dialog id="skillDetail" aria-labelledby="detailTitle">/);
   assert.ok(page.includes('付费阅读文章不代表已获得技能'));
+});
+
+test('the paid international project manual leads to its public guide without charging for the article', () => {
+  const url = 'https://mp.weixin.qq.com/s/SAYHPf99h9QWMV7GpPO-jQ';
+  const card = section('paidList').split('data-skill="international"')[1].split('</article>')[0];
+  assert.ok(card.includes('国际合作项目申报通关指南') && card.includes('国家重点研发计划'));
+  assert.ok(card.includes('国合项目手册需付费') && card.includes('看申报指南'));
+  assert.doesNotMatch(card, /原文含付费内容|付费阅读|下载|付款/);
+  assert.deepEqual(links(card).map(link => link.href), [url]);
+  assert.equal(page.split(url).length, 2);
+  assert.equal((section('paidList').match(/data-task="project"/g) || []).length, 3);
 });
 
 test('research review keeps its own source and only the two designated project-paper pairs link to each other', () => {

@@ -92,20 +92,13 @@ summary:hover { text-decoration:underline; text-underline-offset:4px; }
 #counter a { color:var(--accent); text-decoration:underline; text-underline-offset:4px; padding:5px 0; }
 #counter:not(:empty) { margin-top:18px; }
 
-/* Each track starts with its project and paper. A research review follows that pair. */
+/* Research projects share the first row, writing tools the second. */
 .track { --tone:#086e60; }
 [data-track="teaching"] { --tone:#3f5f91; }
 .specialties { --tone:#89581d; }
 .group-label { display:flex; align-items:center; gap:15px; font-size:1.185rem; font-weight:700; margin:24px 0 13px; line-height:1.5; letter-spacing:.035em; }
 .group-label:after { content:""; flex:1; height:1px; background:var(--line); }
 .cards,#map.filtered { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--gap); }
-@media (min-width:1000px) {
-  [data-track="research"] .cards { grid-template-columns:repeat(3,minmax(0,1fr)); }
-}
-@media (min-width:1000px) and (max-width:1199px) {
-  #map:not(.filtered) [data-track="research"] h3 { font-size:clamp(1.02rem,1.56vw,1.175rem); }
-  #map:not(.filtered) [data-track="research"] .pitch { font-size:.875rem; }
-}
 #map.filtered { margin-top:22px; }
 .filtered .track,.filtered .cards { display:contents; }
 .filtered .group-label { display:none; }
@@ -218,15 +211,6 @@ dialog h2 { font-size:1.55rem; line-height:1.45; margin:8px 0; }
   .rows .action { grid-column:2; justify-self:start; }
   #downloads article { grid-template-columns:1fr; }
   #downloads .action { grid-column:1; }
-}
-@media(min-width:681px) and (max-width:999px) {
-  #map.interactive:not(.filtered) [data-skill="review"] {
-    grid-column:1 / -1; flex-direction:row; align-items:center; gap:12px 24px; flex-wrap:wrap;
-    padding:17px 50px 17px 17px;
-  }
-  #map:not(.filtered) [data-skill="review"] .info { display:flex; align-items:center; flex-wrap:wrap; gap:4px 20px; }
-  #map:not(.filtered) [data-skill="review"] .pitch { margin:0; }
-  #map:not(.filtered) [data-skill="review"] .show-skill { align-items:center; }
 }
 @media(max-width:940px) {
   .mast { min-height:64px; gap:22px; }
