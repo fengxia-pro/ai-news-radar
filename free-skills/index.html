@@ -9,8 +9,8 @@
   <meta name="description" content="慢老师的智能体助力科研课程、斯坦福大学公开课、项目申报与论文写作手册、科研技能和开源精选。">
   <link rel="icon" href="../assets/icons/favicon-32.png" type="image/png">
   <link rel="stylesheet" href="../assets/theme.css?v=journal-20261216">
-  <link rel="stylesheet" href="skills.css?v=20261224a">
-  <script defer src="skills.js?v=20261224a"></script>
+  <link rel="stylesheet" href="skills.css?v=20261224b">
+  <script defer src="skills.js?v=20261224b"></script>
 </head>
 <body>
   <a class="skip" href="#library">跳到课程与技能列表</a>
@@ -103,13 +103,104 @@
               <div class="edition"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5H2Zm3 3v7m5-7v7m4-7v7m5-7v7M2 21h20"/></svg>高校公开课<span>斯坦福大学 · 2026 秋季</span></div>
               <h2 lang="en">Thinking with AI</h2>
               <p class="stats">CS193T<span>Cynthia Bailey</span><span>英语授课</span></p>
-              <p class="lesson-intro">AI 为什么会编出看似可信的参考文献？第一讲介绍大语言模型如何生成回答，为什么会出现“幻觉”。课后可以练习管理资料来源、开展深度研究和评估回答质量。</p>
+              <p class="lesson-intro">怎样核对 AI 给的参考文献？怎样验收智能体做的工作？全课约 10 小时，可以带着研究中的问题选看。</p>
               <p class="course-access">无需编程基础。视频和作业公开，修学分需付费。</p>
             </div>
             <div class="course-links">
-              <a href="https://www.youtube.com/watch?v=I7zvCSGMkoc" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4Z"/></svg><span>看第一讲<small>YouTube · 大语言模型与幻觉</small></span></a>
+              <a href="https://www.youtube.com/playlist?list=PLDrJO3v_iAZY" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4Z"/></svg><span>YouTube 合集<small>Stanford Online · 全 9 讲</small></span></a>
               <a href="https://web.stanford.edu/class/cs193t/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span>课程官网<small>斯坦福大学课程大纲与课表</small></span></a>
-              <a href="https://web.stanford.edu/class/cs193t/assignments/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 3H4v18h16v-9M9 15l1-4 9-9 3 3-9 9Zm8-11 3 3"/></svg><span>课后作业<small>按主题挑选练习</small></span></a>
+              <a href="#cs193t-work"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 3H4v18h16v-9M9 15l1-4 9-9 3 3-9 9Zm8-11 3 3"/></svg><span>作业与项目<small>9 组练习与期末海报</small></span></a>
+            </div>
+            <div class="course-index">
+              <details id="csLectures">
+                <summary>9 讲视频与课件<span>9 月 22 日至 12 月 1 日</span></summary>
+                <ol class="lecture-list">
+                  <li id="cs193t-1" data-topics="大模型 AI幻觉 聊天机器人 LLM tokens 幻觉 预训练 推理">
+                    <div class="lecture-date"><a href="#cs193t-1" aria-label="定位到第 1 讲">第 1 讲</a><time datetime="2026-09-22">9 月 22 日</time></div>
+                    <div><h3>大语言模型为什么会编出参考文献？</h3>
+                      <p>模型根据上文推测接下来最可能出现的字词。一条引用的作者、刊名和年份看起来都很合理，论文却可能根本不存在。这一讲从生成过程解释为什么会出现这种“幻觉”。</p>
+                      <div class="lecture-links"><a class="play" href="https://www.youtube.com/watch?v=I7zvCSGMkoc" target="_blank" rel="noopener noreferrer" aria-label="第 1 讲 YouTube 视频 72:42">看视频 <span>72:42</span></a><a href="https://docs.google.com/presentation/d/1cMc1zd16swT77ebR2aJZuNk7fTztFho-14XVHNyZyYA/edit?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="第 1 讲 官方课件">课件</a><a href="https://web.stanford.edu/class/archive/cs/cs193t/cs193t.1272/lectures/01-welcome/" target="_blank" rel="noopener noreferrer" aria-label="第 1 讲 官网导读">官网导读</a></div>
+                    </div>
+                  </li>
+                  <li id="cs193t-2" data-topics="提示词 提问 证据 上下文衰减 模型选择 prompting">
+                    <div class="lecture-date"><a href="#cs193t-2" aria-label="定位到第 2 讲">第 2 讲</a><time datetime="2026-09-29">9 月 29 日</time></div>
+                    <div><h3>怎样让 AI 先问清任务，再给出有证据的回答？</h3>
+                      <p>给出任务范围和样例，让 AI 先追问缺少的条件。对话越来越长时，重要限制可能被忽略。这一讲也讨论什么时候该另开对话。</p>
+                      <div class="lecture-links"><a class="play" href="https://www.youtube.com/watch?v=Qhf1mp74tbk" target="_blank" rel="noopener noreferrer" aria-label="第 2 讲 YouTube 视频 76:17">看视频 <span>76:17</span></a><a href="https://docs.google.com/presentation/d/1bouvylhakkc5X9aClrnd7THlQ2d6YA_HPYnxAQoaXyE/edit?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="第 2 讲 官方课件">课件</a><a href="https://web.stanford.edu/class/archive/cs/cs193t/cs193t.1272/lectures/02-prompting/" target="_blank" rel="noopener noreferrer" aria-label="第 2 讲 官网导读">官网导读</a></div>
+                    </div>
+                  </li>
+                  <li id="cs193t-3" data-topics="文献检索 文献阅读 资料管理 记忆 资料来源 RAG NotebookLM 提示注入">
+                    <div class="lecture-date"><a href="#cs193t-3" aria-label="定位到第 3 讲">第 3 讲</a><time datetime="2026-10-06">10 月 6 日</time></div>
+                    <div><h3>上传了几十篇论文，AI 到底用到了哪几篇？</h3>
+                      <p>上传文件、聊天记忆和网页检索都可能影响回答。看懂检索增强生成（RAG）怎样挑选片段，就知道为什么还要核对来源、原句和上下文。</p>
+                      <div class="lecture-links"><a class="play" href="https://www.youtube.com/watch?v=8Ok6ZYILp2Q" target="_blank" rel="noopener noreferrer" aria-label="第 3 讲 YouTube 视频 63:20">看视频 <span>63:20</span></a><a href="https://docs.google.com/presentation/d/1mTs63YUR1MC3dBxq6JnnO8LH2JcBDDiVEhGlHPf7bzk/edit?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="第 3 讲 官方课件">课件</a><a href="https://web.stanford.edu/class/archive/cs/cs193t/cs193t.1272/lectures/03-context/" target="_blank" rel="noopener noreferrer" aria-label="第 3 讲 官网导读">官网导读</a></div>
+                    </div>
+                  </li>
+                  <li id="cs193t-4" data-topics="跨学科 AI科研 嘉宾圆桌 Mark Algee-Hewitt Megan Ma Markus Covert">
+                    <div class="lecture-date"><a href="#cs193t-4" aria-label="定位到第 4 讲">第 4 讲</a><time datetime="2026-10-13">10 月 13 日</time></div>
+                    <div><h3>文学、法律和生物工程怎样用 AI 做研究？</h3>
+                      <p>三位嘉宾分别讨论文本风格、法律判断和生物系统建模。听这场圆桌时可以比较一下，各个学科把哪些工作交给 AI，又把哪些判断留给研究者？</p>
+                      <div class="lecture-links"><a class="play" href="https://www.youtube.com/watch?v=PeRJkvzIEts" target="_blank" rel="noopener noreferrer" aria-label="第 4 讲 YouTube 视频 71:22">看视频 <span>71:22</span></a><a href="https://docs.google.com/presentation/d/1IyUCQYP21QPZiHkuZRqCXoRHuFOn8whhqEhYdk8YPKs/edit?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="第 4 讲 官方课件">课件</a><a href="https://web.stanford.edu/class/archive/cs/cs193t/cs193t.1272/lectures/04-research-guests/" target="_blank" rel="noopener noreferrer" aria-label="第 4 讲 官网导读">官网导读</a></div>
+                    </div>
+                  </li>
+                  <li id="cs193t-5" data-topics="智能体 agent MCP 连接器 工具调用 权限 安全">
+                    <div class="lecture-date"><a href="#cs193t-5" aria-label="定位到第 5 讲">第 5 讲</a><time datetime="2026-10-20">10 月 20 日</time></div>
+                    <div><h3>让智能体操作文件前，该给它哪些权限？</h3>
+                      <p>拿邮件做例子，弄清从起草文字到调用工具执行操作，中间多了哪些步骤。再看连接器如何工作，以及外部文档里的指令为什么可能带来风险。</p>
+                      <div class="lecture-links"><a class="play" href="https://www.youtube.com/watch?v=ho00IesajkY" target="_blank" rel="noopener noreferrer" aria-label="第 5 讲 YouTube 视频 58:53">看视频 <span>58:53</span></a><a href="https://docs.google.com/presentation/d/1uTr7RHmV6XMuvbRNC9s5zw20eZCOI6fpP8ha23pQk5Y/edit?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="第 5 讲 官方课件">课件</a><a href="https://web.stanford.edu/class/archive/cs/cs193t/cs193t.1272/lectures/05-agents/" target="_blank" rel="noopener noreferrer" aria-label="第 5 讲 官网导读">官网导读</a></div>
+                    </div>
+                  </li>
+                  <li id="cs193t-6" data-topics="AI编程 氛围编程 Vibe Coding Codex Claude Code 评估 测试 风险管理">
+                    <div class="lecture-date"><a href="#cs193t-6" aria-label="定位到第 6 讲">第 6 讲</a><time datetime="2026-10-27">10 月 27 日</time></div>
+                    <div><h3>AI 写的程序能运行，怎样判断结果可信？</h3>
+                      <p>用 Claude Code 和 Codex 做工具时，先定任务，再生成和复核。课程还讨论怎样选评测样本、确定参考答案，以及工具上线后为什么仍要跟踪错误。</p>
+                      <div class="lecture-links"><a class="play" href="https://www.youtube.com/watch?v=0Uk4uLjuEeY" target="_blank" rel="noopener noreferrer" aria-label="第 6 讲 YouTube 视频 69:28">看视频 <span>69:28</span></a><a href="https://docs.google.com/presentation/d/17z6x3AXH6N-Jtt4vQo8g2xiZ3HKMCtr4Lth2ANWVDVE/edit?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="第 6 讲 官方课件">课件</a><a href="https://web.stanford.edu/class/archive/cs/cs193t/cs193t.1272/lectures/06-control-ai/" target="_blank" rel="noopener noreferrer" aria-label="第 6 讲 官网导读">官网导读</a></div>
+                    </div>
+                  </li>
+                  <li id="cs193t-7" data-topics="成本 预算 计费 能耗 tokens 模型选择 API Key">
+                    <div class="lecture-date"><a href="#cs193t-7" aria-label="定位到第 7 讲">第 7 讲</a><time datetime="2026-11-10">11 月 10 日</time></div>
+                    <div><h3>同一个任务，为什么换个模型费用就差很多？</h3>
+                      <p>从一张用量账单看输入、输出和缓存怎样影响费用，再比较不同模型的速度和资源消耗。还会讲到用电、用水和保护 API 密钥。</p>
+                      <div class="lecture-links"><a class="play" href="https://www.youtube.com/watch?v=l07K2cdLofM" target="_blank" rel="noopener noreferrer" aria-label="第 7 讲 YouTube 视频 49:00">看视频 <span>49:00</span></a><a href="https://docs.google.com/presentation/d/1uCcI9Nsa2k_15mswAbqo-eFvh__rCT8LYwloOrxyopc/edit?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="第 7 讲 官方课件">课件</a><a href="https://web.stanford.edu/class/archive/cs/cs193t/cs193t.1272/lectures/07-budget/" target="_blank" rel="noopener noreferrer" aria-label="第 7 讲 官网导读">官网导读</a></div>
+                    </div>
+                  </li>
+                  <li id="cs193t-8" data-topics="学习 教学 独立思考 能力退化 反思 AI依赖">
+                    <div class="lecture-date"><a href="#cs193t-8" aria-label="定位到第 8 讲">第 8 讲</a><time datetime="2026-11-17">11 月 17 日</time></div>
+                    <div><h3>有了 AI 助教，怎样知道自己真的学会了？</h3>
+                      <p>让 AI 解释、提问或反驳，再换一道题独立试试。记录自己在哪一步依赖了它，给需要亲自练习的能力划出边界。</p>
+                      <div class="lecture-links"><a class="play" href="https://www.youtube.com/watch?v=RMt6D0oxBDg" target="_blank" rel="noopener noreferrer" aria-label="第 8 讲 YouTube 视频 60:17">看视频 <span>60:17</span></a><a href="https://docs.google.com/presentation/d/1VGAIOcNZ8UhfjL181nmdVQQEyCTwzvg7EDiWRlTekhs/edit?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="第 8 讲 官方课件">课件</a><a href="https://web.stanford.edu/class/archive/cs/cs193t/cs193t.1272/lectures/08-learning/" target="_blank" rel="noopener noreferrer" aria-label="第 8 讲 官网导读">官网导读</a></div>
+                    </div>
+                  </li>
+                  <li id="cs193t-9" data-topics="版权 著作权 知识产权 训练数据 创作者 伦理 copyright">
+                    <div class="lecture-date"><a href="#cs193t-9" aria-label="定位到第 9 讲">第 9 讲</a><time datetime="2026-12-01">12 月 1 日</time></div>
+                    <div><h3>AI 训练用到了谁的作品？</h3>
+                      <p>从数学家 David Blackwell 的贡献谈到进入训练数据的创作成果，讨论版权、合理使用与创作者权益。最后介绍可以继续选学的斯坦福课程。</p>
+                      <div class="lecture-links"><a class="play" href="https://www.youtube.com/watch?v=QCv-HMzsJ9U" target="_blank" rel="noopener noreferrer" aria-label="第 9 讲 YouTube 视频 77:43">看视频 <span>77:43</span></a><a href="https://docs.google.com/presentation/d/1pMR1nVfJm48WlYDgTuzkPi6qZLnqRa-GOCCuP9BOvyo/edit?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="第 9 讲 官方课件">课件</a><a href="https://web.stanford.edu/class/archive/cs/cs193t/cs193t.1272/lectures/09-copyright/" target="_blank" rel="noopener noreferrer" aria-label="第 9 讲 官网导读">官网导读</a></div>
+                    </div>
+                  </li>
+                </ol>
+              </details>
+              <details id="csWork">
+                <summary>作业与期末项目<span>9 组练习</span></summary>
+                <p class="work-note">作业按教学周布置。11 月 3 日停讲，照常做评测练习。11 月 24 日放假。第 7 至 9 讲分别在第 8 至 10 教学周。</p>
+                <div class="study-links"><a href="https://web.stanford.edu/class/cs193t/assignments/" target="_blank" rel="noopener noreferrer">作业目录</a><a href="https://web.stanford.edu/class/archive/cs/cs193t/cs193t.1272/course/about_tutorial/" target="_blank" rel="noopener noreferrer">实训说明</a><a href="https://web.stanford.edu/class/archive/cs/cs193t/cs193t.1272/course/about_assignments/" target="_blank" rel="noopener noreferrer">作业说明</a></div>
+                <ol class="work-list">
+                  <li><strong>第 1 组</strong><div><a href="https://web.stanford.edu/class/archive/cs/cs193t/cs193t.1272/assignments/1-ai-foundations/" target="_blank" rel="noopener noreferrer">AI 基础与工具准备</a></div></li>
+                  <li><strong>第 2 组</strong><div><a href="https://web.stanford.edu/class/archive/cs/cs193t/cs193t.1272/assignments/2-models-prompting/" target="_blank" rel="noopener noreferrer">比较模型，练习写提示词</a></div></li>
+                  <li><strong>第 3 组</strong><div><a href="https://web.stanford.edu/class/archive/cs/cs193t/cs193t.1272/assignments/3-managing-sources/" target="_blank" rel="noopener noreferrer">筛选资料与管理上下文</a></div></li>
+                  <li><strong>第 4 组<small>二选一</small></strong><div><a href="https://web.stanford.edu/class/archive/cs/cs193t/cs193t.1272/assignments/4a-deep-research/" target="_blank" rel="noopener noreferrer">A · 用深度研究工具查证据</a><a href="https://web.stanford.edu/class/archive/cs/cs193t/cs193t.1272/assignments/4b-claude-science/" target="_blank" rel="noopener noreferrer">B · 用 Claude Science 做研究</a></div></li>
+                  <li><strong>第 5 组<small>二选一</small></strong><div><a href="https://web.stanford.edu/class/archive/cs/cs193t/cs193t.1272/assignments/5a-cowork/" target="_blank" rel="noopener noreferrer">A · 试用 ChatGPT Work 或 Claude Cowork</a><a href="https://web.stanford.edu/class/archive/cs/cs193t/cs193t.1272/assignments/5b-browser-agents/" target="_blank" rel="noopener noreferrer">B · 让浏览器智能体执行任务</a></div></li>
+                  <li><strong>第 6 组</strong><div><a href="https://web.stanford.edu/class/archive/cs/cs193t/cs193t.1272/assignments/6-coding-agents/" target="_blank" rel="noopener noreferrer">用 Claude Code 或 Codex 做工具</a></div></li>
+                  <li><strong>第 7 组</strong><div><a href="https://web.stanford.edu/class/archive/cs/cs193t/cs193t.1272/assignments/7-evals/" target="_blank" rel="noopener noreferrer">设计评测，检验评分是否可靠</a></div></li>
+                  <li><strong>第 8 组</strong><div><a href="https://web.stanford.edu/class/archive/cs/cs193t/cs193t.1272/assignments/8-apis/" target="_blank" rel="noopener noreferrer">连接外部服务与管理 API 密钥</a></div></li>
+                  <li><strong>第 9 组</strong><div><a href="https://web.stanford.edu/class/archive/cs/cs193t/cs193t.1272/assignments/9-voice-skills/" target="_blank" rel="noopener noreferrer">回顾自己的表达、技能和期末项目</a></div></li>
+                </ol>
+                <h3>期末项目</h3>
+                <p>围绕一个真实任务做出可演示的 AI 工具，说明怎么检验效果、存在哪些风险。12 月 1 日是最后一讲，12 月 8 日是期末海报展示。</p>
+                <div class="study-links"><a href="https://web.stanford.edu/class/archive/cs/cs193t/cs193t.1272/final_project/early_advice/" target="_blank" rel="noopener noreferrer">选题建议</a><a href="https://web.stanford.edu/class/archive/cs/cs193t/cs193t.1272/final_project/important_dates/" target="_blank" rel="noopener noreferrer">项目时间表</a><a href="https://web.stanford.edu/class/archive/cs/cs193t/cs193t.1272/final_project/rubric/" target="_blank" rel="noopener noreferrer">评分标准</a><a href="https://web.stanford.edu/class/archive/cs/cs193t/cs193t.1272/final_project/posters/" target="_blank" rel="noopener noreferrer">海报模板与说明</a></div>
+                <h3>更多教学资料</h3>
+                <div class="study-links"><a href="https://web.stanford.edu/class/archive/cs/cs193t/cs193t.1272/course/syllabus/" target="_blank" rel="noopener noreferrer">课程大纲</a><a href="https://web.stanford.edu/class/archive/cs/cs193t/cs193t.1272/resources/optional_extra_readings/" target="_blank" rel="noopener noreferrer">延伸阅读</a><a href="https://web.stanford.edu/class/archive/cs/cs193t/cs193t.1272/resources/ethical_ai_tools/" target="_blank" rel="noopener noreferrer">AI 工具与伦理</a><a href="https://web.stanford.edu/class/archive/cs/cs193t/cs193t.1272/schedule/" target="_blank" rel="noopener noreferrer">学期课表</a></div>
+              </details>
             </div>
           </div>
         </section>

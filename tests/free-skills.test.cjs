@@ -67,7 +67,7 @@ test('the original six-module course links to four distinct articles and the mat
   }
 });
 
-test('CS193T groups the lecture, course site and assignments under one university course', () => {
+test('CS193T keeps its playlist, course site and assignments under one university course', () => {
   for (const name of ['courses', 'manslow', 'university']) {
     assert.ok(page.includes('href="#' + name + '"'));
   }
@@ -80,13 +80,49 @@ test('CS193T groups the lecture, course site and assignments under one universit
   assert.match(university, /视频和作业公开，修学分需付费/);
   assert.doesNotMatch(university, /<article\b|<iframe\b|微信|咨询|wechat|data-skill|download\b/);
   const urls = [
-    'https://www.youtube.com/watch?v=I7zvCSGMkoc',
+    'https://www.youtube.com/playlist?list=PLDrJO3v_iAZY',
     'https://web.stanford.edu/class/cs193t/',
     'https://web.stanford.edu/class/cs193t/assignments/'
   ];
-  assert.deepEqual(links(university).map(link => link.href), urls);
   for (const url of urls) assert.equal(page.split('href="' + url + '"').length - 1, 1);
   for (const key of ['lesson', 'paidList', 'openList']) assert.doesNotMatch(section(key), /CS193T|I7zvCSGMkoc/i);
+});
+
+test('the nine Stanford recordings stay paired with their dated slides and original lecture pages', () => {
+  const course=section('universityCourses');
+  const items=[...course.matchAll(/<li id="cs193t-(\d+)"[^>]*>([\s\S]*?)<\/li>/g)];
+  const videos=["I7zvCSGMkoc","Qhf1mp74tbk","8Ok6ZYILp2Q","PeRJkvzIEts","ho00IesajkY","0Uk4uLjuEeY","l07K2cdLofM","RMt6D0oxBDg","QCv-HMzsJ9U"];
+  const slugs=["01-welcome","02-prompting","03-context","04-research-guests","05-agents","06-control-ai","07-budget","08-learning","09-copyright"];
+  const dates=['09-22','09-29','10-06','10-13','10-20','10-27','11-10','11-17','12-01'];
+  const archive='https://web.stanford.edu/class/archive/cs/cs193t/cs193t.1272/';
+  assert.equal(items.length,9);
+  const decks=new Set();
+  for (const [i,[,number,body]] of items.entries()) {
+    assert.equal(Number(number),i+1);
+    assert.ok(body.includes('datetime="2026-'+dates[i]+'"'));
+    assert.ok(body.includes('href="#cs193t-'+number+'"'));
+    assert.match(body,/<h3>[^<]+<\/h3>\s*<p>[^<]+<\/p>/);
+    const external=links(body.split('class="lecture-links"')[1]);
+    assert.equal(external.length,3);
+    assert.equal(external[0].href,'https://www.youtube.com/watch?v='+videos[i]);
+    assert.match(external[1].href,/^https:\/\/docs\.google\.com\/presentation\/d\/[\w-]+\/edit\?usp=sharing$/);
+    decks.add(external[1].href);
+    assert.equal(external[2].href,archive+'lectures/'+slugs[i]+'/');
+  }
+  assert.equal(decks.size,9);
+  const work=course.split('<details id="csWork">')[1];
+  const groups=[...work.matchAll(/<li>([\s\S]*?)<\/li>/g)];
+  assert.equal(groups.length,9);
+  for (const [i,[,group]] of groups.entries()){
+    const optional=i===3||i===4;
+    assert.equal(group.includes('二选一'),optional);
+    const tasks=links(group);
+    assert.equal(tasks.length,optional?2:1);
+    tasks.forEach((u,j)=>assert.ok(u.href.startsWith(archive+'assignments/'+(i+1)+(optional?'ab'[j]:'')+'-')));
+  }
+  for(const path of ['rubric','posters','early_advice','important_dates']){
+    assert.ok(work.includes(archive+'final_project/'+path+'/'));
+  }
 });
 
 test('course and skills share the approved WeChat friend card as the only static download', () => {

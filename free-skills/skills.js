@@ -141,8 +141,14 @@
 
   const lesson=$("lesson");
   const university=$("universityCourses");
+  const lectures=$("csLectures"), work=$("csWork");
+  const lectureIndex=[...lectures.querySelectorAll("li")].map((node,i)=>({
+    node,words:normalize([node.textContent,node.dataset.topics,"Lecture "+(i+1),"第"+"一二三四五六七八九"[i]+"讲"].join("|"))
+  }));
+  const workWords=normalize(work.textContent);
   const publicCourses=[...university.querySelectorAll(".public-course")].map(node=>({
-    node,words:normalize(node.textContent+"|"+node.dataset.keywords)
+    node,words:normalize([node.textContent,node.dataset.keywords,
+      ...lectureIndex.filter(item=>node.contains(item.node)).map(item=>item.words)].join("|"))
   }));
   const freeTab=document.querySelector('#filters a[href="#free"]');
   const publishedFree=cards.some(c=>c.type==="free");
@@ -203,6 +209,11 @@
     }
     counts.course=counts.manslow+counts.university;
     university.hidden=!showPublic||!counts.university;
+    const findLecture=terms.length && !university.hidden && lectureIndex.find(item=>terms.some(t=>item.words.includes(t)));
+    if(terms.length){
+      lectures.open=!!findLecture;
+      work.open=!findLecture && terms.some(t=>workWords.includes(t));
+    }
     $("filters").classList.toggle("with-courses",showPublic||active==="manslow");
     const own=all||active==="paid"||!!tasks[active];
     const open=isOpen(active)||(all&&terms.length>0);
@@ -240,6 +251,13 @@
     counter.replaceChildren();
     if(terms.length){
       append(counter,"span","找到 "+shown+" 项");
+      if(findLecture){
+        const row=findLecture.node;
+        const jump=append(counter,"a","斯坦福 · "+row.querySelector(".lecture-date a").textContent);
+        jump.href="#"+row.id;
+      }else if(work.open&&!university.hidden){
+        append(counter,"a","斯坦福 · 作业与项目").href="#cs193t-work";
+      }
       if(hasLesson){
         const idx=unitLinks.findIndex(re=>terms.some(t=>re.test(t)));
         if(idx!==-1){
@@ -257,12 +275,21 @@
     if(chat.open)chat.close();
     if(dialog.open)dialog.close();
     const mod=location.hash.match(/^#module([1-6])$/);
-    if(mod)query.value="";
-    active=mod?"manslow":current();
+    const session=location.hash.match(/^#cs193t-([1-9]|work)$/);
+    const practice=session?.[1]==="work";
+    if(mod||session)query.value="";
+    active=mod?"manslow":session?"university":current();
+    lectures.open=active==="university"&&!practice;
+    work.open=practice;
     modules(active==="manslow");
     for(const li of lesson.querySelectorAll("li"))li.classList.remove("highlight");
     render();
-    if(mod&&!lesson.hidden){
+    if(session){
+      const target=practice?work:lectureIndex[Number(session[1])-1].node;
+      target.tabIndex=-1;
+      target.focus({preventScroll:true});
+      target.scrollIntoView({block:practice?"start":"center"});
+    }else if(mod&&!lesson.hidden){
       const li=lesson.querySelectorAll("li")[Number(mod[1])-1];
       li.classList.add("highlight");
       li.tabIndex=-1;li.focus({preventScroll:true});

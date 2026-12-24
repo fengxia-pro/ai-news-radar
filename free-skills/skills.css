@@ -638,3 +638,63 @@ body{background:#f5f7f6}
 
 
 .product-head h2{font:inherit;font-weight:700;color:inherit}
+
+/* One university course, with its public lectures and practical work. */
+.public-course{row-gap:16px;align-items:start;background:linear-gradient(135deg,#f4fbf8,white 450px)}
+.public-course:before{bottom:auto;height:92px}
+.course-links a[href^="#"]:after{content:"↓"}
+.course-index{grid-column:1/-1;min-width:0}
+.course-index details{border-top:1px solid var(--line);scroll-margin-top:22px}
+.course-index summary{
+  display:flex;align-items:center;gap:16px;cursor:pointer;min-height:54px;list-style:none;width:100%;
+  color:var(--pine);font-size:17px;font-weight:700
+}
+.course-index summary::-webkit-details-marker{display:none}
+.course-index summary span{color:var(--muted);font-size:13px;font-weight:400}
+.course-index summary:after{
+  content:"";margin:0 6px 5px auto;width:8px;height:8px;border:solid var(--accent);
+  border-width:0 2px 2px 0;transform:rotate(45deg)
+}
+.course-index details[open] summary:after{transform:rotate(225deg);margin-block:5px 0}
+.course-index ol{list-style:none;padding:0;margin:0}
+.course-index li{display:grid;grid-template-columns:90px minmax(0,1fr);gap:15px;padding:19px 0;border-top:1px solid var(--line)}
+.lecture-list li:target{background:#f1f8f5;outline:5px solid #f1f8f5}
+.lecture-date a,.work-list strong{color:var(--accent);font-size:15px;font-weight:700}
+.lecture-date time,.work-list small{display:block;color:var(--muted);font-size:13px;font-weight:400;margin-top:3px}
+.course-index h3{font-size:18px;line-height:1.5;color:var(--pine);text-wrap:pretty}
+.course-index p{font-size:15px;line-height:1.75;color:#364b48;margin:5px 0 11px;text-wrap:pretty}
+.lecture-links,.study-links{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap}
+.course-index a{display:inline-flex;align-items:center;min-height:36px;font-size:14px;font-weight:600;color:var(--accent)}
+.lecture-date a{min-height:26px;font-size:15px}
+.lecture-links .play{gap:7px;padding:0 12px;color:white;background:var(--accent);border-radius:7px}
+.play:before{content:"";border:solid transparent;border-width:5px 0 5px 8px;border-left-color:currentColor}
+.play span{font-size:13px;font-weight:400;font-variant-numeric:tabular-nums}
+.course-index a:not(.play)[target]:after{content:"↗";font-size:13px;font-weight:400;margin-left:4px}
+.course-index a:not(.play):hover,.course-index summary:hover{color:#00483d;text-decoration:underline;text-underline-offset:4px}
+.course-index .play:hover{background:var(--pine)}
+.work-list li{padding:8px 0;align-items:center}
+.work-list a{display:flex;width:fit-content}
+.work-list small{color:#845411}
+.study-links{margin:0 0 14px}
+#csWork h3{border-top:1px solid var(--line);padding-top:14px;margin-bottom:4px}
+@media(max-width:680px){
+  .course-index{margin-top:10px}
+  .course-index summary{font-size:15.5px;gap:9px;min-height:50px}
+  .course-index summary span{font-size:12px}
+  .course-index li{display:block;padding:15px 0}
+  .lecture-date,.work-list strong{display:flex;align-items:center;gap:13px}
+  .lecture-date time,.work-list small{margin-top:0}
+  .course-index h3{font-size:17px;margin-top:4px}
+  .course-index p{font-size:14px}
+  .lecture-links,.study-links{gap:6px 16px}
+  .course-index a:not(.lecture-date a){min-height:40px}
+}
+@media(max-width:390px){
+  .lecture-links,.study-links{gap:4px 11px}
+  .lecture-links a{font-size:13px}
+  .lecture-links .play{padding:0 9px;gap:5px}
+  .course-index a:not(.play)[target]:after{display:none}
+}
+@media(max-width:354px){
+  .course-index summary span{display:none}
+}
