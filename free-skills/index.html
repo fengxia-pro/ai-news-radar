@@ -6,11 +6,11 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
   <title>科研技能与课程 · AI+科研雷达</title>
-  <meta name="description" content="慢老师的智能体助力科研课程、项目申报与论文写作手册、科研技能和开源精选。">
+  <meta name="description" content="慢老师的智能体助力科研课程、斯坦福大学公开课、项目申报与论文写作手册、科研技能和开源精选。">
   <link rel="icon" href="../assets/icons/favicon-32.png" type="image/png">
   <link rel="stylesheet" href="../assets/theme.css?v=journal-20261216">
-  <link rel="stylesheet" href="skills.css?v=20261222b">
-  <script defer src="skills.js?v=20261222b"></script>
+  <link rel="stylesheet" href="skills.css?v=20261224a">
+  <script defer src="skills.js?v=20261224a"></script>
 </head>
 <body>
   <a class="skip" href="#library">跳到课程与技能列表</a>
@@ -31,10 +31,10 @@
         <img class="art" src="research-library-v5.jpg" width="2172" height="724" fetchpriority="high" alt="">
         <div class="hero-copy">
           <h1 id="title">科研技能与课程</h1>
-          <p><span>跟慢老师学用智能体，按科研任务找手册与技能。</span><span>慢老师的课程、手册与技能</span></p>
+          <p><span>跟慢老师学用智能体，选看高校公开课，按科研任务找手册与技能。</span><span>学用 AI，按科研任务选课和技能</span></p>
           <div id="searchBox" role="search" hidden>
             <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-            <input id="query" type="search" autocomplete="off" aria-label="搜索课程、手册和技能" aria-keyshortcuts="/" placeholder="搜索课程、国合、综述、学位论文…">
+            <input id="query" type="search" autocomplete="off" aria-label="搜索课程、手册和技能" aria-keyshortcuts="/" placeholder="搜索斯坦福、智能体、国合、综述…">
             <kbd aria-hidden="true">/</kbd>
             <button type="button" id="clear" hidden>清空</button>
           </div>
@@ -43,10 +43,14 @@
     </section>
     <div class="library wrap" id="library" tabindex="-1">
       <nav id="filters" aria-label="课程与技能分类" hidden>
-        <div class="origin" id="prices" role="group" aria-label="慢老师原创">
-          <h2 id="mine"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"></path></svg>慢老师原创</h2>
+        <div class="origin" id="prices" role="group" aria-label="课程与技能">
+          <h2 id="mine"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"></path></svg>课程与技能</h2>
           <a href="#all">总览</a>
           <a href="#courses"><b class="wide">系统课程</b><b class="narrow">课程</b><span data-count="course"></span></a>
+          <div id="courseSources" role="group" aria-label="按课程来源筛选">
+            <a href="#manslow">慢老师的课<span data-count="manslow"></span></a>
+            <a href="#university">高校公开课<span data-count="university"></span></a>
+          </div>
           <a href="#paid"><b class="wide">付费手册与技能</b><b class="narrow">手册与技能</b><span data-count="paid"></span></a>
           <a href="#free">免费技能<span data-count="free"></span></a>
         </div>
@@ -91,6 +95,22 @@
               <li><b>用图和证据组织 SCI 论文</b><p>选一张关键图，说清它回答了什么问题、支持哪条结论、还缺哪组对照。</p><button type="button" data-preview="sci">查看 SCI 论文手册与技能</button></li>
             </ol>
             <small>以上练习按学习指南整理。手册与技能的获取方式单独列出。</small>
+          </div>
+        </section>
+        <section id="universityCourses" aria-label="高校公开课">
+          <div class="public-course" data-keywords="斯坦福公开课 斯坦福大学公开课 Stanford University 高校公开课 AI公开课 公开课程 免费课程 系统课程 与AI一起思考 AI幻觉 人工智能 AI入门 视频 第1讲 Lecture 1 LLM tokens 提示词 上下文 深度研究 Deep Research 智能体 模型评估 Codex Claude Code">
+            <div class="introduction">
+              <div class="edition"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5H2Zm3 3v7m5-7v7m4-7v7m5-7v7M2 21h20"/></svg>高校公开课<span>斯坦福大学 · 2026 秋季</span></div>
+              <h2 lang="en">Thinking with AI</h2>
+              <p class="stats">CS193T<span>Cynthia Bailey</span><span>英语授课</span></p>
+              <p class="lesson-intro">AI 为什么会编出看似可信的参考文献？第一讲介绍大语言模型如何生成回答，为什么会出现“幻觉”。课后可以练习管理资料来源、开展深度研究和评估回答质量。</p>
+              <p class="course-access">无需编程基础。视频和作业公开，修学分需付费。</p>
+            </div>
+            <div class="course-links">
+              <a href="https://www.youtube.com/watch?v=I7zvCSGMkoc" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4Z"/></svg><span>看第一讲<small>YouTube · 大语言模型与幻觉</small></span></a>
+              <a href="https://web.stanford.edu/class/cs193t/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span>课程官网<small>斯坦福大学课程大纲与课表</small></span></a>
+              <a href="https://web.stanford.edu/class/cs193t/assignments/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 3H4v18h16v-9M9 15l1-4 9-9 3 3-9 9Zm8-11 3 3"/></svg><span>课后作业<small>按主题挑选练习</small></span></a>
+            </div>
           </div>
         </section>
         <div id="paidTools">

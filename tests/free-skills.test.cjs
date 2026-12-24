@@ -33,7 +33,7 @@ test('both readers lead to 科研技能与课程 with matching styles and cache 
 const section = id => page.split('<section id="' + id + '"')[1].split('</section>')[0];
 const links = html => Array.from(html.matchAll(/<a [^>]*href="([^"]+)"/g), m => new URL(m[1]));
 
-test('one six-module course links to four distinct articles and the matching paid resources', () => {
+test('the original six-module course links to four distinct articles and the matching paid resources', () => {
   assert.equal((page.match(/<section id="lesson"/g) || []).length, 1);
   const lesson = section('lesson');
   assert.match(lesson, /<h2 id="lessonName">智能体助力科研<\/h2>/);
@@ -65,6 +65,28 @@ test('one six-module course links to four distinct articles and the matching pai
   for (const [id, number] of Object.entries(paired)) {
     assert.ok(modules[number - 1][1].includes('data-preview="' + id + '"'));
   }
+});
+
+test('CS193T groups the lecture, course site and assignments under one university course', () => {
+  for (const name of ['courses', 'manslow', 'university']) {
+    assert.ok(page.includes('href="#' + name + '"'));
+  }
+  for (const source of ['course', 'manslow', 'university']) {
+    assert.ok(page.includes('data-count="' + source + '"'));
+  }
+  const university = section('universityCourses');
+  assert.equal((university.match(/class="public-course"/g) || []).length, 1);
+  assert.match(university, /高校公开课[\s\S]*斯坦福大学[\s\S]*Thinking with AI[\s\S]*CS193T[\s\S]*Cynthia Bailey/);
+  assert.match(university, /视频和作业公开，修学分需付费/);
+  assert.doesNotMatch(university, /<article\b|<iframe\b|微信|咨询|wechat|data-skill|download\b/);
+  const urls = [
+    'https://www.youtube.com/watch?v=I7zvCSGMkoc',
+    'https://web.stanford.edu/class/cs193t/',
+    'https://web.stanford.edu/class/cs193t/assignments/'
+  ];
+  assert.deepEqual(links(university).map(link => link.href), urls);
+  for (const url of urls) assert.equal(page.split('href="' + url + '"').length - 1, 1);
+  for (const key of ['lesson', 'paidList', 'openList']) assert.doesNotMatch(section(key), /CS193T|I7zvCSGMkoc/i);
 });
 
 test('course and skills share the approved WeChat friend card as the only static download', () => {

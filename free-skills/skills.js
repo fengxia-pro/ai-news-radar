@@ -33,7 +33,7 @@
 
   const tasks={projects:'project',papers:'paper',patents:'patent',degrees:'degree'};
   const taskWords=new Map([["项目","project"],["项目申报","project"],["论文写作","paper"],["专利撰写","patent"],["项目类","project"],["专利","patent"],["学位论文","degree"]]);
-  const categories={all:"总览",courses:"系统课程",paid:"付费手册与技能",free:"免费技能",open:"开源精选",github:"GitHub",clawhub:"ClawHub",projects:"项目申报",papers:"论文发表",patents:"专利成果",degrees:"学位论文"};
+  const categories={all:"总览",courses:"系统课程",manslow:"慢老师的课",university:"高校公开课",paid:"付费手册与技能",free:"免费技能",open:"开源精选",github:"GitHub",clawhub:"ClawHub",projects:"项目申报",papers:"论文发表",patents:"专利成果",degrees:"学位论文"};
   const current=()=>Object.prototype.hasOwnProperty.call(categories,location.hash.slice(1))?location.hash.slice(1):"all";
   const isOpen = key => ["open", "github", "clawhub"].includes(key);
   let active = current();
@@ -140,13 +140,17 @@
   }
 
   const lesson=$("lesson");
+  const university=$("universityCourses");
+  const publicCourses=[...university.querySelectorAll(".public-course")].map(node=>({
+    node,words:normalize(node.textContent+"|"+node.dataset.keywords)
+  }));
   const freeTab=document.querySelector('#filters a[href="#free"]');
   const publishedFree=cards.some(c=>c.type==="free");
   const unitLinks=[
     /检索|模型|原理/,/设备|电脑|花费/,/搭建|建项目|项目记录|权限/,/制作技能|开源|挑选|试跑/,/综述|review/,/sci|论文|图表|对照/
   ];
   const meta=normalize([lesson.textContent, ...Array.from(lesson.querySelectorAll("a[title]"),a=>a.title),
-    "学习路径 智能体课程 科研课程 课件 课程介绍 视频 课时 课程表 报名 开课 学习指南 综述写作 文献综述 大综述 review 论文写作 SCI论文 图表 112节 录播 课程咨询"].join("|"));
+    "慢老师原创 系统课程 学习路径 智能体课程 科研课程 课件 课程介绍 视频 课时 课程表 报名 开课 学习指南 综述写作 文献综述 大综述 review 论文写作 SCI论文 图表 112节 录播 课程咨询"].join("|"));
   function modules(on){
     $("syllabus").hidden=!on;
     $("unfold").setAttribute("aria-expanded",String(on));
@@ -180,7 +184,7 @@
   function render(){
     freeTab.hidden=!publishedFree&&active!=="free";
     const terms=query.value.trim().split(/\s+/).map(normalize).filter(Boolean);
-    const counts={course:Number(terms.every(t=>meta.includes(t))),paid:0,free:0,github:0,clawhub:0,project:0,paper:0,patent:0,degree:0};
+    const counts={manslow:Number(terms.every(t=>meta.includes(t))),university:0,paid:0,free:0,github:0,clawhub:0,project:0,paper:0,patent:0,degree:0};
     for(const card of cards){
       card.found=terms.every(term=>matches(card,term));
       if(card.found){
@@ -190,11 +194,20 @@
     }
     counts.open=counts.github+counts.clawhub;
     const all=active==="all";
-    const scope=all||active==="courses";
+    const bothCourses=all||active==="courses";
+    const showPublic=bothCourses||active==="university";
+    for(const course of publicCourses){
+      const found=terms.every(t=>course.words.includes(t));
+      if(found)counts.university++;
+      course.node.hidden=!showPublic||!found;
+    }
+    counts.course=counts.manslow+counts.university;
+    university.hidden=!showPublic||!counts.university;
+    $("filters").classList.toggle("with-courses",showPublic||active==="manslow");
     const own=all||active==="paid"||!!tasks[active];
     const open=isOpen(active)||(all&&terms.length>0);
-    const hasLesson=scope&&counts.course;
-    let shown=hasLesson?1:0;
+    const hasLesson=(bothCourses||active==="manslow")&&counts.manslow>0;
+    let shown=Number(hasLesson)+(showPublic?counts.university:0);
     lesson.hidden=!hasLesson;
     for(const card of cards){
       const show=card.found&&((own&&card.type==="paid"&&(!tasks[active]||card.task===tasks[active]))||
@@ -245,8 +258,8 @@
     if(dialog.open)dialog.close();
     const mod=location.hash.match(/^#module([1-6])$/);
     if(mod)query.value="";
-    active=mod?"courses":current();
-    modules(active==="courses");
+    active=mod?"manslow":current();
+    modules(active==="manslow");
     for(const li of lesson.querySelectorAll("li"))li.classList.remove("highlight");
     render();
     if(mod&&!lesson.hidden){
