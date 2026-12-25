@@ -44,7 +44,8 @@
     if(!search.destinations(path))return el(parent,"span",text,css);
     const a=el(parent,"a",text,css);
     a.href=readerURL(path);
-    if(a.href.startsWith("https:")&&!path.startsWith("../")){
+    // The DOM resolves fragments to absolute HTTPS URLs on the live site.
+    if(/^https:\/\//i.test(path)){
       a.target="_blank";a.rel="noopener noreferrer";
     }else if(embedded&&(!path.startsWith("#")||css==="match"))a.target="_top";
     return a;

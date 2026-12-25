@@ -51,6 +51,26 @@ test("Search rejects executable, cross-protocol and invalid targets",()=>{
   const cards=curated([],{items:[{title:"读一篇文章",date:"2026-12-24"}]});
   assert.equal(cards[0].url,"#daily/items-0");
 });
+test("On HTTPS, switching topics or reading a daily pick stays in the same tab",()=>{
+  const base="https://ai.manslow.com/study/index.html#topics";
+  const source=read("study/study.js").match(/  function link\(parent,text,path,css\)\{[\s\S]*?\n  \}/)[0];
+  function anchor(){
+    let url;
+    return {target:"",set href(value){url=new URL(value,base).href},get href(){return url}};
+  }
+  const context={search:{destinations},el:anchor,readerURL:path=>path,embedded:false};
+  const link=require("node:vm").runInNewContext("("+source+")",context);
+  for(const path of ["#topics/journals","#daily/items-0","../free-skills/index.html#cs193t-1"]){
+    const a=link(null,"",path);
+    assert.equal(a.href,new URL(path,base).href);
+    assert.equal(a.target,"",path);
+  }
+  const external=link(null,"","https://www.nature.com/");
+  assert.equal(external.target,"_blank");
+  assert.match(external.rel,/noopener/);
+  context.embedded=true;
+  assert.equal(link(null,"","#topics/agents","match").target,"_top");
+});
 test("All entry points carry versioned links and maintain mobile view",()=>{
   for(const page of ["index.html","app/index.html","free-skills/index.html","journals/index.html"]){
     const html=read(page);
