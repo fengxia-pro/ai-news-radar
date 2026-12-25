@@ -41,6 +41,28 @@
     }
     return {issues,items:data.items.filter(x=>accepted.has(x))};
   }
+  // A search can stay open across both a new issue and a single journal's expiry.
+  function journalDeadline(data,now=Date.now()){
+    const valid=Object.values(currentIssues(data,now).issues);
+    return Math.min(now+journalTTL,...valid.map(x=>checkedTime(x.checked_at)+reviewWindow+1));
+  }
+  function watchJournals(refresh){
+    let due=Infinity,timer;
+    function schedule(at=Infinity){
+      clearTimeout(timer);
+      due=at;
+      if(Number.isFinite(due))timer=setTimeout(check,Math.max(0,due-Date.now()));
+    }
+    function check(){
+      if(document.hidden||!Number.isFinite(due))return;
+      if(Date.now()<due){schedule(due);return}
+      schedule();
+      refresh();
+    }
+    document.addEventListener?.("visibilitychange",check);
+    root.addEventListener?.("pageshow",check);
+    return schedule;
+  }
   // A title match wins over a passing mention. Show different sections before more facets.
   function ranked(rows,q){
     const seen=new Set(),first=[],remaining=[];
@@ -104,18 +126,14 @@
     const box=document.getElementById("relatedSearch");
     if(!box||!document.getElementById("projectHub"))return null;
     const standard=box.parentNode, next=box.nextSibling, projects=document.getElementById("projectHub");
-    let serial=0,timer,previous="",folded=false,journalData,journalUntil=0;
+    let serial=0,timer,previous="",folded=false,journalData,journalUntil=0,refreshJournals;
+    const schedule=journals&&watchJournals(()=>refreshJournals?.());
     function loadJournals(retry){
       const now=Date.now();
       if(!retry&&journalData&&now<journalUntil)return journalData;
       journalUntil=now+journalTTL;
       const request=Promise.resolve().then(journals.load).then(data=>{
-        if(journalData===request){
-          // Never let the search memo outlive an otherwise eligible issue.
-          for(const issue of Object.values(currentIssues(data,now).issues)){
-            journalUntil=Math.min(journalUntil,checkedTime(issue.checked_at)+reviewWindow+1);
-          }
-        }
+        if(journalData===request)journalUntil=journalDeadline(data,now);
         return data;
       }).catch(error=>{
         if(journalData===request){journalData=null;journalUntil=0}
@@ -130,6 +148,7 @@
       if(remembered.size>50)remembered.delete(remembered.keys().next().value);
     }
     function stop(){
+      schedule?.();refreshJournals=null;
       clearTimeout(timer);serial++;previous="";box.hidden=true;box.replaceChildren();
     }
     function run(active,text,compact=false,retry=false){
@@ -201,7 +220,7 @@
       timer=setTimeout(()=>{
         if(ticket!==serial)return;
         const requests=new Map();
-        for(const section of sections){
+        function requestSection(section){
           const keys=section==="journals"?["journals"]:parts[section];
           const promises=keys.map(k=>{
             if(k==="journals")return loadJournals(retry);
@@ -218,16 +237,24 @@
               data[keys[i]]=v;
             }
             try{hits.set(section,groups(section,data,q))}catch{failed.add(section)}
+            if(section==="journals")schedule(journalUntil||Date.now()+journalTTL);
             waiting.delete(section);
             show();
           });
         }
+        for(const section of sections)requestSection(section);
+        if(journals)refreshJournals=()=>{
+          if(ticket!==serial)return;
+          hits.delete("journals");failed.delete("journals");waiting.add("journals");
+          show();
+          requestSection("journals");
+        };
         show();
       },230);
     }
     return {run,stop,remember,recall:key=>remembered.get(key)||""};
   }
-  const api={currentIssues,groups,ranked,create};
+  const api={currentIssues,journalDeadline,watchJournals,groups,ranked,create};
   if(typeof module!=="undefined"&&module.exports)module.exports=api;
   else root.RadarRelated=api;
 })(globalThis);

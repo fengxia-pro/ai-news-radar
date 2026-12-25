@@ -15,6 +15,29 @@
   const field=$("siteQuery");
   let current,selected="",limit=24,sourceIndex,expanded=false,version=0,loadedAt=Date.now();
   const reads=new Map();
+  const journalPath="../journals/articles.json";
+  const schedule=snapshot?null:window.RadarRelated?.watchJournals?.(refreshJournals);
+  let journalUntil=Infinity;
+  function forgetJournals(){
+    schedule?.();
+    journalUntil=Infinity;
+    reads.delete(journalPath);
+    sourceIndex=edition=null;
+    version++;
+  }
+  function refreshJournals(){
+    forgetJournals();
+    if(current==="search"&&field.value.trim())results();
+    if(current==="daily"){
+      $("journals-0")?.closest(".news-section")?.remove();
+      dailyPage("",true);
+    }
+    if(current==="topics"&&location.hash==="#topics/journals"){
+      const list=$("path").querySelector(".routes");
+      for(const link of list.querySelectorAll('a[href^="#daily/journals-"]'))link.parentNode.remove();
+      topicPicks(list);
+    }
+  }
   if(embedded)document.body.classList.add("embedded");
   function el(parent,tag,text="",css=""){
     const n=document.createElement(tag);
@@ -60,6 +83,14 @@
         return path.endsWith(".json")?r.json():r.text();
       });
       reads.set(path,req);
+      if(path===journalPath&&schedule){
+        const track=data=>{
+          if(reads.get(path)!==req)return;
+          journalUntil=window.RadarRelated.journalDeadline(data);
+          schedule(journalUntil);
+        };
+        req.then(track,()=>track(null));
+      }
       req.catch(()=>{if(reads.get(path)===req)reads.delete(path)});
     }
     return reads.get(path);
@@ -130,7 +161,7 @@
   }
   let edition;
   async function getEdition(){
-    const list={news:"../data/latest-24h.json",brief:"../data/daily-brief.json",weekly:"../data/research-ai-weekly.json",journals:"../journals/articles.json"};
+    const list={news:"../data/latest-24h.json",brief:"../data/daily-brief.json",weekly:"../data/research-ai-weekly.json",journals:journalPath};
     const input={};
     await Promise.all(Object.keys(list).map(async k=>{input[k]=await read(list[k]).catch(()=>null)}));
     if(snapshot)input.now=snapshot.time;
@@ -139,12 +170,14 @@
   const dailyTitle={items:"24 小时科研线索",weekly:"近七天科研实践",journals:"Nature 与 Science 正刊选读"};
   const paths={"引文核查":"literature","文献筛选":"literature","资料溯源":"literature","智能体协作":"agents",
     "科研分工":"agents","项目申请":"funding","写作与审稿":"review","论文数据核查":"evidence","数据与复现":"evidence","原始材料辨读":"evidence"};
-  function drawEdition(data,focus){
-    $("stories").replaceChildren();$("notices").replaceChildren();
+  function drawEdition(data,focus,journalsOnly){
+    if(!journalsOnly)$("stories").replaceChildren();
+    $("notices").replaceChildren();
     $("dateLine").textContent=(data.date?data.date+" · 北京时间采集":"采集时间待核")+(snapshot?" · 本地预览":"");
     $("roundup").textContent=data.summary;
     for(const note of data.notices)el($("notices"),"p",note);
     for(const [key,section] of Object.entries(dailyTitle)){
+      if(journalsOnly&&key!=="journals")continue;
       const articles=data[key];
       if(!articles.length)continue;
       const part=el($("stories"),"section","","news-section");
@@ -181,14 +214,14 @@
     }
   }
   function reset(){
-    version++;loadedAt=Date.now();reads.clear();sourceIndex=edition=null;expanded=false;selected="";limit=24;
+    forgetJournals();loadedAt=Date.now();reads.clear();expanded=false;selected="";limit=24;
   }
-  async function dailyPage(focus){
+  async function dailyPage(focus,journalsOnly=false){
     const token=version;
     $("refresh").disabled=true;
     try{
       const data=await (edition??=getEdition());
-      if(current==="daily"&&version===token)drawEdition(data,focus);
+      if(current==="daily"&&version===token)drawEdition(data,focus,journalsOnly);
     }catch{$("roundup").textContent="暂时无法整理日报，请重新读取。"}
     finally{$("refresh").disabled=false}
   }
@@ -205,7 +238,9 @@
     if(lessons.status==="rejected")failed.push("课程与技能");
     if(report.status==="rejected"||report.value?.status==="unavailable")failed.push("科研日报");
     const rows=[...search.curated(topics,report.value),...(lessons.value||[]),...(resources.value?.rows||[])];
-    return {data:search.index(rows),failed};
+    const data=search.index(rows);
+    if(expanded)data.push(...expanded);
+    return {data,failed};
   }
   const exampleWords=["文献检索","国自然","CS193T","Skill Loop","Nature","Science","审稿回复"];
   for(const word of exampleWords)button($("examples"),word,()=>{field.value=word;lookup();field.focus()});
@@ -249,6 +284,7 @@
   }
   let serial=0,timer;
   async function results(){
+    if(Date.now()>=journalUntil)forgetJournals();
     const q=field.value.trim(),ticket=++serial;
     $("clearSearch").hidden=!field.value;
     $("moreSources").hidden=true;
@@ -266,7 +302,7 @@
         el($("partial"),"span","以下栏目未完整载入："+[...new Set(failed)].join("、")+"。");
         if(!snapshot)button($("partial"),"重试",()=>{reset();results()});
       }
-      $("moreSources").hidden=expanded||!!snapshot&&!snapshot.files["../data/latest-24h-all.json"];
+      $("moreSources").hidden=!!expanded||!!snapshot&&!snapshot.files["../data/latest-24h-all.json"];
       showGroups(search.lookup(data,q));
     }catch{
       if(ticket!==serial)return;
@@ -282,8 +318,8 @@
       if(token!==version)return;
       if(!all.rows.length||all.failed.length)throw Error();
       const urls=new Set(idx.data.map(x=>x.item.url));
-      idx.data.push(...search.index(all.rows.filter(r=>!urls.has(r.url))));
-      expanded=true;
+      expanded=search.index(all.rows.filter(r=>!urls.has(r.url)));
+      idx.data.push(...expanded);
       if(current==="search")results();
     }catch{el($("partial"),"span","暂时无法加载全部资讯，已保留当前结果。")}
     finally{btn.disabled=false;btn.textContent="扩展到全部资讯"}
@@ -293,6 +329,7 @@
     if(section==="content")return;
     current=Object.hasOwn(title,section)?section:"topics";
     if(!snapshot&&Date.now()-loadedAt>600000)reset();
+    else if(Date.now()>=journalUntil)forgetJournals();
     document.title=$("headline").textContent=title[current];
     document.title+=" · AI+科研雷达";
     $("deck").textContent=deck[current];

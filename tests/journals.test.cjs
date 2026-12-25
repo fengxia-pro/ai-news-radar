@@ -159,6 +159,63 @@ test("The same search reloads after ten minutes or earlier when a verified issue
   assert.match(box.words,/新一期星系/);
 });
 
+test("Idle searches refresh just the journal matches, even after a background tab wakes",async()=>{
+  let time=clock,loads=0,others=0,id=0;
+  const events={},timers=new Map();
+  const node=()=>({children:[],append(...more){this.children.push(...more)},
+    replaceChildren(...children){this.children=children},setAttribute(){},removeAttribute(){},
+    contains(){return false},insertBefore(){},
+    get words(){return [this.textContent,...this.children.map(x=>x.words)].join(" ")}});
+  const box=node(),host=node();box.parentNode=host;
+  const listen=(key,fn)=>{events[key]=fn};
+  const env=vm.createContext({
+    Date:class extends Date{static now(){return time}},
+    document:{hidden:false,addEventListener:listen,getElementById:key=>key==="relatedSearch"?box:host,createElement:node},
+    addEventListener:listen,
+    setTimeout(fn,delay){timers.set(++id,{fn,at:time+delay});return id},
+    clearTimeout(key){timers.delete(key)}
+  });
+  const advance=async ms=>{
+    time+=ms;
+    for(const [key,timer] of [...timers])if(timer.at<=time){timers.delete(key);timer.fn()}
+    await new Promise(resolve=>setImmediate(resolve));
+  };
+  vm.runInContext(file("assets/related-search.js"),env);
+  const data=sample();
+  data.issues.Nature.checked_at=new Date(time-36*hour+minute).toISOString();
+  const api=env.RadarRelated.create({load:()=>{others++;return null},journals:{load:()=>{loads++;return data}}});
+  api.run("projects","星");
+  await advance(230);
+  const siblings=others;
+  assert.match(box.words,/正刊选读 · 2/);
+  await advance(minute-230);
+  assert.equal(loads,1);
+  await advance(1);
+  assert.equal(loads,2);
+  assert.match(box.words,/正刊选读 · 1/);
+  env.document.hidden=true;
+  data.issues.Science.issue=data.items[0].issue="124";
+  data.issues.Science.url="https://www.science.org/toc/science/88/124";
+  data.items[0].title_zh="星光新期";
+  await advance(10*minute);
+  assert.equal(loads,2);
+  env.document.hidden=false;events.visibilitychange();events.pageshow();await advance(0);
+  assert.equal(loads,3);
+  assert.match(box.words,/星光新期/);
+  assert.equal(others,siblings);
+  api.stop();
+  await advance(10*minute);
+  assert.equal(loads,3);
+  assert.equal(box.hidden,true);
+});
+
+test("Both journal search surfaces share the same versioned refresh code",()=>{
+  const rev=file("study/index.html").match(/related-search\.js\?v=[\w-]+/)[0];
+  for(const page of ["index.html","app/index.html","app/sw.js","journals/index.html"])
+    assert.ok(file(page).includes(rev),page);
+  assert.match(file("study/study.js"),/watchJournals/);
+});
+
 test("The non-AI journal section can be reached from both readers",()=>{
   const desktop=file("assets/app.js"),mobile=file("app/index.html");
   for(const source of [desktop,mobile])assert.match(source,/journalsHome/);

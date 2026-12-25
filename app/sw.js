@@ -3,7 +3,7 @@ const name=RadarCache.cacheName;
 const root = new URL("./",self.location);
 const shared=['../assets/resource-nav.css?v=journals-20261221b','../assets/images/manslow-wechat-258.jpg','../assets/wechat-header.css?v=follow-20261219b','../assets/wechat-header.js?v=follow-20261219a',
  '../assets/funding-browser.js?v=search-20261219a','../assets/funding-browser.css?v=search-20261219a',"./reader-cache.js?v=reader-20261218b","./bookmarks.js?v=reader-20261218c","../assets/reader-utils.js?v=reader-20261218b",
- '../assets/related-search.js?v=journals-20261221b','../assets/related-search.css?v=search-20261219a',
+ '../assets/related-search.js?v=journals-20261225a','../assets/related-search.css?v=search-20261219a',
 '../assets/bestblogs.js?v=weekly-20261217','../assets/bestblogs.css?v=weekly-20261217',
  '../assets/funding-meetings.js?v=meetings-20261216','../assets/research-craft.css?v=classics-20261221a','../assets/research-craft.js?v=classics-20261221a',
  '../assets/theme.css?v=journal-20261216','./mobile.css?v=paths-20261219a',
