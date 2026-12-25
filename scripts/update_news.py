@@ -5453,7 +5453,14 @@ def build_slow_professor_payload(
         append_approved_articles(records, approved_path, now)
 
     records = [refresh_slow_professor_recency(record, now) for record in records]
-    records.sort(key=lambda item: parse_iso(item.get("published_at")) or datetime.min.replace(tzinfo=UTC), reverse=True)
+    def archive_order(item: dict[str, Any]) -> datetime:
+        # A dated addition can be listed without claiming a WeChat publication date.
+        published = parse_iso(item.get("published_at"))
+        if not published and item.get("date_status") == "collected_only":
+            return parse_iso(item.get("first_seen_at")) or datetime.min.replace(tzinfo=UTC)
+        return published or datetime.min.replace(tzinfo=UTC)
+
+    records.sort(key=archive_order, reverse=True)
     recent_7d_count = sum(1 for record in records if record.get("is_recent_7d"))
     historical_count = len(records) - recent_7d_count
 
