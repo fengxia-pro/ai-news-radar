@@ -38,12 +38,13 @@
   const isOpen = key => ["open", "github", "clawhub"].includes(key);
   let active = current();
   const cards = [...document.querySelectorAll("article")].map(node => {
-    const type = node.dataset.platform || (node.closest("#downloads") ? "free" : "paid");
-    const words = [...node.querySelectorAll("h3, p, small, .meta:not(.stats)")].map(n => n.textContent);
+    const type = node.dataset.platform || (node.closest("#freeList") ? "free" : "paid");
+    const words = [...node.querySelectorAll("h3, p, small, .edition, .meta:not(.stats)")].map(n => n.textContent);
     const kind = node.dataset.kind || node.closest(".open-group")?.querySelector(".group-label").textContent || "";
     const name = node.querySelector("h3").textContent;
     const group = node.closest(".track")?.querySelector(".group-label")?.textContent || "";
-    words.push(group, kind, node.dataset.keywords || "", {paid:"慢老师付费技能", free:"慢老师免费技能"}[type] || "开源精选");
+    const freeLabel = node.closest("#downloads") ? "慢老师免费技能" : "免费技能";
+    words.push(group, kind, node.dataset.keywords || "", {paid:"慢老师付费技能", free:freeLabel}[type] || "开源精选");
     return {node, type, name, kind, task: node.dataset.task, words: normalize(words.join("|"))};
   });
   const paid = cards.filter(card => card.type === "paid");
@@ -216,6 +217,7 @@
     }
     $("filters").classList.toggle("with-courses",showPublic||active==="manslow");
     const own=all||active==="paid"||!!tasks[active];
+    const showFree=all||active==="free";
     const open=isOpen(active)||(all&&terms.length>0);
     const hasLesson=(bothCourses||active==="manslow")&&counts.manslow>0;
     let shown=Number(hasLesson)+(showPublic?counts.university:0);
@@ -223,7 +225,7 @@
     for(const card of cards){
       const show=card.found&&((own&&card.type==="paid"&&(!tasks[active]||card.task===tasks[active]))||
        (open&&["github","clawhub"].includes(card.type)&&(all||active==="open"||card.type===active))||
-       (active==="free"&&card.type==="free"));
+       (showFree&&card.type==="free"));
       card.node.hidden=!show;
       if(show)shown++;
     }
@@ -239,9 +241,9 @@
       const on=a.hash==="#"+active || (a.hash==="#paid"&&((a.closest("#tasks")&&all)||(a.closest("#prices")&&!!tasks[active])));
       if(on)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current");
     }
-    $("freeList").hidden=active!=="free"||!!terms.length&&!counts.free;
-    $("downloads").hidden=!counts.free;
-    $("emptyFree").hidden=!!counts.free||!!terms.length;
+    $("freeList").hidden=!showFree||(!counts.free&&(all||!!terms.length));
+    $("downloads").hidden=!$("downloads").querySelector("article:not([hidden])");
+    $("emptyFree").hidden=publishedFree||!!terms.length;
     $("openList").hidden=!open||!document.querySelector("#openList article:not([hidden])");
     $("openTitle").hidden=$("openList").hidden;
     $("clear").hidden=!query.value;
@@ -277,14 +279,19 @@
     const mod=location.hash.match(/^#module([1-6])$/);
     const session=location.hash.match(/^#cs193t-([1-9]|work)$/);
     const practice=session?.[1]==="work";
-    if(mod||session)query.value="";
-    active=mod?"manslow":session?"university":current();
+    const freeSkill=$(location.hash.slice(1))?.closest("#freeList article");
+    if(mod||session||freeSkill)query.value="";
+    active=mod?"manslow":session?"university":freeSkill?"free":current();
     lectures.open=active==="university"&&!practice;
     work.open=practice;
     modules(active==="manslow");
     for(const li of lesson.querySelectorAll("li"))li.classList.remove("highlight");
     render();
-    if(session){
+    if(freeSkill){
+      freeSkill.tabIndex=-1;
+      freeSkill.focus({preventScroll:true});
+      freeSkill.scrollIntoView({block:"center"});
+    }else if(session){
       const target=practice?work:lectureIndex[Number(session[1])-1].node;
       target.tabIndex=-1;
       target.focus({preventScroll:true});

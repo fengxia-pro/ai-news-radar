@@ -224,6 +224,26 @@ test('open skills distinguish usage from repository stars and only link to sourc
   }
 });
 
+test('Skill Loop is a community resource with the original demonstration and classroom, separate from local downloads', () => {
+  const free = section('freeList');
+  const card = free.match(/<article id="skill-loop"[^>]*>([\s\S]*?)<\/article>/)[1];
+  assert.equal((page.match(/id="skill-loop"/g) || []).length, 1);
+  assert.ok(free.indexOf('id="skill-loop"') < free.indexOf('id="downloads"'));
+  for (const word of ['Skill Loop', 'Nate Herk', 'Claude Code', '副本', '对照组', 'YouTube', '登录', '社区']) {
+    assert.ok(card.includes(word), word);
+  }
+  assert.deepEqual(links(card).map(url => url.href), [
+    'https://www.youtube.com/watch?v=79WJ0YNDY6E',
+    'https://www.skool.com/ai-automation-society/classroom/2f7c4aea?md=e2f9e894d2254400984e45b145ddfdad'
+  ]);
+  for (const [a] of card.matchAll(/<a [^>]*>/g)) {
+    assert.match(a, /target="_blank"/);
+    assert.match(a, /rel="noopener noreferrer"/);
+  }
+  assert.doesNotMatch(card, /开源|\bdownload\b|files\/|\.zip\b|<iframe\b/);
+  assert.doesNotMatch(section('openList') + section('paidList'), /Skill Loop|79WJ0YNDY6E/);
+});
+
 test('every free download has instructions, a local package and a unique filename', () => {
   const files = path.join(root, 'free-skills', 'files');
   const names = new Set();
