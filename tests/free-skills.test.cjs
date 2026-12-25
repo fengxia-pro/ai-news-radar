@@ -125,6 +125,39 @@ test('the nine Stanford recordings stay paired with their dated slides and origi
   }
 });
 
+test('the public directory keeps course sources, paired videos, Chinese guides and original numbering', () => {
+  const courses = JSON.parse(page.match(/<script id="courseData" type="application\/json">([\s\S]*?)<\/script>/)[1]);
+  assert.equal(courses.length, 20);
+  assert.equal(new Set(courses.map(c => c.id)).size, courses.length);
+  const groups = {};
+  const videos = new Set(), guides = new Set();
+  for (const c of courses) {
+    assert.match(c.id, /^[a-z0-9-]+$/);
+    assert.equal(c.url, 'https://digest.hustwj.com/course/' + c.id);
+    assert.ok(c.title && c.intro && c.lessons.length && c.term);
+    const group = groups[c.source] ??= [0,0];
+    group[0]++;
+    group[1] += c.lessons.length;
+    for (const item of c.lessons) {
+      assert.match(item.youtube, /^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/);
+      assert.match(item.url, /^https:\/\/digest\.hustwj\.com\/youtube\/.+/);
+      assert.ok(item.title && /^(\d\d|＋)$/.test(item.label));
+      videos.add(item.youtube);
+      guides.add(item.url);
+    }
+  }
+  assert.deepEqual(groups, {Stanford:[14,148], CMU:[1,21], Princeton:[1,23], HKU:[1,15],
+    'Sebastian Raschka':[2,15], 'Nathan Lambert':[1,21]});
+  assert.equal(videos.size, 243);
+  assert.equal(guides.size, 243);
+  const lectures = code => courses.find(c => c.code === code).lessons;
+  assert.deepEqual(lectures('CS230').map(l => l.label), ['08']);
+  assert.deepEqual(lectures('DATA8014').slice(0,2).map(l => l.label), ['01','01']);
+  assert.deepEqual(lectures('CS193T').map(l => l.youtube),
+    [...section('universityCourses').matchAll(/class="play" href="([^"]+)"/g)].map(m => m[1]));
+  assert.match(section('universityCourses'), /href="https:\/\/digest.hustwj.com\/courses"/);
+});
+
 test('course and skills share the approved WeChat friend card as the only static download', () => {
   for (const id of ['consult', 'askSkills']) {
     const tag = page.match(new RegExp('<button [^>]*id="' + id + '"[^>]*>'))[0];

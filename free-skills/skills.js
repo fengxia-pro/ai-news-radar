@@ -34,7 +34,8 @@
   const tasks={projects:'project',papers:'paper',patents:'patent',degrees:'degree'};
   const taskWords=new Map([["项目","project"],["项目申报","project"],["论文写作","paper"],["专利撰写","patent"],["项目类","project"],["专利","patent"],["学位论文","degree"]]);
   const platforms={github:"GitHub",clawhub:"ClawHub",skool:"Skool"};
-  const categories={all:"总览",courses:"系统课程",manslow:"慢老师的课",university:"高校公开课",paid:"付费手册与技能",free:"免费技能",open:"开源精选",...platforms,projects:"项目申报",papers:"论文发表",patents:"专利成果",degrees:"学位论文"};
+  const schools={stanford:"斯坦福大学",cmu:"卡内基梅隆大学",princeton:"普林斯顿大学",hku:"香港大学",authors:"独立讲师"};
+  const categories={all:"总览",courses:"系统课程",manslow:"慢老师的课",university:"AI 公开课",...schools,paid:"付费手册与技能",free:"免费技能",open:"开源精选",...platforms,projects:"项目申报",papers:"论文发表",patents:"专利成果",degrees:"学位论文"};
   const current=()=>Object.prototype.hasOwnProperty.call(categories,location.hash.slice(1))?location.hash.slice(1):"all";
   const isOpen = key => key==="open" || Object.prototype.hasOwnProperty.call(platforms,key);
   let active = current();
@@ -143,14 +144,61 @@
   const lesson=$("lesson");
   const university=$("universityCourses");
   const lectures=$("csLectures"), work=$("csWork");
-  const lectureIndex=[...lectures.querySelectorAll("li")].map((node,i)=>({
-    node,words:normalize([node.textContent,node.dataset.topics,"Lecture "+(i+1),"第"+"一二三四五六七八九"[i]+"讲"].join("|"))
-  }));
+  const courseData=JSON.parse($("courseData").textContent);
+  const featured=courseData.find(c=>c.code==="CS193T");
+  function externalLink(parent,url,text,label,style=""){
+    const link=append(parent,"a",text,style);
+    link.href=url;
+    link.target="_blank";
+    link.rel="noopener noreferrer";
+    link.setAttribute("aria-label",label+" · "+text);
+  }
+  // Match the existing Stanford materials by video, including the guest session.
+  externalLink($("stanfordGuide"),featured.url,"在 Digest 看课程目录",featured.code);
+  const lectureIndex=[...lectures.querySelectorAll("li")].map((node,i)=>{
+    const item=featured.lessons.find(l=>l.youtube===node.querySelector(".play").href);
+    if(item)externalLink(node.querySelector(".lecture-links"),item.url,"中文导读",item.title);
+    return {node,words:normalize([node.textContent,node.dataset.topics,item?.title,"Lecture "+(i+1),"第"+"一二三四五六七八九"[i]+"讲"].join("|"))};
+  });
   const workWords=normalize(work.textContent);
-  const publicCourses=[...university.querySelectorAll(".public-course")].map(node=>({
-    node,words:normalize([node.textContent,node.dataset.keywords,
-      ...lectureIndex.filter(item=>node.contains(item.node)).map(item=>item.words)].join("|"))
-  }));
+  function courseCard(course,school){
+    const node=append($("courseList"),"details","","catalog-course");
+    const summary=append(node,"summary","");
+    const info=append(summary,"span","","catalog-info");
+    const byline=school==="authors"?course.teacher:schools[school]+" · "+course.code;
+    append(info,"small",byline+" · "+course.term);
+    append(info,"strong",course.title);
+    append(info,"span",course.intro);
+    append(summary,"span",course.lessons.length+" 讲","catalog-count");
+    const details=append(node,"div","","catalog-links");
+    append(details,"span",[course.titleEn,school==="authors"?"":course.teacher].filter(Boolean).join(" · "));
+    externalLink(details,course.url,"Digest 课程页",course.code);
+    append(details,"a","本课直达").href="#"+course.id;
+    const list=append(node,"ol","","catalog-lessons");
+    return {node,rows:course.lessons.map((item,i,items)=>{
+      const li=append(list,"li","");
+      let label=item.label==="＋"?"补充":item.label;
+      if(label!=="补充"&&items[i-1]?.label===label)label+=" 续";
+      append(li,"span",label);
+      append(li,"strong",item.title);
+      const links=append(li,"div","");
+      externalLink(links,item.youtube,"看视频",item.title,"watch");
+      externalLink(links,item.url,"中文导读",item.title);
+      const number=item.label==="＋"?"补充":"第"+Number(item.label)+"讲|Lecture "+Number(item.label);
+      return {li,words:normalize(item.title+"|"+number)};
+    })};
+  }
+  const publicCourses=courseData.map(course=>{
+    const key=course.source.toLowerCase();
+    const school=Object.hasOwn(schools,key)?key:"authors";
+    const {node,rows}=course===featured?{node:lectures.closest(".public-course"),rows:[]}:courseCard(course,school);
+    node.id=course.id;
+    const words=normalize([course.titleEn,course.title,course.code,course.source,course.teacher,course.term,
+      schools[school],school==="authors"?"独立讲师":"高校公开课",school==="hku"?"港大":"",
+      "AI 公开课 公开课程 系统课程 视频 YouTube Digest 中文导读",node.textContent,node.dataset.keywords,
+      ...(course===featured?lectureIndex.map(l=>l.words):rows.map(r=>r.words))].join("|"));
+    return {node,school,words,rows,size:course.lessons.length};
+  });
   const freeTab=document.querySelector('#filters a[href="#free"]');
   const publishedFree=cards.some(c=>c.type==="free");
   const unitLinks=[
@@ -203,25 +251,43 @@
     }
     const all=active==="all";
     const bothCourses=all||active==="courses";
-    const showPublic=bothCourses||active==="university";
+    const inSchool=Object.hasOwn(schools,active);
+    const showPublic=bothCourses||active==="university"||inSchool;
+    const overview=all&&!terms.length;
+    let visibleCourses=0,visibleLessons=0;
     for(const course of publicCourses){
       const found=terms.every(t=>course.words.includes(t));
       if(found)counts.university++;
-      course.node.hidden=!showPublic||!found;
+      const visible=found&&showPublic&&(!inSchool||course.school===active);
+      if(visible){visibleCourses++;visibleLessons+=course.size}
+      course.node.hidden=!visible||(overview&&course.rows.length>0);
+      if(course.rows.length){
+        let matched=false;
+        for(const row of course.rows){
+          const hit=visible&&terms.some(t=>t.length>1&&t!=="ai"&&row.words.includes(t));
+          row.li.classList.toggle("matched",hit);
+          if(hit)matched=true;
+        }
+        course.node.open=visible&&(course.node.id===location.hash.slice(1)&&!terms.length||matched);
+      }
     }
     counts.course=counts.manslow+counts.university;
-    university.hidden=!showPublic||!counts.university;
-    const findLecture=terms.length && !university.hidden && lectureIndex.find(item=>terms.some(t=>item.words.includes(t)));
+    university.hidden=!visibleCourses;
+    $("browseCourses").hidden=!overview;
+    $("schools").hidden=overview||!!terms.length;
+    $("courseTotal").textContent=(terms.length?"匹配 ":"已收录 ")+visibleCourses+" 门 · "+visibleLessons+" 讲";
+    const showFeatured=!lectures.closest(".public-course").hidden;
+    const findLecture=terms.length && showFeatured && lectureIndex.find(item=>terms.some(t=>item.words.includes(t)));
     if(terms.length){
       lectures.open=!!findLecture;
-      work.open=!findLecture && terms.some(t=>workWords.includes(t));
+      work.open=showFeatured && !findLecture && terms.some(t=>workWords.includes(t));
     }
     $("filters").classList.toggle("with-courses",showPublic||active==="manslow");
     const own=all||active==="paid"||!!tasks[active];
     const showFree=all||active==="free";
     const open=isOpen(active)||(all&&terms.length>0);
     const hasLesson=(bothCourses||active==="manslow")&&counts.manslow>0;
-    let shown=Number(hasLesson)+(showPublic?counts.university:0);
+    let shown=Number(hasLesson)+visibleCourses;
     lesson.hidden=!hasLesson;
     for(const card of cards){
       const show=card.found&&((own&&card.type==="paid"&&(!tasks[active]||card.task===tasks[active]))||
@@ -238,8 +304,9 @@
     $("paidList").hidden=!own||!document.querySelector("#paidList article:not([hidden])");
     $("mobilePlatforms").hidden=!isOpen(active);
     $("external").classList.toggle("selected-source",isOpen(active));
-    for(const a of document.querySelectorAll("#filters a,#tasks a,#mobilePlatforms a")){
-      const on=a.hash==="#"+active || (a.hash==="#paid"&&((a.closest("#tasks")&&all)||(a.closest("#prices")&&!!tasks[active])));
+    for(const a of document.querySelectorAll("#filters a,#tasks a,#mobilePlatforms a,#schools a")){
+      const on=a.hash==="#"+active || (a.hash==="#university"&&(a.closest("#schools")?active==="courses":inSchool)) ||
+        (a.hash==="#paid"&&((a.closest("#tasks")&&all)||(a.closest("#prices")&&!!tasks[active])));
       if(on)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current");
     }
     $("freeList").hidden=!showFree||(!counts.free&&(all||!!terms.length));
@@ -281,9 +348,10 @@
     const session=location.hash.match(/^#cs193t-([1-9]|work)$/);
     const practice=session?.[1]==="work";
     const linkedSkill=$(location.hash.slice(1))?.closest("#openList article[data-platform]");
-    if(mod||session||linkedSkill)query.value="";
-    active=mod?"manslow":session?"university":linkedSkill?.dataset.platform||current();
-    lectures.open=active==="university"&&!practice;
+    const linkedCourse=publicCourses.find(c=>c.node.id===location.hash.slice(1));
+    if(mod||session||linkedSkill||linkedCourse)query.value="";
+    active=mod?"manslow":session||linkedCourse?"university":linkedSkill?.dataset.platform||current();
+    lectures.open=!!session&&!practice||linkedCourse?.node===lectures.closest(".public-course");
     work.open=practice;
     modules(active==="manslow");
     for(const li of lesson.querySelectorAll("li"))li.classList.remove("highlight");
@@ -292,6 +360,11 @@
       linkedSkill.tabIndex=-1;
       linkedSkill.focus({preventScroll:true});
       linkedSkill.scrollIntoView({block:"center"});
+    }else if(linkedCourse){
+      const target=linkedCourse.node;
+      target.tabIndex=-1;
+      target.focus({preventScroll:true});
+      target.scrollIntoView({block:"start"});
     }else if(session){
       const target=practice?work:lectureIndex[Number(session[1])-1].node;
       target.tabIndex=-1;
@@ -308,7 +381,7 @@
   document.addEventListener("click",e=>{
     const a=e.target.closest('a[href^="#"]');
     if(!a||a.classList.contains("skip"))return;
-    if(a.closest("#filters")||a.closest("#syllabus"))query.value="";
+    if(a.closest("#filters,#schools,#syllabus"))query.value="";
     if(a.hash===location.hash)choose();
   });
   document.querySelector(".skip").onclick=e=>{e.preventDefault();$("library").focus();$("library").scrollIntoView()};
