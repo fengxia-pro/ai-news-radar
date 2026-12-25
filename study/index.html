@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <title>科研专题库 · AI+科研雷达</title>
+  <meta name="description" content="从文献、选题、实验和论文中的实际问题出发，查找科研导读、原始资料、技能和公开课。">
+  <link rel="icon" href="../assets/icons/favicon-32.png">
+  <link rel="stylesheet" href="../assets/theme.css?v=journal-20261216">
+  <link rel="stylesheet" href="study.css?v=20261225d">
+  <script defer src="../assets/reader-utils.js?v=reader-20261218b"></script>
+  <script defer src="../assets/research-practice.js?v=reader-20261218b"></script>
+  <script defer src="../assets/teacher-shelf.js?v=search-20261219a"></script>
+  <script defer src="../assets/research-craft.js?v=classics-20261221a"></script>
+  <script defer src="../assets/funding-meetings.js?v=meetings-20261216"></script>
+  <script defer src="../assets/bestblogs.js?v=weekly-20261217"></script>
+  <script defer src="../assets/funding-browser.js?v=search-20261219a"></script>
+  <script defer src="../assets/related-search.js?v=journals-20261221b"></script>
+  <script defer src="topics.js?v=20261225d"></script>
+  <script defer src="daily.js?v=20261225d"></script>
+  <script defer src="resources.js?v=20261225d"></script>
+  <script defer src="search.js?v=20261225d"></script>
+  <script defer src="study.js?v=20261225d"></script>
+</head>
+<body>
+  <a class="skip" href="#content">跳到主要内容</a>
+  <header>
+    <div class="wrap mast">
+      <a class="brand" href="../index.html" data-reader><img src="../assets/logo.jpg" width="38" height="38" alt="">AI+科研雷达</a>
+      <a href="../free-skills/index.html?v=20261225d#university" data-reader>AI 公开课</a>
+      <a href="../journals/index.html" data-reader>正刊选读</a>
+      <a class="back" href="../index.html" data-reader>返回首页</a>
+    </div>
+  </header>
+  <main>
+    <div class="banner">
+      <div class="wrap lead">
+        <div>
+          <h1 id="headline">科研专题库</h1>
+          <p id="deck">从手上的问题出发，选几份资料，带一个练习去组会。</p>
+        </div>
+        <div class="lookup" role="search">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input id="siteQuery" type="search" placeholder="搜文章、技能、讲次、论文或 DOI" aria-label="全站搜索关键词" maxlength="180" autocomplete="off">
+          <button id="clearSearch" type="button" hidden>清空</button>
+          <button id="find" type="button">搜索</button>
+        </div>
+      </div>
+    </div>
+    <div class="tabs"><nav class="wrap" aria-label="阅读与检索">
+      <a href="#topics">科研专题库</a><a href="#daily">AI 科研日报</a><a href="#search">全站搜索</a>
+    </nav></div>
+    <div class="wrap" id="content" tabindex="-1">
+      <noscript>请启用 JavaScript 查看专题、日报和搜索结果。</noscript>
+      <p id="loadWarning" role="alert" hidden>部分页面文件未能载入。<button id="reloadPage" type="button">重新加载</button></p>
+      <div id="view-topics" class="layout" hidden>
+        <aside>
+          <h2>按科研任务选读</h2>
+          <nav id="topicMenu" aria-label="选择一个科研专题"></nav>
+        </aside>
+        <article id="path" tabindex="-1"></article>
+      </div>
+      <div id="view-daily" hidden>
+        <div class="edition">
+          <div><strong id="dateLine"></strong><p id="roundup" role="status">正在核对资料日期…</p></div>
+          <button id="refresh" type="button">重新读取</button>
+        </div>
+        <div id="notices" role="status"></div>
+        <div id="stories"></div>
+        <details class="explain"><summary>内容怎样选出？</summary>
+          <p>日报随本站公开资讯更新。按采集时间回看 24 小时，依据标题中的科研任务和来源筛选，每类选一条，最多四条。资讯时间由来源提供，可能晚于原文。阅读问题和练习由本站编写，请回原文核实具体结论。</p>
+          <p>近七天科研实践沿用已核对的周选。正刊按各自核验过的卷期选读，页面标示文章日期。三组分别判断时效，没有合适内容时留空。</p>
+        </details>
+      </div>
+      <div id="view-search" hidden>
+        <div id="examples" class="examples"><b>试着搜</b></div>
+        <div class="result-meta">
+          <h2 id="resultCount" role="status"></h2>
+          <button id="moreSources" type="button" hidden>扩展到全部资讯</button>
+        </div>
+        <div id="partial" role="status"></div>
+        <div class="layout" id="results">
+          <aside id="facets" hidden><h2>按来源查看</h2><div id="groups"></div></aside>
+          <div id="matches"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="wrap">
+    <span>AI+科研雷达</span><a href="../index.html#craft" data-reader>科研基本功</a><a href="../free-skills/index.html?v=20261225d" data-reader>科研技能与课程</a>
+  </footer>
+</body>
+</html>

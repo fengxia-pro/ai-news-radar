@@ -9,6 +9,7 @@ const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const page = read('free-skills/index.html');
 const script = read('free-skills/skills.js');
 const catalog = JSON.parse(page.match(/<script id="catalog" type="application\/json">([\s\S]*?)<\/script>/)[1]);
+const courses = JSON.parse(page.match(/<script id="courseData" type="application\/json">([\s\S]*?)<\/script>/)[1]);
 
 test('both readers lead to 科研技能与课程 with matching styles and cache versions', () => {
   const desktop = read('index.html'), reader = read('app/index.html');
@@ -126,7 +127,6 @@ test('the nine Stanford recordings stay paired with their dated slides and origi
 });
 
 test('the public directory keeps course sources, paired videos, Chinese guides and original numbering', () => {
-  const courses = JSON.parse(page.match(/<script id="courseData" type="application\/json">([\s\S]*?)<\/script>/)[1]);
   assert.equal(courses.length, 20);
   assert.equal(new Set(courses.map(c => c.id)).size, courses.length);
   const groups = {};
@@ -156,6 +156,52 @@ test('the public directory keeps course sources, paired videos, Chinese guides a
   assert.deepEqual(lectures('CS193T').map(l => l.youtube),
     [...section('universityCourses').matchAll(/class="play" href="([^"]+)"/g)].map(m => m[1]));
   assert.match(section('universityCourses'), /href="https:\/\/digest.hustwj.com\/courses"/);
+});
+
+test('every public course has a starting point and every recording has one short reading', () => {
+  const local = [], summaries = new Set(), starts = new Map();
+  for (const course of courses) {
+    const {audience, first, reason} = course.guide;
+    assert.ok(audience.trim() && reason.trim(), course.id);
+    assert.ok(Number.isInteger(first) && first > 0 && first <= course.lessons.length, course.id);
+    starts.set(course.code, course.lessons[first-1]);
+    for (const [index, item] of course.lessons.entries()) {
+      const route = course.id + '-' + (index+1);
+      assert.notEqual(Boolean(item.summary), Boolean(item.takeaway), route);
+      if (item.summary) {
+        const article = new URL(item.url);
+        assert.equal(item.summary, article.origin + '/summary' + article.pathname, route);
+        summaries.add(item.summary);
+      } else {
+        assert.ok(item.takeaway.trim() && !item.takeaway.includes('http'), route);
+        local.push(route);
+      }
+    }
+  }
+  assert.equal(summaries.size, 239);
+  assert.deepEqual(local, ['stanford-cs153-11', 'stanford-cs153-12', 'stanford-engr319-1', 'lambert-post-training-10']);
+  assert.equal(starts.get('CS193T').youtube,'https://www.youtube.com/watch?v=PeRJkvzIEts');
+  assert.equal(starts.get('CS230').label,'08');
+  assert.equal(starts.get('CS329Z').label,'12');
+});
+
+test('course search has a handoff to the research site and skill links have unambiguous destinations', () => {
+  const version = page.match(/skills\.css\?v=([\w-]+)/)[1];
+  assert.ok(page.includes('../assets/study-links.js?v=' + version));
+  const navigation = page.match(/<nav class="study-nav"[^>]*>([\s\S]*?)<\/nav>/)[1];
+  for (const [route, text] of [['search','全站搜索'], ['topics','科研专题库'], ['daily','AI 科研日报']]) {
+    assert.ok(navigation.includes('href="../study/index.html?v=' + version + '#' + route + '"'));
+    assert.ok(navigation.includes(text));
+  }
+  assert.match(navigation, /#search" data-study-search="query"/);
+  const paid = [...section('paidList').matchAll(/<article data-skill="([^"]+)"[^>]*? id="([^"]+)"/g)];
+  assert.equal(paid.length,10);
+  for (const [,skill,id] of paid) assert.equal(id,'tool-'+skill);
+  const selected = [...section('openList').matchAll(/<article data-platform="[^"]+" id="([^"]+)"/g)];
+  assert.deepEqual(selected.map(m=>m[1]),['skill-loop','obsidian-markdown','scientific-critical-thinking','word','excel','powerpoint']);
+  const ids = [...page.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
+  const destinations = ids.concat(courses.flatMap(c=>[c.id, ...c.lessons.map((_,i)=>c.id+'-'+(i+1))]));
+  assert.equal(new Set(destinations).size,destinations.length);
 });
 
 test('course and skills share the approved WeChat friend card as the only static download', () => {

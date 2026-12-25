@@ -10,6 +10,7 @@ const shared=['../assets/resource-nav.css?v=journals-20261221b','../assets/image
  '../assets/signal-sweep.svg?v=journal-20261216',
  '../assets/research-practice.js?v=reader-20261218b','../assets/teacher-shelf.js?v=search-20261219a',
  '../assets/research-practice.css?v=meetings-20261216','../assets/teacher-shelf.css?v=craft-20261216'];
+shared.push('../assets/study-links.css?v=20261225d','../assets/study-links.js?v=20261225d');
 const visuals=['../assets/images/grant-policy-research-path-pine-20261216.png','../assets/images/grant-policy-research-path-light-20260701.png','../assets/screenshots/research-first-principles-20260701.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(name).then(c=>c.addAll(['./','./mobile.js?v=journals-20261221b','./mobile.webmanifest',...shared])).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));

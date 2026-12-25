@@ -153,11 +153,59 @@
     link.rel="noopener noreferrer";
     link.setAttribute("aria-label",label+" · "+text);
   }
+  // The source can repeat or skip lecture numbers. Links use a one-based
+  // position within the course, while readers see the original numbering.
+  const lectureId=(course,position)=>course.id+"-"+position;
+  function lectureLabel(course,index){
+    if(course===featured)return "第 "+(index+1)+" 讲";
+    const label=course.lessons[index].label;
+    if(label==="＋")return "补充";
+    return label+(course.lessons[index-1]?.label===label?" 续":"");
+  }
+  function courseGuide(parent,course){
+    const {audience,first,reason}=course.guide;
+    const item=course.lessons[first-1];
+    const guide=append(parent,"div","","selection-guide");
+    append(guide,"b","适合谁");
+    append(guide,"span",audience);
+    append(guide,"b","先看");
+    const start=append(guide,"div","");
+    const label=lectureLabel(course,first-1);
+    const number=/^\d+$/.test(label)?"第 "+Number(label)+" 讲":label;
+    const link=append(start,"a",number+" · "+item.title);
+    link.href="#"+lectureId(course,first);
+    append(start,"span",reason);
+  }
+  function readingLinks(row,parent,item){
+    const links=document.createDocumentFragment();
+    if(item.summary){
+      externalLink(links,item.summary,"速读",item.title,"digest-brief");
+    }else{
+      const note=append(row,"p","","local-brief");
+      append(note,"b","本站速读");
+      note.append(item.takeaway);
+      note.id=row.id+"-brief";
+      note.hidden=true;
+      const button=append(links,"button","速读","digest-brief");
+      button.type="button";
+      button.setAttribute("aria-label",item.title+" · 本站速读");
+      button.setAttribute("aria-controls",note.id);
+      button.setAttribute("aria-expanded","false");
+      button.onclick=()=>{
+        note.hidden=!note.hidden;
+        button.setAttribute("aria-expanded",String(!note.hidden));
+      };
+    }
+    externalLink(links,item.url,"中文精读",item.title,"digest-reading");
+    parent.prepend(links);
+  }
   // Match the existing Stanford materials by video, including the guest session.
+  courseGuide($("stanfordGuide"),featured);
   externalLink($("stanfordGuide"),featured.url,"在 Digest 看课程目录",featured.code);
   const lectureIndex=[...lectures.querySelectorAll("li")].map((node,i)=>{
+    node.querySelector(".lecture-date").id=lectureId(featured,i+1);
     const item=featured.lessons.find(l=>l.youtube===node.querySelector(".play").href);
-    if(item)externalLink(node.querySelector(".lecture-links"),item.url,"中文导读",item.title);
+    if(item)readingLinks(node,node.querySelector(".lecture-links"),item);
     return {node,words:normalize([node.textContent,node.dataset.topics,item?.title,"Lecture "+(i+1),"第"+"一二三四五六七八九"[i]+"讲"].join("|"))};
   });
   const workWords=normalize(work.textContent);
@@ -174,18 +222,20 @@
     append(details,"span",[course.titleEn,school==="authors"?"":course.teacher].filter(Boolean).join(" · "));
     externalLink(details,course.url,"Digest 课程页",course.code);
     append(details,"a","本课直达").href="#"+course.id;
+    courseGuide(node,course);
     const list=append(node,"ol","","catalog-lessons");
-    return {node,rows:course.lessons.map((item,i,items)=>{
+    return {node,rows:course.lessons.map((item,i)=>{
       const li=append(list,"li","");
-      let label=item.label==="＋"?"补充":item.label;
-      if(label!=="补充"&&items[i-1]?.label===label)label+=" 续";
-      append(li,"span",label);
+      li.id=lectureId(course,i+1);
+      const permalink=append(append(li,"span",""),"a",lectureLabel(course,i));
+      permalink.href="#"+li.id;
+      permalink.setAttribute("aria-label","定位到本讲 · "+item.title);
       append(li,"strong",item.title);
       const links=append(li,"div","");
+      readingLinks(li,links,item);
       externalLink(links,item.youtube,"看视频",item.title,"watch");
-      externalLink(links,item.url,"中文导读",item.title);
       const number=item.label==="＋"?"补充":"第"+Number(item.label)+"讲|Lecture "+Number(item.label);
-      return {li,words:normalize(item.title+"|"+number)};
+      return {li,words:normalize([item.title,number,item.takeaway].join("|"))};
     })};
   }
   const publicCourses=courseData.map(course=>{
@@ -236,7 +286,7 @@
     if(location.hash==="#"+key) choose();
     else location.hash=key;
   }
-  function render(){
+  function render(selectedCourse){
     freeTab.hidden=!publishedFree&&active!=="free";
     const terms=query.value.trim().split(/\s+/).map(normalize).filter(Boolean);
     const counts={manslow:Number(terms.every(t=>meta.includes(t))),university:0,paid:0,free:0,open:0,project:0,paper:0,patent:0,degree:0};
@@ -268,7 +318,7 @@
           row.li.classList.toggle("matched",hit);
           if(hit)matched=true;
         }
-        course.node.open=visible&&(course.node.id===location.hash.slice(1)&&!terms.length||matched);
+        course.node.open=visible&&(course===selectedCourse||matched);
       }
     }
     counts.course=counts.manslow+counts.university;
@@ -345,26 +395,30 @@
     if(chat.open)chat.close();
     if(dialog.open)dialog.close();
     const mod=location.hash.match(/^#module([1-6])$/);
-    const session=location.hash.match(/^#cs193t-([1-9]|work)$/);
+    const session=location.hash.match(/^#(?:stanford-)?cs193t-([1-9]|work)$/);
     const practice=session?.[1]==="work";
-    const linkedSkill=$(location.hash.slice(1))?.closest("#openList article[data-platform]");
-    const linkedCourse=publicCourses.find(c=>c.node.id===location.hash.slice(1));
+    const anchor=$(location.hash.slice(1));
+    const linkedSkill=anchor?.closest("#openList article[data-platform], #paidList article[data-skill]");
+    const linkedLecture=anchor?.matches(".catalog-lessons > li")?anchor:null;
+    const courseNode=linkedLecture?.closest(".catalog-course")||anchor;
+    const linkedCourse=publicCourses.find(c=>c.node===courseNode);
     if(mod||session||linkedSkill||linkedCourse)query.value="";
-    active=mod?"manslow":session||linkedCourse?"university":linkedSkill?.dataset.platform||current();
+    active=mod?"manslow":session||linkedCourse?"university":linkedSkill?(linkedSkill.dataset.platform||"paid"):current();
     lectures.open=!!session&&!practice||linkedCourse?.node===lectures.closest(".public-course");
     work.open=practice;
     modules(active==="manslow");
     for(const li of lesson.querySelectorAll("li"))li.classList.remove("highlight");
-    render();
+    lectureIndex.forEach(({node},i)=>node.classList.toggle("linked",String(i+1)===session?.[1]));
+    render(linkedCourse);
     if(linkedSkill){
       linkedSkill.tabIndex=-1;
       linkedSkill.focus({preventScroll:true});
       linkedSkill.scrollIntoView({block:"center"});
     }else if(linkedCourse){
-      const target=linkedCourse.node;
+      const target=linkedLecture||linkedCourse.node;
       target.tabIndex=-1;
       target.focus({preventScroll:true});
-      target.scrollIntoView({block:"start"});
+      target.scrollIntoView({block:linkedLecture?"center":"start"});
     }else if(session){
       const target=practice?work:lectureIndex[Number(session[1])-1].node;
       target.tabIndex=-1;
