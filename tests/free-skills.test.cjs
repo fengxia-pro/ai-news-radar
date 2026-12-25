@@ -195,14 +195,20 @@ test('open skills distinguish usage from repository stars and only link to sourc
   assert.ok(open.includes('公开评分样本不足'));
   for (const url of links(open)) {
     assert.equal(url.protocol, 'https:');
-    assert.ok(['github.com', 'clawhub.ai', 'www.skills.sh'].includes(url.host));
+    assert.ok(['github.com', 'clawhub.ai', 'www.skills.sh', 'www.youtube.com', 'www.skool.com'].includes(url.host));
   }
   const entries = [...open.matchAll(/<article data-platform="(\w+)"[^>]*>([\s\S]*?)<\/article>/g)];
-  assert.equal(entries.length, 5);
+  assert.equal(entries.length, 6);
+  assert.equal(entries.filter(([,type]) => type === 'skool').length, 1);
   assert.equal(entries.filter(([,type]) => type === 'github').length, 2);
   assert.equal(entries.filter(([,type]) => type === 'clawhub').length, 3);
   for (const [,type,body] of entries) {
     assert.match(body, /<h3>[^<]+<\/h3>/);
+    if (type === 'skool') {
+      assert.match(body, /Skill Loop/);
+      assert.doesNotMatch(body, /MIT|单项安装|单项下载|仓库收藏/);
+      continue;
+    }
     assert.match(body, /<details>[\s\S]*<small>[^<]+<\/small>/);
     assert.match(body, /<span>MIT(?:-0)?<\/span>/);
     assert.doesNotMatch(body, /[★☆]|\bdownload\b|files\/|\.(zip|skill)\b/);
@@ -224,11 +230,13 @@ test('open skills distinguish usage from repository stars and only link to sourc
   }
 });
 
-test('Skill Loop is a community resource with the original demonstration and classroom, separate from local downloads', () => {
-  const free = section('freeList');
-  const card = free.match(/<article id="skill-loop"[^>]*>([\s\S]*?)<\/article>/)[1];
+test('Skill Loop appears once under 开源精选 with Skool filters and the original demonstration and classroom', () => {
+  const open = section('openList');
+  const card = open.match(/<article data-platform="skool" id="skill-loop"[^>]*>([\s\S]*?)<\/article>/)[1];
   assert.equal((page.match(/id="skill-loop"/g) || []).length, 1);
-  assert.ok(free.indexOf('id="skill-loop"') < free.indexOf('id="downloads"'));
+  assert.equal((page.match(/href="#skool"/g) || []).length, 2);
+  assert.ok(open.indexOf('id="skill-loop"') < open.indexOf('data-platform="github"'));
+  assert.doesNotMatch(page, /Skill Loop 等免费技能/);
   for (const word of ['Skill Loop', 'Nate Herk', 'Claude Code', '副本', '对照组', 'YouTube', '登录', '社区']) {
     assert.ok(card.includes(word), word);
   }
@@ -241,7 +249,7 @@ test('Skill Loop is a community resource with the original demonstration and cla
     assert.match(a, /rel="noopener noreferrer"/);
   }
   assert.doesNotMatch(card, /开源|\bdownload\b|files\/|\.zip\b|<iframe\b/);
-  assert.doesNotMatch(section('openList') + section('paidList'), /Skill Loop|79WJ0YNDY6E/);
+  assert.doesNotMatch(section('freeList') + section('paidList'), /Skill Loop|79WJ0YNDY6E/);
 });
 
 test('every free download has instructions, a local package and a unique filename', () => {

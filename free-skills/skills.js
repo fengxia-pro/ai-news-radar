@@ -33,9 +33,10 @@
 
   const tasks={projects:'project',papers:'paper',patents:'patent',degrees:'degree'};
   const taskWords=new Map([["项目","project"],["项目申报","project"],["论文写作","paper"],["专利撰写","patent"],["项目类","project"],["专利","patent"],["学位论文","degree"]]);
-  const categories={all:"总览",courses:"系统课程",manslow:"慢老师的课",university:"高校公开课",paid:"付费手册与技能",free:"免费技能",open:"开源精选",github:"GitHub",clawhub:"ClawHub",projects:"项目申报",papers:"论文发表",patents:"专利成果",degrees:"学位论文"};
+  const platforms={github:"GitHub",clawhub:"ClawHub",skool:"Skool"};
+  const categories={all:"总览",courses:"系统课程",manslow:"慢老师的课",university:"高校公开课",paid:"付费手册与技能",free:"免费技能",open:"开源精选",...platforms,projects:"项目申报",papers:"论文发表",patents:"专利成果",degrees:"学位论文"};
   const current=()=>Object.prototype.hasOwnProperty.call(categories,location.hash.slice(1))?location.hash.slice(1):"all";
-  const isOpen = key => ["open", "github", "clawhub"].includes(key);
+  const isOpen = key => key==="open" || Object.prototype.hasOwnProperty.call(platforms,key);
   let active = current();
   const cards = [...document.querySelectorAll("article")].map(node => {
     const type = node.dataset.platform || (node.closest("#freeList") ? "free" : "paid");
@@ -43,8 +44,7 @@
     const kind = node.dataset.kind || node.closest(".open-group")?.querySelector(".group-label").textContent || "";
     const name = node.querySelector("h3").textContent;
     const group = node.closest(".track")?.querySelector(".group-label")?.textContent || "";
-    const freeLabel = node.closest("#downloads") ? "慢老师免费技能" : "免费技能";
-    words.push(group, kind, node.dataset.keywords || "", {paid:"慢老师付费技能", free:freeLabel}[type] || "开源精选");
+    words.push(group, kind, node.dataset.keywords || "", {paid:"慢老师付费技能", free:"慢老师免费技能"}[type] || "开源精选");
     return {node, type, name, kind, task: node.dataset.task, words: normalize(words.join("|"))};
   });
   const paid = cards.filter(card => card.type === "paid");
@@ -191,15 +191,16 @@
   function render(){
     freeTab.hidden=!publishedFree&&active!=="free";
     const terms=query.value.trim().split(/\s+/).map(normalize).filter(Boolean);
-    const counts={manslow:Number(terms.every(t=>meta.includes(t))),university:0,paid:0,free:0,github:0,clawhub:0,project:0,paper:0,patent:0,degree:0};
+    const counts={manslow:Number(terms.every(t=>meta.includes(t))),university:0,paid:0,free:0,open:0,project:0,paper:0,patent:0,degree:0};
+    for(const key of Object.keys(platforms))counts[key]=0;
     for(const card of cards){
       card.found=terms.every(term=>matches(card,term));
       if(card.found){
         counts[card.type]++;
+        if(isOpen(card.type))counts.open++;
         if(card.task)counts[card.task]++;
       }
     }
-    counts.open=counts.github+counts.clawhub;
     const all=active==="all";
     const bothCourses=all||active==="courses";
     const showPublic=bothCourses||active==="university";
@@ -224,7 +225,7 @@
     lesson.hidden=!hasLesson;
     for(const card of cards){
       const show=card.found&&((own&&card.type==="paid"&&(!tasks[active]||card.task===tasks[active]))||
-       (open&&["github","clawhub"].includes(card.type)&&(all||active==="open"||card.type===active))||
+       (open&&isOpen(card.type)&&(all||active==="open"||card.type===active))||
        (showFree&&card.type==="free"));
       card.node.hidden=!show;
       if(show)shown++;
@@ -279,18 +280,18 @@
     const mod=location.hash.match(/^#module([1-6])$/);
     const session=location.hash.match(/^#cs193t-([1-9]|work)$/);
     const practice=session?.[1]==="work";
-    const freeSkill=$(location.hash.slice(1))?.closest("#freeList article");
-    if(mod||session||freeSkill)query.value="";
-    active=mod?"manslow":session?"university":freeSkill?"free":current();
+    const linkedSkill=$(location.hash.slice(1))?.closest("#openList article[data-platform]");
+    if(mod||session||linkedSkill)query.value="";
+    active=mod?"manslow":session?"university":linkedSkill?.dataset.platform||current();
     lectures.open=active==="university"&&!practice;
     work.open=practice;
     modules(active==="manslow");
     for(const li of lesson.querySelectorAll("li"))li.classList.remove("highlight");
     render();
-    if(freeSkill){
-      freeSkill.tabIndex=-1;
-      freeSkill.focus({preventScroll:true});
-      freeSkill.scrollIntoView({block:"center"});
+    if(linkedSkill){
+      linkedSkill.tabIndex=-1;
+      linkedSkill.focus({preventScroll:true});
+      linkedSkill.scrollIntoView({block:"center"});
     }else if(session){
       const target=practice?work:lectureIndex[Number(session[1])-1].node;
       target.tabIndex=-1;

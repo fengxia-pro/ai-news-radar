@@ -6,11 +6,11 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
   <title>科研技能与课程 · AI+科研雷达</title>
-  <meta name="description" content="慢老师的智能体助力科研课程、斯坦福大学公开课、项目申报与论文写作手册、Skill Loop 等免费技能和开源精选。">
+  <meta name="description" content="慢老师的智能体助力科研课程、斯坦福大学公开课、项目申报与论文写作手册，以及 Skill Loop 等开源精选。">
   <link rel="icon" href="../assets/icons/favicon-32.png" type="image/png">
   <link rel="stylesheet" href="../assets/theme.css?v=journal-20261216">
-  <link rel="stylesheet" href="skills.css?v=20261225a">
-  <script defer src="skills.js?v=20261225a"></script>
+  <link rel="stylesheet" href="skills.css?v=20261225b">
+  <script defer src="skills.js?v=20261225b"></script>
 </head>
 <body>
   <a class="skip" href="#library">跳到课程与技能列表</a>
@@ -59,6 +59,7 @@
           <a id="external" href="#open"><b class="wide">全部开源</b><b class="narrow">开源精选</b> <span data-count="open"></span></a>
           <a href="#github">GitHub <span data-count="github"></span></a>
           <a href="#clawhub">ClawHub <span data-count="clawhub"></span></a>
+          <a href="#skool">Skool <span data-count="skool"></span></a>
         </div>
       </nav>
       <div class="catalogue">
@@ -364,23 +365,11 @@
           </div>
         </dialog>
         <script id="catalog" type="application/json">[]</script>
-        <section id="freeList" aria-labelledby="freeTitle">
+        <section id="freeList" aria-labelledby="freeTitle" hidden>
           <h2 id="freeTitle" class="product-head">免费技能</h2>
-          <article id="skill-loop" class="community-skill" data-keywords="技能迭代循环 自主优化 技能优化 自动测试 智能体技能 Agent Skills Skill Loops Skill-Loop 文献阅读 视频教程 Skool AI Automation Society">
-            <div>
-              <div class="edition"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10a8 8 0 0 0-14-4L3 9m0-6v6h6M4 14a8 8 0 0 0 14 4l3-3m0 6v-6h-6"/></svg>Skill Loop<span>Nate Herk · Claude Code</span></div>
-              <h3>让 AI 帮你改进已有技能</h3>
-              <p>Skill Loop 让 AI 先试一遍你写好的技能，找出哪些步骤重复了。它在副本上修改，再用同一个任务重试。你可以对比两次花了多少时间、多少钱，结果差在哪儿。</p>
-              <p class="example-note">比如让 AI 读论文，你先要求它把实验组和对照组的数据都列全。如果新版少查了两遍表，却漏了对照组，再快也别换。</p>
-            </div>
-            <div class="course-links">
-              <a href="https://www.youtube.com/watch?v=79WJ0YNDY6E" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4Z"/></svg><span>看 YouTube 原视频<small>Nate Herk 演示 · 11 分 36 秒</small></span></a>
-              <a href="https://www.skool.com/ai-automation-society/classroom/2f7c4aea?md=e2f9e894d2254400984e45b145ddfdad" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span>去作者社区免费领取<small>登录 Skool，加入社区后查看</small></span></a>
-            </div>
-          </article>
           <div id="downloads" class="rows" hidden></div>
           <div id="emptyFree" class="empty" hidden>
-            <h3>免费技能尚未上架</h3>
+            <h3>慢老师的免费技能尚未上架</h3>
             <p>上架后，这里会提供技能包和使用说明。</p>
             <a href="#open">先看看开源精选</a>
           </div>
@@ -390,15 +379,31 @@
           <a href="#open">全部 <span data-count="open"></span></a>
           <a href="#github">GitHub <span data-count="github"></span></a>
           <a href="#clawhub">ClawHub <span data-count="clawhub"></span></a>
+          <a href="#skool">Skool <span data-count="skool"></span></a>
         </nav>
         <section id="openList" aria-label="开源精选">
           <h2 class="fallback">开源精选</h2>
           <details class="guide">
-            <summary>开源技能怎么选<span>核对日期 2026-12-21</span></summary>
+            <summary>开源技能怎么选<span>热度数据 2026-12-21</span></summary>
             <p>ClawHub 收录单项下载超过 5 万次、收藏超过 100 次的科研常用工具。GitHub 按科研用途挑选，单项安装量来自 <a href="https://www.skills.sh/docs/faq" target="_blank" rel="noopener noreferrer">skills.sh</a>，仓库收藏数涵盖整个项目。</p>
             <p>下载、安装和收藏反映使用热度。公开评分样本不足，暂不按好评率排名。不同平台统计方式不同，数字不宜直接比较。</p>
-            <p>本站只链接原作者页面，已查看对应版本的文件，未安装试用。使用前请核对许可、工具兼容性和联网权限。建议用公开材料或副本试用，所用 AI 服务可能另行收费。</p>
+            <p>本站已查看 GitHub 和 ClawHub 所列版本的文件。Skool 提供作者演示和社区入口，Skill Loop 的开源许可尚未核实。本站未安装试用。使用前请核对许可、工具兼容性和联网权限。建议用公开材料或副本试用，所用 AI 服务可能另行收费。</p>
           </details>
+          <div class="open-group">
+            <h2 class="group-label">技能测试与改进</h2>
+            <article data-platform="skool" id="skill-loop" class="community-skill" data-keywords="技能迭代循环 自主优化 技能优化 自动测试 智能体技能 Agent Skills Skill Loops Skill-Loop 文献阅读 视频教程 作者社区 Skool AI Automation Society">
+              <div>
+                <div class="edition"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10a8 8 0 0 0-14-4L3 9m0-6v6h6M4 14a8 8 0 0 0 14 4l3-3m0 6v-6h-6"/></svg>Skill Loop<span>Nate Herk · Claude Code</span></div>
+                <h3>让 AI 帮你改进已有技能</h3>
+                <p>Skill Loop 让 AI 先试一遍你写好的技能，找出哪些步骤重复了。它在副本上修改，再用同一个任务重试。你可以对比两次花了多少时间、多少钱，结果差在哪儿。</p>
+                <p class="example-note">比如让 AI 读论文，你先要求它把实验组和对照组的数据都列全。如果新版少查了两遍表，却漏了对照组，再快也别换。</p>
+              </div>
+              <div class="course-links">
+                <a href="https://www.youtube.com/watch?v=79WJ0YNDY6E" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4Z"/></svg><span>看 YouTube 原视频<small>Nate Herk 演示 · 11 分 36 秒</small></span></a>
+                <a href="https://www.skool.com/ai-automation-society/classroom/2f7c4aea?md=e2f9e894d2254400984e45b145ddfdad" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span>去作者社区免费领取<small>登录 Skool，加入社区后查看</small></span></a>
+              </div>
+            </article>
+          </div>
           <div class="open-group">
             <h2 class="group-label">文献阅读与证据判断</h2>
             <div class="rows">
