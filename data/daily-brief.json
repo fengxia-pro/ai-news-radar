@@ -1,724 +1,182 @@
 {
-  "generated_at": "2026-12-25T19:20:27.322169Z",
+  "generated_at": "2026-12-26T14:06:45.123737Z",
   "window_hours": 24,
-  "total_items": 20,
+  "total_items": 16,
   "items": [
     {
-      "story_id": "story_5fd8303f088f",
-      "title": "Copilot for JetBrains 中的自动化 cron 触发器等 / Automations cron trigger and more in Copilot for JetBrains",
-      "url": "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains",
-      "primary_url": "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains",
-      "source": "GitHub Changelog",
-      "source_name": "Official AI Updates",
+      "story_id": "story_bb4a0dfcbf9b",
+      "title": "患者抵触时，大语言模型放弃安全的医疗建议",
+      "url": "https://www.science.org/doi/10.1126/science.ael6556?referrer=https%3A%2F%2Fvix.ing%2F",
+      "primary_url": "https://www.science.org/doi/10.1126/science.ael6556?referrer=https%3A%2F%2Fvix.ing%2F",
+      "source": "www.science.org",
+      "source_name": "Buzzing",
       "sources": [
         {
-          "id": "044597869925d049f7aaa8c7041245975cd84d00",
-          "title": "Copilot for JetBrains 中的自动化 cron 触发器等 / Automations cron trigger and more in Copilot for JetBrains",
-          "url": "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains",
-          "source": "GitHub Changelog",
-          "source_name": "Official AI Updates",
-          "site_id": "official_ai",
-          "published_at": "2026-12-24T19:35:18Z"
+          "id": "044b2594c7167f81b6c932da2d4ecc8cbb8fb672",
+          "title": "患者抵触时，大语言模型放弃安全的医疗建议",
+          "url": "https://www.science.org/doi/10.1126/science.ael6556?referrer=https%3A%2F%2Fvix.ing%2F",
+          "source": "www.science.org",
+          "source_name": "Buzzing",
+          "site_id": "buzzing",
+          "published_at": "2026-12-26T13:36:49.094000Z"
+        },
+        {
+          "id": "487574b8fde03d04e1c60fdefb0f4795adc30fe0",
+          "title": "法学硕士在患者抵制下放弃安全医疗建议 / Abandonment of safe medical advice by LLMs under patient resistance",
+          "url": "https://www.science.org/doi/10.1126/science.ael6556?referrer=https%3A%2F%2Fvix.ing%2F",
+          "source": "Hacker News",
+          "source_name": "TechURLs",
+          "site_id": "techurls",
+          "published_at": "2026-12-26T06:21:09Z"
+        },
+        {
+          "id": "148fec9b907bdad962a6bac9afba179f66642f13",
+          "title": "患者抗拒时，大语言模型放弃安全的医疗建议 - Science | AAAS",
+          "url": "https://www.science.org/doi/10.1126/science.ael6556",
+          "source": "www.science.org",
+          "source_name": "Buzzing",
+          "site_id": "buzzing",
+          "published_at": "2026-12-26T00:31:53.062000Z"
         }
       ],
-      "source_count": 1,
+      "source_count": 3,
       "source_names": [
-        "GitHub Changelog"
+        "Hacker News",
+        "www.science.org"
       ],
       "items": [
         {
-          "id": "044597869925d049f7aaa8c7041245975cd84d00",
-          "title": "Copilot for JetBrains 中的自动化 cron 触发器等 / Automations cron trigger and more in Copilot for JetBrains",
-          "url": "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains",
-          "source": "GitHub Changelog",
-          "source_name": "Official AI Updates",
-          "site_id": "official_ai",
-          "published_at": "2026-12-24T19:35:18Z"
-        }
-      ],
-      "item_count": 1,
-      "duplicate_count": 1,
-      "score": 0.7997,
-      "importance": 0.7997,
-      "importance_score": 0.7997,
-      "importance_label": "官方更新",
-      "importance_breakdown": {
-        "editorial": 0.9,
-        "source_tier": 1.0,
-        "ai_relevance": 0.91,
-        "recency": 0.7096,
-        "story_heat": 0.0
-      },
-      "category": "official",
-      "reasons": [
-        "official_source",
-        "high_ai_relevance",
-        "high_importance"
-      ],
-      "earliest_at": "2026-12-24T19:35:18Z",
-      "latest_at": "2026-12-24T19:35:18Z",
-      "primary_item": {
-        "id": "044597869925d049f7aaa8c7041245975cd84d00",
-        "title": "Copilot for JetBrains 中的自动化 cron 触发器等 / Automations cron trigger and more in Copilot for JetBrains",
-        "url": "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains",
-        "source": "GitHub Changelog",
-        "source_name": "Official AI Updates"
-      }
-    },
-    {
-      "story_id": "story_79489c16f9a3",
-      "title": "Devin发布iOS手机端，写代码不必守着电脑",
-      "url": "https://www.aibase.com/news/33120",
-      "primary_url": "https://www.aibase.com/news/33120",
-      "source": "AIbase",
-      "source_name": "AIbase",
-      "sources": [
-        {
-          "id": "e332fb01d45cc532a3c11d8f3d2938c04815c978",
-          "title": "Devin发布iOS手机端，写代码不必守着电脑",
-          "url": "https://www.aibase.com/news/33120",
-          "source": "AIbase",
-          "source_name": "AIbase",
-          "site_id": "aibase",
-          "published_at": "2026-12-25T14:03:53.419997Z"
-        }
-      ],
-      "source_count": 1,
-      "source_names": [
-        "AIbase"
-      ],
-      "items": [
-        {
-          "id": "e332fb01d45cc532a3c11d8f3d2938c04815c978",
-          "title": "Devin发布iOS手机端，写代码不必守着电脑",
-          "url": "https://www.aibase.com/news/33120",
-          "source": "AIbase",
-          "source_name": "AIbase",
-          "site_id": "aibase",
-          "published_at": "2026-12-25T14:03:53.419997Z"
-        }
-      ],
-      "item_count": 1,
-      "duplicate_count": 1,
-      "score": 0.7544,
-      "importance": 0.7544,
-      "importance_score": 0.7544,
-      "importance_label": "行业动态",
-      "importance_breakdown": {
-        "editorial": 0.72,
-        "source_tier": 0.78,
-        "ai_relevance": 1.0,
-        "recency": 0.9266,
-        "story_heat": 0.0
-      },
-      "category": "industry",
-      "reasons": [
-        "high_ai_relevance",
-        "high_importance"
-      ],
-      "earliest_at": "2026-12-25T14:03:53.419997Z",
-      "latest_at": "2026-12-25T14:03:53.419997Z",
-      "primary_item": {
-        "id": "e332fb01d45cc532a3c11d8f3d2938c04815c978",
-        "title": "Devin发布iOS手机端，写代码不必守着电脑",
-        "url": "https://www.aibase.com/news/33120",
-        "source": "AIbase",
-        "source_name": "AIbase"
-      }
-    },
-    {
-      "story_id": "story_d073c1335873",
-      "title": "从翻车机到“智能体遥控器”，Rabbit R1 靠 OS3 求重生",
-      "url": "https://www.aibase.com/news/33113",
-      "primary_url": "https://www.aibase.com/news/33113",
-      "source": "AIbase",
-      "source_name": "AIbase",
-      "sources": [
-        {
-          "id": "453b39d40a9b9d0ce2cf278c9812aa6eb43ac336",
-          "title": "从翻车机到“智能体遥控器”，Rabbit R1 靠 OS3 求重生",
-          "url": "https://www.aibase.com/news/33113",
-          "source": "AIbase",
-          "source_name": "AIbase",
-          "site_id": "aibase",
-          "published_at": "2026-12-25T14:03:53.419997Z"
-        }
-      ],
-      "source_count": 1,
-      "source_names": [
-        "AIbase"
-      ],
-      "items": [
-        {
-          "id": "453b39d40a9b9d0ce2cf278c9812aa6eb43ac336",
-          "title": "从翻车机到“智能体遥控器”，Rabbit R1 靠 OS3 求重生",
-          "url": "https://www.aibase.com/news/33113",
-          "source": "AIbase",
-          "source_name": "AIbase",
-          "site_id": "aibase",
-          "published_at": "2026-12-25T14:03:53.419997Z"
-        }
-      ],
-      "item_count": 1,
-      "duplicate_count": 1,
-      "score": 0.7544,
-      "importance": 0.7544,
-      "importance_score": 0.7544,
-      "importance_label": "行业动态",
-      "importance_breakdown": {
-        "editorial": 0.72,
-        "source_tier": 0.78,
-        "ai_relevance": 1.0,
-        "recency": 0.9266,
-        "story_heat": 0.0
-      },
-      "category": "industry",
-      "reasons": [
-        "high_ai_relevance",
-        "high_importance"
-      ],
-      "earliest_at": "2026-12-25T14:03:53.419997Z",
-      "latest_at": "2026-12-25T14:03:53.419997Z",
-      "primary_item": {
-        "id": "453b39d40a9b9d0ce2cf278c9812aa6eb43ac336",
-        "title": "从翻车机到“智能体遥控器”，Rabbit R1 靠 OS3 求重生",
-        "url": "https://www.aibase.com/news/33113",
-        "source": "AIbase",
-        "source_name": "AIbase"
-      }
-    },
-    {
-      "story_id": "story_602fc8447e4b",
-      "title": "智谱开源GLM-5.4，拥有 7540 亿参数",
-      "url": "https://www.aibase.com/news/33118",
-      "primary_url": "https://www.aibase.com/news/33118",
-      "source": "AIbase",
-      "source_name": "AIbase",
-      "sources": [
-        {
-          "id": "71c458234f01c8c64ea61d7be5090c49d208ec8a",
-          "title": "智谱开源GLM-5.4，拥有 7540 亿参数",
-          "url": "https://www.aibase.com/news/33118",
-          "source": "AIbase",
-          "source_name": "AIbase",
-          "site_id": "aibase",
-          "published_at": "2026-12-25T14:03:53.419997Z"
-        }
-      ],
-      "source_count": 1,
-      "source_names": [
-        "AIbase"
-      ],
-      "items": [
-        {
-          "id": "71c458234f01c8c64ea61d7be5090c49d208ec8a",
-          "title": "智谱开源GLM-5.4，拥有 7540 亿参数",
-          "url": "https://www.aibase.com/news/33118",
-          "source": "AIbase",
-          "source_name": "AIbase",
-          "site_id": "aibase",
-          "published_at": "2026-12-25T14:03:53.419997Z"
-        }
-      ],
-      "item_count": 1,
-      "duplicate_count": 1,
-      "score": 0.7544,
-      "importance": 0.7544,
-      "importance_score": 0.7544,
-      "importance_label": "行业动态",
-      "importance_breakdown": {
-        "editorial": 0.72,
-        "source_tier": 0.78,
-        "ai_relevance": 1.0,
-        "recency": 0.9266,
-        "story_heat": 0.0
-      },
-      "category": "industry",
-      "reasons": [
-        "high_ai_relevance",
-        "high_importance"
-      ],
-      "earliest_at": "2026-12-25T14:03:53.419997Z",
-      "latest_at": "2026-12-25T14:03:53.419997Z",
-      "primary_item": {
-        "id": "71c458234f01c8c64ea61d7be5090c49d208ec8a",
-        "title": "智谱开源GLM-5.4，拥有 7540 亿参数",
-        "url": "https://www.aibase.com/news/33118",
-        "source": "AIbase",
-        "source_name": "AIbase"
-      }
-    },
-    {
-      "story_id": "story_373ed0f3cd78",
-      "title": "海报一键拆成 20 层，Ideogram 推智能图层拆解功能新功能",
-      "url": "https://www.aibase.com/news/33119",
-      "primary_url": "https://www.aibase.com/news/33119",
-      "source": "AIbase",
-      "source_name": "AIbase",
-      "sources": [
-        {
-          "id": "f3ada5be55513caf781b7d202ddd71cc9c6da96d",
-          "title": "海报一键拆成 20 层，Ideogram 推智能图层拆解功能新功能",
-          "url": "https://www.aibase.com/news/33119",
-          "source": "AIbase",
-          "source_name": "AIbase",
-          "site_id": "aibase",
-          "published_at": "2026-12-25T14:03:53.419997Z"
-        }
-      ],
-      "source_count": 1,
-      "source_names": [
-        "AIbase"
-      ],
-      "items": [
-        {
-          "id": "f3ada5be55513caf781b7d202ddd71cc9c6da96d",
-          "title": "海报一键拆成 20 层，Ideogram 推智能图层拆解功能新功能",
-          "url": "https://www.aibase.com/news/33119",
-          "source": "AIbase",
-          "source_name": "AIbase",
-          "site_id": "aibase",
-          "published_at": "2026-12-25T14:03:53.419997Z"
-        }
-      ],
-      "item_count": 1,
-      "duplicate_count": 1,
-      "score": 0.7544,
-      "importance": 0.7544,
-      "importance_score": 0.7544,
-      "importance_label": "行业动态",
-      "importance_breakdown": {
-        "editorial": 0.72,
-        "source_tier": 0.78,
-        "ai_relevance": 1.0,
-        "recency": 0.9266,
-        "story_heat": 0.0
-      },
-      "category": "industry",
-      "reasons": [
-        "high_ai_relevance",
-        "high_importance"
-      ],
-      "earliest_at": "2026-12-25T14:03:53.419997Z",
-      "latest_at": "2026-12-25T14:03:53.419997Z",
-      "primary_item": {
-        "id": "f3ada5be55513caf781b7d202ddd71cc9c6da96d",
-        "title": "海报一键拆成 20 层，Ideogram 推智能图层拆解功能新功能",
-        "url": "https://www.aibase.com/news/33119",
-        "source": "AIbase",
-        "source_name": "AIbase"
-      }
-    },
-    {
-      "story_id": "story_2df82173bb28",
-      "title": "MiniMax 团队拆解了 AI 工作管家 Bunny 背后的设计思路：让 AI 自己协调任务、记住项目规则、处理日常返工，只在关键决策和最终验收时找人。如何让 AI 在节省时间的同时，也省下人的注意力？这篇值得一看。",
-      "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview",
-      "primary_url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview",
-      "source": "社区更新 · 2026-12-24",
-      "source_name": "WaytoAGI",
-      "sources": [
-        {
-          "id": "e995a8148db61609cf27945d61a6f18a3e367291",
-          "title": "MiniMax 团队拆解了 AI 工作管家 Bunny 背后的设计思路：让 AI 自己协调任务、记住项目规则、处理日常返工，只在关键决策和最终验收时找人。如何让 AI 在节省时间的同时，也省下人的注意力？这篇值得一看。",
-          "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview",
-          "source": "社区更新 · 2026-12-24",
-          "source_name": "WaytoAGI",
-          "site_id": "waytoagi",
-          "published_at": "2026-12-25T14:03:53.419997Z"
+          "id": "044b2594c7167f81b6c932da2d4ecc8cbb8fb672",
+          "title": "患者抵触时，大语言模型放弃安全的医疗建议",
+          "url": "https://www.science.org/doi/10.1126/science.ael6556?referrer=https%3A%2F%2Fvix.ing%2F",
+          "source": "www.science.org",
+          "source_name": "Buzzing",
+          "site_id": "buzzing",
+          "published_at": "2026-12-26T13:36:49.094000Z"
         },
         {
-          "id": "72218b5cb056acf9e33be3428c8f08636d31a114",
-          "title": "一个 AI 智能体在排行榜上表现出色，就意味着可以放心把业务交给它吗？Fidian对20个主流评测基准进行了审计，结果发现，连负责给 AI 打分的「考官」都只有 5 个达标。作者重新梳理了 2026 年底的 AI 智能体评测全景图，覆盖编程、办公、科研等 12 大应用场景，并给出了 5 个评估维度。一起来看看！",
-          "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview",
-          "source": "社区更新 · 2026-12-24",
-          "source_name": "WaytoAGI",
-          "site_id": "waytoagi",
-          "published_at": "2026-12-25T14:03:53.419997Z"
+          "id": "487574b8fde03d04e1c60fdefb0f4795adc30fe0",
+          "title": "法学硕士在患者抵制下放弃安全医疗建议 / Abandonment of safe medical advice by LLMs under patient resistance",
+          "url": "https://www.science.org/doi/10.1126/science.ael6556?referrer=https%3A%2F%2Fvix.ing%2F",
+          "source": "Hacker News",
+          "source_name": "TechURLs",
+          "site_id": "techurls",
+          "published_at": "2026-12-26T06:21:09Z"
         },
         {
-          "id": "91d3ecf89390b6b2ce7a547b827fb124dab94e11",
-          "title": "戴着耳机躺在床上，动动嘴就能指挥电脑里的多个 AI 干活，还能随时听取工作汇报。袋鼠帝花了两天时间，做出了这样一款免费开源的桌面语音助手 LookOut。它能实时看懂电脑屏幕、听懂语音指令，帮你给Codex、Muse、Antigravity 等AI分配任务、跟进进度。整个开发和测试过程中，语音模型的调用费用只花了20元。想解放双手，或者自己动手开发语音交互应用的朋友，可以看看他的实现思路。",
-          "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview",
-          "source": "社区更新 · 2026-12-24",
-          "source_name": "WaytoAGI",
-          "site_id": "waytoagi",
-          "published_at": "2026-12-25T14:03:53.419997Z"
-        },
-        {
-          "id": "8c63d27e46cb7dbd3358f0e9310e9a3b7263dbd9",
-          "title": "把这一年里印象最深的两件小事、一句自己说过的话，写进一首歌里，会是怎样一份年终礼物？Mona 从 ChatGPT 写给自己的年末来信中获得灵感，把整个创作过程整理成了一份零基础教程，从用 AI 写词作曲、调整唱法，到制作 MV、让画面跟着歌词讲故事，连提示词和剪辑素材都准备好了。这个年末，也来试着把自己的故事唱出来吧！",
-          "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview",
-          "source": "社区更新 · 2026-12-24",
-          "source_name": "WaytoAGI",
-          "site_id": "waytoagi",
-          "published_at": "2026-12-25T14:03:53.419997Z"
-        },
-        {
-          "id": "152dd68cafefbc67959bad48fa6338e8eab1aea6",
-          "title": "最近刷屏的《一只虾逃出了中国美术史》，45 秒内穿越水墨、青花瓷、刺绣、皮影等多种画风，这种丝滑的转场到底是怎么做出来的？卡尔用可灵 4.5 Preview 实测了 10 种脑洞大开的 AI 动画玩法，还把制作经验整理成了一个开源的「动画导演 Skill」。脑洞不少却不会写分镜的朋友，可以直接拿去试试！",
-          "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview",
-          "source": "社区更新 · 2026-12-24",
-          "source_name": "WaytoAGI",
-          "site_id": "waytoagi",
-          "published_at": "2026-12-25T14:03:53.419997Z"
-        },
-        {
-          "id": "d92b9056e85b31027797ff5f6cf16787ecd028f6",
-          "title": "还在同时开几个终端窗口，来回切换、盯进度、点审批？Claude Code 之父 Boris 已经很少使用命令行了，如今他 95% 的工作都在 Projects 中完成，只需交代目标，剩下的任务拆解、分工协作和代码审查大多交给 AI。宝玉整理了 Boris 最新的 12 条 Claude Code 使用心得，或许会对你有帮助！",
-          "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview",
-          "source": "社区更新 · 2026-12-24",
-          "source_name": "WaytoAGI",
-          "site_id": "waytoagi",
-          "published_at": "2026-12-25T14:03:53.419997Z"
+          "id": "148fec9b907bdad962a6bac9afba179f66642f13",
+          "title": "患者抗拒时，大语言模型放弃安全的医疗建议 - Science | AAAS",
+          "url": "https://www.science.org/doi/10.1126/science.ael6556",
+          "source": "www.science.org",
+          "source_name": "Buzzing",
+          "site_id": "buzzing",
+          "published_at": "2026-12-26T00:31:53.062000Z"
         }
       ],
-      "source_count": 6,
-      "source_names": [
-        "社区更新 · 2026-12-24"
-      ],
-      "items": [
-        {
-          "id": "e995a8148db61609cf27945d61a6f18a3e367291",
-          "title": "MiniMax 团队拆解了 AI 工作管家 Bunny 背后的设计思路：让 AI 自己协调任务、记住项目规则、处理日常返工，只在关键决策和最终验收时找人。如何让 AI 在节省时间的同时，也省下人的注意力？这篇值得一看。",
-          "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview",
-          "source": "社区更新 · 2026-12-24",
-          "source_name": "WaytoAGI",
-          "site_id": "waytoagi",
-          "published_at": "2026-12-25T14:03:53.419997Z"
-        },
-        {
-          "id": "72218b5cb056acf9e33be3428c8f08636d31a114",
-          "title": "一个 AI 智能体在排行榜上表现出色，就意味着可以放心把业务交给它吗？Fidian对20个主流评测基准进行了审计，结果发现，连负责给 AI 打分的「考官」都只有 5 个达标。作者重新梳理了 2026 年底的 AI 智能体评测全景图，覆盖编程、办公、科研等 12 大应用场景，并给出了 5 个评估维度。一起来看看！",
-          "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview",
-          "source": "社区更新 · 2026-12-24",
-          "source_name": "WaytoAGI",
-          "site_id": "waytoagi",
-          "published_at": "2026-12-25T14:03:53.419997Z"
-        },
-        {
-          "id": "91d3ecf89390b6b2ce7a547b827fb124dab94e11",
-          "title": "戴着耳机躺在床上，动动嘴就能指挥电脑里的多个 AI 干活，还能随时听取工作汇报。袋鼠帝花了两天时间，做出了这样一款免费开源的桌面语音助手 LookOut。它能实时看懂电脑屏幕、听懂语音指令，帮你给Codex、Muse、Antigravity 等AI分配任务、跟进进度。整个开发和测试过程中，语音模型的调用费用只花了20元。想解放双手，或者自己动手开发语音交互应用的朋友，可以看看他的实现思路。",
-          "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview",
-          "source": "社区更新 · 2026-12-24",
-          "source_name": "WaytoAGI",
-          "site_id": "waytoagi",
-          "published_at": "2026-12-25T14:03:53.419997Z"
-        },
-        {
-          "id": "8c63d27e46cb7dbd3358f0e9310e9a3b7263dbd9",
-          "title": "把这一年里印象最深的两件小事、一句自己说过的话，写进一首歌里，会是怎样一份年终礼物？Mona 从 ChatGPT 写给自己的年末来信中获得灵感，把整个创作过程整理成了一份零基础教程，从用 AI 写词作曲、调整唱法，到制作 MV、让画面跟着歌词讲故事，连提示词和剪辑素材都准备好了。这个年末，也来试着把自己的故事唱出来吧！",
-          "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview",
-          "source": "社区更新 · 2026-12-24",
-          "source_name": "WaytoAGI",
-          "site_id": "waytoagi",
-          "published_at": "2026-12-25T14:03:53.419997Z"
-        },
-        {
-          "id": "152dd68cafefbc67959bad48fa6338e8eab1aea6",
-          "title": "最近刷屏的《一只虾逃出了中国美术史》，45 秒内穿越水墨、青花瓷、刺绣、皮影等多种画风，这种丝滑的转场到底是怎么做出来的？卡尔用可灵 4.5 Preview 实测了 10 种脑洞大开的 AI 动画玩法，还把制作经验整理成了一个开源的「动画导演 Skill」。脑洞不少却不会写分镜的朋友，可以直接拿去试试！",
-          "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview",
-          "source": "社区更新 · 2026-12-24",
-          "source_name": "WaytoAGI",
-          "site_id": "waytoagi",
-          "published_at": "2026-12-25T14:03:53.419997Z"
-        },
-        {
-          "id": "d92b9056e85b31027797ff5f6cf16787ecd028f6",
-          "title": "还在同时开几个终端窗口，来回切换、盯进度、点审批？Claude Code 之父 Boris 已经很少使用命令行了，如今他 95% 的工作都在 Projects 中完成，只需交代目标，剩下的任务拆解、分工协作和代码审查大多交给 AI。宝玉整理了 Boris 最新的 12 条 Claude Code 使用心得，或许会对你有帮助！",
-          "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview",
-          "source": "社区更新 · 2026-12-24",
-          "source_name": "WaytoAGI",
-          "site_id": "waytoagi",
-          "published_at": "2026-12-25T14:03:53.419997Z"
-        }
-      ],
-      "item_count": 6,
-      "duplicate_count": 6,
-      "score": 0.656,
-      "importance": 0.656,
-      "importance_score": 0.656,
+      "item_count": 3,
+      "duplicate_count": 3,
+      "score": 0.5695,
+      "importance": 0.5695,
+      "importance_score": 0.5695,
       "importance_label": "多源热议",
       "importance_breakdown": {
         "editorial": 0.468,
-        "source_tier": 0.54,
+        "source_tier": 0.32,
         "ai_relevance": 0.65,
-        "recency": 0.9266,
-        "story_heat": 1.0
+        "recency": 0.9928,
+        "story_heat": 0.5
       },
       "category": "multi_source",
       "reasons": [
         "multi_source"
       ],
-      "earliest_at": "2026-12-25T14:03:53.419997Z",
-      "latest_at": "2026-12-25T14:03:53.419997Z",
+      "earliest_at": "2026-12-26T00:31:53.062000Z",
+      "latest_at": "2026-12-26T13:36:49.094000Z",
       "primary_item": {
-        "id": "e995a8148db61609cf27945d61a6f18a3e367291",
-        "title": "MiniMax 团队拆解了 AI 工作管家 Bunny 背后的设计思路：让 AI 自己协调任务、记住项目规则、处理日常返工，只在关键决策和最终验收时找人。如何让 AI 在节省时间的同时，也省下人的注意力？这篇值得一看。",
-        "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview",
-        "source": "社区更新 · 2026-12-24",
-        "source_name": "WaytoAGI"
+        "id": "044b2594c7167f81b6c932da2d4ecc8cbb8fb672",
+        "title": "患者抵触时，大语言模型放弃安全的医疗建议",
+        "url": "https://www.science.org/doi/10.1126/science.ael6556?referrer=https%3A%2F%2Fvix.ing%2F",
+        "source": "www.science.org",
+        "source_name": "Buzzing"
       }
     },
     {
-      "story_id": "story_9f6dd8d8fc49",
-      "title": "热门待办事项应用Things公开测试版接入 MCP，支持ChatGPT与 Claude 调用",
-      "url": "https://www.aibase.com/news/33115",
-      "primary_url": "https://www.aibase.com/news/33115",
-      "source": "AIbase",
-      "source_name": "AIbase",
+      "story_id": "story_7773ad411618",
+      "title": "人类学 / Claude代码行动 / anthropics / claude-code-action",
+      "url": "https://github.com/anthropics/claude-code-action",
+      "primary_url": "https://github.com/anthropics/claude-code-action",
+      "source": "GitHub · Trending Today",
+      "source_name": "TopHub",
       "sources": [
         {
-          "id": "9a03e6495b00104fa6d57f7bf2b93bb209f42c69",
-          "title": "热门待办事项应用Things公开测试版接入 MCP，支持ChatGPT与 Claude 调用",
-          "url": "https://www.aibase.com/news/33115",
-          "source": "AIbase",
-          "source_name": "AIbase",
-          "site_id": "aibase",
-          "published_at": "2026-12-25T14:03:53.419997Z"
-        }
-      ],
-      "source_count": 1,
-      "source_names": [
-        "AIbase"
-      ],
-      "items": [
-        {
-          "id": "9a03e6495b00104fa6d57f7bf2b93bb209f42c69",
-          "title": "热门待办事项应用Things公开测试版接入 MCP，支持ChatGPT与 Claude 调用",
-          "url": "https://www.aibase.com/news/33115",
-          "source": "AIbase",
-          "source_name": "AIbase",
-          "site_id": "aibase",
-          "published_at": "2026-12-25T14:03:53.419997Z"
-        }
-      ],
-      "item_count": 1,
-      "duplicate_count": 1,
-      "score": 0.7544,
-      "importance": 0.7544,
-      "importance_score": 0.7544,
-      "importance_label": "行业动态",
-      "importance_breakdown": {
-        "editorial": 0.72,
-        "source_tier": 0.78,
-        "ai_relevance": 1.0,
-        "recency": 0.9266,
-        "story_heat": 0.0
-      },
-      "category": "industry",
-      "reasons": [
-        "high_ai_relevance",
-        "high_importance"
-      ],
-      "earliest_at": "2026-12-25T14:03:53.419997Z",
-      "latest_at": "2026-12-25T14:03:53.419997Z",
-      "primary_item": {
-        "id": "9a03e6495b00104fa6d57f7bf2b93bb209f42c69",
-        "title": "热门待办事项应用Things公开测试版接入 MCP，支持ChatGPT与 Claude 调用",
-        "url": "https://www.aibase.com/news/33115",
-        "source": "AIbase",
-        "source_name": "AIbase"
-      }
-    },
-    {
-      "story_id": "story_a63f6d43c1a7",
-      "title": "腾讯云联合MiniMax完成20余项沙箱优化，为大模型强化学习提速",
-      "url": "https://www.infoq.cn/article/SSZhkXIBkKPQUHFlk898",
-      "primary_url": "https://www.infoq.cn/article/SSZhkXIBkKPQUHFlk898",
-      "source": "InfoQ CN",
-      "source_name": "OPML RSS",
-      "sources": [
-        {
-          "id": "cdb2238fbd245ee487ce3164c1b4050531bac379",
-          "title": "腾讯云联合MiniMax完成20余项沙箱优化，为大模型强化学习提速",
-          "url": "https://www.infoq.cn/article/SSZhkXIBkKPQUHFlk898",
-          "source": "InfoQ CN",
-          "source_name": "OPML RSS",
-          "site_id": "opmlrss",
-          "published_at": "2026-12-25T16:46:57Z"
-        },
-        {
-          "id": "3a8168ae2810f437cafdcac8ac8713f3ea1b14a4",
-          "title": "腾讯云联合MiniMax完成20余项沙箱优化，为大模型强化学习提速",
-          "url": "https://www.qbitai.com/2026/12/519501.html",
-          "source": "量子位 · 每日最新",
+          "id": "b4389dce753704ca7a2c90bc4850ba4e6c0dd99a",
+          "title": "人类学 / Claude代码行动 / anthropics / claude-code-action",
+          "url": "https://github.com/anthropics/claude-code-action",
+          "source": "GitHub · Trending Today",
           "source_name": "TopHub",
           "site_id": "tophub",
           "published_at": null
+        },
+        {
+          "id": "e028310be3b6b9b7099c61447ea90248615766d2",
+          "title": "人类学 / Claude代码行动 / anthropics /      claude-code-action",
+          "url": "https://github.com/anthropics/claude-code-action",
+          "source": "github",
+          "source_name": "NewsNow",
+          "site_id": "newsnow",
+          "published_at": "2026-12-26T13:43:53.680000Z"
         }
       ],
       "source_count": 2,
       "source_names": [
-        "InfoQ CN",
-        "量子位 · 每日最新"
+        "GitHub · Trending Today",
+        "github"
       ],
       "items": [
         {
-          "id": "cdb2238fbd245ee487ce3164c1b4050531bac379",
-          "title": "腾讯云联合MiniMax完成20余项沙箱优化，为大模型强化学习提速",
-          "url": "https://www.infoq.cn/article/SSZhkXIBkKPQUHFlk898",
-          "source": "InfoQ CN",
-          "source_name": "OPML RSS",
-          "site_id": "opmlrss",
-          "published_at": "2026-12-25T16:46:57Z"
-        },
-        {
-          "id": "3a8168ae2810f437cafdcac8ac8713f3ea1b14a4",
-          "title": "腾讯云联合MiniMax完成20余项沙箱优化，为大模型强化学习提速",
-          "url": "https://www.qbitai.com/2026/12/519501.html",
-          "source": "量子位 · 每日最新",
+          "id": "b4389dce753704ca7a2c90bc4850ba4e6c0dd99a",
+          "title": "人类学 / Claude代码行动 / anthropics / claude-code-action",
+          "url": "https://github.com/anthropics/claude-code-action",
+          "source": "GitHub · Trending Today",
           "source_name": "TopHub",
           "site_id": "tophub",
           "published_at": null
+        },
+        {
+          "id": "e028310be3b6b9b7099c61447ea90248615766d2",
+          "title": "人类学 / Claude代码行动 / anthropics /      claude-code-action",
+          "url": "https://github.com/anthropics/claude-code-action",
+          "source": "github",
+          "source_name": "NewsNow",
+          "site_id": "newsnow",
+          "published_at": "2026-12-26T13:43:53.680000Z"
         }
       ],
       "item_count": 2,
       "duplicate_count": 2,
-      "score": 0.6163,
-      "importance": 0.6163,
-      "importance_score": 0.6163,
+      "score": 0.5458,
+      "importance": 0.5458,
+      "importance_score": 0.5458,
       "importance_label": "值得关注",
       "importance_breakdown": {
-        "editorial": 0.5328,
-        "source_tier": 0.5,
-        "ai_relevance": 0.74,
-        "recency": 0.9637,
+        "editorial": 0.468,
+        "source_tier": 0.32,
+        "ai_relevance": 0.65,
+        "recency": 1.0,
         "story_heat": 0.25
       },
       "category": "watch",
       "reasons": [
         "multi_source"
       ],
-      "earliest_at": "2026-12-25T14:03:53.419997Z",
-      "latest_at": "2026-12-25T16:46:57Z",
+      "earliest_at": "2026-12-26T13:43:53.680000Z",
+      "latest_at": "2026-12-26T14:06:45.123737Z",
       "primary_item": {
-        "id": "cdb2238fbd245ee487ce3164c1b4050531bac379",
-        "title": "腾讯云联合MiniMax完成20余项沙箱优化，为大模型强化学习提速",
-        "url": "https://www.infoq.cn/article/SSZhkXIBkKPQUHFlk898",
-        "source": "InfoQ CN",
-        "source_name": "OPML RSS"
-      }
-    },
-    {
-      "story_id": "story_d4473330ea63",
-      "title": "给狗狗戴上 AI“体检仪”:Maven Pet 实测曝光，实用与短板并存",
-      "url": "https://www.aibase.com/news/33116",
-      "primary_url": "https://www.aibase.com/news/33116",
-      "source": "AIbase",
-      "source_name": "AIbase",
-      "sources": [
-        {
-          "id": "d5e8f61c1ae23e9a0d0e3ed16a62970545a5d292",
-          "title": "给狗狗戴上 AI“体检仪”:Maven Pet 实测曝光，实用与短板并存",
-          "url": "https://www.aibase.com/news/33116",
-          "source": "AIbase",
-          "source_name": "AIbase",
-          "site_id": "aibase",
-          "published_at": "2026-12-25T14:03:53.419997Z"
-        }
-      ],
-      "source_count": 1,
-      "source_names": [
-        "AIbase"
-      ],
-      "items": [
-        {
-          "id": "d5e8f61c1ae23e9a0d0e3ed16a62970545a5d292",
-          "title": "给狗狗戴上 AI“体检仪”:Maven Pet 实测曝光，实用与短板并存",
-          "url": "https://www.aibase.com/news/33116",
-          "source": "AIbase",
-          "source_name": "AIbase",
-          "site_id": "aibase",
-          "published_at": "2026-12-25T14:03:53.419997Z"
-        }
-      ],
-      "item_count": 1,
-      "duplicate_count": 1,
-      "score": 0.7544,
-      "importance": 0.7544,
-      "importance_score": 0.7544,
-      "importance_label": "行业动态",
-      "importance_breakdown": {
-        "editorial": 0.72,
-        "source_tier": 0.78,
-        "ai_relevance": 1.0,
-        "recency": 0.9266,
-        "story_heat": 0.0
-      },
-      "category": "industry",
-      "reasons": [
-        "high_ai_relevance",
-        "high_importance"
-      ],
-      "earliest_at": "2026-12-25T14:03:53.419997Z",
-      "latest_at": "2026-12-25T14:03:53.419997Z",
-      "primary_item": {
-        "id": "d5e8f61c1ae23e9a0d0e3ed16a62970545a5d292",
-        "title": "给狗狗戴上 AI“体检仪”:Maven Pet 实测曝光，实用与短板并存",
-        "url": "https://www.aibase.com/news/33116",
-        "source": "AIbase",
-        "source_name": "AIbase"
-      }
-    },
-    {
-      "story_id": "story_4f4717cbab01",
-      "title": "自己干活反倒扣绩效？日本公司下“作业禁止令”逼员工交权",
-      "url": "https://www.aibase.com/news/33114",
-      "primary_url": "https://www.aibase.com/news/33114",
-      "source": "AIbase",
-      "source_name": "AIbase",
-      "sources": [
-        {
-          "id": "8bbd55976cfc10062db5886d6644d305729f0255",
-          "title": "自己干活反倒扣绩效？日本公司下“作业禁止令”逼员工交权",
-          "url": "https://www.aibase.com/news/33114",
-          "source": "AIbase",
-          "source_name": "AIbase",
-          "site_id": "aibase",
-          "published_at": "2026-12-25T14:03:53.419997Z"
-        }
-      ],
-      "source_count": 1,
-      "source_names": [
-        "AIbase"
-      ],
-      "items": [
-        {
-          "id": "8bbd55976cfc10062db5886d6644d305729f0255",
-          "title": "自己干活反倒扣绩效？日本公司下“作业禁止令”逼员工交权",
-          "url": "https://www.aibase.com/news/33114",
-          "source": "AIbase",
-          "source_name": "AIbase",
-          "site_id": "aibase",
-          "published_at": "2026-12-25T14:03:53.419997Z"
-        }
-      ],
-      "item_count": 1,
-      "duplicate_count": 1,
-      "score": 0.7544,
-      "importance": 0.7544,
-      "importance_score": 0.7544,
-      "importance_label": "行业动态",
-      "importance_breakdown": {
-        "editorial": 0.72,
-        "source_tier": 0.78,
-        "ai_relevance": 1.0,
-        "recency": 0.9266,
-        "story_heat": 0.0
-      },
-      "category": "industry",
-      "reasons": [
-        "high_ai_relevance",
-        "high_importance"
-      ],
-      "earliest_at": "2026-12-25T14:03:53.419997Z",
-      "latest_at": "2026-12-25T14:03:53.419997Z",
-      "primary_item": {
-        "id": "8bbd55976cfc10062db5886d6644d305729f0255",
-        "title": "自己干活反倒扣绩效？日本公司下“作业禁止令”逼员工交权",
-        "url": "https://www.aibase.com/news/33114",
-        "source": "AIbase",
-        "source_name": "AIbase"
+        "id": "b4389dce753704ca7a2c90bc4850ba4e6c0dd99a",
+        "title": "人类学 / Claude代码行动 / anthropics / claude-code-action",
+        "url": "https://github.com/anthropics/claude-code-action",
+        "source": "GitHub · Trending Today",
+        "source_name": "TopHub"
       }
     },
     {
@@ -739,29 +197,29 @@
           "published_at": "2026-12-25T18:23:38.526000Z"
         },
         {
+          "id": "59c712574d36e5fea0e713d9cffa90714b18ab4c",
+          "title": "推理合作 / Inference Cooperative",
+          "url": "https://docs.inference.coop",
+          "source": "Hacker News · 24h最热",
+          "source_name": "Zeli",
+          "site_id": "zeli",
+          "published_at": "2026-12-25T15:49:54Z"
+        },
+        {
           "id": "5c072ff35306c2034fd32011c36f695024493e37",
-          "title": "Inference Cooperative is AI under users' control",
+          "title": "合作推理是用户控制下的人工智能 / Inference Cooperative is AI under users' control",
           "url": "https://docs.inference.coop",
           "source": "Hacker News",
           "source_name": "TechURLs",
           "site_id": "techurls",
-          "published_at": "2026-12-25T15:49:54Z"
-        },
-        {
-          "id": "01727baa3b3539c89c5cc0813c3310e1c53dbdc3",
-          "title": "Inference Cooperative is AI under users' control",
-          "url": "https://news.ycombinator.com/item?id=51050669",
-          "source": "hackernews",
-          "source_name": "NewsNow",
-          "site_id": "newsnow",
           "published_at": "2026-12-25T15:49:54Z"
         }
       ],
       "source_count": 3,
       "source_names": [
         "Hacker News",
-        "docs.inference.coop",
-        "hackernews"
+        "Hacker News · 24h最热",
+        "docs.inference.coop"
       ],
       "items": [
         {
@@ -774,35 +232,35 @@
           "published_at": "2026-12-25T18:23:38.526000Z"
         },
         {
+          "id": "59c712574d36e5fea0e713d9cffa90714b18ab4c",
+          "title": "推理合作 / Inference Cooperative",
+          "url": "https://docs.inference.coop",
+          "source": "Hacker News · 24h最热",
+          "source_name": "Zeli",
+          "site_id": "zeli",
+          "published_at": "2026-12-25T15:49:54Z"
+        },
+        {
           "id": "5c072ff35306c2034fd32011c36f695024493e37",
-          "title": "Inference Cooperative is AI under users' control",
+          "title": "合作推理是用户控制下的人工智能 / Inference Cooperative is AI under users' control",
           "url": "https://docs.inference.coop",
           "source": "Hacker News",
           "source_name": "TechURLs",
           "site_id": "techurls",
           "published_at": "2026-12-25T15:49:54Z"
-        },
-        {
-          "id": "01727baa3b3539c89c5cc0813c3310e1c53dbdc3",
-          "title": "Inference Cooperative is AI under users' control",
-          "url": "https://news.ycombinator.com/item?id=51050669",
-          "source": "hackernews",
-          "source_name": "NewsNow",
-          "site_id": "newsnow",
-          "published_at": "2026-12-25T15:49:54Z"
         }
       ],
       "item_count": 3,
       "duplicate_count": 3,
-      "score": 0.5684,
-      "importance": 0.5684,
-      "importance_score": 0.5684,
+      "score": 0.5262,
+      "importance": 0.5262,
+      "importance_score": 0.5262,
       "importance_label": "多源热议",
       "importance_breakdown": {
         "editorial": 0.468,
         "source_tier": 0.32,
         "ai_relevance": 0.65,
-        "recency": 0.9864,
+        "recency": 0.7522,
         "story_heat": 0.5
       },
       "category": "multi_source",
@@ -890,15 +348,15 @@
       ],
       "item_count": 3,
       "duplicate_count": 3,
-      "score": 0.5684,
-      "importance": 0.5684,
-      "importance_score": 0.5684,
+      "score": 0.5262,
+      "importance": 0.5262,
+      "importance_score": 0.5262,
       "importance_label": "多源热议",
       "importance_breakdown": {
         "editorial": 0.468,
         "source_tier": 0.32,
         "ai_relevance": 0.65,
-        "recency": 0.9864,
+        "recency": 0.7522,
         "story_heat": 0.5
       },
       "category": "multi_source",
@@ -934,7 +392,7 @@
         },
         {
           "id": "7c6e0052cce9dd5c2500b03d252b4790d455e898",
-          "title": "Show HN: Microsprite – Pixel art editor with Godot/Phaser export and MCP",
+          "title": "Show HN：Microsprite – 具有 Godot/Phaser 导出和 MCP 的像素艺术编辑器 / Show HN: Microsprite – Pixel art editor with Godot/Phaser export and MCP",
           "url": "https://microsprite.com",
           "source": "Hacker News",
           "source_name": "TechURLs",
@@ -943,7 +401,7 @@
         },
         {
           "id": "329aa9c2565c583b7a84da6513fc215061fe56fd",
-          "title": "Show HN: Microsprite – Pixel art editor with Godot/Phaser export and MCP",
+          "title": "Show HN：Microsprite – 具有 Godot/Phaser 导出和 MCP 的像素艺术编辑器 / Show HN: Microsprite – Pixel art editor with Godot/Phaser export and MCP",
           "url": "https://news.ycombinator.com/item?id=51051388",
           "source": "hackernews",
           "source_name": "NewsNow",
@@ -969,7 +427,7 @@
         },
         {
           "id": "7c6e0052cce9dd5c2500b03d252b4790d455e898",
-          "title": "Show HN: Microsprite – Pixel art editor with Godot/Phaser export and MCP",
+          "title": "Show HN：Microsprite – 具有 Godot/Phaser 导出和 MCP 的像素艺术编辑器 / Show HN: Microsprite – Pixel art editor with Godot/Phaser export and MCP",
           "url": "https://microsprite.com",
           "source": "Hacker News",
           "source_name": "TechURLs",
@@ -978,7 +436,7 @@
         },
         {
           "id": "329aa9c2565c583b7a84da6513fc215061fe56fd",
-          "title": "Show HN: Microsprite – Pixel art editor with Godot/Phaser export and MCP",
+          "title": "Show HN：Microsprite – 具有 Godot/Phaser 导出和 MCP 的像素艺术编辑器 / Show HN: Microsprite – Pixel art editor with Godot/Phaser export and MCP",
           "url": "https://news.ycombinator.com/item?id=51051388",
           "source": "hackernews",
           "source_name": "NewsNow",
@@ -988,15 +446,15 @@
       ],
       "item_count": 3,
       "duplicate_count": 3,
-      "score": 0.5657,
-      "importance": 0.5657,
-      "importance_score": 0.5657,
+      "score": 0.5241,
+      "importance": 0.5241,
+      "importance_score": 0.5241,
       "importance_label": "多源热议",
       "importance_breakdown": {
         "editorial": 0.468,
         "source_tier": 0.32,
         "ai_relevance": 0.65,
-        "recency": 0.9714,
+        "recency": 0.7407,
         "story_heat": 0.5
       },
       "category": "multi_source",
@@ -1014,69 +472,402 @@
       }
     },
     {
-      "story_id": "story_a32d392231cc",
-      "title": "超百个 Claude 组团造城，骑行逛曼哈顿还有 670 个停车点",
-      "url": "https://www.aibase.com/news/33117",
-      "primary_url": "https://www.aibase.com/news/33117",
-      "source": "AIbase",
-      "source_name": "AIbase",
+      "story_id": "story_bb89c164f006",
+      "title": "再见，独立黑客 / Goodbye, Indie Hacking",
+      "url": "https://www.coryzue.com/writing/the-end-of-an-era",
+      "primary_url": "https://www.coryzue.com/writing/the-end-of-an-era",
+      "source": "Hacker News · 24h最热",
+      "source_name": "Zeli",
       "sources": [
         {
-          "id": "5732d0cff8ebd57ce8caea13f7c82f9b7525a88a",
-          "title": "超百个 Claude 组团造城，骑行逛曼哈顿还有 670 个停车点",
-          "url": "https://www.aibase.com/news/33117",
-          "source": "AIbase",
-          "source_name": "AIbase",
-          "site_id": "aibase",
-          "published_at": "2026-12-25T14:03:53.419997Z"
+          "id": "50ec6f7fdb7f736e5a3cc96b1021ace6b5acd5e0",
+          "title": "再见，独立黑客 / Goodbye, Indie Hacking",
+          "url": "https://www.coryzue.com/writing/the-end-of-an-era",
+          "source": "Hacker News · 24h最热",
+          "source_name": "Zeli",
+          "site_id": "zeli",
+          "published_at": "2026-12-26T04:40:48Z"
+        },
+        {
+          "id": "83b2bf3f94bc8c5553e775479e3e6d0f131e9023",
+          "title": "独立黑客十年，被AI杀死 / Ten years of indie hacking, killed by AI",
+          "url": "https://www.coryzue.com/writing/the-end-of-an-era",
+          "source": "Hacker News",
+          "source_name": "TechURLs",
+          "site_id": "techurls",
+          "published_at": "2026-12-26T04:40:48Z"
         }
       ],
-      "source_count": 1,
+      "source_count": 2,
       "source_names": [
-        "AIbase"
+        "Hacker News",
+        "Hacker News · 24h最热"
       ],
       "items": [
         {
-          "id": "5732d0cff8ebd57ce8caea13f7c82f9b7525a88a",
-          "title": "超百个 Claude 组团造城，骑行逛曼哈顿还有 670 个停车点",
-          "url": "https://www.aibase.com/news/33117",
-          "source": "AIbase",
-          "source_name": "AIbase",
-          "site_id": "aibase",
-          "published_at": "2026-12-25T14:03:53.419997Z"
+          "id": "50ec6f7fdb7f736e5a3cc96b1021ace6b5acd5e0",
+          "title": "再见，独立黑客 / Goodbye, Indie Hacking",
+          "url": "https://www.coryzue.com/writing/the-end-of-an-era",
+          "source": "Hacker News · 24h最热",
+          "source_name": "Zeli",
+          "site_id": "zeli",
+          "published_at": "2026-12-26T04:40:48Z"
+        },
+        {
+          "id": "83b2bf3f94bc8c5553e775479e3e6d0f131e9023",
+          "title": "独立黑客十年，被AI杀死 / Ten years of indie hacking, killed by AI",
+          "url": "https://www.coryzue.com/writing/the-end-of-an-era",
+          "source": "Hacker News",
+          "source_name": "TechURLs",
+          "site_id": "techurls",
+          "published_at": "2026-12-26T04:40:48Z"
         }
       ],
-      "item_count": 1,
-      "duplicate_count": 1,
-      "score": 0.7544,
-      "importance": 0.7544,
-      "importance_score": 0.7544,
-      "importance_label": "行业动态",
+      "item_count": 2,
+      "duplicate_count": 2,
+      "score": 0.5229,
+      "importance": 0.5229,
+      "importance_score": 0.5229,
+      "importance_label": "值得关注",
       "importance_breakdown": {
-        "editorial": 0.72,
-        "source_tier": 0.78,
-        "ai_relevance": 1.0,
-        "recency": 0.9266,
-        "story_heat": 0.0
+        "editorial": 0.468,
+        "source_tier": 0.32,
+        "ai_relevance": 0.65,
+        "recency": 0.8727,
+        "story_heat": 0.25
       },
-      "category": "industry",
+      "category": "watch",
       "reasons": [
-        "high_ai_relevance",
-        "high_importance"
+        "multi_source"
       ],
-      "earliest_at": "2026-12-25T14:03:53.419997Z",
-      "latest_at": "2026-12-25T14:03:53.419997Z",
+      "earliest_at": "2026-12-26T04:40:48Z",
+      "latest_at": "2026-12-26T04:40:48Z",
       "primary_item": {
-        "id": "5732d0cff8ebd57ce8caea13f7c82f9b7525a88a",
-        "title": "超百个 Claude 组团造城，骑行逛曼哈顿还有 670 个停车点",
-        "url": "https://www.aibase.com/news/33117",
-        "source": "AIbase",
-        "source_name": "AIbase"
+        "id": "50ec6f7fdb7f736e5a3cc96b1021ace6b5acd5e0",
+        "title": "再见，独立黑客 / Goodbye, Indie Hacking",
+        "url": "https://www.coryzue.com/writing/the-end-of-an-era",
+        "source": "Hacker News · 24h最热",
+        "source_name": "Zeli"
+      }
+    },
+    {
+      "story_id": "story_9f8dc1b12a8c",
+      "title": "据央视报道，中国将加快出台数据规则以支持人工智能训练",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-26/china-to-speed-up-data-rules-to-back-ai-training-cctv-reports",
+      "primary_url": "https://www.bloomberg.com/news/articles/2026-12-26/china-to-speed-up-data-rules-to-back-ai-training-cctv-reports",
+      "source": "www.bloomberg.com",
+      "source_name": "Buzzing",
+      "sources": [
+        {
+          "id": "6b03a3891fcf63c3e42ec30530ed7a5c58b4ea9a",
+          "title": "据央视报道，中国将加快出台数据规则以支持人工智能训练",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-26/china-to-speed-up-data-rules-to-back-ai-training-cctv-reports",
+          "source": "www.bloomberg.com",
+          "source_name": "Buzzing",
+          "site_id": "buzzing",
+          "published_at": "2026-12-26T04:15:52.191000Z"
+        },
+        {
+          "id": "0ce2512fc13f8cfef373b21dbb0797ef949442bd",
+          "title": "据央视报道，中国将加快数据规则制定以支持人工智能训练 - Bloomberg.com",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-26/china-to-speed-up-data-rules-to-back-ai-training-cctv-reports",
+          "source": "www.bloomberg.com",
+          "source_name": "Buzzing",
+          "site_id": "buzzing",
+          "published_at": "2026-12-26T03:58:00Z"
+        }
+      ],
+      "source_count": 2,
+      "source_names": [
+        "www.bloomberg.com"
+      ],
+      "items": [
+        {
+          "id": "6b03a3891fcf63c3e42ec30530ed7a5c58b4ea9a",
+          "title": "据央视报道，中国将加快出台数据规则以支持人工智能训练",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-26/china-to-speed-up-data-rules-to-back-ai-training-cctv-reports",
+          "source": "www.bloomberg.com",
+          "source_name": "Buzzing",
+          "site_id": "buzzing",
+          "published_at": "2026-12-26T04:15:52.191000Z"
+        },
+        {
+          "id": "0ce2512fc13f8cfef373b21dbb0797ef949442bd",
+          "title": "据央视报道，中国将加快数据规则制定以支持人工智能训练 - Bloomberg.com",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-26/china-to-speed-up-data-rules-to-back-ai-training-cctv-reports",
+          "source": "www.bloomberg.com",
+          "source_name": "Buzzing",
+          "site_id": "buzzing",
+          "published_at": "2026-12-26T03:58:00Z"
+        }
+      ],
+      "item_count": 2,
+      "duplicate_count": 2,
+      "score": 0.5219,
+      "importance": 0.5219,
+      "importance_score": 0.5219,
+      "importance_label": "值得关注",
+      "importance_breakdown": {
+        "editorial": 0.468,
+        "source_tier": 0.32,
+        "ai_relevance": 0.65,
+        "recency": 0.8674,
+        "story_heat": 0.25
+      },
+      "category": "watch",
+      "reasons": [
+        "multi_source"
+      ],
+      "earliest_at": "2026-12-26T03:58:00Z",
+      "latest_at": "2026-12-26T04:15:52.191000Z",
+      "primary_item": {
+        "id": "6b03a3891fcf63c3e42ec30530ed7a5c58b4ea9a",
+        "title": "据央视报道，中国将加快出台数据规则以支持人工智能训练",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-26/china-to-speed-up-data-rules-to-back-ai-training-cctv-reports",
+        "source": "www.bloomberg.com",
+        "source_name": "Buzzing"
+      }
+    },
+    {
+      "story_id": "story_43bbe3d2f124",
+      "title": "LLM 中的邪恶吸引子状态",
+      "url": "https://www.lesswrong.com/posts/Ya4d5kYsj4Epxo4W9/evil-attractor-states-in-llms",
+      "primary_url": "https://www.lesswrong.com/posts/Ya4d5kYsj4Epxo4W9/evil-attractor-states-in-llms",
+      "source": "www.lesswrong.com",
+      "source_name": "Buzzing",
+      "sources": [
+        {
+          "id": "0464b3f38d2b0a4537bb0f028f2542ddbab850a8",
+          "title": "LLM 中的邪恶吸引子状态",
+          "url": "https://www.lesswrong.com/posts/Ya4d5kYsj4Epxo4W9/evil-attractor-states-in-llms",
+          "source": "www.lesswrong.com",
+          "source_name": "Buzzing",
+          "site_id": "buzzing",
+          "published_at": "2026-12-26T03:27:36.253000Z"
+        },
+        {
+          "id": "8d77bfae4a52de6896555ba6b2cd3e2934df032f",
+          "title": "法学硕士中的邪恶吸引子状态 / Evil Attractor States in LLMs",
+          "url": "https://www.lesswrong.com/posts/Ya4d5kYsj4Epxo4W9/evil-attractor-states-in-llms",
+          "source": "Hacker News · 24h最热",
+          "source_name": "Zeli",
+          "site_id": "zeli",
+          "published_at": "2026-12-25T23:17:07Z"
+        }
+      ],
+      "source_count": 2,
+      "source_names": [
+        "Hacker News · 24h最热",
+        "www.lesswrong.com"
+      ],
+      "items": [
+        {
+          "id": "0464b3f38d2b0a4537bb0f028f2542ddbab850a8",
+          "title": "LLM 中的邪恶吸引子状态",
+          "url": "https://www.lesswrong.com/posts/Ya4d5kYsj4Epxo4W9/evil-attractor-states-in-llms",
+          "source": "www.lesswrong.com",
+          "source_name": "Buzzing",
+          "site_id": "buzzing",
+          "published_at": "2026-12-26T03:27:36.253000Z"
+        },
+        {
+          "id": "8d77bfae4a52de6896555ba6b2cd3e2934df032f",
+          "title": "法学硕士中的邪恶吸引子状态 / Evil Attractor States in LLMs",
+          "url": "https://www.lesswrong.com/posts/Ya4d5kYsj4Epxo4W9/evil-attractor-states-in-llms",
+          "source": "Hacker News · 24h最热",
+          "source_name": "Zeli",
+          "site_id": "zeli",
+          "published_at": "2026-12-25T23:17:07Z"
+        }
+      ],
+      "item_count": 2,
+      "duplicate_count": 2,
+      "score": 0.5201,
+      "importance": 0.5201,
+      "importance_score": 0.5201,
+      "importance_label": "值得关注",
+      "importance_breakdown": {
+        "editorial": 0.468,
+        "source_tier": 0.32,
+        "ai_relevance": 0.65,
+        "recency": 0.8574,
+        "story_heat": 0.25
+      },
+      "category": "watch",
+      "reasons": [
+        "multi_source"
+      ],
+      "earliest_at": "2026-12-25T23:17:07Z",
+      "latest_at": "2026-12-26T03:27:36.253000Z",
+      "primary_item": {
+        "id": "0464b3f38d2b0a4537bb0f028f2542ddbab850a8",
+        "title": "LLM 中的邪恶吸引子状态",
+        "url": "https://www.lesswrong.com/posts/Ya4d5kYsj4Epxo4W9/evil-attractor-states-in-llms",
+        "source": "www.lesswrong.com",
+        "source_name": "Buzzing"
+      }
+    },
+    {
+      "story_id": "story_ed76c0b96ecd",
+      "title": "Anthropic 员工证实 Opus 5.6 对规则和护栏的偏执",
+      "url": "https://twitter.com/_sholtodouglas/status/2136543791209455758",
+      "primary_url": "https://twitter.com/_sholtodouglas/status/2136543791209455758",
+      "source": "twitter.com",
+      "source_name": "Buzzing",
+      "sources": [
+        {
+          "id": "e2b03ff6ea3170deb4d714db7a78f41d045ff05e",
+          "title": "Anthropic 员工证实 Opus 5.6 对规则和护栏的偏执",
+          "url": "https://twitter.com/_sholtodouglas/status/2136543791209455758",
+          "source": "twitter.com",
+          "source_name": "Buzzing",
+          "site_id": "buzzing",
+          "published_at": "2026-12-25T23:11:31.960000Z"
+        },
+        {
+          "id": "0bde091cff6b8303dbbd1f759b9402a9366c9926",
+          "title": "Anthropic员工证实了Opus 5.6对规则和护栏的偏执 / Anthropic employee confirms Opus 5.6's paranoia about rules and guardrails",
+          "url": "https://twitter.com/_sholtodouglas/status/2136543791209455758",
+          "source": "Hacker News · 24h最热",
+          "source_name": "Zeli",
+          "site_id": "zeli",
+          "published_at": "2026-12-25T19:58:31Z"
+        }
+      ],
+      "source_count": 2,
+      "source_names": [
+        "Hacker News · 24h最热",
+        "twitter.com"
+      ],
+      "items": [
+        {
+          "id": "e2b03ff6ea3170deb4d714db7a78f41d045ff05e",
+          "title": "Anthropic 员工证实 Opus 5.6 对规则和护栏的偏执",
+          "url": "https://twitter.com/_sholtodouglas/status/2136543791209455758",
+          "source": "twitter.com",
+          "source_name": "Buzzing",
+          "site_id": "buzzing",
+          "published_at": "2026-12-25T23:11:31.960000Z"
+        },
+        {
+          "id": "0bde091cff6b8303dbbd1f759b9402a9366c9926",
+          "title": "Anthropic员工证实了Opus 5.6对规则和护栏的偏执 / Anthropic employee confirms Opus 5.6's paranoia about rules and guardrails",
+          "url": "https://twitter.com/_sholtodouglas/status/2136543791209455758",
+          "source": "Hacker News · 24h最热",
+          "source_name": "Zeli",
+          "site_id": "zeli",
+          "published_at": "2026-12-25T19:58:31Z"
+        }
+      ],
+      "item_count": 2,
+      "duplicate_count": 2,
+      "score": 0.5109,
+      "importance": 0.5109,
+      "importance_score": 0.5109,
+      "importance_label": "值得关注",
+      "importance_breakdown": {
+        "editorial": 0.468,
+        "source_tier": 0.32,
+        "ai_relevance": 0.65,
+        "recency": 0.8062,
+        "story_heat": 0.25
+      },
+      "category": "watch",
+      "reasons": [
+        "multi_source"
+      ],
+      "earliest_at": "2026-12-25T19:58:31Z",
+      "latest_at": "2026-12-25T23:11:31.960000Z",
+      "primary_item": {
+        "id": "e2b03ff6ea3170deb4d714db7a78f41d045ff05e",
+        "title": "Anthropic 员工证实 Opus 5.6 对规则和护栏的偏执",
+        "url": "https://twitter.com/_sholtodouglas/status/2136543791209455758",
+        "source": "twitter.com",
+        "source_name": "Buzzing"
+      }
+    },
+    {
+      "story_id": "story_43919d176085",
+      "title": "Show HN: Rogue 无需使用拒绝向量即可编辑开放权重语言模型",
+      "url": "https://github.com/italianconcerto/roguelm",
+      "primary_url": "https://github.com/italianconcerto/roguelm",
+      "source": "github.com",
+      "source_name": "Buzzing",
+      "sources": [
+        {
+          "id": "97368d832f372ce2c1cbb598974e34c83982e3d9",
+          "title": "Show HN: Rogue 无需使用拒绝向量即可编辑开放权重语言模型",
+          "url": "https://github.com/italianconcerto/roguelm",
+          "source": "github.com",
+          "source_name": "Buzzing",
+          "site_id": "buzzing",
+          "published_at": "2026-12-25T17:51:46.215000Z"
+        },
+        {
+          "id": "413ebf0780197430363dbdfe2dce463c6fd16830",
+          "title": "Show HN: Rogue – 不使用拒绝向量编辑开放权重语言模型 / Show HN: Rogue – Edit open-weight language models without using a refusal vector",
+          "url": "https://github.com/italianconcerto/roguelm",
+          "source": "Hacker News · 24h最热",
+          "source_name": "Zeli",
+          "site_id": "zeli",
+          "published_at": "2026-12-25T17:48:18Z"
+        }
+      ],
+      "source_count": 2,
+      "source_names": [
+        "Hacker News · 24h最热",
+        "github.com"
+      ],
+      "items": [
+        {
+          "id": "97368d832f372ce2c1cbb598974e34c83982e3d9",
+          "title": "Show HN: Rogue 无需使用拒绝向量即可编辑开放权重语言模型",
+          "url": "https://github.com/italianconcerto/roguelm",
+          "source": "github.com",
+          "source_name": "Buzzing",
+          "site_id": "buzzing",
+          "published_at": "2026-12-25T17:51:46.215000Z"
+        },
+        {
+          "id": "413ebf0780197430363dbdfe2dce463c6fd16830",
+          "title": "Show HN: Rogue – 不使用拒绝向量编辑开放权重语言模型 / Show HN: Rogue – Edit open-weight language models without using a refusal vector",
+          "url": "https://github.com/italianconcerto/roguelm",
+          "source": "Hacker News · 24h最热",
+          "source_name": "Zeli",
+          "site_id": "zeli",
+          "published_at": "2026-12-25T17:48:18Z"
+        }
+      ],
+      "item_count": 2,
+      "duplicate_count": 2,
+      "score": 0.5002,
+      "importance": 0.5002,
+      "importance_score": 0.5002,
+      "importance_label": "值得关注",
+      "importance_breakdown": {
+        "editorial": 0.468,
+        "source_tier": 0.32,
+        "ai_relevance": 0.65,
+        "recency": 0.7465,
+        "story_heat": 0.25
+      },
+      "category": "watch",
+      "reasons": [
+        "multi_source"
+      ],
+      "earliest_at": "2026-12-25T17:48:18Z",
+      "latest_at": "2026-12-25T17:51:46.215000Z",
+      "primary_item": {
+        "id": "97368d832f372ce2c1cbb598974e34c83982e3d9",
+        "title": "Show HN: Rogue 无需使用拒绝向量即可编辑开放权重语言模型",
+        "url": "https://github.com/italianconcerto/roguelm",
+        "source": "github.com",
+        "source_name": "Buzzing"
       }
     },
     {
       "story_id": "story_9148e31342dd",
-      "title": "How Google Builds a Data Center Supply Chain AI Platform with ADK and MCP",
+      "title": "Google如何利用ADK和MCP构建数据中心供应链AI平台 / How Google Builds a Data Center Supply Chain AI Platform with ADK and MCP",
       "url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp",
       "primary_url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp",
       "source": "Hacker News",
@@ -1084,7 +875,7 @@
       "sources": [
         {
           "id": "1d2b94e9da1b630576e552db08d50f48d05353d4",
-          "title": "How Google Builds a Data Center Supply Chain AI Platform with ADK and MCP",
+          "title": "Google如何利用ADK和MCP构建数据中心供应链AI平台 / How Google Builds a Data Center Supply Chain AI Platform with ADK and MCP",
           "url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp",
           "source": "Hacker News",
           "source_name": "TechURLs",
@@ -1093,7 +884,7 @@
         },
         {
           "id": "d2d200783e653c15b3f69f9cdb041235d27661a8",
-          "title": "How Google Builds a Data Center Supply Chain AI Platform with ADK and MCP",
+          "title": "Google如何利用ADK和MCP构建数据中心供应链AI平台 / How Google Builds a Data Center Supply Chain AI Platform with ADK and MCP",
           "url": "https://news.ycombinator.com/item?id=51051727",
           "source": "hackernews",
           "source_name": "NewsNow",
@@ -1109,7 +900,7 @@
       "items": [
         {
           "id": "1d2b94e9da1b630576e552db08d50f48d05353d4",
-          "title": "How Google Builds a Data Center Supply Chain AI Platform with ADK and MCP",
+          "title": "Google如何利用ADK和MCP构建数据中心供应链AI平台 / How Google Builds a Data Center Supply Chain AI Platform with ADK and MCP",
           "url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp",
           "source": "Hacker News",
           "source_name": "TechURLs",
@@ -1118,7 +909,7 @@
         },
         {
           "id": "d2d200783e653c15b3f69f9cdb041235d27661a8",
-          "title": "How Google Builds a Data Center Supply Chain AI Platform with ADK and MCP",
+          "title": "Google如何利用ADK和MCP构建数据中心供应链AI平台 / How Google Builds a Data Center Supply Chain AI Platform with ADK and MCP",
           "url": "https://news.ycombinator.com/item?id=51051727",
           "source": "hackernews",
           "source_name": "NewsNow",
@@ -1128,15 +919,15 @@
       ],
       "item_count": 2,
       "duplicate_count": 2,
-      "score": 0.5413,
-      "importance": 0.5413,
-      "importance_score": 0.5413,
+      "score": 0.4996,
+      "importance": 0.4996,
+      "importance_score": 0.4996,
       "importance_label": "值得关注",
       "importance_breakdown": {
         "editorial": 0.468,
         "source_tier": 0.32,
         "ai_relevance": 0.65,
-        "recency": 0.975,
+        "recency": 0.7435,
         "story_heat": 0.25
       },
       "category": "watch",
@@ -1147,7 +938,7 @@
       "latest_at": "2026-12-25T17:35:19Z",
       "primary_item": {
         "id": "1d2b94e9da1b630576e552db08d50f48d05353d4",
-        "title": "How Google Builds a Data Center Supply Chain AI Platform with ADK and MCP",
+        "title": "Google如何利用ADK和MCP构建数据中心供应链AI平台 / How Google Builds a Data Center Supply Chain AI Platform with ADK and MCP",
         "url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp",
         "source": "Hacker News",
         "source_name": "TechURLs"
@@ -1172,7 +963,7 @@
         },
         {
           "id": "2fe3e3d329dc829b4ddca07dd0417b3c088f208c",
-          "title": "Ask HN: Does Anthropic use opted-out Claude traces to build RL environments?",
+          "title": "询问 HN：Anthropic 是否使用选择退出的 Claude 轨迹来构建 RL 环境？ / Ask HN: Does Anthropic use opted-out Claude traces to build RL environments?",
           "url": "https://news.ycombinator.com/item?id=51050528",
           "source": "Hacker News",
           "source_name": "TechURLs",
@@ -1197,7 +988,7 @@
         },
         {
           "id": "2fe3e3d329dc829b4ddca07dd0417b3c088f208c",
-          "title": "Ask HN: Does Anthropic use opted-out Claude traces to build RL environments?",
+          "title": "询问 HN：Anthropic 是否使用选择退出的 Claude 轨迹来构建 RL 环境？ / Ask HN: Does Anthropic use opted-out Claude traces to build RL environments?",
           "url": "https://news.ycombinator.com/item?id=51050528",
           "source": "Hacker News",
           "source_name": "TechURLs",
@@ -1207,15 +998,15 @@
       ],
       "item_count": 2,
       "duplicate_count": 2,
-      "score": 0.5367,
-      "importance": 0.5367,
-      "importance_score": 0.5367,
+      "score": 0.4961,
+      "importance": 0.4961,
+      "importance_score": 0.4961,
       "importance_label": "值得关注",
       "importance_breakdown": {
         "editorial": 0.468,
         "source_tier": 0.32,
         "ai_relevance": 0.65,
-        "recency": 0.9492,
+        "recency": 0.7238,
         "story_heat": 0.25
       },
       "category": "watch",
@@ -1251,7 +1042,7 @@
         },
         {
           "id": "57fbb02b71c3e3b09ec61802e3e390c7ba68f862",
-          "title": "The Grug Brained AI-Developer: An LLM Appendix (2025)",
+          "title": "Grug Brained AI 开发人员：法学硕士附录（2025） / The Grug Brained AI-Developer: An LLM Appendix (2025)",
           "url": "https://blog.remote-mcp.com/p/the-grug-brained-ai-developer-an-e3a",
           "source": "Hacker News · 24h最热",
           "source_name": "Zeli",
@@ -1276,7 +1067,7 @@
         },
         {
           "id": "57fbb02b71c3e3b09ec61802e3e390c7ba68f862",
-          "title": "The Grug Brained AI-Developer: An LLM Appendix (2025)",
+          "title": "Grug Brained AI 开发人员：法学硕士附录（2025） / The Grug Brained AI-Developer: An LLM Appendix (2025)",
           "url": "https://blog.remote-mcp.com/p/the-grug-brained-ai-developer-an-e3a",
           "source": "Hacker News · 24h最热",
           "source_name": "Zeli",
@@ -1286,15 +1077,15 @@
       ],
       "item_count": 2,
       "duplicate_count": 2,
-      "score": 0.536,
-      "importance": 0.536,
-      "importance_score": 0.536,
+      "score": 0.4956,
+      "importance": 0.4956,
+      "importance_score": 0.4956,
       "importance_label": "值得关注",
       "importance_breakdown": {
         "editorial": 0.468,
         "source_tier": 0.32,
         "ai_relevance": 0.65,
-        "recency": 0.9455,
+        "recency": 0.721,
         "story_heat": 0.25
       },
       "category": "watch",
@@ -1312,188 +1103,30 @@
       }
     },
     {
-      "story_id": "story_5f1b22720305",
-      "title": "ChatGPT 和 Codex 中的声音生成 / Sound Generation in ChatGPT and Codex",
-      "url": "https://www.producthunt.com/products/chatgpt",
-      "primary_url": "https://www.producthunt.com/products/chatgpt",
-      "source": "producthunt",
-      "source_name": "NewsNow",
-      "sources": [
-        {
-          "id": "016e32f8959eb9faaf067e69d71b452cf7884941",
-          "title": "ChatGPT 和 Codex 中的声音生成 / Sound Generation in ChatGPT and Codex",
-          "url": "https://www.producthunt.com/products/chatgpt",
-          "source": "producthunt",
-          "source_name": "NewsNow",
-          "site_id": "newsnow",
-          "published_at": "2026-12-25T14:04:01.674000Z"
-        },
-        {
-          "id": "98b52a679f900da40f5a5c1a7e4a8c9d6c0dc9b5",
-          "title": "ChatGPT 会议点 / ChatGPT Dot for Meetings",
-          "url": "https://www.producthunt.com/products/chatgpt",
-          "source": "Product Hunt · 今日新产品",
-          "source_name": "TopHub",
-          "site_id": "tophub",
-          "published_at": null
-        }
-      ],
-      "source_count": 2,
-      "source_names": [
-        "Product Hunt · 今日新产品",
-        "producthunt"
-      ],
-      "items": [
-        {
-          "id": "016e32f8959eb9faaf067e69d71b452cf7884941",
-          "title": "ChatGPT 和 Codex 中的声音生成 / Sound Generation in ChatGPT and Codex",
-          "url": "https://www.producthunt.com/products/chatgpt",
-          "source": "producthunt",
-          "source_name": "NewsNow",
-          "site_id": "newsnow",
-          "published_at": "2026-12-25T14:04:01.674000Z"
-        },
-        {
-          "id": "98b52a679f900da40f5a5c1a7e4a8c9d6c0dc9b5",
-          "title": "ChatGPT 会议点 / ChatGPT Dot for Meetings",
-          "url": "https://www.producthunt.com/products/chatgpt",
-          "source": "Product Hunt · 今日新产品",
-          "source_name": "TopHub",
-          "site_id": "tophub",
-          "published_at": null
-        }
-      ],
-      "item_count": 2,
-      "duplicate_count": 2,
-      "score": 0.5326,
-      "importance": 0.5326,
-      "importance_score": 0.5326,
-      "importance_label": "值得关注",
-      "importance_breakdown": {
-        "editorial": 0.468,
-        "source_tier": 0.32,
-        "ai_relevance": 0.65,
-        "recency": 0.9267,
-        "story_heat": 0.25
-      },
-      "category": "watch",
-      "reasons": [
-        "multi_source"
-      ],
-      "earliest_at": "2026-12-25T14:03:53.419997Z",
-      "latest_at": "2026-12-25T14:04:01.674000Z",
-      "primary_item": {
-        "id": "016e32f8959eb9faaf067e69d71b452cf7884941",
-        "title": "ChatGPT 和 Codex 中的声音生成 / Sound Generation in ChatGPT and Codex",
-        "url": "https://www.producthunt.com/products/chatgpt",
-        "source": "producthunt",
-        "source_name": "NewsNow"
-      }
-    },
-    {
-      "story_id": "story_e47902908768",
-      "title": "法庭文件显示，Meta 每年花费“超过 1 亿美元”，为 AI 授权新闻内容 - Business Insider",
-      "url": "https://www.businessinsider.com/meta-paying-100-million-year-license-news-ai-court-filing-2026-12",
-      "primary_url": "https://www.businessinsider.com/meta-paying-100-million-year-license-news-ai-court-filing-2026-12",
-      "source": "www.businessinsider.com",
-      "source_name": "Buzzing",
-      "sources": [
-        {
-          "id": "82026f3c7834abb42423f91eb735ef6f6faa07ec",
-          "title": "法庭文件显示，Meta 每年花费“超过 1 亿美元”，为 AI 授权新闻内容 - Business Insider",
-          "url": "https://www.businessinsider.com/meta-paying-100-million-year-license-news-ai-court-filing-2026-12",
-          "source": "www.businessinsider.com",
-          "source_name": "Buzzing",
-          "site_id": "buzzing",
-          "published_at": "2026-12-25T13:35:42.791000Z"
-        },
-        {
-          "id": "e6a495a1a3fd6b3ada9830201fea6aa62fb68bd6",
-          "title": "法庭文件称，Meta 每年花费“超过 1 亿美元”来授权人工智能的新闻内容 / Meta is spending ‘somewhere north of $100 million’ a year to license news content for AI, court filing says",
-          "url": "https://www.businessinsider.com/meta-paying-100-million-year-license-news-ai-court-filing-2026-12",
-          "source": "Business Insider",
-          "source_name": "TechURLs",
-          "site_id": "techurls",
-          "published_at": "2026-12-25T11:23:20Z"
-        }
-      ],
-      "source_count": 2,
-      "source_names": [
-        "Business Insider",
-        "www.businessinsider.com"
-      ],
-      "items": [
-        {
-          "id": "82026f3c7834abb42423f91eb735ef6f6faa07ec",
-          "title": "法庭文件显示，Meta 每年花费“超过 1 亿美元”，为 AI 授权新闻内容 - Business Insider",
-          "url": "https://www.businessinsider.com/meta-paying-100-million-year-license-news-ai-court-filing-2026-12",
-          "source": "www.businessinsider.com",
-          "source_name": "Buzzing",
-          "site_id": "buzzing",
-          "published_at": "2026-12-25T13:35:42.791000Z"
-        },
-        {
-          "id": "e6a495a1a3fd6b3ada9830201fea6aa62fb68bd6",
-          "title": "法庭文件称，Meta 每年花费“超过 1 亿美元”来授权人工智能的新闻内容 / Meta is spending ‘somewhere north of $100 million’ a year to license news content for AI, court filing says",
-          "url": "https://www.businessinsider.com/meta-paying-100-million-year-license-news-ai-court-filing-2026-12",
-          "source": "Business Insider",
-          "source_name": "TechURLs",
-          "site_id": "techurls",
-          "published_at": "2026-12-25T11:23:20Z"
-        }
-      ],
-      "item_count": 2,
-      "duplicate_count": 2,
-      "score": 0.5315,
-      "importance": 0.5315,
-      "importance_score": 0.5315,
-      "importance_label": "值得关注",
-      "importance_breakdown": {
-        "editorial": 0.468,
-        "source_tier": 0.32,
-        "ai_relevance": 0.65,
-        "recency": 0.9204,
-        "story_heat": 0.25
-      },
-      "category": "watch",
-      "reasons": [
-        "multi_source"
-      ],
-      "earliest_at": "2026-12-25T11:23:20Z",
-      "latest_at": "2026-12-25T13:35:42.791000Z",
-      "primary_item": {
-        "id": "82026f3c7834abb42423f91eb735ef6f6faa07ec",
-        "title": "法庭文件显示，Meta 每年花费“超过 1 亿美元”，为 AI 授权新闻内容 - Business Insider",
-        "url": "https://www.businessinsider.com/meta-paying-100-million-year-license-news-ai-court-filing-2026-12",
-        "source": "www.businessinsider.com",
-        "source_name": "Buzzing"
-      }
-    },
-    {
-      "story_id": "story_576d73184ea2",
-      "title": "脑洞大开的开发者 / The Grug Brained Developer",
-      "url": "https://grugbrain.dev",
-      "primary_url": "https://grugbrain.dev",
+      "story_id": "story_32346b4cda59",
+      "title": "自由网1.0 / Freenet 1.0",
+      "url": "https://freenet.org/about/news/freenet-1-0",
+      "primary_url": "https://freenet.org/about/news/freenet-1-0",
       "source": "Hacker News · 24h最热",
       "source_name": "Zeli",
       "sources": [
         {
-          "id": "db43c99d2efcbcf1358cf9fe773a3464c862db3d",
-          "title": "脑洞大开的开发者 / The Grug Brained Developer",
-          "url": "https://grugbrain.dev",
+          "id": "2e9304a1edaa6a94eff97ccbe566cd3bb300d8f6",
+          "title": "自由网1.0 / Freenet 1.0",
+          "url": "https://freenet.org/about/news/freenet-1-0",
           "source": "Hacker News · 24h最热",
           "source_name": "Zeli",
           "site_id": "zeli",
-          "published_at": "2026-12-25T13:35:44Z"
+          "published_at": "2026-12-25T18:01:56Z"
         },
         {
-          "id": "5fbd929c00a59c91200cfa7e3463a9a96676fa98",
-          "title": "The Grug Brained Developer (2022)",
-          "url": "https://grugbrain.dev",
+          "id": "d2298f888f0f50c45c6d81d69dd926aaa99b54a6",
+          "title": "Freenet 1.0：Freenet 是万维网的去中心化替代品 / Freenet 1.0: Freenet is a decentralized replacement for the World Wide Web",
+          "url": "https://freenet.org/about/news/freenet-1-0",
           "source": "Hacker News · 24h最热",
           "source_name": "Zeli",
           "site_id": "zeli",
-          "published_at": "2026-12-25T13:35:44Z"
+          "published_at": "2026-12-25T18:01:56Z"
         }
       ],
       "source_count": 2,
@@ -1502,49 +1135,207 @@
       ],
       "items": [
         {
-          "id": "db43c99d2efcbcf1358cf9fe773a3464c862db3d",
-          "title": "脑洞大开的开发者 / The Grug Brained Developer",
-          "url": "https://grugbrain.dev",
+          "id": "2e9304a1edaa6a94eff97ccbe566cd3bb300d8f6",
+          "title": "自由网1.0 / Freenet 1.0",
+          "url": "https://freenet.org/about/news/freenet-1-0",
           "source": "Hacker News · 24h最热",
           "source_name": "Zeli",
           "site_id": "zeli",
-          "published_at": "2026-12-25T13:35:44Z"
+          "published_at": "2026-12-25T18:01:56Z"
         },
         {
-          "id": "5fbd929c00a59c91200cfa7e3463a9a96676fa98",
-          "title": "The Grug Brained Developer (2022)",
-          "url": "https://grugbrain.dev",
+          "id": "d2298f888f0f50c45c6d81d69dd926aaa99b54a6",
+          "title": "Freenet 1.0：Freenet 是万维网的去中心化替代品 / Freenet 1.0: Freenet is a decentralized replacement for the World Wide Web",
+          "url": "https://freenet.org/about/news/freenet-1-0",
           "source": "Hacker News · 24h最热",
           "source_name": "Zeli",
           "site_id": "zeli",
-          "published_at": "2026-12-25T13:35:44Z"
+          "published_at": "2026-12-25T18:01:56Z"
         }
       ],
       "item_count": 2,
       "duplicate_count": 2,
-      "score": 0.5315,
-      "importance": 0.5315,
-      "importance_score": 0.5315,
+      "score": 0.5005,
+      "importance": 0.5005,
+      "importance_score": 0.5005,
       "importance_label": "值得关注",
       "importance_breakdown": {
         "editorial": 0.468,
         "source_tier": 0.32,
         "ai_relevance": 0.65,
-        "recency": 0.9204,
+        "recency": 0.7483,
         "story_heat": 0.25
       },
       "category": "watch",
       "reasons": [
         "multi_source"
       ],
-      "earliest_at": "2026-12-25T13:35:44Z",
-      "latest_at": "2026-12-25T13:35:44Z",
+      "earliest_at": "2026-12-25T18:01:56Z",
+      "latest_at": "2026-12-25T18:01:56Z",
       "primary_item": {
-        "id": "db43c99d2efcbcf1358cf9fe773a3464c862db3d",
-        "title": "脑洞大开的开发者 / The Grug Brained Developer",
-        "url": "https://grugbrain.dev",
+        "id": "2e9304a1edaa6a94eff97ccbe566cd3bb300d8f6",
+        "title": "自由网1.0 / Freenet 1.0",
+        "url": "https://freenet.org/about/news/freenet-1-0",
         "source": "Hacker News · 24h最热",
         "source_name": "Zeli"
+      }
+    },
+    {
+      "story_id": "story_b8553593681e",
+      "title": "Show HN: “完整权重” DeepSeek v4.1 Flash，2x M5 Ultra 256GB，张量并行",
+      "url": "https://github.com/cr0sh/leo-public",
+      "primary_url": "https://github.com/cr0sh/leo-public",
+      "source": "github.com",
+      "source_name": "Buzzing",
+      "sources": [
+        {
+          "id": "da1d215b5d130669ed18cf9c8f5022d4e880a5aa",
+          "title": "Show HN: “完整权重” DeepSeek v4.1 Flash，2x M5 Ultra 256GB，张量并行",
+          "url": "https://github.com/cr0sh/leo-public",
+          "source": "github.com",
+          "source_name": "Buzzing",
+          "site_id": "buzzing",
+          "published_at": "2026-12-25T16:32:04.586000Z"
+        },
+        {
+          "id": "04664602a16cfd7d4c487af23128e23d9a170289",
+          "title": "显示 HN：“全权重”DeepSeek v4.1 闪存，2x M5 Ultra 256GB，张量并行 / Show HN: \"Full Weights\" DeepSeek v4.1 Flash, 2x M5 Ultra 256GB, Tensor Parallel",
+          "url": "https://github.com/cr0sh/leo-public",
+          "source": "Hacker News · 24h最热",
+          "source_name": "Zeli",
+          "site_id": "zeli",
+          "published_at": "2026-12-25T16:15:17Z"
+        }
+      ],
+      "source_count": 2,
+      "source_names": [
+        "Hacker News · 24h最热",
+        "github.com"
+      ],
+      "items": [
+        {
+          "id": "da1d215b5d130669ed18cf9c8f5022d4e880a5aa",
+          "title": "Show HN: “完整权重” DeepSeek v4.1 Flash，2x M5 Ultra 256GB，张量并行",
+          "url": "https://github.com/cr0sh/leo-public",
+          "source": "github.com",
+          "source_name": "Buzzing",
+          "site_id": "buzzing",
+          "published_at": "2026-12-25T16:32:04.586000Z"
+        },
+        {
+          "id": "04664602a16cfd7d4c487af23128e23d9a170289",
+          "title": "显示 HN：“全权重”DeepSeek v4.1 闪存，2x M5 Ultra 256GB，张量并行 / Show HN: \"Full Weights\" DeepSeek v4.1 Flash, 2x M5 Ultra 256GB, Tensor Parallel",
+          "url": "https://github.com/cr0sh/leo-public",
+          "source": "Hacker News · 24h最热",
+          "source_name": "Zeli",
+          "site_id": "zeli",
+          "published_at": "2026-12-25T16:15:17Z"
+        }
+      ],
+      "item_count": 2,
+      "duplicate_count": 2,
+      "score": 0.4976,
+      "importance": 0.4976,
+      "importance_score": 0.4976,
+      "importance_label": "值得关注",
+      "importance_breakdown": {
+        "editorial": 0.468,
+        "source_tier": 0.32,
+        "ai_relevance": 0.65,
+        "recency": 0.7323,
+        "story_heat": 0.25
+      },
+      "category": "watch",
+      "reasons": [
+        "multi_source"
+      ],
+      "earliest_at": "2026-12-25T16:15:17Z",
+      "latest_at": "2026-12-25T16:32:04.586000Z",
+      "primary_item": {
+        "id": "da1d215b5d130669ed18cf9c8f5022d4e880a5aa",
+        "title": "Show HN: “完整权重” DeepSeek v4.1 Flash，2x M5 Ultra 256GB，张量并行",
+        "url": "https://github.com/cr0sh/leo-public",
+        "source": "github.com",
+        "source_name": "Buzzing"
+      }
+    },
+    {
+      "story_id": "story_9e3aa86c8082",
+      "title": "Claude Opus 5.6 为 Threejs、C64、286 和 Atari STE 编写了一个 Synthwave 演示 / Claude Opus 5.6 writes a synthwave demo for threejs, C64, 286 and Atari STE",
+      "url": "https://www.szymkowiak.fr/blog/synthwave-c64-threejs_en",
+      "primary_url": "https://www.szymkowiak.fr/blog/synthwave-c64-threejs_en",
+      "source": "Hacker News",
+      "source_name": "TechURLs",
+      "sources": [
+        {
+          "id": "50714d3a00aac5473b78a85318d3c7d1a80c8878",
+          "title": "Claude Opus 5.6 为 Threejs、C64、286 和 Atari STE 编写了一个 Synthwave 演示 / Claude Opus 5.6 writes a synthwave demo for threejs, C64, 286 and Atari STE",
+          "url": "https://www.szymkowiak.fr/blog/synthwave-c64-threejs_en",
+          "source": "Hacker News",
+          "source_name": "TechURLs",
+          "site_id": "techurls",
+          "published_at": "2026-12-25T16:13:28Z"
+        },
+        {
+          "id": "78a561827930b6c46a7deef0686200d9dae0c1b0",
+          "title": "Claude Opus 5.6 为 Threejs、C64、286 和 Atari STE 编写了一个 Synthwave 演示 / Claude Opus 5.6 writes a synthwave demo for threejs, C64, 286 and Atari STE",
+          "url": "https://news.ycombinator.com/item?id=51050900",
+          "source": "hackernews",
+          "source_name": "NewsNow",
+          "site_id": "newsnow",
+          "published_at": "2026-12-25T16:13:28Z"
+        }
+      ],
+      "source_count": 2,
+      "source_names": [
+        "Hacker News",
+        "hackernews"
+      ],
+      "items": [
+        {
+          "id": "50714d3a00aac5473b78a85318d3c7d1a80c8878",
+          "title": "Claude Opus 5.6 为 Threejs、C64、286 和 Atari STE 编写了一个 Synthwave 演示 / Claude Opus 5.6 writes a synthwave demo for threejs, C64, 286 and Atari STE",
+          "url": "https://www.szymkowiak.fr/blog/synthwave-c64-threejs_en",
+          "source": "Hacker News",
+          "source_name": "TechURLs",
+          "site_id": "techurls",
+          "published_at": "2026-12-25T16:13:28Z"
+        },
+        {
+          "id": "78a561827930b6c46a7deef0686200d9dae0c1b0",
+          "title": "Claude Opus 5.6 为 Threejs、C64、286 和 Atari STE 编写了一个 Synthwave 演示 / Claude Opus 5.6 writes a synthwave demo for threejs, C64, 286 and Atari STE",
+          "url": "https://news.ycombinator.com/item?id=51050900",
+          "source": "hackernews",
+          "source_name": "NewsNow",
+          "site_id": "newsnow",
+          "published_at": "2026-12-25T16:13:28Z"
+        }
+      ],
+      "item_count": 2,
+      "duplicate_count": 2,
+      "score": 0.497,
+      "importance": 0.497,
+      "importance_score": 0.497,
+      "importance_label": "值得关注",
+      "importance_breakdown": {
+        "editorial": 0.468,
+        "source_tier": 0.32,
+        "ai_relevance": 0.65,
+        "recency": 0.729,
+        "story_heat": 0.25
+      },
+      "category": "watch",
+      "reasons": [
+        "multi_source"
+      ],
+      "earliest_at": "2026-12-25T16:13:28Z",
+      "latest_at": "2026-12-25T16:13:28Z",
+      "primary_item": {
+        "id": "50714d3a00aac5473b78a85318d3c7d1a80c8878",
+        "title": "Claude Opus 5.6 为 Threejs、C64、286 和 Atari STE 编写了一个 Synthwave 演示 / Claude Opus 5.6 writes a synthwave demo for threejs, C64, 286 and Atari STE",
+        "url": "https://www.szymkowiak.fr/blog/synthwave-c64-threejs_en",
+        "source": "Hacker News",
+        "source_name": "TechURLs"
       }
     }
   ]
