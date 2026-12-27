@@ -5,7 +5,7 @@
       "issue": "8146",
       "date": "2026-12-24",
       "url": "https://www.nature.com/nature/volumes/660/issues/8146",
-      "checked_at": "2026-12-26T11:38:28Z",
+      "checked_at": "2026-12-27T11:40:26Z",
       "count": 76,
       "coverage": "12 月 24 日与 31 日合刊。已按官网目录快照和出版登记核对 76 条，均有中文导读，含 7 则作者更正和 1 则撤稿。"
     },
@@ -14,9 +14,9 @@
       "issue": "6831",
       "date": "2026-12-24",
       "url": "https://www.science.org/toc/science/394/6831",
-      "checked_at": "2026-12-26T11:38:28Z",
+      "checked_at": "2026-12-27T11:40:26Z",
       "count": 43,
-      "coverage": "官网目录、官方订阅源与出版登记共核对 43 条，38 条附中文导读。另有 2 封来信和 3 条勘误仅列题录及原文链接。"
+      "coverage": "已按官网目录、官方订阅源与出版登记核对 43 条，41 条有中文导读，含 3 则勘误。另有 2 封来信仅列题录及原文链接。"
     }
   },
   "items": [
@@ -2306,8 +2306,8 @@
       "volume": "394",
       "issue": "6831",
       "type": "更正",
-      "field": "科研与政策",
-      "topic": "出版规范",
+      "field": "化学与材料",
+      "topic": "分离膜",
       "published_date": "2026-12-24",
       "pages": "eaeo5076",
       "doi": "10.1126/science.aeo5076",
@@ -2315,10 +2315,10 @@
       "title": "Erratum for the Research Article “Ultrathin polymer membranes with locked intrinsic microporosity for hydrocarbon fractionation”",
       "author": "题录未列作者",
       "article_type": "Errata",
-      "title_zh": "勘误｜用于烃类分离的超薄聚合物膜研究",
-      "basis": "原刊列为勘误。出版方登记与 PubMed 均指向第 392 卷第 6804 期论文 10.1126/science.aed1111。未核清更正内容，不据此判断原结论是否受影响。",
-      "summary": "",
-      "reader_note": ""
+      "title_zh": "勘误｜超薄分离膜论文更正了聚合物合成步骤的说明",
+      "basis": "已核读 Science 勘误全文。对应原文 DOI 为 10.1126/science.aed1111。公告未逐项列出修改前后的操作差别。",
+      "summary": "这篇用超薄聚合物膜分离烃类的论文，补充材料里有一处把聚合物 PIM-DMBP-TB 的合成步骤写错了。作者已修订这段说明。按 Science 的勘误，原论文的实验结果和结论不受影响。",
+      "reader_note": "准备复现实验的读者，建议用更新后的补充材料核对手头的合成记录。"
     },
     {
       "id": "science.aeo9981",
@@ -2326,8 +2326,8 @@
       "volume": "394",
       "issue": "6831",
       "type": "更正",
-      "field": "科研与政策",
-      "topic": "出版规范",
+      "field": "数学与物理",
+      "topic": "量子通信",
       "published_date": "2026-12-24",
       "pages": "eaeo9981",
       "doi": "10.1126/science.aeo9981",
@@ -2335,10 +2335,10 @@
       "title": "Erratum for the Research Article “Device-independent quantum key distribution over 100 km with single atoms”",
       "author": "题录未列作者",
       "article_type": "Errata",
-      "title_zh": "勘误｜单原子实现百公里设备无关量子密钥分发的研究",
-      "basis": "原刊列为勘误。出版方登记与 PubMed 均指向第 391 卷第 6785 期论文 10.1126/science.aec6243。未核清更正内容，不据此判断原结论是否受影响。",
-      "summary": "",
-      "reader_note": ""
+      "title_zh": "勘误｜百公里量子通信论文，改的是哪组对照结果？",
+      "basis": "已核读 Science 勘误全文。对应原文 DOI 为 10.1126/science.aec6243。公告区分了 11 公里实验的对照结果和论文的主要结果。",
+      "summary": "论文题目里写的是 100 公里，这次更正涉及其中一组 11 公里的实验。作者原先说，两种分析方法都能算出正的密钥率。更正后，只有论文主要采用的方法得到了正值。作者同步修改了图表和相关文字，原刊说明论文的主要结论不变。",
+      "reader_note": "在综述或课件中引用过这组对照的读者，可以核对更新后的图 4D 和补充图 S9。"
     },
     {
       "id": "science.aep0985",
@@ -2346,8 +2346,8 @@
       "volume": "394",
       "issue": "6831",
       "type": "更正",
-      "field": "科研与政策",
-      "topic": "出版规范",
+      "field": "生命科学",
+      "topic": "动物导航",
       "published_date": "2026-12-24",
       "pages": "eaep0985",
       "doi": "10.1126/science.aep0985",
@@ -2355,10 +2355,10 @@
       "title": "Erratum for the Research Article “Homing pigeon navigation relies on superparamagnetic macrophages under overcast conditions”",
       "author": "题录未列作者",
       "article_type": "Errata",
-      "title_zh": "勘误｜阴天信鸽导航与超顺磁性巨噬细胞的研究",
-      "basis": "原刊列为勘误。出版方登记与 PubMed 均指向第 392 卷第 6801 期论文 10.1126/science.ady2486。未核清更正内容，不据此判断原结论是否受影响。",
-      "summary": "",
-      "reader_note": ""
+      "title_zh": "勘误｜信鸽导航研究中，为什么处理了 18 只，却只统计 17 只？",
+      "basis": "已核读 Science 勘误全文。对应原文 DOI 为 10.1126/science.ady2486。更正后的公开数据集 DOI 为 10.5441/001/1.744_2。",
+      "summary": "阴天放飞的实验组有 18 只信鸽，其中一只的定位器出了故障，只留下放飞地点，没有飞行轨迹。研究团队从公开数据中移除了这条不完整的记录，还修正了一次放飞的日期和部分信鸽的编号。能追踪到的 17 只信鸽中，24 小时内没有一只归巢。原刊说明主要结论不变。",
+      "reader_note": "下载过这批飞行轨迹的读者，可以换用修订版数据，核对图 4 中接受处理和实际追踪的信鸽数量。"
     },
     {
       "id": "science.aep1975",
