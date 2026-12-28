@@ -575,59 +575,59 @@
     }
   ],
   "discovery": {
-    "attempted_at": "2026-12-27T18:34:02Z",
+    "attempted_at": "2026-12-28T14:15:53Z",
     "window_days": 28,
     "timezone": "America/New_York",
-    "start": "2026-11-30",
-    "end": "2026-12-27",
+    "start": "2026-12-01",
+    "end": "2026-12-28",
     "sources": [
       {
         "journal": "Nature",
-        "ok": true,
-        "mode": "crossref",
+        "ok": false,
+        "mode": "cached",
         "checked_at": "2026-12-27T18:33:32Z",
         "last_full_check": "2026-12-27T18:33:32Z",
-        "scanned": 329
+        "scanned": 0
       },
       {
         "journal": "Nature Methods",
-        "ok": true,
-        "mode": "crossref",
+        "ok": false,
+        "mode": "cached",
         "checked_at": "2026-12-27T18:33:38Z",
         "last_full_check": "2026-12-27T18:33:38Z",
-        "scanned": 88
+        "scanned": 0
       },
       {
         "journal": "Nature Biotechnology",
         "ok": true,
         "mode": "crossref",
-        "checked_at": "2026-12-27T18:33:43Z",
-        "last_full_check": "2026-12-27T18:33:43Z",
+        "checked_at": "2026-12-28T14:15:18Z",
+        "last_full_check": "2026-12-28T14:15:18Z",
         "scanned": 21
       },
       {
         "journal": "Nature Biomedical Engineering",
         "ok": true,
         "mode": "crossref",
-        "checked_at": "2026-12-27T18:33:48Z",
-        "last_full_check": "2026-12-27T18:33:48Z",
+        "checked_at": "2026-12-28T14:15:29Z",
+        "last_full_check": "2026-12-28T14:15:29Z",
         "scanned": 19
       },
       {
         "journal": "Science",
         "ok": true,
         "mode": "crossref",
-        "checked_at": "2026-12-27T18:33:55Z",
-        "last_full_check": "2026-12-27T18:33:55Z",
+        "checked_at": "2026-12-28T14:15:39Z",
+        "last_full_check": "2026-12-28T14:15:39Z",
         "scanned": 177
       },
       {
         "journal": "Science Advances",
         "ok": true,
-        "mode": "crossref",
-        "checked_at": "2026-12-27T18:34:00Z",
+        "mode": "publisher",
+        "checked_at": "2026-12-28T14:15:51Z",
         "last_full_check": "2026-12-27T18:34:00Z",
-        "scanned": 246
+        "scanned": 90
       }
     ],
     "items": [
@@ -639,7 +639,8 @@
         "title": "Microbe mug shots: what drawing cartoons taught me about communicating science",
         "doi": "10.1038/d41586-026-03477-2",
         "url": "https://www.nature.com/articles/d41586-026-03477-2",
-        "checked_at": "2026-12-27T18:33:32Z"
+        "checked_at": "2026-12-27T18:33:32Z",
+        "cached": true
       },
       {
         "id": "craft-10.1038-d41586-026-04088-7",
@@ -649,7 +650,8 @@
         "title": "Power to the PhDs: early-career researchers must organize for greater research autonomy",
         "doi": "10.1038/d41586-026-04088-7",
         "url": "https://www.nature.com/articles/d41586-026-04088-7",
-        "checked_at": "2026-12-27T18:33:32Z"
+        "checked_at": "2026-12-27T18:33:32Z",
+        "cached": true
       },
       {
         "id": "craft-10.1038-s41592-026-03362-w",
@@ -659,17 +661,8 @@
         "title": "Scientists should still avoid red–green",
         "doi": "10.1038/s41592-026-03362-w",
         "url": "https://www.nature.com/articles/s41592-026-03362-w",
-        "checked_at": "2026-12-27T18:33:38Z"
-      },
-      {
-        "id": "craft-10.1038-d41586-026-03884-5",
-        "group": "投稿与审稿",
-        "journal": "Nature",
-        "date": "2026-11-30",
-        "title": "The history of peer review is messy and modern",
-        "doi": "10.1038/d41586-026-03884-5",
-        "url": "https://www.nature.com/articles/d41586-026-03884-5",
-        "checked_at": "2026-12-27T18:33:32Z"
+        "checked_at": "2026-12-27T18:33:38Z",
+        "cached": true
       }
     ]
   },
