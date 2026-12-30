@@ -575,59 +575,59 @@
     }
   ],
   "discovery": {
-    "attempted_at": "2026-12-29T20:52:38Z",
+    "attempted_at": "2026-12-30T14:14:50Z",
     "window_days": 28,
     "timezone": "America/New_York",
-    "start": "2026-12-02",
-    "end": "2026-12-29",
+    "start": "2026-12-03",
+    "end": "2026-12-30",
     "sources": [
       {
         "journal": "Nature",
         "ok": true,
-        "mode": "crossref",
-        "checked_at": "2026-12-29T20:52:11Z",
+        "mode": "publisher",
+        "checked_at": "2026-12-30T14:13:56Z",
         "last_full_check": "2026-12-29T20:52:11Z",
-        "scanned": 305
+        "scanned": 75
       },
       {
         "journal": "Nature Methods",
         "ok": true,
-        "mode": "crossref",
-        "checked_at": "2026-12-29T20:52:15Z",
+        "mode": "publisher",
+        "checked_at": "2026-12-30T14:14:08Z",
         "last_full_check": "2026-12-29T20:52:15Z",
-        "scanned": 59
+        "scanned": 8
       },
       {
         "journal": "Nature Biotechnology",
         "ok": true,
         "mode": "crossref",
-        "checked_at": "2026-12-29T20:52:19Z",
-        "last_full_check": "2026-12-29T20:52:19Z",
+        "checked_at": "2026-12-30T14:14:14Z",
+        "last_full_check": "2026-12-30T14:14:14Z",
         "scanned": 6
       },
       {
         "journal": "Nature Biomedical Engineering",
         "ok": true,
         "mode": "crossref",
-        "checked_at": "2026-12-29T20:52:24Z",
-        "last_full_check": "2026-12-29T20:52:24Z",
-        "scanned": 17
+        "checked_at": "2026-12-30T14:14:25Z",
+        "last_full_check": "2026-12-30T14:14:25Z",
+        "scanned": 15
       },
       {
         "journal": "Science",
         "ok": true,
-        "mode": "crossref",
-        "checked_at": "2026-12-29T20:52:29Z",
+        "mode": "publisher",
+        "checked_at": "2026-12-30T14:14:36Z",
         "last_full_check": "2026-12-29T20:52:29Z",
-        "scanned": 177
+        "scanned": 38
       },
       {
         "journal": "Science Advances",
         "ok": true,
-        "mode": "crossref",
-        "checked_at": "2026-12-29T20:52:37Z",
+        "mode": "publisher",
+        "checked_at": "2026-12-30T14:14:48Z",
         "last_full_check": "2026-12-29T20:52:37Z",
-        "scanned": 246
+        "scanned": 90
       }
     ],
     "items": [
@@ -639,7 +639,7 @@
         "title": "Microbe mug shots: what drawing cartoons taught me about communicating science",
         "doi": "10.1038/d41586-026-03477-2",
         "url": "https://www.nature.com/articles/d41586-026-03477-2",
-        "checked_at": "2026-12-29T20:52:11Z"
+        "checked_at": "2026-12-30T14:13:56Z"
       },
       {
         "id": "craft-10.1038-d41586-026-04088-7",
@@ -649,7 +649,8 @@
         "title": "Power to the PhDs: early-career researchers must organize for greater research autonomy",
         "doi": "10.1038/d41586-026-04088-7",
         "url": "https://www.nature.com/articles/d41586-026-04088-7",
-        "checked_at": "2026-12-29T20:52:11Z"
+        "checked_at": "2026-12-29T20:52:11Z",
+        "cached": true
       }
     ]
   },
