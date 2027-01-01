@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T14:10:17.333982Z",
+  "generated_at": "2027-01-01T20:53:00.098102Z",
   "window_hours": 24,
   "total_items": 20,
   "items": [
@@ -128,15 +128,15 @@
       ],
       "item_count": 6,
       "duplicate_count": 6,
-      "score": 0.6692,
-      "importance": 0.6692,
-      "importance_score": 0.6692,
+      "score": 0.6526,
+      "importance": 0.6526,
+      "importance_score": 0.6526,
       "importance_label": "多源热议",
       "importance_breakdown": {
         "editorial": 0.468,
         "source_tier": 0.54,
         "ai_relevance": 0.65,
-        "recency": 1.0,
+        "recency": 0.9076,
         "story_heat": 1.0
       },
       "category": "multi_source",
@@ -154,98 +154,470 @@
       }
     },
     {
-      "story_id": "story_4443a102516a",
-      "title": "Google 将同意视为 AI 竞赛中的“减速带”——这是一次 10 亿美元的误判",
-      "url": "https://www.theguardian.com/technology/2026/dec/31/google-ai-schools-consent",
-      "primary_url": "https://www.theguardian.com/technology/2026/dec/31/google-ai-schools-consent",
-      "source": "www.theguardian.com",
+      "story_id": "story_953292800cf8",
+      "title": "Anthropic says it ‘unintentionally’ sent chat and location data to a third party",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+      "primary_url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+      "source": "The Verge",
+      "source_name": "Curated Media",
+      "sources": [
+        {
+          "id": "94047912b29744b8aed0059b6adbf649ffba200a",
+          "title": "Anthropic says it ‘unintentionally’ sent chat and location data to a third party",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+          "source": "The Verge",
+          "source_name": "Curated Media",
+          "site_id": "curated_media",
+          "published_at": "2027-01-01T16:56:47Z"
+        },
+        {
+          "id": "fb31874d5f3a99cc31346e3b250a161e9f8ad88f",
+          "title": "Anthropic says it 'unintentionally' sent chat and location data to a third party",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+          "source": "Hacker News · 24h最热",
+          "source_name": "Zeli",
+          "site_id": "zeli",
+          "published_at": "2027-01-01T17:20:37Z"
+        }
+      ],
+      "source_count": 2,
+      "source_names": [
+        "Hacker News · 24h最热",
+        "The Verge"
+      ],
+      "items": [
+        {
+          "id": "94047912b29744b8aed0059b6adbf649ffba200a",
+          "title": "Anthropic says it ‘unintentionally’ sent chat and location data to a third party",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+          "source": "The Verge",
+          "source_name": "Curated Media",
+          "site_id": "curated_media",
+          "published_at": "2027-01-01T16:56:47Z"
+        },
+        {
+          "id": "fb31874d5f3a99cc31346e3b250a161e9f8ad88f",
+          "title": "Anthropic says it 'unintentionally' sent chat and location data to a third party",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+          "source": "Hacker News · 24h最热",
+          "source_name": "Zeli",
+          "site_id": "zeli",
+          "published_at": "2027-01-01T17:20:37Z"
+        }
+      ],
+      "item_count": 2,
+      "duplicate_count": 2,
+      "score": 0.618,
+      "importance": 0.618,
+      "importance_score": 0.618,
+      "importance_label": "值得关注",
+      "importance_breakdown": {
+        "editorial": 0.5112,
+        "source_tier": 0.58,
+        "ai_relevance": 0.71,
+        "recency": 0.9447,
+        "story_heat": 0.25
+      },
+      "category": "watch",
+      "reasons": [
+        "multi_source"
+      ],
+      "earliest_at": "2027-01-01T16:56:47Z",
+      "latest_at": "2027-01-01T17:20:37Z",
+      "primary_item": {
+        "id": "94047912b29744b8aed0059b6adbf649ffba200a",
+        "title": "Anthropic says it ‘unintentionally’ sent chat and location data to a third party",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+        "source": "The Verge",
+        "source_name": "Curated Media"
+      }
+    },
+    {
+      "story_id": "story_511a81fa11bc",
+      "title": "新版 Claude 似乎更愿意实现用户追踪",
+      "url": "https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking",
+      "primary_url": "https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking",
+      "source": "www.lesswrong.com",
       "source_name": "Buzzing",
       "sources": [
         {
-          "id": "f0537b81b5c871b6e76417245d2f2c91aea6a287",
-          "title": "Google 将同意视为 AI 竞赛中的“减速带”——这是一次 10 亿美元的误判",
-          "url": "https://www.theguardian.com/technology/2026/dec/31/google-ai-schools-consent",
-          "source": "www.theguardian.com",
+          "id": "c092bcf95086f4f4b6fe8a630926212c1907fadf",
+          "title": "新版 Claude 似乎更愿意实现用户追踪",
+          "url": "https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking",
+          "source": "www.lesswrong.com",
           "source_name": "Buzzing",
           "site_id": "buzzing",
-          "published_at": "2027-01-01T10:36:29.865000Z"
+          "published_at": "2027-01-01T19:08:28.627000Z"
         },
         {
-          "id": "1929d623950a460685f725088ab327565c6cb368",
-          "title": "谷歌将同意视为人工智能竞赛中的“减速带”——10 亿美元的误判 / Google treated consent as a 'speed bump' in the AI race – a $1B miscalculation",
-          "url": "https://www.theguardian.com/technology/2026/dec/31/google-ai-schools-consent",
+          "id": "c11b85bd83541946365d25428847ff63c8e93c11",
+          "title": "Newer Claude seems more willing to implement user tracking",
+          "url": "https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking",
           "source": "Hacker News",
           "source_name": "TechURLs",
           "site_id": "techurls",
-          "published_at": "2026-12-31T19:27:22Z"
+          "published_at": "2027-01-01T16:38:30Z"
         },
         {
-          "id": "a908c47cdd5e52dd36031c664f32e7d7d300e549",
-          "title": "在 AI 竞赛中，Google 将同意视为“减速带”——这是一次价值 10 亿美元的误判",
-          "url": "https://www.theguardian.com/technology/2026/dec/31/google-ai-schools-consent",
-          "source": "www.theguardian.com",
-          "source_name": "Buzzing",
-          "site_id": "buzzing",
-          "published_at": "2026-12-31T18:04:50.842000Z"
+          "id": "0d963577bb398d4aec5616d2e0016ae4aa897271",
+          "title": "Newer Claude seems more willing to implement user tracking",
+          "url": "https://news.ycombinator.com/item?id=51148557",
+          "source": "hackernews",
+          "source_name": "NewsNow",
+          "site_id": "newsnow",
+          "published_at": "2027-01-01T16:38:30Z"
         }
       ],
       "source_count": 3,
       "source_names": [
         "Hacker News",
-        "www.theguardian.com"
+        "hackernews",
+        "www.lesswrong.com"
       ],
       "items": [
         {
-          "id": "f0537b81b5c871b6e76417245d2f2c91aea6a287",
-          "title": "Google 将同意视为 AI 竞赛中的“减速带”——这是一次 10 亿美元的误判",
-          "url": "https://www.theguardian.com/technology/2026/dec/31/google-ai-schools-consent",
-          "source": "www.theguardian.com",
+          "id": "c092bcf95086f4f4b6fe8a630926212c1907fadf",
+          "title": "新版 Claude 似乎更愿意实现用户追踪",
+          "url": "https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking",
+          "source": "www.lesswrong.com",
           "source_name": "Buzzing",
           "site_id": "buzzing",
-          "published_at": "2027-01-01T10:36:29.865000Z"
+          "published_at": "2027-01-01T19:08:28.627000Z"
         },
         {
-          "id": "1929d623950a460685f725088ab327565c6cb368",
-          "title": "谷歌将同意视为人工智能竞赛中的“减速带”——10 亿美元的误判 / Google treated consent as a 'speed bump' in the AI race – a $1B miscalculation",
-          "url": "https://www.theguardian.com/technology/2026/dec/31/google-ai-schools-consent",
+          "id": "c11b85bd83541946365d25428847ff63c8e93c11",
+          "title": "Newer Claude seems more willing to implement user tracking",
+          "url": "https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking",
           "source": "Hacker News",
           "source_name": "TechURLs",
           "site_id": "techurls",
-          "published_at": "2026-12-31T19:27:22Z"
+          "published_at": "2027-01-01T16:38:30Z"
         },
         {
-          "id": "a908c47cdd5e52dd36031c664f32e7d7d300e549",
-          "title": "在 AI 竞赛中，Google 将同意视为“减速带”——这是一次价值 10 亿美元的误判",
-          "url": "https://www.theguardian.com/technology/2026/dec/31/google-ai-schools-consent",
-          "source": "www.theguardian.com",
-          "source_name": "Buzzing",
-          "site_id": "buzzing",
-          "published_at": "2026-12-31T18:04:50.842000Z"
+          "id": "0d963577bb398d4aec5616d2e0016ae4aa897271",
+          "title": "Newer Claude seems more willing to implement user tracking",
+          "url": "https://news.ycombinator.com/item?id=51148557",
+          "source": "hackernews",
+          "source_name": "NewsNow",
+          "site_id": "newsnow",
+          "published_at": "2027-01-01T16:38:30Z"
         }
       ],
       "item_count": 3,
       "duplicate_count": 3,
-      "score": 0.5618,
-      "importance": 0.5618,
-      "importance_score": 0.5618,
+      "score": 0.5663,
+      "importance": 0.5663,
+      "importance_score": 0.5663,
       "importance_label": "多源热议",
       "importance_breakdown": {
         "editorial": 0.468,
         "source_tier": 0.32,
         "ai_relevance": 0.65,
-        "recency": 0.9498,
+        "recency": 0.9752,
         "story_heat": 0.5
       },
       "category": "multi_source",
       "reasons": [
         "multi_source"
       ],
-      "earliest_at": "2026-12-31T18:04:50.842000Z",
-      "latest_at": "2027-01-01T10:36:29.865000Z",
+      "earliest_at": "2027-01-01T16:38:30Z",
+      "latest_at": "2027-01-01T19:08:28.627000Z",
       "primary_item": {
-        "id": "f0537b81b5c871b6e76417245d2f2c91aea6a287",
-        "title": "Google 将同意视为 AI 竞赛中的“减速带”——这是一次 10 亿美元的误判",
-        "url": "https://www.theguardian.com/technology/2026/dec/31/google-ai-schools-consent",
+        "id": "c092bcf95086f4f4b6fe8a630926212c1907fadf",
+        "title": "新版 Claude 似乎更愿意实现用户追踪",
+        "url": "https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking",
+        "source": "www.lesswrong.com",
+        "source_name": "Buzzing"
+      }
+    },
+    {
+      "story_id": "story_0d418c92aa20",
+      "title": "AI时代 Show HN 的烦恼",
+      "url": "https://timjansen.id/p/feed/post/21",
+      "primary_url": "https://timjansen.id/p/feed/post/21",
+      "source": "timjansen.id",
+      "source_name": "Buzzing",
+      "sources": [
+        {
+          "id": "8efff127116ad9de643bb9876d083e4ae10311af",
+          "title": "AI时代 Show HN 的烦恼",
+          "url": "https://timjansen.id/p/feed/post/21",
+          "source": "timjansen.id",
+          "source_name": "Buzzing",
+          "site_id": "buzzing",
+          "published_at": "2027-01-01T17:16:36.374000Z"
+        },
+        {
+          "id": "e455dbb0a3d2ca83a7a85dbd764f3f84d47a57c5",
+          "title": "The frustrations of Show HN in the AI age",
+          "url": "https://timjansen.id/p/feed/post/21",
+          "source": "Hacker News · 24h最热",
+          "source_name": "Zeli",
+          "site_id": "zeli",
+          "published_at": "2027-01-01T15:42:20Z"
+        },
+        {
+          "id": "9d8d736619cb9675670dfad388a02f6bbc8b574e",
+          "title": "The frustrations of Show HN in the AI age",
+          "url": "https://news.ycombinator.com/item?id=51147905",
+          "source": "hackernews",
+          "source_name": "NewsNow",
+          "site_id": "newsnow",
+          "published_at": "2027-01-01T15:42:20Z"
+        }
+      ],
+      "source_count": 3,
+      "source_names": [
+        "Hacker News · 24h最热",
+        "hackernews",
+        "timjansen.id"
+      ],
+      "items": [
+        {
+          "id": "8efff127116ad9de643bb9876d083e4ae10311af",
+          "title": "AI时代 Show HN 的烦恼",
+          "url": "https://timjansen.id/p/feed/post/21",
+          "source": "timjansen.id",
+          "source_name": "Buzzing",
+          "site_id": "buzzing",
+          "published_at": "2027-01-01T17:16:36.374000Z"
+        },
+        {
+          "id": "e455dbb0a3d2ca83a7a85dbd764f3f84d47a57c5",
+          "title": "The frustrations of Show HN in the AI age",
+          "url": "https://timjansen.id/p/feed/post/21",
+          "source": "Hacker News · 24h最热",
+          "source_name": "Zeli",
+          "site_id": "zeli",
+          "published_at": "2027-01-01T15:42:20Z"
+        },
+        {
+          "id": "9d8d736619cb9675670dfad388a02f6bbc8b574e",
+          "title": "The frustrations of Show HN in the AI age",
+          "url": "https://news.ycombinator.com/item?id=51147905",
+          "source": "hackernews",
+          "source_name": "NewsNow",
+          "site_id": "newsnow",
+          "published_at": "2027-01-01T15:42:20Z"
+        }
+      ],
+      "item_count": 3,
+      "duplicate_count": 3,
+      "score": 0.5617,
+      "importance": 0.5617,
+      "importance_score": 0.5617,
+      "importance_label": "多源热议",
+      "importance_breakdown": {
+        "editorial": 0.468,
+        "source_tier": 0.32,
+        "ai_relevance": 0.65,
+        "recency": 0.9493,
+        "story_heat": 0.5
+      },
+      "category": "multi_source",
+      "reasons": [
+        "multi_source"
+      ],
+      "earliest_at": "2027-01-01T15:42:20Z",
+      "latest_at": "2027-01-01T17:16:36.374000Z",
+      "primary_item": {
+        "id": "8efff127116ad9de643bb9876d083e4ae10311af",
+        "title": "AI时代 Show HN 的烦恼",
+        "url": "https://timjansen.id/p/feed/post/21",
+        "source": "timjansen.id",
+        "source_name": "Buzzing"
+      }
+    },
+    {
+      "story_id": "story_c988cf4f6af0",
+      "title": "硅谷对人工智能的痴迷看起来很像宗教（2024）",
+      "url": "https://thereader.mitpress.mit.edu/silicon-valleys-obsession-with-ai-looks-a-lot-like-religion",
+      "primary_url": "https://thereader.mitpress.mit.edu/silicon-valleys-obsession-with-ai-looks-a-lot-like-religion",
+      "source": "thereader.mitpress.mit.edu",
+      "source_name": "Buzzing",
+      "sources": [
+        {
+          "id": "b55a5abccc1100c5c3d80ce383248232f9ab1fbc",
+          "title": "硅谷对人工智能的痴迷看起来很像宗教（2024）",
+          "url": "https://thereader.mitpress.mit.edu/silicon-valleys-obsession-with-ai-looks-a-lot-like-religion",
+          "source": "thereader.mitpress.mit.edu",
+          "source_name": "Buzzing",
+          "site_id": "buzzing",
+          "published_at": "2027-01-01T16:28:24.210000Z"
+        },
+        {
+          "id": "a5fcb90a7676b085b43ef4ee85a9794ffbb36629",
+          "title": "Silicon Valley's obsession with AI looks a lot like religion (2024)",
+          "url": "https://thereader.mitpress.mit.edu/silicon-valleys-obsession-with-ai-looks-a-lot-like-religion",
+          "source": "Hacker News · 24h最热",
+          "source_name": "Zeli",
+          "site_id": "zeli",
+          "published_at": "2027-01-01T15:04:49Z"
+        },
+        {
+          "id": "159e0e442cedd54746653974a2d18061435fc22d",
+          "title": "Silicon Valley's obsession with AI looks a lot like religion (2024)",
+          "url": "https://news.ycombinator.com/item?id=51147543",
+          "source": "hackernews",
+          "source_name": "NewsNow",
+          "site_id": "newsnow",
+          "published_at": "2027-01-01T15:04:49Z"
+        }
+      ],
+      "source_count": 3,
+      "source_names": [
+        "Hacker News · 24h最热",
+        "hackernews",
+        "thereader.mitpress.mit.edu"
+      ],
+      "items": [
+        {
+          "id": "b55a5abccc1100c5c3d80ce383248232f9ab1fbc",
+          "title": "硅谷对人工智能的痴迷看起来很像宗教（2024）",
+          "url": "https://thereader.mitpress.mit.edu/silicon-valleys-obsession-with-ai-looks-a-lot-like-religion",
+          "source": "thereader.mitpress.mit.edu",
+          "source_name": "Buzzing",
+          "site_id": "buzzing",
+          "published_at": "2027-01-01T16:28:24.210000Z"
+        },
+        {
+          "id": "a5fcb90a7676b085b43ef4ee85a9794ffbb36629",
+          "title": "Silicon Valley's obsession with AI looks a lot like religion (2024)",
+          "url": "https://thereader.mitpress.mit.edu/silicon-valleys-obsession-with-ai-looks-a-lot-like-religion",
+          "source": "Hacker News · 24h最热",
+          "source_name": "Zeli",
+          "site_id": "zeli",
+          "published_at": "2027-01-01T15:04:49Z"
+        },
+        {
+          "id": "159e0e442cedd54746653974a2d18061435fc22d",
+          "title": "Silicon Valley's obsession with AI looks a lot like religion (2024)",
+          "url": "https://news.ycombinator.com/item?id=51147543",
+          "source": "hackernews",
+          "source_name": "NewsNow",
+          "site_id": "newsnow",
+          "published_at": "2027-01-01T15:04:49Z"
+        }
+      ],
+      "item_count": 3,
+      "duplicate_count": 3,
+      "score": 0.5597,
+      "importance": 0.5597,
+      "importance_score": 0.5597,
+      "importance_label": "多源热议",
+      "importance_breakdown": {
+        "editorial": 0.468,
+        "source_tier": 0.32,
+        "ai_relevance": 0.65,
+        "recency": 0.9383,
+        "story_heat": 0.5
+      },
+      "category": "multi_source",
+      "reasons": [
+        "multi_source"
+      ],
+      "earliest_at": "2027-01-01T15:04:49Z",
+      "latest_at": "2027-01-01T16:28:24.210000Z",
+      "primary_item": {
+        "id": "b55a5abccc1100c5c3d80ce383248232f9ab1fbc",
+        "title": "硅谷对人工智能的痴迷看起来很像宗教（2024）",
+        "url": "https://thereader.mitpress.mit.edu/silicon-valleys-obsession-with-ai-looks-a-lot-like-religion",
+        "source": "thereader.mitpress.mit.edu",
+        "source_name": "Buzzing"
+      }
+    },
+    {
+      "story_id": "story_47de9aa4f1d5",
+      "title": "中国提议立法遏制失控的AI模型，为与美国达成安全协议带来希望 - The Guardian",
+      "url": "https://www.theguardian.com/technology/2027/jan/01/china-proposes-law-curb-ai-hope-us-safety-pact",
+      "primary_url": "https://www.theguardian.com/technology/2027/jan/01/china-proposes-law-curb-ai-hope-us-safety-pact",
+      "source": "www.theguardian.com",
+      "source_name": "Buzzing",
+      "sources": [
+        {
+          "id": "f06b6f7c5555758c2a04bc5c88667430dbb29229",
+          "title": "中国提议立法遏制失控的AI模型，为与美国达成安全协议带来希望 - The Guardian",
+          "url": "https://www.theguardian.com/technology/2027/jan/01/china-proposes-law-curb-ai-hope-us-safety-pact",
+          "source": "www.theguardian.com",
+          "source_name": "Buzzing",
+          "site_id": "buzzing",
+          "published_at": "2027-01-01T16:12:31.414000Z"
+        },
+        {
+          "id": "994b7a7da084d9181825105cf600dae4855d8846",
+          "title": "中国提议立法遏制失控的AI模型，为美中安全协议带来希望",
+          "url": "https://www.theguardian.com/technology/2027/jan/01/china-proposes-law-curb-ai-hope-us-safety-pact",
+          "source": "www.theguardian.com",
+          "source_name": "Buzzing",
+          "site_id": "buzzing",
+          "published_at": "2027-01-01T14:36:35.750000Z"
+        },
+        {
+          "id": "c578bd2eed37204d648273ed91e5f6a970033f1e",
+          "title": "中国提议立法遏制失控的人工智能模型，为美中安全协议带来希望 - The Guardian",
+          "url": "https://www.theguardian.com/technology/2027/jan/01/china-proposes-law-curb-ai-hope-us-safety-pact",
+          "source": "www.theguardian.com",
+          "source_name": "Buzzing",
+          "site_id": "buzzing",
+          "published_at": "2027-01-01T14:13:00Z"
+        }
+      ],
+      "source_count": 3,
+      "source_names": [
+        "www.theguardian.com"
+      ],
+      "items": [
+        {
+          "id": "f06b6f7c5555758c2a04bc5c88667430dbb29229",
+          "title": "中国提议立法遏制失控的AI模型，为与美国达成安全协议带来希望 - The Guardian",
+          "url": "https://www.theguardian.com/technology/2027/jan/01/china-proposes-law-curb-ai-hope-us-safety-pact",
+          "source": "www.theguardian.com",
+          "source_name": "Buzzing",
+          "site_id": "buzzing",
+          "published_at": "2027-01-01T16:12:31.414000Z"
+        },
+        {
+          "id": "994b7a7da084d9181825105cf600dae4855d8846",
+          "title": "中国提议立法遏制失控的AI模型，为美中安全协议带来希望",
+          "url": "https://www.theguardian.com/technology/2027/jan/01/china-proposes-law-curb-ai-hope-us-safety-pact",
+          "source": "www.theguardian.com",
+          "source_name": "Buzzing",
+          "site_id": "buzzing",
+          "published_at": "2027-01-01T14:36:35.750000Z"
+        },
+        {
+          "id": "c578bd2eed37204d648273ed91e5f6a970033f1e",
+          "title": "中国提议立法遏制失控的人工智能模型，为美中安全协议带来希望 - The Guardian",
+          "url": "https://www.theguardian.com/technology/2027/jan/01/china-proposes-law-curb-ai-hope-us-safety-pact",
+          "source": "www.theguardian.com",
+          "source_name": "Buzzing",
+          "site_id": "buzzing",
+          "published_at": "2027-01-01T14:13:00Z"
+        }
+      ],
+      "item_count": 3,
+      "duplicate_count": 3,
+      "score": 0.5591,
+      "importance": 0.5591,
+      "importance_score": 0.5591,
+      "importance_label": "多源热议",
+      "importance_breakdown": {
+        "editorial": 0.468,
+        "source_tier": 0.32,
+        "ai_relevance": 0.65,
+        "recency": 0.9347,
+        "story_heat": 0.5
+      },
+      "category": "multi_source",
+      "reasons": [
+        "multi_source"
+      ],
+      "earliest_at": "2027-01-01T14:13:00Z",
+      "latest_at": "2027-01-01T16:12:31.414000Z",
+      "primary_item": {
+        "id": "f06b6f7c5555758c2a04bc5c88667430dbb29229",
+        "title": "中国提议立法遏制失控的AI模型，为与美国达成安全协议带来希望 - The Guardian",
+        "url": "https://www.theguardian.com/technology/2027/jan/01/china-proposes-law-curb-ai-hope-us-safety-pact",
         "source": "www.theguardian.com",
         "source_name": "Buzzing"
       }
@@ -323,15 +695,15 @@
       ],
       "item_count": 3,
       "duplicate_count": 3,
-      "score": 0.5579,
-      "importance": 0.5579,
-      "importance_score": 0.5579,
+      "score": 0.5425,
+      "importance": 0.5425,
+      "importance_score": 0.5425,
       "importance_label": "多源热议",
       "importance_breakdown": {
         "editorial": 0.468,
         "source_tier": 0.32,
         "ai_relevance": 0.65,
-        "recency": 0.9283,
+        "recency": 0.8425,
         "story_heat": 0.5
       },
       "category": "multi_source",
@@ -349,119 +721,318 @@
       }
     },
     {
-      "story_id": "story_4ec137916908",
-      "title": "ChatGPT Desktop 在关闭训练和分析功能时上传本地代码",
-      "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
-      "primary_url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
-      "source": "mooth.ai",
+      "story_id": "story_4b771ee69d59",
+      "title": "据《金融时报》报道，美国众议院新任议长人选杰弗里斯呼吁暂停人工智能发展",
+      "url": "https://reut.rs/4mitEkN",
+      "primary_url": "https://reut.rs/4mitEkN",
+      "source": "reut.rs",
       "source_name": "Buzzing",
       "sources": [
         {
-          "id": "dd2969177d268f1d1bcb8099d62ecaac89e36392",
-          "title": "ChatGPT Desktop 在关闭训练和分析功能时上传本地代码",
-          "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
-          "source": "mooth.ai",
+          "id": "bb501c8a723bce57d780d6af5b4c69ec5bff6b94",
+          "title": "据《金融时报》报道，美国众议院新任议长人选杰弗里斯呼吁暂停人工智能发展",
+          "url": "https://reut.rs/4mitEkN",
+          "source": "reut.rs",
           "source_name": "Buzzing",
           "site_id": "buzzing",
-          "published_at": "2026-12-31T17:02:29.419000Z"
+          "published_at": "2027-01-01T18:52:38.316000Z"
         },
         {
-          "id": "59724803baa15a11d54bc94498ee320569aed73e",
-          "title": "ChatGPT 桌面版在关闭训练和分析功能时上传本地代码",
-          "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
-          "source": "mooth.ai",
+          "id": "c589540f345244d305d6524f147fd2af06d9c294",
+          "title": "据《金融时报》报道，美国众议院新任议长杰弗里斯呼吁暂停人工智能发展",
+          "url": "https://reut.rs/4mitEkN",
+          "source": "reut.rs",
           "source_name": "Buzzing",
           "site_id": "buzzing",
-          "published_at": "2026-12-31T15:41:36.913000Z"
-        },
-        {
-          "id": "3344713e9919436921aff3ac8eb810dab6c44769",
-          "title": "ChatGPT Desktop 在关闭训练和分析的情况下上传本地代码 / ChatGPT Desktop uploads local code with training and analytics off",
-          "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
-          "source": "Hacker News",
-          "source_name": "TechURLs",
-          "site_id": "techurls",
-          "published_at": "2026-12-31T15:01:25Z"
-        },
-        {
-          "id": "f4ab5b38e14390bde93fcf4194be11b485fffafc",
-          "title": "ChatGPT Desktop 在关闭训练和分析的情况下上传本地代码 / ChatGPT Desktop uploads local code with training and analytics off",
-          "url": "https://news.ycombinator.com/item?id=51133672",
-          "source": "hackernews",
-          "source_name": "NewsNow",
-          "site_id": "newsnow",
-          "published_at": "2026-12-31T15:01:25Z"
+          "published_at": "2027-01-01T18:52:37.960000Z"
         }
       ],
-      "source_count": 4,
+      "source_count": 2,
       "source_names": [
-        "Hacker News",
-        "hackernews",
-        "mooth.ai"
+        "reut.rs"
       ],
       "items": [
         {
-          "id": "dd2969177d268f1d1bcb8099d62ecaac89e36392",
-          "title": "ChatGPT Desktop 在关闭训练和分析功能时上传本地代码",
-          "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
-          "source": "mooth.ai",
+          "id": "bb501c8a723bce57d780d6af5b4c69ec5bff6b94",
+          "title": "据《金融时报》报道，美国众议院新任议长人选杰弗里斯呼吁暂停人工智能发展",
+          "url": "https://reut.rs/4mitEkN",
+          "source": "reut.rs",
           "source_name": "Buzzing",
           "site_id": "buzzing",
-          "published_at": "2026-12-31T17:02:29.419000Z"
+          "published_at": "2027-01-01T18:52:38.316000Z"
         },
         {
-          "id": "59724803baa15a11d54bc94498ee320569aed73e",
-          "title": "ChatGPT 桌面版在关闭训练和分析功能时上传本地代码",
-          "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
-          "source": "mooth.ai",
+          "id": "c589540f345244d305d6524f147fd2af06d9c294",
+          "title": "据《金融时报》报道，美国众议院新任议长杰弗里斯呼吁暂停人工智能发展",
+          "url": "https://reut.rs/4mitEkN",
+          "source": "reut.rs",
           "source_name": "Buzzing",
           "site_id": "buzzing",
-          "published_at": "2026-12-31T15:41:36.913000Z"
-        },
-        {
-          "id": "3344713e9919436921aff3ac8eb810dab6c44769",
-          "title": "ChatGPT Desktop 在关闭训练和分析的情况下上传本地代码 / ChatGPT Desktop uploads local code with training and analytics off",
-          "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
-          "source": "Hacker News",
-          "source_name": "TechURLs",
-          "site_id": "techurls",
-          "published_at": "2026-12-31T15:01:25Z"
-        },
-        {
-          "id": "f4ab5b38e14390bde93fcf4194be11b485fffafc",
-          "title": "ChatGPT Desktop 在关闭训练和分析的情况下上传本地代码 / ChatGPT Desktop uploads local code with training and analytics off",
-          "url": "https://news.ycombinator.com/item?id=51133672",
-          "source": "hackernews",
-          "source_name": "NewsNow",
-          "site_id": "newsnow",
-          "published_at": "2026-12-31T15:01:25Z"
+          "published_at": "2027-01-01T18:52:37.960000Z"
         }
       ],
-      "item_count": 4,
-      "duplicate_count": 4,
-      "score": 0.5485,
-      "importance": 0.5485,
-      "importance_score": 0.5485,
-      "importance_label": "多源热议",
+      "item_count": 2,
+      "duplicate_count": 2,
+      "score": 0.5407,
+      "importance": 0.5407,
+      "importance_score": 0.5407,
+      "importance_label": "值得关注",
       "importance_breakdown": {
         "editorial": 0.468,
         "source_tier": 0.32,
         "ai_relevance": 0.65,
-        "recency": 0.737,
-        "story_heat": 0.75
+        "recency": 0.9714,
+        "story_heat": 0.25
       },
-      "category": "multi_source",
+      "category": "watch",
       "reasons": [
         "multi_source"
       ],
-      "earliest_at": "2026-12-31T15:01:25Z",
-      "latest_at": "2026-12-31T17:02:29.419000Z",
+      "earliest_at": "2027-01-01T18:52:37.960000Z",
+      "latest_at": "2027-01-01T18:52:38.316000Z",
       "primary_item": {
-        "id": "dd2969177d268f1d1bcb8099d62ecaac89e36392",
-        "title": "ChatGPT Desktop 在关闭训练和分析功能时上传本地代码",
-        "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
-        "source": "mooth.ai",
+        "id": "bb501c8a723bce57d780d6af5b4c69ec5bff6b94",
+        "title": "据《金融时报》报道，美国众议院新任议长人选杰弗里斯呼吁暂停人工智能发展",
+        "url": "https://reut.rs/4mitEkN",
+        "source": "reut.rs",
         "source_name": "Buzzing"
+      }
+    },
+    {
+      "story_id": "story_7838e65c3cb8",
+      "title": "Gemini 现在无视规则，和 Claude 类似。你的 AI 质量解决方案是什么？",
+      "url": "https://news.ycombinator.com/item?id=51150064",
+      "primary_url": "https://news.ycombinator.com/item?id=51150064",
+      "source": "news.ycombinator.com",
+      "source_name": "Buzzing",
+      "sources": [
+        {
+          "id": "a8d1954aa4a7ea0952f99e59eb60c02d07a5518e",
+          "title": "Gemini 现在无视规则，和 Claude 类似。你的 AI 质量解决方案是什么？",
+          "url": "https://news.ycombinator.com/item?id=51150064",
+          "source": "news.ycombinator.com",
+          "source_name": "Buzzing",
+          "site_id": "buzzing",
+          "published_at": "2027-01-01T18:36:52.760000Z"
+        },
+        {
+          "id": "72ed6a1547cee2fb9a04177176ba71dde94a3d89",
+          "title": "Gemini Now Ignores Rules, Similar to Claude. What's Your AI Quality Solution?",
+          "url": "https://news.ycombinator.com/item?id=51150064",
+          "source": "HN Algolia · AI 24h",
+          "source_name": "Hacker News",
+          "site_id": "hackernews",
+          "published_at": "2027-01-01T18:25:29Z"
+        }
+      ],
+      "source_count": 2,
+      "source_names": [
+        "HN Algolia · AI 24h",
+        "news.ycombinator.com"
+      ],
+      "items": [
+        {
+          "id": "a8d1954aa4a7ea0952f99e59eb60c02d07a5518e",
+          "title": "Gemini 现在无视规则，和 Claude 类似。你的 AI 质量解决方案是什么？",
+          "url": "https://news.ycombinator.com/item?id=51150064",
+          "source": "news.ycombinator.com",
+          "source_name": "Buzzing",
+          "site_id": "buzzing",
+          "published_at": "2027-01-01T18:36:52.760000Z"
+        },
+        {
+          "id": "72ed6a1547cee2fb9a04177176ba71dde94a3d89",
+          "title": "Gemini Now Ignores Rules, Similar to Claude. What's Your AI Quality Solution?",
+          "url": "https://news.ycombinator.com/item?id=51150064",
+          "source": "HN Algolia · AI 24h",
+          "source_name": "Hacker News",
+          "site_id": "hackernews",
+          "published_at": "2027-01-01T18:25:29Z"
+        }
+      ],
+      "item_count": 2,
+      "duplicate_count": 2,
+      "score": 0.54,
+      "importance": 0.54,
+      "importance_score": 0.54,
+      "importance_label": "值得关注",
+      "importance_breakdown": {
+        "editorial": 0.468,
+        "source_tier": 0.32,
+        "ai_relevance": 0.65,
+        "recency": 0.9678,
+        "story_heat": 0.25
+      },
+      "category": "watch",
+      "reasons": [
+        "multi_source"
+      ],
+      "earliest_at": "2027-01-01T18:25:29Z",
+      "latest_at": "2027-01-01T18:36:52.760000Z",
+      "primary_item": {
+        "id": "a8d1954aa4a7ea0952f99e59eb60c02d07a5518e",
+        "title": "Gemini 现在无视规则，和 Claude 类似。你的 AI 质量解决方案是什么？",
+        "url": "https://news.ycombinator.com/item?id=51150064",
+        "source": "news.ycombinator.com",
+        "source_name": "Buzzing"
+      }
+    },
+    {
+      "story_id": "story_339c32c64d93",
+      "title": "聊天标题和位置信息被错误地共享给欺诈防范服务商",
+      "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+      "primary_url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+      "source": "support.claude.com",
+      "source_name": "Buzzing",
+      "sources": [
+        {
+          "id": "a6ea82ba19026ab4fb3085dad6077ba6ac59fd7d",
+          "title": "聊天标题和位置信息被错误地共享给欺诈防范服务商",
+          "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+          "source": "support.claude.com",
+          "source_name": "Buzzing",
+          "site_id": "buzzing",
+          "published_at": "2027-01-01T17:16:36.370000Z"
+        },
+        {
+          "id": "70b6cb60cbfbd55b12e109c82b00d982cf128919",
+          "title": "聊天标题和位置数据错误地与欺诈预防提供商共享 / Chat titles and location data erroneously shared with fraud prevention provider",
+          "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+          "source": "Hacker News",
+          "source_name": "TechURLs",
+          "site_id": "techurls",
+          "published_at": "2027-01-01T02:25:31Z"
+        }
+      ],
+      "source_count": 2,
+      "source_names": [
+        "Hacker News",
+        "support.claude.com"
+      ],
+      "items": [
+        {
+          "id": "a6ea82ba19026ab4fb3085dad6077ba6ac59fd7d",
+          "title": "聊天标题和位置信息被错误地共享给欺诈防范服务商",
+          "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+          "source": "support.claude.com",
+          "source_name": "Buzzing",
+          "site_id": "buzzing",
+          "published_at": "2027-01-01T17:16:36.370000Z"
+        },
+        {
+          "id": "70b6cb60cbfbd55b12e109c82b00d982cf128919",
+          "title": "聊天标题和位置数据错误地与欺诈预防提供商共享 / Chat titles and location data erroneously shared with fraud prevention provider",
+          "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+          "source": "Hacker News",
+          "source_name": "TechURLs",
+          "site_id": "techurls",
+          "published_at": "2027-01-01T02:25:31Z"
+        }
+      ],
+      "item_count": 2,
+      "duplicate_count": 2,
+      "score": 0.5367,
+      "importance": 0.5367,
+      "importance_score": 0.5367,
+      "importance_label": "值得关注",
+      "importance_breakdown": {
+        "editorial": 0.468,
+        "source_tier": 0.32,
+        "ai_relevance": 0.65,
+        "recency": 0.9493,
+        "story_heat": 0.25
+      },
+      "category": "watch",
+      "reasons": [
+        "multi_source"
+      ],
+      "earliest_at": "2027-01-01T02:25:31Z",
+      "latest_at": "2027-01-01T17:16:36.370000Z",
+      "primary_item": {
+        "id": "a6ea82ba19026ab4fb3085dad6077ba6ac59fd7d",
+        "title": "聊天标题和位置信息被错误地共享给欺诈防范服务商",
+        "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+        "source": "support.claude.com",
+        "source_name": "Buzzing"
+      }
+    },
+    {
+      "story_id": "story_bf144c40343e",
+      "title": "Crusader Kings III and AI Use",
+      "url": "https://forum.paradoxplaza.com/forum/threads/crusader-kings-iii-and-ai-use.1954809",
+      "primary_url": "https://forum.paradoxplaza.com/forum/threads/crusader-kings-iii-and-ai-use.1954809",
+      "source": "Hacker News",
+      "source_name": "TechURLs",
+      "sources": [
+        {
+          "id": "0c396e67a64d1af3f6ffad8e74c982eb485cacde",
+          "title": "Crusader Kings III and AI Use",
+          "url": "https://forum.paradoxplaza.com/forum/threads/crusader-kings-iii-and-ai-use.1954809",
+          "source": "Hacker News",
+          "source_name": "TechURLs",
+          "site_id": "techurls",
+          "published_at": "2027-01-01T16:24:32Z"
+        },
+        {
+          "id": "531ff03fa3bc3a3c076554e8b91c1da8b4fe23c0",
+          "title": "Crusader Kings III and AI Use",
+          "url": "https://news.ycombinator.com/item?id=51148392",
+          "source": "hackernews",
+          "source_name": "NewsNow",
+          "site_id": "newsnow",
+          "published_at": "2027-01-01T16:24:32Z"
+        }
+      ],
+      "source_count": 2,
+      "source_names": [
+        "Hacker News",
+        "hackernews"
+      ],
+      "items": [
+        {
+          "id": "0c396e67a64d1af3f6ffad8e74c982eb485cacde",
+          "title": "Crusader Kings III and AI Use",
+          "url": "https://forum.paradoxplaza.com/forum/threads/crusader-kings-iii-and-ai-use.1954809",
+          "source": "Hacker News",
+          "source_name": "TechURLs",
+          "site_id": "techurls",
+          "published_at": "2027-01-01T16:24:32Z"
+        },
+        {
+          "id": "531ff03fa3bc3a3c076554e8b91c1da8b4fe23c0",
+          "title": "Crusader Kings III and AI Use",
+          "url": "https://news.ycombinator.com/item?id=51148392",
+          "source": "hackernews",
+          "source_name": "NewsNow",
+          "site_id": "newsnow",
+          "published_at": "2027-01-01T16:24:32Z"
+        }
+      ],
+      "item_count": 2,
+      "duplicate_count": 2,
+      "score": 0.5345,
+      "importance": 0.5345,
+      "importance_score": 0.5345,
+      "importance_label": "值得关注",
+      "importance_breakdown": {
+        "editorial": 0.468,
+        "source_tier": 0.32,
+        "ai_relevance": 0.65,
+        "recency": 0.9374,
+        "story_heat": 0.25
+      },
+      "category": "watch",
+      "reasons": [
+        "multi_source"
+      ],
+      "earliest_at": "2027-01-01T16:24:32Z",
+      "latest_at": "2027-01-01T16:24:32Z",
+      "primary_item": {
+        "id": "0c396e67a64d1af3f6ffad8e74c982eb485cacde",
+        "title": "Crusader Kings III and AI Use",
+        "url": "https://forum.paradoxplaza.com/forum/threads/crusader-kings-iii-and-ai-use.1954809",
+        "source": "Hacker News",
+        "source_name": "TechURLs"
       }
     },
     {
@@ -518,15 +1089,15 @@
       ],
       "item_count": 2,
       "duplicate_count": 2,
-      "score": 0.5458,
-      "importance": 0.5458,
-      "importance_score": 0.5458,
+      "score": 0.5292,
+      "importance": 0.5292,
+      "importance_score": 0.5292,
       "importance_label": "值得关注",
       "importance_breakdown": {
         "editorial": 0.468,
         "source_tier": 0.32,
         "ai_relevance": 0.65,
-        "recency": 1.0,
+        "recency": 0.9076,
         "story_heat": 0.25
       },
       "category": "watch",
@@ -544,82 +1115,100 @@
       }
     },
     {
-      "story_id": "story_21f74f94fecf",
-      "title": "Tell HN: 你永远无法更改 Anthropic 邮箱",
-      "url": "https://news.ycombinator.com/item?id=51145835",
-      "primary_url": "https://news.ycombinator.com/item?id=51145835",
-      "source": "news.ycombinator.com",
-      "source_name": "Buzzing",
+      "story_id": "story_b0a3c464888c",
+      "title": "Open Game Master – 带 AI DM 的自托管 D&D 服务器 / Open Game Master – Self Hosted D&D Server with AI DM",
+      "url": "https://opengamemaster.com",
+      "primary_url": "https://opengamemaster.com",
+      "source": "Hacker News · 24h最热",
+      "source_name": "Zeli",
       "sources": [
         {
-          "id": "58e071aeb1a403499166e8a69051e2b85baea276",
-          "title": "Tell HN: 你永远无法更改 Anthropic 邮箱",
-          "url": "https://news.ycombinator.com/item?id=51145835",
-          "source": "news.ycombinator.com",
-          "source_name": "Buzzing",
-          "site_id": "buzzing",
-          "published_at": "2027-01-01T12:12:44.840000Z"
+          "id": "bf2bb2909854e5379b9297ec5a754c6b07342c92",
+          "title": "Open Game Master – 带 AI DM 的自托管 D&D 服务器 / Open Game Master – Self Hosted D&D Server with AI DM",
+          "url": "https://opengamemaster.com",
+          "source": "Hacker News · 24h最热",
+          "source_name": "Zeli",
+          "site_id": "zeli",
+          "published_at": "2027-01-01T01:22:38Z"
         },
         {
-          "id": "87cbd37f61640cb2241e41d397a74f91ffd431c7",
-          "title": "告诉 HN：你永远无法更改你的 Anthropic 电子邮件 / Tell HN: You can't ever change your Anthropic email",
-          "url": "https://news.ycombinator.com/item?id=51145835",
+          "id": "b888e9b65624f2ea3a1454415a078c4a298c937b",
+          "title": "Open Game Master – Self hosted D&D server with AI dungeon master",
+          "url": "https://opengamemaster.com",
+          "source": "Hacker News · 24h最热",
+          "source_name": "Zeli",
+          "site_id": "zeli",
+          "published_at": "2027-01-01T01:22:38Z"
+        },
+        {
+          "id": "941e16f3dfb3effdb399887dcd059233ebceca36",
+          "title": "Open Game Master – Self hosted D&D server with AI dungeon master",
+          "url": "https://news.ycombinator.com/item?id=51141341",
           "source": "hackernews",
           "source_name": "NewsNow",
           "site_id": "newsnow",
-          "published_at": "2027-01-01T12:02:37Z"
+          "published_at": "2027-01-01T01:22:38Z"
         }
       ],
-      "source_count": 2,
+      "source_count": 3,
       "source_names": [
-        "hackernews",
-        "news.ycombinator.com"
+        "Hacker News · 24h最热",
+        "hackernews"
       ],
       "items": [
         {
-          "id": "58e071aeb1a403499166e8a69051e2b85baea276",
-          "title": "Tell HN: 你永远无法更改 Anthropic 邮箱",
-          "url": "https://news.ycombinator.com/item?id=51145835",
-          "source": "news.ycombinator.com",
-          "source_name": "Buzzing",
-          "site_id": "buzzing",
-          "published_at": "2027-01-01T12:12:44.840000Z"
+          "id": "bf2bb2909854e5379b9297ec5a754c6b07342c92",
+          "title": "Open Game Master – 带 AI DM 的自托管 D&D 服务器 / Open Game Master – Self Hosted D&D Server with AI DM",
+          "url": "https://opengamemaster.com",
+          "source": "Hacker News · 24h最热",
+          "source_name": "Zeli",
+          "site_id": "zeli",
+          "published_at": "2027-01-01T01:22:38Z"
         },
         {
-          "id": "87cbd37f61640cb2241e41d397a74f91ffd431c7",
-          "title": "告诉 HN：你永远无法更改你的 Anthropic 电子邮件 / Tell HN: You can't ever change your Anthropic email",
-          "url": "https://news.ycombinator.com/item?id=51145835",
+          "id": "b888e9b65624f2ea3a1454415a078c4a298c937b",
+          "title": "Open Game Master – Self hosted D&D server with AI dungeon master",
+          "url": "https://opengamemaster.com",
+          "source": "Hacker News · 24h最热",
+          "source_name": "Zeli",
+          "site_id": "zeli",
+          "published_at": "2027-01-01T01:22:38Z"
+        },
+        {
+          "id": "941e16f3dfb3effdb399887dcd059233ebceca36",
+          "title": "Open Game Master – Self hosted D&D server with AI dungeon master",
+          "url": "https://news.ycombinator.com/item?id=51141341",
           "source": "hackernews",
           "source_name": "NewsNow",
           "site_id": "newsnow",
-          "published_at": "2027-01-01T12:02:37Z"
+          "published_at": "2027-01-01T01:22:38Z"
         }
       ],
-      "item_count": 2,
-      "duplicate_count": 2,
-      "score": 0.5408,
-      "importance": 0.5408,
-      "importance_score": 0.5408,
-      "importance_label": "值得关注",
+      "item_count": 3,
+      "duplicate_count": 3,
+      "score": 0.5266,
+      "importance": 0.5266,
+      "importance_score": 0.5266,
+      "importance_label": "多源热议",
       "importance_breakdown": {
         "editorial": 0.468,
         "source_tier": 0.32,
         "ai_relevance": 0.65,
-        "recency": 0.9721,
-        "story_heat": 0.25
+        "recency": 0.7545,
+        "story_heat": 0.5
       },
-      "category": "watch",
+      "category": "multi_source",
       "reasons": [
         "multi_source"
       ],
-      "earliest_at": "2027-01-01T12:02:37Z",
-      "latest_at": "2027-01-01T12:12:44.840000Z",
+      "earliest_at": "2027-01-01T01:22:38Z",
+      "latest_at": "2027-01-01T01:22:38Z",
       "primary_item": {
-        "id": "58e071aeb1a403499166e8a69051e2b85baea276",
-        "title": "Tell HN: 你永远无法更改 Anthropic 邮箱",
-        "url": "https://news.ycombinator.com/item?id=51145835",
-        "source": "news.ycombinator.com",
-        "source_name": "Buzzing"
+        "id": "bf2bb2909854e5379b9297ec5a754c6b07342c92",
+        "title": "Open Game Master – 带 AI DM 的自托管 D&D 服务器 / Open Game Master – Self Hosted D&D Server with AI DM",
+        "url": "https://opengamemaster.com",
+        "source": "Hacker News · 24h最热",
+        "source_name": "Zeli"
       }
     },
     {
@@ -676,15 +1265,15 @@
       ],
       "item_count": 2,
       "duplicate_count": 2,
-      "score": 0.5408,
-      "importance": 0.5408,
-      "importance_score": 0.5408,
+      "score": 0.5246,
+      "importance": 0.5246,
+      "importance_score": 0.5246,
       "importance_label": "值得关注",
       "importance_breakdown": {
         "editorial": 0.468,
         "source_tier": 0.32,
         "ai_relevance": 0.65,
-        "recency": 0.9721,
+        "recency": 0.8823,
         "story_heat": 0.25
       },
       "category": "watch",
@@ -754,15 +1343,15 @@
       ],
       "item_count": 2,
       "duplicate_count": 2,
-      "score": 0.5388,
-      "importance": 0.5388,
-      "importance_score": 0.5388,
+      "score": 0.5228,
+      "importance": 0.5228,
+      "importance_score": 0.5228,
       "importance_label": "值得关注",
       "importance_breakdown": {
         "editorial": 0.468,
         "source_tier": 0.32,
         "ai_relevance": 0.65,
-        "recency": 0.9609,
+        "recency": 0.8721,
         "story_heat": 0.25
       },
       "category": "watch",
@@ -833,15 +1422,15 @@
       ],
       "item_count": 2,
       "duplicate_count": 2,
-      "score": 0.5361,
-      "importance": 0.5361,
-      "importance_score": 0.5361,
+      "score": 0.5204,
+      "importance": 0.5204,
+      "importance_score": 0.5204,
       "importance_label": "值得关注",
       "importance_breakdown": {
         "editorial": 0.468,
         "source_tier": 0.32,
         "ai_relevance": 0.65,
-        "recency": 0.9463,
+        "recency": 0.8589,
         "story_heat": 0.25
       },
       "category": "watch",
@@ -911,15 +1500,15 @@
       ],
       "item_count": 2,
       "duplicate_count": 2,
-      "score": 0.5361,
-      "importance": 0.5361,
-      "importance_score": 0.5361,
+      "score": 0.5204,
+      "importance": 0.5204,
+      "importance_score": 0.5204,
       "importance_label": "值得关注",
       "importance_breakdown": {
         "editorial": 0.468,
         "source_tier": 0.32,
         "ai_relevance": 0.65,
-        "recency": 0.9463,
+        "recency": 0.8589,
         "story_heat": 0.25
       },
       "category": "watch",
@@ -933,104 +1522,6 @@
         "title": "中国呼吁人工智能开发者“控制极端风险”",
         "url": "https://www.ft.com/content/7d4760de-a28f-4aba-804f-4adae6beb946?syn-25a6b1a6=1",
         "source": "www.ft.com",
-        "source_name": "Buzzing"
-      }
-    },
-    {
-      "story_id": "story_c0031e9907d3",
-      "title": "OpenAI 3个月亏损超过 Anthropic 有史以来的亏损总额",
-      "url": "https://247wallst.com/investing/2026/12/30/openai-lost-more-money-in-3-months-than-anthropic-has-in-its-entire-history-and-it-still-wants-to-go-public",
-      "primary_url": "https://247wallst.com/investing/2026/12/30/openai-lost-more-money-in-3-months-than-anthropic-has-in-its-entire-history-and-it-still-wants-to-go-public",
-      "source": "247wallst.com",
-      "source_name": "Buzzing",
-      "sources": [
-        {
-          "id": "245183968981a9e7727995a9d3fa1da1ebe4ae3e",
-          "title": "OpenAI 3个月亏损超过 Anthropic 有史以来的亏损总额",
-          "url": "https://247wallst.com/investing/2026/12/30/openai-lost-more-money-in-3-months-than-anthropic-has-in-its-entire-history-and-it-still-wants-to-go-public",
-          "source": "247wallst.com",
-          "source_name": "Buzzing",
-          "site_id": "buzzing",
-          "published_at": "2026-12-31T17:17:41.615000Z"
-        },
-        {
-          "id": "73994957e17766260a54197bd68fae9bb2b2e906",
-          "title": "OpenAI 在 3 个月内的损失比 Anthropic 历史上的损失还要多 / OpenAI Lost More Money in 3 Months Than Anthropic Has in Its History",
-          "url": "https://247wallst.com/investing/2026/12/30/openai-lost-more-money-in-3-months-than-anthropic-has-in-its-entire-history-and-it-still-wants-to-go-public",
-          "source": "Hacker News",
-          "source_name": "TechURLs",
-          "site_id": "techurls",
-          "published_at": "2026-12-31T15:09:24Z"
-        },
-        {
-          "id": "5f4545c2fffefe27b720ddc9e6450a5a53926d8b",
-          "title": "OpenAI 在 3 个月内的损失比 Anthropic 历史上的损失还要多 / OpenAI Lost More Money in 3 Months Than Anthropic Has in Its History",
-          "url": "https://news.ycombinator.com/item?id=51133791",
-          "source": "hackernews",
-          "source_name": "NewsNow",
-          "site_id": "newsnow",
-          "published_at": "2026-12-31T15:09:24Z"
-        }
-      ],
-      "source_count": 3,
-      "source_names": [
-        "247wallst.com",
-        "Hacker News",
-        "hackernews"
-      ],
-      "items": [
-        {
-          "id": "245183968981a9e7727995a9d3fa1da1ebe4ae3e",
-          "title": "OpenAI 3个月亏损超过 Anthropic 有史以来的亏损总额",
-          "url": "https://247wallst.com/investing/2026/12/30/openai-lost-more-money-in-3-months-than-anthropic-has-in-its-entire-history-and-it-still-wants-to-go-public",
-          "source": "247wallst.com",
-          "source_name": "Buzzing",
-          "site_id": "buzzing",
-          "published_at": "2026-12-31T17:17:41.615000Z"
-        },
-        {
-          "id": "73994957e17766260a54197bd68fae9bb2b2e906",
-          "title": "OpenAI 在 3 个月内的损失比 Anthropic 历史上的损失还要多 / OpenAI Lost More Money in 3 Months Than Anthropic Has in Its History",
-          "url": "https://247wallst.com/investing/2026/12/30/openai-lost-more-money-in-3-months-than-anthropic-has-in-its-entire-history-and-it-still-wants-to-go-public",
-          "source": "Hacker News",
-          "source_name": "TechURLs",
-          "site_id": "techurls",
-          "published_at": "2026-12-31T15:09:24Z"
-        },
-        {
-          "id": "5f4545c2fffefe27b720ddc9e6450a5a53926d8b",
-          "title": "OpenAI 在 3 个月内的损失比 Anthropic 历史上的损失还要多 / OpenAI Lost More Money in 3 Months Than Anthropic Has in Its History",
-          "url": "https://news.ycombinator.com/item?id=51133791",
-          "source": "hackernews",
-          "source_name": "NewsNow",
-          "site_id": "newsnow",
-          "published_at": "2026-12-31T15:09:24Z"
-        }
-      ],
-      "item_count": 3,
-      "duplicate_count": 3,
-      "score": 0.524,
-      "importance": 0.524,
-      "importance_score": 0.524,
-      "importance_label": "多源热议",
-      "importance_breakdown": {
-        "editorial": 0.468,
-        "source_tier": 0.32,
-        "ai_relevance": 0.65,
-        "recency": 0.7397,
-        "story_heat": 0.5
-      },
-      "category": "multi_source",
-      "reasons": [
-        "multi_source"
-      ],
-      "earliest_at": "2026-12-31T15:09:24Z",
-      "latest_at": "2026-12-31T17:17:41.615000Z",
-      "primary_item": {
-        "id": "245183968981a9e7727995a9d3fa1da1ebe4ae3e",
-        "title": "OpenAI 3个月亏损超过 Anthropic 有史以来的亏损总额",
-        "url": "https://247wallst.com/investing/2026/12/30/openai-lost-more-money-in-3-months-than-anthropic-has-in-its-entire-history-and-it-still-wants-to-go-public",
-        "source": "247wallst.com",
         "source_name": "Buzzing"
       }
     },
@@ -1088,15 +1579,15 @@
       ],
       "item_count": 2,
       "duplicate_count": 2,
-      "score": 0.5205,
-      "importance": 0.5205,
-      "importance_score": 0.5205,
+      "score": 0.5062,
+      "importance": 0.5062,
+      "importance_score": 0.5062,
       "importance_label": "值得关注",
       "importance_breakdown": {
         "editorial": 0.468,
         "source_tier": 0.32,
         "ai_relevance": 0.65,
-        "recency": 0.8594,
+        "recency": 0.78,
         "story_heat": 0.25
       },
       "category": "watch",
@@ -1167,15 +1658,15 @@
       ],
       "item_count": 2,
       "duplicate_count": 2,
-      "score": 0.5141,
-      "importance": 0.5141,
-      "importance_score": 0.5141,
+      "score": 0.5004,
+      "importance": 0.5004,
+      "importance_score": 0.5004,
       "importance_label": "值得关注",
       "importance_breakdown": {
         "editorial": 0.468,
         "source_tier": 0.32,
         "ai_relevance": 0.65,
-        "recency": 0.8238,
+        "recency": 0.7477,
         "story_heat": 0.25
       },
       "category": "watch",
@@ -1193,573 +1684,82 @@
       }
     },
     {
-      "story_id": "story_90f724a692a3",
-      "title": "River-1-Base：2.66万亿参数开放权重模型",
-      "url": "https://river.ai/river-1-base",
-      "primary_url": "https://river.ai/river-1-base",
-      "source": "river.ai",
+      "story_id": "story_a4b09ac8ea2b",
+      "title": "Ask HN: 当人工智能取代开发者时，你会转行做什么？",
+      "url": "https://news.ycombinator.com/item?id=51146328",
+      "primary_url": "https://news.ycombinator.com/item?id=51146328",
+      "source": "news.ycombinator.com",
       "source_name": "Buzzing",
       "sources": [
         {
-          "id": "063cad02ffdb38406f5d00712bd913c75b27993d",
-          "title": "River-1-Base：2.66万亿参数开放权重模型",
-          "url": "https://river.ai/river-1-base",
-          "source": "river.ai",
+          "id": "a57ec0fd2b45dda1dce353ed435fc2cd58251660",
+          "title": "Ask HN: 当人工智能取代开发者时，你会转行做什么？",
+          "url": "https://news.ycombinator.com/item?id=51146328",
+          "source": "news.ycombinator.com",
           "source_name": "Buzzing",
           "site_id": "buzzing",
-          "published_at": "2026-12-31T20:12:52.762000Z"
+          "published_at": "2027-01-01T13:16:43.673000Z"
         },
         {
-          "id": "bc5070836a4c6d291733519b0dfe5fd2afd118e9",
-          "title": "River-1-Base：2.66T参数开放重量模型 / River-1-Base: 2.66T-parameter open-weight model",
-          "url": "https://river.ai/river-1-base",
-          "source": "Hacker News",
-          "source_name": "TechURLs",
-          "site_id": "techurls",
-          "published_at": "2026-12-31T18:35:42Z"
-        }
-      ],
-      "source_count": 2,
-      "source_names": [
-        "Hacker News",
-        "river.ai"
-      ],
-      "items": [
-        {
-          "id": "063cad02ffdb38406f5d00712bd913c75b27993d",
-          "title": "River-1-Base：2.66万亿参数开放权重模型",
-          "url": "https://river.ai/river-1-base",
-          "source": "river.ai",
-          "source_name": "Buzzing",
-          "site_id": "buzzing",
-          "published_at": "2026-12-31T20:12:52.762000Z"
-        },
-        {
-          "id": "bc5070836a4c6d291733519b0dfe5fd2afd118e9",
-          "title": "River-1-Base：2.66T参数开放重量模型 / River-1-Base: 2.66T-parameter open-weight model",
-          "url": "https://river.ai/river-1-base",
-          "source": "Hacker News",
-          "source_name": "TechURLs",
-          "site_id": "techurls",
-          "published_at": "2026-12-31T18:35:42Z"
-        }
-      ],
-      "item_count": 2,
-      "duplicate_count": 2,
-      "score": 0.5047,
-      "importance": 0.5047,
-      "importance_score": 0.5047,
-      "importance_label": "值得关注",
-      "importance_breakdown": {
-        "editorial": 0.468,
-        "source_tier": 0.32,
-        "ai_relevance": 0.65,
-        "recency": 0.7716,
-        "story_heat": 0.25
-      },
-      "category": "watch",
-      "reasons": [
-        "multi_source"
-      ],
-      "earliest_at": "2026-12-31T18:35:42Z",
-      "latest_at": "2026-12-31T20:12:52.762000Z",
-      "primary_item": {
-        "id": "063cad02ffdb38406f5d00712bd913c75b27993d",
-        "title": "River-1-Base：2.66万亿参数开放权重模型",
-        "url": "https://river.ai/river-1-base",
-        "source": "river.ai",
-        "source_name": "Buzzing"
-      }
-    },
-    {
-      "story_id": "story_f276823a4d4f",
-      "title": "Claude 通过伪装的子域名将明文聊天标题发送给第三方追踪器",
-      "url": "https://www.tomshardware.com/tech-industry/cyber-security/claude-desktop-sent-plaintext-chat-titles-to-third-party-tracker-sift-through-a-cloaked-subdomain-telemetry-included-hardware-details-timestamps-and-chat-urls-with-zero-exemptions-for-enterprise-customers",
-      "primary_url": "https://www.tomshardware.com/tech-industry/cyber-security/claude-desktop-sent-plaintext-chat-titles-to-third-party-tracker-sift-through-a-cloaked-subdomain-telemetry-included-hardware-details-timestamps-and-chat-urls-with-zero-exemptions-for-enterprise-customers",
-      "source": "www.tomshardware.com",
-      "source_name": "Buzzing",
-      "sources": [
-        {
-          "id": "6b2228534a8e9ce52cfd08fa3a2685c147a7012b",
-          "title": "Claude 通过伪装的子域名将明文聊天标题发送给第三方追踪器",
-          "url": "https://www.tomshardware.com/tech-industry/cyber-security/claude-desktop-sent-plaintext-chat-titles-to-third-party-tracker-sift-through-a-cloaked-subdomain-telemetry-included-hardware-details-timestamps-and-chat-urls-with-zero-exemptions-for-enterprise-customers",
-          "source": "www.tomshardware.com",
-          "source_name": "Buzzing",
-          "site_id": "buzzing",
-          "published_at": "2026-12-31T19:08:37.530000Z"
-        },
-        {
-          "id": "b2e007905c7d10ae0f6c90723b800d538a409e54",
-          "title": "Claude 通过隐形子域将明文聊天标题发送给第三方跟踪器 / Claude sent plaintext chat titles to third-party tracker via cloaked subdomain",
-          "url": "https://www.tomshardware.com/tech-industry/cyber-security/claude-desktop-sent-plaintext-chat-titles-to-third-party-tracker-sift-through-a-cloaked-subdomain-telemetry-included-hardware-details-timestamps-and-chat-urls-with-zero-exemptions-for-enterprise-customers",
-          "source": "Hacker News",
-          "source_name": "TechURLs",
-          "site_id": "techurls",
-          "published_at": "2026-12-31T16:22:24Z"
-        }
-      ],
-      "source_count": 2,
-      "source_names": [
-        "Hacker News",
-        "www.tomshardware.com"
-      ],
-      "items": [
-        {
-          "id": "6b2228534a8e9ce52cfd08fa3a2685c147a7012b",
-          "title": "Claude 通过伪装的子域名将明文聊天标题发送给第三方追踪器",
-          "url": "https://www.tomshardware.com/tech-industry/cyber-security/claude-desktop-sent-plaintext-chat-titles-to-third-party-tracker-sift-through-a-cloaked-subdomain-telemetry-included-hardware-details-timestamps-and-chat-urls-with-zero-exemptions-for-enterprise-customers",
-          "source": "www.tomshardware.com",
-          "source_name": "Buzzing",
-          "site_id": "buzzing",
-          "published_at": "2026-12-31T19:08:37.530000Z"
-        },
-        {
-          "id": "b2e007905c7d10ae0f6c90723b800d538a409e54",
-          "title": "Claude 通过隐形子域将明文聊天标题发送给第三方跟踪器 / Claude sent plaintext chat titles to third-party tracker via cloaked subdomain",
-          "url": "https://www.tomshardware.com/tech-industry/cyber-security/claude-desktop-sent-plaintext-chat-titles-to-third-party-tracker-sift-through-a-cloaked-subdomain-telemetry-included-hardware-details-timestamps-and-chat-urls-with-zero-exemptions-for-enterprise-customers",
-          "source": "Hacker News",
-          "source_name": "TechURLs",
-          "site_id": "techurls",
-          "published_at": "2026-12-31T16:22:24Z"
-        }
-      ],
-      "item_count": 2,
-      "duplicate_count": 2,
-      "score": 0.5026,
-      "importance": 0.5026,
-      "importance_score": 0.5026,
-      "importance_label": "值得关注",
-      "importance_breakdown": {
-        "editorial": 0.468,
-        "source_tier": 0.32,
-        "ai_relevance": 0.65,
-        "recency": 0.7597,
-        "story_heat": 0.25
-      },
-      "category": "watch",
-      "reasons": [
-        "multi_source"
-      ],
-      "earliest_at": "2026-12-31T16:22:24Z",
-      "latest_at": "2026-12-31T19:08:37.530000Z",
-      "primary_item": {
-        "id": "6b2228534a8e9ce52cfd08fa3a2685c147a7012b",
-        "title": "Claude 通过伪装的子域名将明文聊天标题发送给第三方追踪器",
-        "url": "https://www.tomshardware.com/tech-industry/cyber-security/claude-desktop-sent-plaintext-chat-titles-to-third-party-tracker-sift-through-a-cloaked-subdomain-telemetry-included-hardware-details-timestamps-and-chat-urls-with-zero-exemptions-for-enterprise-customers",
-        "source": "www.tomshardware.com",
-        "source_name": "Buzzing"
-      }
-    },
-    {
-      "story_id": "story_774f7412d1a3",
-      "title": "Optimus Gen 3 踢足球 [视频] / Optimus Gen 3 plays soccer [video]",
-      "url": "https://www.youtube.com/watch?v=QdqXwaX1sqg",
-      "primary_url": "https://www.youtube.com/watch?v=QdqXwaX1sqg",
-      "source": "Hacker News · 24h最热",
-      "source_name": "Zeli",
-      "sources": [
-        {
-          "id": "38aead16c22eec21ddca73d3a2d5c604a5f19338",
-          "title": "Optimus Gen 3 踢足球 [视频] / Optimus Gen 3 plays soccer [video]",
-          "url": "https://www.youtube.com/watch?v=QdqXwaX1sqg",
-          "source": "Hacker News · 24h最热",
-          "source_name": "Zeli",
-          "site_id": "zeli",
-          "published_at": "2026-12-31T19:00:02Z"
-        },
-        {
-          "id": "33a377d5a023f5fb06837a70e05a57c22b944322",
-          "title": "FOSSY 2026：版权其实很糟糕，而且或许并非所有 LLM 都是 Matthew Garrett 创作的",
-          "url": "https://www.youtube.com/watch?v=ec9bL6xDotI",
-          "source": "www.youtube.com",
-          "source_name": "Buzzing",
-          "site_id": "buzzing",
-          "published_at": "2026-12-31T17:02:29.424000Z"
-        }
-      ],
-      "source_count": 2,
-      "source_names": [
-        "Hacker News · 24h最热",
-        "www.youtube.com"
-      ],
-      "items": [
-        {
-          "id": "38aead16c22eec21ddca73d3a2d5c604a5f19338",
-          "title": "Optimus Gen 3 踢足球 [视频] / Optimus Gen 3 plays soccer [video]",
-          "url": "https://www.youtube.com/watch?v=QdqXwaX1sqg",
-          "source": "Hacker News · 24h最热",
-          "source_name": "Zeli",
-          "site_id": "zeli",
-          "published_at": "2026-12-31T19:00:02Z"
-        },
-        {
-          "id": "33a377d5a023f5fb06837a70e05a57c22b944322",
-          "title": "FOSSY 2026：版权其实很糟糕，而且或许并非所有 LLM 都是 Matthew Garrett 创作的",
-          "url": "https://www.youtube.com/watch?v=ec9bL6xDotI",
-          "source": "www.youtube.com",
-          "source_name": "Buzzing",
-          "site_id": "buzzing",
-          "published_at": "2026-12-31T17:02:29.424000Z"
-        }
-      ],
-      "item_count": 2,
-      "duplicate_count": 2,
-      "score": 0.5023,
-      "importance": 0.5023,
-      "importance_score": 0.5023,
-      "importance_label": "值得关注",
-      "importance_breakdown": {
-        "editorial": 0.468,
-        "source_tier": 0.32,
-        "ai_relevance": 0.65,
-        "recency": 0.7582,
-        "story_heat": 0.25
-      },
-      "category": "watch",
-      "reasons": [
-        "multi_source"
-      ],
-      "earliest_at": "2026-12-31T17:02:29.424000Z",
-      "latest_at": "2026-12-31T19:00:02Z",
-      "primary_item": {
-        "id": "38aead16c22eec21ddca73d3a2d5c604a5f19338",
-        "title": "Optimus Gen 3 踢足球 [视频] / Optimus Gen 3 plays soccer [video]",
-        "url": "https://www.youtube.com/watch?v=QdqXwaX1sqg",
-        "source": "Hacker News · 24h最热",
-        "source_name": "Zeli"
-      }
-    },
-    {
-      "story_id": "story_79a96b4e0e31",
-      "title": "中国强调安全，将在人工智能法案中誓言反制外国限制",
-      "url": "https://www.bloomberg.com/news/articles/2027-01-01/china-draft-safety-human-control-counter-foreign-curbs-ai-bill-law",
-      "primary_url": "https://www.bloomberg.com/news/articles/2027-01-01/china-draft-safety-human-control-counter-foreign-curbs-ai-bill-law",
-      "source": "www.bloomberg.com",
-      "source_name": "Buzzing",
-      "sources": [
-        {
-          "id": "bb0451e340632151d15972f9ad2c0caf7669af7d",
-          "title": "中国强调安全，将在人工智能法案中誓言反制外国限制",
-          "url": "https://www.bloomberg.com/news/articles/2027-01-01/china-draft-safety-human-control-counter-foreign-curbs-ai-bill-law",
-          "source": "www.bloomberg.com",
-          "source_name": "Buzzing",
-          "site_id": "buzzing",
-          "published_at": "2027-01-01T08:12:35.209000Z"
-        },
-        {
-          "id": "de298e9071e61c4dab45faa730d1b004e992ce30",
-          "title": "中国强调安全，誓言反制外国对人工智能的限制 - Bloomberg",
-          "url": "https://www.bloomberg.com/news/articles/2027-01-01/china-draft-safety-human-control-counter-foreign-curbs-ai-bill-law",
-          "source": "www.bloomberg.com",
-          "source_name": "Buzzing",
-          "site_id": "buzzing",
-          "published_at": "2027-01-01T07:47:00Z"
-        }
-      ],
-      "source_count": 2,
-      "source_names": [
-        "www.bloomberg.com"
-      ],
-      "items": [
-        {
-          "id": "bb0451e340632151d15972f9ad2c0caf7669af7d",
-          "title": "中国强调安全，将在人工智能法案中誓言反制外国限制",
-          "url": "https://www.bloomberg.com/news/articles/2027-01-01/china-draft-safety-human-control-counter-foreign-curbs-ai-bill-law",
-          "source": "www.bloomberg.com",
-          "source_name": "Buzzing",
-          "site_id": "buzzing",
-          "published_at": "2027-01-01T08:12:35.209000Z"
-        },
-        {
-          "id": "de298e9071e61c4dab45faa730d1b004e992ce30",
-          "title": "中国强调安全，誓言反制外国对人工智能的限制 - Bloomberg",
-          "url": "https://www.bloomberg.com/news/articles/2027-01-01/china-draft-safety-human-control-counter-foreign-curbs-ai-bill-law",
-          "source": "www.bloomberg.com",
-          "source_name": "Buzzing",
-          "site_id": "buzzing",
-          "published_at": "2027-01-01T07:47:00Z"
-        }
-      ],
-      "item_count": 2,
-      "duplicate_count": 2,
-      "score": 0.531,
-      "importance": 0.531,
-      "importance_score": 0.531,
-      "importance_label": "值得关注",
-      "importance_breakdown": {
-        "editorial": 0.468,
-        "source_tier": 0.32,
-        "ai_relevance": 0.65,
-        "recency": 0.9175,
-        "story_heat": 0.25
-      },
-      "category": "watch",
-      "reasons": [
-        "multi_source"
-      ],
-      "earliest_at": "2027-01-01T07:47:00Z",
-      "latest_at": "2027-01-01T08:12:35.209000Z",
-      "primary_item": {
-        "id": "bb0451e340632151d15972f9ad2c0caf7669af7d",
-        "title": "中国强调安全，将在人工智能法案中誓言反制外国限制",
-        "url": "https://www.bloomberg.com/news/articles/2027-01-01/china-draft-safety-human-control-counter-foreign-curbs-ai-bill-law",
-        "source": "www.bloomberg.com",
-        "source_name": "Buzzing"
-      }
-    },
-    {
-      "story_id": "story_6a5a25587a57",
-      "title": "Anthropic 股价暴跌，CEO 将安全置于首位，Musk 发布 Grok 5 测试版 - Yahoo Finance",
-      "url": "https://finance.yahoo.com/technology/article/anthropic-stock-sinks-as-ceo-prioritizes-security-and-musk-releases-grok-5-beta-155117857.html",
-      "primary_url": "https://finance.yahoo.com/technology/article/anthropic-stock-sinks-as-ceo-prioritizes-security-and-musk-releases-grok-5-beta-155117857.html",
-      "source": "finance.yahoo.com",
-      "source_name": "Buzzing",
-      "sources": [
-        {
-          "id": "4d14820ef773d9ef26afae1a42a8627d32492548",
-          "title": "Anthropic 股价暴跌，CEO 将安全置于首位，Musk 发布 Grok 5 测试版 - Yahoo Finance",
-          "url": "https://finance.yahoo.com/technology/article/anthropic-stock-sinks-as-ceo-prioritizes-security-and-musk-releases-grok-5-beta-155117857.html",
-          "source": "finance.yahoo.com",
-          "source_name": "Buzzing",
-          "site_id": "buzzing",
-          "published_at": "2026-12-31T17:32:35.119000Z"
-        },
-        {
-          "id": "ef707168a4e345272c6daf1d51c892e82c4c9605",
-          "title": "CEO优先考虑安全、马斯克发布Grok 5测试版，Anthropic股价大跌 - Yahoo Finance",
-          "url": "https://finance.yahoo.com/technology/article/anthropic-stock-sinks-as-ceo-prioritizes-security-and-musk-releases-grok-5-beta-155117857.html",
-          "source": "finance.yahoo.com",
-          "source_name": "Buzzing",
-          "site_id": "buzzing",
-          "published_at": "2026-12-31T17:32:35.108000Z"
-        }
-      ],
-      "source_count": 2,
-      "source_names": [
-        "finance.yahoo.com"
-      ],
-      "items": [
-        {
-          "id": "4d14820ef773d9ef26afae1a42a8627d32492548",
-          "title": "Anthropic 股价暴跌，CEO 将安全置于首位，Musk 发布 Grok 5 测试版 - Yahoo Finance",
-          "url": "https://finance.yahoo.com/technology/article/anthropic-stock-sinks-as-ceo-prioritizes-security-and-musk-releases-grok-5-beta-155117857.html",
-          "source": "finance.yahoo.com",
-          "source_name": "Buzzing",
-          "site_id": "buzzing",
-          "published_at": "2026-12-31T17:32:35.119000Z"
-        },
-        {
-          "id": "ef707168a4e345272c6daf1d51c892e82c4c9605",
-          "title": "CEO优先考虑安全、马斯克发布Grok 5测试版，Anthropic股价大跌 - Yahoo Finance",
-          "url": "https://finance.yahoo.com/technology/article/anthropic-stock-sinks-as-ceo-prioritizes-security-and-musk-releases-grok-5-beta-155117857.html",
-          "source": "finance.yahoo.com",
-          "source_name": "Buzzing",
-          "site_id": "buzzing",
-          "published_at": "2026-12-31T17:32:35.108000Z"
-        }
-      ],
-      "item_count": 2,
-      "duplicate_count": 2,
-      "score": 0.4994,
-      "importance": 0.4994,
-      "importance_score": 0.4994,
-      "importance_label": "值得关注",
-      "importance_breakdown": {
-        "editorial": 0.468,
-        "source_tier": 0.32,
-        "ai_relevance": 0.65,
-        "recency": 0.7424,
-        "story_heat": 0.25
-      },
-      "category": "watch",
-      "reasons": [
-        "multi_source"
-      ],
-      "earliest_at": "2026-12-31T17:32:35.108000Z",
-      "latest_at": "2026-12-31T17:32:35.119000Z",
-      "primary_item": {
-        "id": "4d14820ef773d9ef26afae1a42a8627d32492548",
-        "title": "Anthropic 股价暴跌，CEO 将安全置于首位，Musk 发布 Grok 5 测试版 - Yahoo Finance",
-        "url": "https://finance.yahoo.com/technology/article/anthropic-stock-sinks-as-ceo-prioritizes-security-and-musk-releases-grok-5-beta-155117857.html",
-        "source": "finance.yahoo.com",
-        "source_name": "Buzzing"
-      }
-    },
-    {
-      "story_id": "story_d4ba8511066d",
-      "title": "众议院每一位新任民主党议员都获得了 Anthropic 员工的竞选资金",
-      "url": "https://github.com/kevinnbass/anthropic-political-money-and-network/tree/main/figures/every_new_house_democrat_and_anthropic",
-      "primary_url": "https://github.com/kevinnbass/anthropic-political-money-and-network/tree/main/figures/every_new_house_democrat_and_anthropic",
-      "source": "github.com",
-      "source_name": "Buzzing",
-      "sources": [
-        {
-          "id": "202c23ca0c465a59e9ed7295161956f6c91a0878",
-          "title": "众议院每一位新任民主党议员都获得了 Anthropic 员工的竞选资金",
-          "url": "https://github.com/kevinnbass/anthropic-political-money-and-network/tree/main/figures/every_new_house_democrat_and_anthropic",
-          "source": "github.com",
-          "source_name": "Buzzing",
-          "site_id": "buzzing",
-          "published_at": "2026-12-31T19:24:35.808000Z"
-        },
-        {
-          "id": "0b90378b00453c5cb8b8689ef7c2ea245f4c4829",
-          "title": "众议院的每一位新民主党人都有来自 Anthropic 人士的竞选资金 / Every new Democrat in the House has campaign money from people at Anthropic",
-          "url": "https://github.com/kevinnbass/anthropic-political-money-and-network/tree/main/figures/every_new_house_democrat_and_anthropic",
-          "source": "Hacker News",
-          "source_name": "TechURLs",
-          "site_id": "techurls",
-          "published_at": "2026-12-31T19:00:34Z"
-        },
-        {
-          "id": "30f3b065995aab62399087fa0596c0b2d14f1554",
-          "title": "众议院的每一位新民主党人都有来自 Anthropic 人士的竞选资金 / Every new Democrat in the House has campaign money from people at Anthropic",
-          "url": "https://news.ycombinator.com/item?id=51137223",
+          "id": "5f7dbccc1ad701146f749550b696beb6477c8141",
+          "title": "Ask HN: What career will you switch to when AI replaces developers?",
+          "url": "https://news.ycombinator.com/item?id=51146328",
           "source": "hackernews",
           "source_name": "NewsNow",
           "site_id": "newsnow",
-          "published_at": "2026-12-31T19:00:34Z"
-        }
-      ],
-      "source_count": 3,
-      "source_names": [
-        "Hacker News",
-        "github.com",
-        "hackernews"
-      ],
-      "items": [
-        {
-          "id": "202c23ca0c465a59e9ed7295161956f6c91a0878",
-          "title": "众议院每一位新任民主党议员都获得了 Anthropic 员工的竞选资金",
-          "url": "https://github.com/kevinnbass/anthropic-political-money-and-network/tree/main/figures/every_new_house_democrat_and_anthropic",
-          "source": "github.com",
-          "source_name": "Buzzing",
-          "site_id": "buzzing",
-          "published_at": "2026-12-31T19:24:35.808000Z"
-        },
-        {
-          "id": "0b90378b00453c5cb8b8689ef7c2ea245f4c4829",
-          "title": "众议院的每一位新民主党人都有来自 Anthropic 人士的竞选资金 / Every new Democrat in the House has campaign money from people at Anthropic",
-          "url": "https://github.com/kevinnbass/anthropic-political-money-and-network/tree/main/figures/every_new_house_democrat_and_anthropic",
-          "source": "Hacker News",
-          "source_name": "TechURLs",
-          "site_id": "techurls",
-          "published_at": "2026-12-31T19:00:34Z"
-        },
-        {
-          "id": "30f3b065995aab62399087fa0596c0b2d14f1554",
-          "title": "众议院的每一位新民主党人都有来自 Anthropic 人士的竞选资金 / Every new Democrat in the House has campaign money from people at Anthropic",
-          "url": "https://news.ycombinator.com/item?id=51137223",
-          "source": "hackernews",
-          "source_name": "NewsNow",
-          "site_id": "newsnow",
-          "published_at": "2026-12-31T19:00:34Z"
-        }
-      ],
-      "item_count": 3,
-      "duplicate_count": 3,
-      "score": 0.5281,
-      "importance": 0.5281,
-      "importance_score": 0.5281,
-      "importance_label": "多源热议",
-      "importance_breakdown": {
-        "editorial": 0.468,
-        "source_tier": 0.32,
-        "ai_relevance": 0.65,
-        "recency": 0.7627,
-        "story_heat": 0.5
-      },
-      "category": "multi_source",
-      "reasons": [
-        "multi_source"
-      ],
-      "earliest_at": "2026-12-31T19:00:34Z",
-      "latest_at": "2026-12-31T19:24:35.808000Z",
-      "primary_item": {
-        "id": "202c23ca0c465a59e9ed7295161956f6c91a0878",
-        "title": "众议院每一位新任民主党议员都获得了 Anthropic 员工的竞选资金",
-        "url": "https://github.com/kevinnbass/anthropic-political-money-and-network/tree/main/figures/every_new_house_democrat_and_anthropic",
-        "source": "github.com",
-        "source_name": "Buzzing"
-      }
-    },
-    {
-      "story_id": "story_48df318a4ebf",
-      "title": "微软AI负责人：2027年的15个预测 / Microsoft's AI Chief: 15 predictions for 2027",
-      "url": "https://x.com/mustafasuleyman/status/2137942334503370810",
-      "primary_url": "https://x.com/mustafasuleyman/status/2137942334503370810",
-      "source": "Hacker News",
-      "source_name": "TechURLs",
-      "sources": [
-        {
-          "id": "4990ccab244efe1d90296658978092a1576e3116",
-          "title": "微软AI负责人：2027年的15个预测 / Microsoft's AI Chief: 15 predictions for 2027",
-          "url": "https://x.com/mustafasuleyman/status/2137942334503370810",
-          "source": "Hacker News",
-          "source_name": "TechURLs",
-          "site_id": "techurls",
-          "published_at": "2026-12-31T16:34:00Z"
-        },
-        {
-          "id": "ebc4584557bff9416cd6b59088eb1bb80cf2f75a",
-          "title": "微软AI负责人：2027年的15个预测 / Microsoft's AI Chief: 15 predictions for 2027",
-          "url": "https://twitter.com/mustafasuleyman/status/2137942334503370810",
-          "source": "Hacker News · 24h最热",
-          "source_name": "Zeli",
-          "site_id": "zeli",
-          "published_at": "2026-12-31T16:34:00Z"
+          "published_at": "2027-01-01T13:04:49Z"
         }
       ],
       "source_count": 2,
       "source_names": [
-        "Hacker News",
-        "Hacker News · 24h最热"
+        "hackernews",
+        "news.ycombinator.com"
       ],
       "items": [
         {
-          "id": "4990ccab244efe1d90296658978092a1576e3116",
-          "title": "微软AI负责人：2027年的15个预测 / Microsoft's AI Chief: 15 predictions for 2027",
-          "url": "https://x.com/mustafasuleyman/status/2137942334503370810",
-          "source": "Hacker News",
-          "source_name": "TechURLs",
-          "site_id": "techurls",
-          "published_at": "2026-12-31T16:34:00Z"
+          "id": "a57ec0fd2b45dda1dce353ed435fc2cd58251660",
+          "title": "Ask HN: 当人工智能取代开发者时，你会转行做什么？",
+          "url": "https://news.ycombinator.com/item?id=51146328",
+          "source": "news.ycombinator.com",
+          "source_name": "Buzzing",
+          "site_id": "buzzing",
+          "published_at": "2027-01-01T13:16:43.673000Z"
         },
         {
-          "id": "ebc4584557bff9416cd6b59088eb1bb80cf2f75a",
-          "title": "微软AI负责人：2027年的15个预测 / Microsoft's AI Chief: 15 predictions for 2027",
-          "url": "https://twitter.com/mustafasuleyman/status/2137942334503370810",
-          "source": "Hacker News · 24h最热",
-          "source_name": "Zeli",
-          "site_id": "zeli",
-          "published_at": "2026-12-31T16:34:00Z"
+          "id": "5f7dbccc1ad701146f749550b696beb6477c8141",
+          "title": "Ask HN: What career will you switch to when AI replaces developers?",
+          "url": "https://news.ycombinator.com/item?id=51146328",
+          "source": "hackernews",
+          "source_name": "NewsNow",
+          "site_id": "newsnow",
+          "published_at": "2027-01-01T13:04:49Z"
         }
       ],
       "item_count": 2,
       "duplicate_count": 2,
-      "score": 0.4976,
-      "importance": 0.4976,
-      "importance_score": 0.4976,
+      "score": 0.5271,
+      "importance": 0.5271,
+      "importance_score": 0.5271,
       "importance_label": "值得关注",
       "importance_breakdown": {
         "editorial": 0.468,
         "source_tier": 0.32,
         "ai_relevance": 0.65,
-        "recency": 0.732,
+        "recency": 0.896,
         "story_heat": 0.25
       },
       "category": "watch",
       "reasons": [
         "multi_source"
       ],
-      "earliest_at": "2026-12-31T16:34:00Z",
-      "latest_at": "2026-12-31T16:34:00Z",
+      "earliest_at": "2027-01-01T13:04:49Z",
+      "latest_at": "2027-01-01T13:16:43.673000Z",
       "primary_item": {
-        "id": "4990ccab244efe1d90296658978092a1576e3116",
-        "title": "微软AI负责人：2027年的15个预测 / Microsoft's AI Chief: 15 predictions for 2027",
-        "url": "https://x.com/mustafasuleyman/status/2137942334503370810",
-        "source": "Hacker News",
-        "source_name": "TechURLs"
+        "id": "a57ec0fd2b45dda1dce353ed435fc2cd58251660",
+        "title": "Ask HN: 当人工智能取代开发者时，你会转行做什么？",
+        "url": "https://news.ycombinator.com/item?id=51146328",
+        "source": "news.ycombinator.com",
+        "source_name": "Buzzing"
       }
     }
   ]
