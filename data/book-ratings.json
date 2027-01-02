@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "attempted_at": "2027-01-01T20:56:26Z",
+  "attempted_at": "2027-01-02T14:13:36Z",
   "thresholds": {
     "douban": 8.5,
     "jd": 98
@@ -14,7 +14,7 @@
         "https://book.douban.com/tag/%E5%AD%A6%E6%9C%AF%E5%86%99%E4%BD%9C?type=S"
       ],
       "ok": true,
-      "checked_at": "2027-01-01T20:56:15Z",
+      "checked_at": "2027-01-02T14:13:17Z",
       "books": [
         {
           "id": "douban-10567201",
@@ -29,7 +29,7 @@
         {
           "id": "douban-4473481",
           "title": "Science Research Writing · A Guide for Non-Native Speakers of English",
-          "edition": "Glasman-Deal Hilary、希拉里·格拉斯曼-蒂欧 · Imperial College Press · 2010-12-18",
+          "edition": "希拉里·格拉斯曼-蒂欧 · Imperial College Press · 2010-12-18",
           "score": 9.5,
           "count": 359,
           "count_display": "359 人评价",
@@ -75,7 +75,7 @@
         "https://book.douban.com/tag/%E7%A7%91%E7%A0%94?type=S"
       ],
       "ok": true,
-      "checked_at": "2027-01-01T20:56:18Z",
+      "checked_at": "2027-01-02T14:13:24Z",
       "books": [
         {
           "id": "douban-2265256",
@@ -136,7 +136,7 @@
         "https://book.douban.com/tag/%E7%A0%94%E7%A9%B6%E6%96%B9%E6%B3%95?type=S"
       ],
       "ok": true,
-      "checked_at": "2027-01-01T20:56:21Z",
+      "checked_at": "2027-01-02T14:13:27Z",
       "books": [
         {
           "id": "douban-26789650",
@@ -197,7 +197,7 @@
         "https://book.douban.com/tag/%E7%BB%9F%E8%AE%A1%E5%AD%A6?type=S"
       ],
       "ok": true,
-      "checked_at": "2027-01-01T20:56:23Z",
+      "checked_at": "2027-01-02T14:13:30Z",
       "books": [
         {
           "id": "douban-20536852",
@@ -258,7 +258,7 @@
         "https://book.douban.com/tag/%E6%95%99%E5%AD%A6?type=S"
       ],
       "ok": true,
-      "checked_at": "2027-01-01T20:56:26Z",
+      "checked_at": "2027-01-02T14:13:36Z",
       "books": [
         {
           "id": "douban-30199746",
@@ -310,7 +310,7 @@
         "https://www.jd.com/hotitem/1713f9f950dbea6fb800.html"
       ],
       "ok": true,
-      "checked_at": "2027-01-01T20:56:20Z",
+      "checked_at": "2027-01-02T14:13:18Z",
       "books": [
         {
           "id": "jd-12403870",
@@ -379,9 +379,21 @@
         "https://yp.jd.com/1713dacdda53eab72ae4.html",
         "https://www.jd.com/hotitem/1713dacdda53eab72ae4.html"
       ],
-      "ok": false,
-      "checked_at": "2026-12-31T20:36:58Z",
+      "ok": true,
+      "checked_at": "2027-01-02T14:13:24Z",
       "books": [
+        {
+          "id": "jd-12747626",
+          "title": "统计分析：从小数据到大数据(博文视点出品)",
+          "edition": "京东商品编号 12747626",
+          "count": 50000,
+          "count_display": "50,000+ 条评论",
+          "score": 99.0,
+          "url": "https://item.jd.com/12747626.html",
+          "source": "https://yp.jd.com/1713dacdda53eab72ae4.html",
+          "count_source": "https://www.jd.com/hotitem/1713dacdda53eab72ae4.html",
+          "added_at": "2027-01-02T14:13:24Z"
+        },
         {
           "id": "jd-13127129",
           "title": "数据思维：人人必会的数据认知技能 大数据时代的数据收集统计分析解读科学决策思维 数据科普读物书籍",
