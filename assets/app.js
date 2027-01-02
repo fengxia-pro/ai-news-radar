@@ -934,6 +934,13 @@ function renderSectionTabs() {
       button.dataset.section = id;
       sectionTabsEl.append(button);
     }
+    if (desk.id === "library") {
+      const notes = document.createElement("a");
+      notes.className = "section-tab notesHome";
+      notes.href = "./notes/";
+      notes.textContent = "慢老师手记";
+      sectionTabsEl.append(notes);
+    }
   }
   document.getElementById("newsChannels").hidden = !news;
   for (const button of document.querySelectorAll("[data-channel]")) {

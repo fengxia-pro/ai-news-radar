@@ -75,7 +75,14 @@ article > a:has(> small) { display: block; float: right; min-height: 26px; margi
 .tools input:focus-visible { outline: none !important; box-shadow: none; }
 .chips:not(:empty) { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 5px; }
 #chips:has([data-t]) { grid-template-columns: repeat(4,minmax(0,1fr)); }
-.chips button {
+/* The six More destinations replace the older five-item craft grid. */
+#chips.chips:has(.notesHome) { grid-template-columns: repeat(3,minmax(0,1fr)); }
+#chips.chips:has(.notesHome) > button[data-t] { grid-column: auto; }
+@media (min-width: 740px) {
+  #chips.chips:has(.notesHome) { grid-template-columns: repeat(6,minmax(0,1fr)); }
+}
+.chips .notesHome { display: grid; place-items: center; text-align: center; }
+.chips button, .chips .notesHome {
   padding: 0 3px;
   min-height: var(--hit);
   background: var(--surface);
@@ -84,7 +91,7 @@ article > a:has(> small) { display: block; float: right; min-height: 26px; margi
   color: var(--ink-soft);
   font-size: var(--small);
 }
-.chips button:hover, .chips .on { color: var(--section); border-color: var(--section); }
+.chips button:hover, .chips .notesHome:hover, .chips .on { color: var(--section); border-color: var(--section); }
 .chips .on { background: var(--section-soft); font-weight: 700; }
 .section { margin: 22px 0 13px; }
 .section h2 {
@@ -186,7 +193,7 @@ button:not(:disabled):active { box-shadow: inset 0 0 0 2px currentColor; }
   header { gap: 4px; }
   header h1 { font-size: 1.38rem; }
   header .row { gap: 4px; }
-  .chips button { font-size: var(--micro); }
+  .chips button, .chips .notesHome { font-size: var(--micro); }
   .section h2 { font-size: 1.06rem; }
   .hero h2 { font-size: 1.26rem; }
   nav [data-t="1"] { flex: 1.45; }
